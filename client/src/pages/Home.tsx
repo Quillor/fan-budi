@@ -1,3 +1,4 @@
+import { useLocation } from "wouter";
 import { AppHeaderSection } from "./sections/AppHeaderSection";
 import { FeaturedInterviewSection } from "./sections/FeaturedInterviewSection";
 import { FeedTitleSection } from "./sections/FeedTitleSection";
@@ -25,6 +26,24 @@ import { UserAvatarSection } from "./sections/UserAvatarSection";
 import { UserInfoSection } from "./sections/UserInfoSection";
 import { UserPostSection } from "./sections/UserPostSection";
 
+function ClickablePost({
+  postId,
+  children,
+}: {
+  postId: string;
+  children: React.ReactNode;
+}) {
+  const [, navigate] = useLocation();
+  return (
+    <div
+      className="cursor-pointer w-full"
+      onClick={() => navigate(`/post/${postId}`)}
+    >
+      {children}
+    </div>
+  );
+}
+
 export const Home = (): JSX.Element => {
   return (
     <div className="flex flex-col w-full min-h-screen items-start bg-white overflow-hidden relative">
@@ -38,17 +57,47 @@ export const Home = (): JSX.Element => {
         {/* Feed title */}
         <FeedTitleSection />
 
-        {/* Feed posts and sections in order */}
-        <PostBodySection />
-        <LiveGamePromoSection />
-        <PostWrapperSection />
+        {/* Feed posts — each is clickable and navigates to its detail page */}
+        <ClickablePost postId="fanbudi-live-game">
+          <PostBodySection />
+        </ClickablePost>
+
+        <ClickablePost postId="jaccob-slavin-suggested">
+          <LiveGamePromoSection />
+        </ClickablePost>
+
+        <ClickablePost postId="emma-roberts-sleigh">
+          <PostWrapperSection />
+        </ClickablePost>
+
+        {/* Trending topics — not a post, no detail page */}
         <TrendingTopicsSection />
-        <MainFeedSection />
-        <PostActionsSection />
-        <PostHeaderSection />
-        <UserPostSection />
-        <PostFooterSection />
-        <PostCommentsSection />
+
+        <ClickablePost postId="isabella-davis-cheaters">
+          <MainFeedSection />
+        </ClickablePost>
+
+        <ClickablePost postId="ryan-walker-post">
+          <PostActionsSection />
+        </ClickablePost>
+
+        <ClickablePost postId="samuel-parker-post">
+          <PostHeaderSection />
+        </ClickablePost>
+
+        <ClickablePost postId="isaiah-johnson-duke">
+          <UserPostSection />
+        </ClickablePost>
+
+        <ClickablePost postId="seth-jarvis-thanks">
+          <PostFooterSection />
+        </ClickablePost>
+
+        <ClickablePost postId="aiden-garcia-horsing">
+          <PostCommentsSection />
+        </ClickablePost>
+
+        {/* Additional content sections — not individual posts */}
         <PostContentSection />
         <PostImageSection />
         <PostMediaSection />
