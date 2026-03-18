@@ -1,0 +1,272 @@
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .all-\[unset\] {
+    all: unset;
+  }
+}
+
+@import url("https://fonts.googleapis.com/css?family=Sofia+Sans+Extra+Condensed:var(--heading-4-font-weight),var(--heading-3-font-weight),700,600|Inter:var(--paragraph-bold-font-weight),var(--micro-bold-font-weight),var(--paragraph-mini-bold-font-weight),var(--paragraph-mini-regular-font-weight),var(--paragraph-regular-font-weight),var(--paragraph-small-regular-font-weight),var(--micro-regular-font-weight),var(--paragraph-small-bold-font-weight)");
+
+:root {
+  --body-regular-font-family: "SF Pro", Helvetica;
+  --body-regular-font-size: 17px;
+  --body-regular-font-style: normal;
+  --body-regular-font-weight: 400;
+  --body-regular-letter-spacing: -0.4300000071525574px;
+  --body-regular-line-height: 22px;
+  --heading-3-font-family: "Sofia Sans Extra Condensed", Helvetica;
+  --heading-3-font-size: 24px;
+  --heading-3-font-style: normal;
+  --heading-3-font-weight: 600;
+  --heading-3-letter-spacing: -0.48px;
+  --heading-3-line-height: 120.00000762939453%;
+  --heading-4-font-family: "Sofia Sans Extra Condensed", Helvetica;
+  --heading-4-font-size: 20px;
+  --heading-4-font-style: normal;
+  --heading-4-font-weight: 600;
+  --heading-4-letter-spacing: -0.4px;
+  --heading-4-line-height: 120.00000762939453%;
+  --micro-bold-font-family: "Inter", Helvetica;
+  --micro-bold-font-size: 8px;
+  --micro-bold-font-style: normal;
+  --micro-bold-font-weight: 600;
+  --micro-bold-letter-spacing: 0px;
+  --micro-bold-line-height: normal;
+  --micro-regular-font-family: "Inter", Helvetica;
+  --micro-regular-font-size: 8px;
+  --micro-regular-font-style: normal;
+  --micro-regular-font-weight: 400;
+  --micro-regular-letter-spacing: 0px;
+  --micro-regular-line-height: normal;
+  --paragraph-bold-font-family: "Inter", Helvetica;
+  --paragraph-bold-font-size: 16px;
+  --paragraph-bold-font-style: normal;
+  --paragraph-bold-font-weight: 600;
+  --paragraph-bold-letter-spacing: 0px;
+  --paragraph-bold-line-height: 24px;
+  --paragraph-mini-bold-font-family: "Inter", Helvetica;
+  --paragraph-mini-bold-font-size: 12px;
+  --paragraph-mini-bold-font-style: normal;
+  --paragraph-mini-bold-font-weight: 600;
+  --paragraph-mini-bold-letter-spacing: 0.18px;
+  --paragraph-mini-bold-line-height: 16px;
+  --paragraph-mini-regular-font-family: "Inter", Helvetica;
+  --paragraph-mini-regular-font-size: 12px;
+  --paragraph-mini-regular-font-style: normal;
+  --paragraph-mini-regular-font-weight: 400;
+  --paragraph-mini-regular-letter-spacing: 0.18px;
+  --paragraph-mini-regular-line-height: 16px;
+  --paragraph-regular-font-family: "Inter", Helvetica;
+  --paragraph-regular-font-size: 16px;
+  --paragraph-regular-font-style: normal;
+  --paragraph-regular-font-weight: 400;
+  --paragraph-regular-letter-spacing: 0px;
+  --paragraph-regular-line-height: 150%;
+  --paragraph-small-bold-font-family: "Inter", Helvetica;
+  --paragraph-small-bold-font-size: 14px;
+  --paragraph-small-bold-font-style: normal;
+  --paragraph-small-bold-font-weight: 600;
+  --paragraph-small-bold-letter-spacing: 0.07000000000000002px;
+  --paragraph-small-bold-line-height: 21px;
+  --paragraph-small-regular-font-family: "Inter", Helvetica;
+  --paragraph-small-regular-font-size: 14px;
+  --paragraph-small-regular-font-style: normal;
+  --paragraph-small-regular-font-weight: 400;
+  --paragraph-small-regular-letter-spacing: 0.07000000000000002px;
+  --paragraph-small-regular-line-height: 21px;
+  --shadow-media: 0px 0px 8px 2px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0px 1px 2px -1px rgba(0, 0, 0, 0.1), 0px 1px 3px 0px
+    rgba(0, 0, 0, 0.1);
+}
+
+:root {
+  --animate-spin: spin 1s linear infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s var(--animation-delay, 0s) ease forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 1s var(--animation-delay, 0s) ease forwards;
+}
+
+.animate-marquee {
+  animation: marquee var(--duration) infinite linear;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 8s infinite;
+}
+
+.animate-spin {
+  animation: var(--animate-spin);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes image-glow {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.74, 0.25, 0.76, 1);
+  }
+
+  10% {
+    opacity: 0.7;
+    animation-timing-function: cubic-bezier(0.12, 0.01, 0.08, 0.99);
+  }
+
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  90%,
+  to {
+    background-position: calc(-100% - var(--shimmer-width)) 0;
+  }
+
+  30%,
+  60% {
+    background-position: calc(100% + var(--shimmer-width)) 0;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate(0);
+  }
+
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  0% {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+
+    --card: transparent;
+    --card-foreground: 222.2 47.4% 11.2%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --ring: 215 20.2% 65.1%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 56.9%;
+
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --popover: 224 71% 4%;
+    --popover-foreground: 215 20.2% 65.1%;
+
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+
+    --card: transparent;
+    --card-foreground: 213 31% 91%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 1.2%;
+
+    --secondary: 222.2 47.4% 11.2%;
+    --secondary-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --ring: 216 34% 17%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
