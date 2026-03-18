@@ -1,219 +1,295 @@
-interface GameCardProps {
-  status: "LIVE" | "FINAL" | "UPCOMING";
-  league: string;
-  homeTeam: string;
-  homeScore?: number;
-  awayTeam: string;
-  awayScore?: number;
-  homeAvatar: string;
-  awayAvatar: string;
-  time?: string;
-  period?: string;
-  viewers?: string;
-  featured?: boolean;
+import { useState } from "react";
+import { TvIcon } from "lucide-react";
+
+const tabs = ["Recent", "Today", "Upcoming"];
+
+interface TeamSide {
+  logo: string;
+  name: string;
+  record?: string;
+  player: string;
+  score?: string;
+  teamColor: string;
+  bgPhoto?: string;
+  align: "left" | "right";
 }
 
-const tabs = ["All", "NHL", "NBA", "NFL", "NCAA", "Soccer"];
+interface GameCardData {
+  featured?: boolean;
+  left: TeamSide;
+  right: TeamSide;
+  footerTime: string;
+  isLive?: boolean;
+  liveText?: string;
+}
 
-const games: GameCardProps[] = [
+const games: GameCardData[] = [
+  // Card 1 — Featured LIVE: Flames vs Hurricanes
   {
-    status: "LIVE",
-    league: "NHL",
-    homeTeam: "Canes",
-    homeScore: 3,
-    awayTeam: "Flames",
-    awayScore: 2,
-    homeAvatar: "/figmaAssets/image-4.png",
-    awayAvatar: "/figmaAssets/image-28.png",
-    time: "14:32",
-    period: "3rd Period",
-    viewers: "24.1K watching",
     featured: true,
+    left: {
+      logo: "/figmaAssets/game-logo-flames.png",
+      name: "FLAMES",
+      player: "Jarome Iginla",
+      score: "2",
+      teamColor: "#faaf19",
+      align: "left",
+    },
+    right: {
+      logo: "/figmaAssets/game-logo-hurricanes.png",
+      name: "HURRICANES",
+      player: "Justin Williams",
+      score: "1",
+      teamColor: "#b00505",
+      align: "right",
+    },
+    footerTime: "2ND  0:08",
+    isLive: true,
+    liveText: "LIVE",
   },
+  // Card 2 — Duke vs UNC, today
   {
-    status: "LIVE",
-    league: "NBA",
-    homeTeam: "Hornets",
-    homeScore: 88,
-    awayTeam: "Bulls",
-    awayScore: 91,
-    homeAvatar: "/figmaAssets/image-3.png",
-    awayAvatar: "/figmaAssets/image-7.png",
-    time: "5:14",
-    period: "4th Quarter",
+    left: {
+      logo: "/figmaAssets/game-logo-duke.png",
+      name: "DUKE",
+      record: "4-1",
+      player: "Christian Laettner",
+      teamColor: "#00009c",
+      bgPhoto: "/figmaAssets/game-bg-duke.png",
+      align: "left",
+    },
+    right: {
+      logo: "/figmaAssets/game-logo-unc.png",
+      name: "UNC",
+      record: "4-1",
+      player: "Roy Williams",
+      teamColor: "#7da9d5",
+      bgPhoto: "/figmaAssets/game-bg-unc.png",
+      align: "right",
+    },
+    footerTime: "6PM TODAY",
   },
+  // Card 3 — Flyers vs Bruins, today
   {
-    status: "UPCOMING",
-    league: "NFL",
-    homeTeam: "Panthers",
-    awayTeam: "Saints",
-    homeAvatar: "/figmaAssets/image-33.png",
-    awayAvatar: "/figmaAssets/image-25.png",
-    time: "Tonight · 8:20 PM",
+    left: {
+      logo: "/figmaAssets/game-logo-flyers.png",
+      name: "FLYERS",
+      record: "12-1",
+      player: "Kevin Stevens",
+      teamColor: "#e43200",
+      bgPhoto: "/figmaAssets/game-bg-flyers.png",
+      align: "left",
+    },
+    right: {
+      logo: "/figmaAssets/game-logo-bruins.png",
+      name: "BRUINS",
+      record: "12-1",
+      player: "Patrice Bergeron",
+      teamColor: "#f5c800",
+      bgPhoto: "/figmaAssets/game-bg-bruins.png",
+      align: "right",
+    },
+    footerTime: "7PM TODAY",
   },
+  // Card 4
   {
-    status: "FINAL",
-    league: "NCAA",
-    homeTeam: "Duke",
-    homeScore: 78,
-    awayTeam: "UNC",
-    awayScore: 72,
-    homeAvatar: "/figmaAssets/image-27.png",
-    awayAvatar: "/figmaAssets/image-22.png",
+    left: {
+      logo: "/figmaAssets/game-logo-4a.png",
+      name: "HOKIES",
+      record: "8-3",
+      player: "Michael Vick",
+      teamColor: "#cf4420",
+      bgPhoto: "/figmaAssets/game-bg-4a.png",
+      align: "left",
+    },
+    right: {
+      logo: "/figmaAssets/game-logo-4b.png",
+      name: "TIGERS",
+      record: "9-2",
+      player: "Deshaun Watson",
+      teamColor: "#f56600",
+      bgPhoto: "/figmaAssets/game-bg-4b.png",
+      align: "right",
+    },
+    footerTime: "8PM TODAY",
   },
 ];
 
-function StatusBadge({ status }: { status: GameCardProps["status"] }) {
-  if (status === "LIVE") {
-    return (
-      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-red-600 text-white rounded text-[10px] font-bold">
-        <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-        LIVE
-      </span>
-    );
-  }
-  if (status === "FINAL") {
-    return (
-      <span className="inline-flex items-center px-1.5 py-0.5 bg-neutral-100 text-neutral-500 rounded text-[10px] font-bold">
-        FINAL
-      </span>
-    );
-  }
+function TeamHalf({ side, featured }: { side: TeamSide; featured?: boolean }) {
+  const isLeft = side.align === "left";
   return (
-    <span className="inline-flex items-center px-1.5 py-0.5 bg-neutral-100 text-neutral-600 rounded text-[10px] font-semibold">
-      {status}
-    </span>
+    <div className="relative flex-1 h-full overflow-hidden flex flex-col justify-end pb-2 pt-1 px-1">
+      {/* Background photo */}
+      {side.bgPhoto && (
+        <img
+          src={side.bgPhoto}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        />
+      )}
+
+      {/* Team color diagonal stripe */}
+      <div
+        className="absolute z-[2] pointer-events-none"
+        style={{
+          inset: 0,
+          background: `linear-gradient(${isLeft ? "135deg" : "225deg"}, ${side.teamColor}99 0%, transparent 60%)`,
+        }}
+      />
+
+      {/* Dark gradient at bottom for text readability */}
+      <div
+        className="absolute bottom-0 z-[3] pointer-events-none"
+        style={{
+          left: isLeft ? "auto" : 0,
+          right: isLeft ? 0 : "auto",
+          width: "75%",
+          height: "71px",
+          background:
+            "linear-gradient(169deg, rgba(0,0,0,0) 22%, rgba(0,0,0,0.85) 84%)",
+        }}
+      />
+
+      {/* Content */}
+      <div
+        className={`relative z-[4] flex flex-col gap-px ${isLeft ? "items-start" : "items-end"}`}
+      >
+        {/* Team logo + name row */}
+        <div
+          className={`flex items-center gap-1 w-full ${isLeft ? "flex-row" : "flex-row-reverse"}`}
+        >
+          {/* Logo */}
+          <div className="relative flex-shrink-0 w-8 h-8 rounded-full overflow-hidden border border-white">
+            <img
+              src={side.logo}
+              alt={side.name}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+
+          {/* Name + optional record */}
+          <p
+            className={`flex-1 min-w-0 text-[#fafafa] leading-[1.2] tracking-[-0.4px] drop-shadow-[0_0_8px_rgba(0,0,0,0.5)] ${isLeft ? "text-left" : "text-right"}`}
+            style={{
+              fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+              fontSize: "20px",
+              fontWeight: 600,
+            }}
+          >
+            {side.record ? `${side.name} · ${side.record}` : side.name}
+          </p>
+
+          {/* Featured score */}
+          {featured && side.score && (
+            <span
+              className="text-[#fafafa] drop-shadow-[0_0_8px_rgba(0,0,0,0.5)] leading-[1.2] tracking-[-1.1px] flex-shrink-0"
+              style={{
+                fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+                fontSize: "55px",
+                fontWeight: 800,
+              }}
+            >
+              {side.score}
+            </span>
+          )}
+        </div>
+
+        {/* Player name */}
+        <p
+          className={`text-[#fafafa] text-[16px] font-semibold leading-[24px] drop-shadow-[0_0_8px_rgba(0,0,0,0.5)] whitespace-nowrap ${isLeft ? "text-left" : "text-right"}`}
+        >
+          {side.player}
+        </p>
+      </div>
+    </div>
   );
 }
 
-function GameCard({
-  status,
-  league,
-  homeTeam,
-  homeScore,
-  awayTeam,
-  awayScore,
-  homeAvatar,
-  awayAvatar,
-  time,
-  period,
-  viewers,
-  featured,
-}: GameCardProps) {
+function GameCard({ game }: { game: GameCardData }) {
   return (
-    <div
-      className={`flex flex-col gap-2 p-3 rounded-xl border cursor-pointer transition-colors hover:bg-neutral-50 ${
-        featured
-          ? "border-red-200 bg-red-50/30"
-          : "border-neutral-200 bg-white"
-      }`}
-    >
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5">
-          <StatusBadge status={status} />
-          <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-widest">
-            {league}
-          </span>
-        </div>
-        {viewers && (
-          <span className="text-[10px] text-neutral-400">{viewers}</span>
-        )}
+    <div className="flex flex-col border border-neutral-200 rounded-lg overflow-hidden flex-shrink-0 cursor-pointer hover:shadow-md transition-shadow">
+      {/* Image area */}
+      <div
+        className="flex w-full relative bg-neutral-900"
+        style={{ height: game.featured ? "145px" : "122px" }}
+      >
+        <TeamHalf side={game.left} featured={game.featured} />
+        {/* Center divider */}
+        <div className="absolute inset-y-0 left-1/2 w-px bg-white/20 z-10" />
+        <TeamHalf side={game.right} featured={game.featured} />
       </div>
 
-      {/* Teams + scores */}
-      <div className="flex items-center justify-between gap-2">
-        {/* Away team */}
-        <div className="flex flex-col items-center gap-1 flex-1">
-          <div
-            className="w-10 h-10 rounded-full bg-cover bg-center bg-neutral-100"
-            style={{ backgroundImage: `url(${awayAvatar})` }}
-          />
-          <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] text-center">
-            {awayTeam}
-          </span>
-          {awayScore !== undefined && (
-            <span className="text-2xl font-bold text-neutral-900 leading-none">
-              {awayScore}
-            </span>
-          )}
-        </div>
+      {/* Footer */}
+      <div className="flex items-center justify-between px-2 py-1 bg-white">
+        <span
+          className="text-neutral-950 tracking-[-0.3px] whitespace-pre leading-none"
+          style={{
+            fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+            fontSize: "30px",
+            fontWeight: 600,
+          }}
+        >
+          {game.footerTime}
+        </span>
 
-        {/* VS / time */}
-        <div className="flex flex-col items-center gap-0.5">
-          {status === "UPCOMING" ? (
-            <span className="text-xs text-neutral-400 font-medium text-center">
-              {time}
-            </span>
-          ) : (
-            <>
-              {time && period && (
-                <>
-                  <span className="text-xs font-semibold text-neutral-500">
-                    {time}
-                  </span>
-                  <span className="text-[10px] text-neutral-400 text-center">
-                    {period}
-                  </span>
-                </>
-              )}
-              {status === "FINAL" && (
-                <span className="text-xs text-neutral-400">vs</span>
-              )}
-            </>
-          )}
-        </div>
-
-        {/* Home team */}
-        <div className="flex flex-col items-center gap-1 flex-1">
-          <div
-            className="w-10 h-10 rounded-full bg-cover bg-center bg-neutral-100"
-            style={{ backgroundImage: `url(${homeAvatar})` }}
-          />
-          <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] text-center">
-            {homeTeam}
-          </span>
-          {homeScore !== undefined && (
-            <span className="text-2xl font-bold text-neutral-900 leading-none">
-              {homeScore}
-            </span>
-          )}
-        </div>
+        {game.isLive ? (
+          <div className="flex items-center gap-1 bg-red-600 text-white text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px]">
+            <TvIcon className="w-3 h-3" />
+            <span>LIVE</span>
+          </div>
+        ) : (
+          <button className="flex items-center gap-1.5 bg-neutral-100 hover:bg-neutral-200 transition-colors text-neutral-900 text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px]">
+            <span>Notify me</span>
+          </button>
+        )}
       </div>
     </div>
   );
 }
 
 export function GamesSidebar() {
+  const [activeTab, setActiveTab] = useState(1);
+
   return (
-    <aside className="flex flex-col h-full w-full overflow-y-auto border-l border-neutral-200 bg-white">
+    <aside className="flex flex-col h-full w-full overflow-y-auto bg-white">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-neutral-100">
-        <span className="text-xs font-semibold text-neutral-950 uppercase tracking-widest">
-          Games
+      <div className="flex items-center px-4 h-10 border-b border-neutral-100">
+        <span
+          className="text-red-600 uppercase"
+          style={{
+            fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+            fontSize: "30px",
+            fontWeight: 600,
+            letterSpacing: "-0.3px",
+          }}
+        >
+          GAMES
         </span>
       </div>
 
-      {/* Tab bar */}
-      <div className="flex items-center gap-1 px-3 py-2 border-b border-neutral-100 overflow-x-auto">
-        {tabs.map((tab, i) => (
-          <button
-            key={tab}
-            className={`flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
-              i === 0
-                ? "bg-neutral-950 text-white"
-                : "text-neutral-500 hover:bg-neutral-100"
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
+      {/* Segmented tab control */}
+      <div className="px-2.5 py-2.5">
+        <div className="flex items-center bg-neutral-100 rounded-[10px] p-[3px] w-full">
+          {tabs.map((tab, i) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(i)}
+              className={`flex-1 text-[14px] font-semibold py-1 px-2 rounded-[10px] transition-all tracking-[0.07px] whitespace-nowrap leading-[21px] ${
+                activeTab === i
+                  ? "bg-white text-neutral-950 shadow-sm"
+                  : "text-neutral-500"
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Game cards */}
-      <div className="flex flex-col gap-3 p-3">
+      <div className="flex flex-col gap-2.5 px-2.5 pb-4">
         {games.map((game, i) => (
-          <GameCard key={i} {...game} />
+          <GameCard key={i} game={game} />
         ))}
       </div>
     </aside>
