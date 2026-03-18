@@ -4,6 +4,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
+import { ProfileLink } from "@/components/ProfileLink";
 
 // Action stats data for the post footer
 const postActions = [
@@ -21,22 +22,26 @@ export const UserPostSection = (): JSX.Element => {
           <div className="flex flex-col items-start self-stretch w-full">
             <div className="flex items-center gap-2 px-4 py-0 self-stretch w-full">
               {/* User avatar */}
-              <Avatar className="w-8 h-8 shrink-0">
-                <AvatarImage
-                  src="/figmaAssets/image-27.png"
-                  alt="Isaiah Johnson avatar"
-                  className="object-cover"
-                />
-                <AvatarFallback className="text-xs">IJ</AvatarFallback>
-              </Avatar>
+              <ProfileLink profileId="isaiah-johnson">
+                <Avatar className="w-8 h-8 shrink-0">
+                  <AvatarImage
+                    src="/figmaAssets/image-27.png"
+                    alt="Isaiah Johnson avatar"
+                    className="object-cover"
+                  />
+                  <AvatarFallback className="text-xs">IJ</AvatarFallback>
+                </Avatar>
+              </ProfileLink>
 
               {/* User name, timestamp, and community */}
               <div className="flex flex-col items-start justify-center gap-1 flex-1">
                 {/* Name + timestamp row */}
                 <div className="flex items-center justify-between self-stretch w-full">
-                  <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
-                    Isaiah Johnson
-                  </span>
+                  <ProfileLink profileId="isaiah-johnson">
+                    <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
+                      Isaiah Johnson
+                    </span>
+                  </ProfileLink>
                   <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
                     11hrs
                   </span>

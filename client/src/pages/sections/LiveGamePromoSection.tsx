@@ -1,5 +1,6 @@
 import { CheckCircleIcon, TrophyIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { ProfileLink } from "@/components/ProfileLink";
 
 export const LiveGamePromoSection = (): JSX.Element => {
   return (
@@ -9,24 +10,28 @@ export const LiveGamePromoSection = (): JSX.Element => {
         <div className="flex flex-col items-start self-stretch w-full">
           <div className="flex items-center gap-2 px-4 py-0 self-stretch w-full">
             {/* Avatar */}
-            <div
-              className="relative w-8 h-8 rounded-full bg-cover bg-center flex-shrink-0"
-              style={{ backgroundImage: "url(/figmaAssets/image-4.png)" }}
-              role="img"
-              aria-label="Jaccob Slavin avatar"
-            />
+            <ProfileLink profileId="jaccob-slavin">
+              <div
+                className="relative w-8 h-8 rounded-full bg-cover bg-center flex-shrink-0"
+                style={{ backgroundImage: "url(/figmaAssets/image-4.png)" }}
+                role="img"
+                aria-label="Jaccob Slavin avatar"
+              />
+            </ProfileLink>
 
             {/* Author info */}
             <div className="flex flex-col items-start justify-center gap-1 flex-1">
               {/* Name row with timestamp */}
               <div className="flex items-center justify-between self-stretch w-full">
                 {/* Name + checkmark */}
-                <div className="inline-flex items-center gap-0.5">
-                  <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] whitespace-nowrap">
-                    Jaccob Slavin
-                  </span>
-                  <CheckCircleIcon className="w-3 h-3 text-neutral-600" />
-                </div>
+                <ProfileLink profileId="jaccob-slavin">
+                  <div className="inline-flex items-center gap-0.5">
+                    <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] whitespace-nowrap">
+                      Jaccob Slavin
+                    </span>
+                    <CheckCircleIcon className="w-3 h-3 text-neutral-600" />
+                  </div>
+                </ProfileLink>
 
                 {/* Timestamp */}
                 <div className="inline-flex items-center justify-center gap-1">

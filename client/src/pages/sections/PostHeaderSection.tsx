@@ -4,6 +4,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
+import { ProfileLink } from "@/components/ProfileLink";
 
 // Action stats data
 const actionStats = [
@@ -21,22 +22,26 @@ export const PostHeaderSection = (): JSX.Element => {
           <div className="flex flex-col items-start self-stretch w-full">
             <div className="flex items-center gap-2 px-4 py-0 self-stretch w-full">
               {/* Avatar */}
-              <Avatar className="w-8 h-8 shrink-0">
-                <AvatarImage
-                  src="/figmaAssets/image-25.png"
-                  alt="Samuel Parker avatar"
-                  className="object-cover"
-                />
-                <AvatarFallback className="text-xs">SP</AvatarFallback>
-              </Avatar>
+              <ProfileLink profileId="samuel-parker">
+                <Avatar className="w-8 h-8 shrink-0">
+                  <AvatarImage
+                    src="/figmaAssets/image-25.png"
+                    alt="Samuel Parker avatar"
+                    className="object-cover"
+                  />
+                  <AvatarFallback className="text-xs">SP</AvatarFallback>
+                </Avatar>
+              </ProfileLink>
 
               {/* Name, timestamp, and community */}
               <div className="flex flex-col items-start justify-center gap-1 flex-1">
                 {/* Name and timestamp row */}
                 <div className="flex items-center justify-between self-stretch w-full">
-                  <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
-                    Samuel Parker
-                  </span>
+                  <ProfileLink profileId="samuel-parker">
+                    <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
+                      Samuel Parker
+                    </span>
+                  </ProfileLink>
                   <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
                     7hrs
                   </span>

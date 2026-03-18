@@ -9,6 +9,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
+import { ProfileLink } from "@/components/ProfileLink";
 
 // Action stats data
 const actionStats = [
@@ -26,26 +27,30 @@ export const PostFooterSection = (): JSX.Element => {
           <div className="flex flex-col items-start self-stretch w-full">
             <div className="flex items-center gap-2 px-4 py-0 self-stretch w-full">
               {/* Avatar */}
-              <Avatar className="w-8 h-8 rounded-full shrink-0">
-                <AvatarImage
-                  src="/figmaAssets/image-28.png"
-                  alt="Seth Jarvis"
-                  className="object-cover"
-                />
-                <AvatarFallback className="text-xs">SJ</AvatarFallback>
-              </Avatar>
+              <ProfileLink profileId="seth-jarvis">
+                <Avatar className="w-8 h-8 rounded-full shrink-0">
+                  <AvatarImage
+                    src="/figmaAssets/image-28.png"
+                    alt="Seth Jarvis"
+                    className="object-cover"
+                  />
+                  <AvatarFallback className="text-xs">SJ</AvatarFallback>
+                </Avatar>
+              </ProfileLink>
 
               {/* Author info */}
               <div className="flex flex-col items-start justify-center gap-1 flex-1">
                 {/* Name row */}
                 <div className="flex items-center justify-between self-stretch w-full">
                   {/* Name + verification */}
-                  <div className="inline-flex items-center gap-0.5">
-                    <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
-                      Seth Jarvis
-                    </span>
-                    <CheckCircleIcon className="w-3 h-3 text-neutral-600" />
-                  </div>
+                  <ProfileLink profileId="seth-jarvis">
+                    <div className="inline-flex items-center gap-0.5">
+                      <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
+                        Seth Jarvis
+                      </span>
+                      <CheckCircleIcon className="w-3 h-3 text-neutral-600" />
+                    </div>
+                  </ProfileLink>
 
                   {/* Timestamp */}
                   <div className="inline-flex items-center justify-center gap-1">

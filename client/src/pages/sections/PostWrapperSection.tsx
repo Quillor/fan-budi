@@ -4,6 +4,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
+import { ProfileLink } from "@/components/ProfileLink";
 
 // Action button data for the post interactions
 const postActions = [
@@ -21,22 +22,26 @@ export const PostWrapperSection = (): JSX.Element => {
           <div className="flex flex-col items-start self-stretch w-full">
             <div className="flex items-center gap-2 px-4 py-0 self-stretch w-full">
               {/* Author avatar */}
-              <Avatar className="w-8 h-8 shrink-0">
-                <AvatarImage
-                  src="/figmaAssets/image-3.png"
-                  alt="Emma Roberts avatar"
-                  className="object-cover"
-                />
-                <AvatarFallback className="text-xs">ER</AvatarFallback>
-              </Avatar>
+              <ProfileLink profileId="emma-roberts">
+                <Avatar className="w-8 h-8 shrink-0">
+                  <AvatarImage
+                    src="/figmaAssets/image-3.png"
+                    alt="Emma Roberts avatar"
+                    className="object-cover"
+                  />
+                  <AvatarFallback className="text-xs">ER</AvatarFallback>
+                </Avatar>
+              </ProfileLink>
 
               {/* Author info */}
               <div className="flex flex-col items-start justify-center gap-1 flex-1">
                 {/* Name and timestamp row */}
                 <div className="flex items-center justify-between self-stretch w-full">
-                  <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
-                    Emma Roberts
-                  </span>
+                  <ProfileLink profileId="emma-roberts">
+                    <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
+                      Emma Roberts
+                    </span>
+                  </ProfileLink>
                   <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
                     5hrs
                   </span>
