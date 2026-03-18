@@ -7,6 +7,8 @@ import NotFound from "@/pages/not-found";
 
 import { Home } from "@/pages/Home";
 import { Play } from "@/pages/Play";
+import { Games } from "@/pages/Games";
+import { GameDetails } from "@/pages/GameDetails";
 import { PostDetails } from "@/pages/PostDetails";
 import { UserProfile } from "@/pages/UserProfile";
 import { NationDetail } from "@/pages/NationDetail";
@@ -16,6 +18,8 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/play" component={Play} />
+      <Route path="/games" component={Games} />
+      <Route path="/games/:id" component={GameDetails} />
       <Route path="/post/:id" component={PostDetails} />
       <Route path="/profile/:id" component={UserProfile} />
       <Route path="/nation/:id" component={NationDetail} />

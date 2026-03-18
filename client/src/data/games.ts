@@ -490,3 +490,41 @@ export const nationGames: Record<string, NationGame[]> = {
     },
   ],
 };
+
+const nationLeague: Record<string, string> = {
+  "caniac-nation": "NHL",
+  "calgary-flames": "NHL",
+  "warrior-nation": "NBA",
+  "laker-nation": "NBA",
+  "duke-basketball-nation": "CBB",
+  "tarheel-nation": "CBB",
+  "wolfpack-football-nation": "CFB",
+  "clemson-nation": "CFB",
+  "hokie-nation": "CFB",
+};
+
+export interface FlatGame extends NationGame {
+  league: string;
+  nationId: string;
+}
+
+export function getAllGames(): FlatGame[] {
+  const seen = new Set<string>();
+  const result: FlatGame[] = [];
+  for (const [nationId, games] of Object.entries(nationGames)) {
+    for (const game of games) {
+      if (!seen.has(game.id)) {
+        seen.add(game.id);
+        result.push({ ...game, league: nationLeague[nationId] ?? "Other", nationId });
+      }
+    }
+  }
+  return result.sort((a, b) => {
+    const order: Record<GameStatus, number> = { LIVE: 0, TODAY: 1, UPCOMING: 2, FINAL: 3 };
+    return order[a.status] - order[b.status];
+  });
+}
+
+export function getGameById(id: string): FlatGame | undefined {
+  return getAllGames().find((g) => g.id === id);
+}
