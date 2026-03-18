@@ -13,7 +13,7 @@ const navItems = [
   {
     id: "play",
     label: "Play",
-    icon: "fa-solid fa-play",
+    icon: "fa-solid fa-circle-play",
     href: "/play",
     hasNotification: false,
     isCenter: false,
