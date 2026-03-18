@@ -25,6 +25,9 @@ import { TrendingTopicsSection } from "./sections/TrendingTopicsSection";
 import { UserAvatarSection } from "./sections/UserAvatarSection";
 import { UserInfoSection } from "./sections/UserInfoSection";
 import { UserPostSection } from "./sections/UserPostSection";
+import { DesktopNav } from "@/components/DesktopNav";
+import { NationsSidebar } from "@/components/NationsSidebar";
+import { GamesSidebar } from "@/components/GamesSidebar";
 
 function ClickablePost({
   postId,
@@ -44,79 +47,122 @@ function ClickablePost({
   );
 }
 
+function FeedContent() {
+  return (
+    <>
+      <FeedTitleSection />
+
+      <ClickablePost postId="fanbudi-live-game">
+        <PostBodySection />
+      </ClickablePost>
+
+      <ClickablePost postId="jaccob-slavin-suggested">
+        <LiveGamePromoSection />
+      </ClickablePost>
+
+      <ClickablePost postId="emma-roberts-sleigh">
+        <PostWrapperSection />
+      </ClickablePost>
+
+      <TrendingTopicsSection />
+
+      <ClickablePost postId="isabella-davis-cheaters">
+        <MainFeedSection />
+      </ClickablePost>
+
+      <ClickablePost postId="ryan-walker-post">
+        <PostActionsSection />
+      </ClickablePost>
+
+      <ClickablePost postId="samuel-parker-post">
+        <PostHeaderSection />
+      </ClickablePost>
+
+      <ClickablePost postId="isaiah-johnson-duke">
+        <UserPostSection />
+      </ClickablePost>
+
+      <ClickablePost postId="seth-jarvis-thanks">
+        <PostFooterSection />
+      </ClickablePost>
+
+      <ClickablePost postId="aiden-garcia-horsing">
+        <PostCommentsSection />
+      </ClickablePost>
+
+      <PostContentSection />
+      <PostImageSection />
+      <PostMediaSection />
+      <PostMetadataSection />
+      <PostReactionsSection />
+      <PostStatsSection />
+      <PostTextSection />
+      <PostTimestampSection />
+      <PostTitleSection />
+      <UserAvatarSection />
+      <UserInfoSection />
+      <SponsoredContentSection />
+      <FeaturedInterviewSection />
+    </>
+  );
+}
+
 export const Home = (): JSX.Element => {
   return (
-    <div className="flex flex-col w-full min-h-screen items-start bg-white overflow-hidden relative">
-      {/* Fixed app header at top */}
-      <div className="fixed top-0 left-0 w-full z-40 bg-white shadow-sm">
-        <AppHeaderSection />
+    <>
+      {/* ─── MOBILE layout (hidden on lg+) ─── */}
+      <div className="flex lg:hidden flex-col w-full min-h-screen items-start bg-white overflow-hidden relative">
+        {/* Fixed app header */}
+        <div className="fixed top-0 left-0 w-full z-40 bg-white shadow-sm">
+          <AppHeaderSection />
+        </div>
+
+        {/* Scrollable feed — padded for fixed header + bottom nav */}
+        <div className="flex flex-col w-full items-start pt-[40px] pb-[56px] overflow-y-auto">
+          <FeedContent />
+        </div>
+
+        {/* Fixed mobile nav */}
+        <div className="fixed bottom-0 left-0 w-full z-50">
+          <MobileNavigationSection />
+        </div>
       </div>
 
-      {/* Scrollable feed content — padded top (header) and bottom (mobile nav) */}
-      <div className="flex flex-col w-full items-start pt-[40px] pb-[56px] overflow-y-auto">
-        {/* Feed title */}
-        <FeedTitleSection />
+      {/* ─── DESKTOP layout (hidden below lg) ─── */}
+      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white">
+        {/* Fixed full-width top nav */}
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+          <DesktopNav />
+        </div>
 
-        {/* Feed posts — each is clickable and navigates to its detail page */}
-        <ClickablePost postId="fanbudi-live-game">
-          <PostBodySection />
-        </ClickablePost>
+        {/* 3-column layout below the nav */}
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0">
+          {/* Left sidebar — Nations (340px) */}
+          <div className="w-[340px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
+            <NationsSidebar />
+          </div>
 
-        <ClickablePost postId="jaccob-slavin-suggested">
-          <LiveGamePromoSection />
-        </ClickablePost>
+          {/* Center feed — scrollable */}
+          <div className="flex-1 overflow-y-auto bg-white">
+            {/* "HOME FEED" section title */}
+            <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 px-4 py-2">
+              <span className="text-xs font-semibold text-neutral-950 uppercase tracking-widest">
+                Home Feed
+              </span>
+            </div>
 
-        <ClickablePost postId="emma-roberts-sleigh">
-          <PostWrapperSection />
-        </ClickablePost>
+            {/* Posts — same data as mobile, max-width constrained to match Figma */}
+            <div className="flex flex-col w-full max-w-[696px] mx-auto">
+              <FeedContent />
+            </div>
+          </div>
 
-        {/* Trending topics — not a post, no detail page */}
-        <TrendingTopicsSection />
-
-        <ClickablePost postId="isabella-davis-cheaters">
-          <MainFeedSection />
-        </ClickablePost>
-
-        <ClickablePost postId="ryan-walker-post">
-          <PostActionsSection />
-        </ClickablePost>
-
-        <ClickablePost postId="samuel-parker-post">
-          <PostHeaderSection />
-        </ClickablePost>
-
-        <ClickablePost postId="isaiah-johnson-duke">
-          <UserPostSection />
-        </ClickablePost>
-
-        <ClickablePost postId="seth-jarvis-thanks">
-          <PostFooterSection />
-        </ClickablePost>
-
-        <ClickablePost postId="aiden-garcia-horsing">
-          <PostCommentsSection />
-        </ClickablePost>
-
-        {/* Additional content sections — not individual posts */}
-        <PostContentSection />
-        <PostImageSection />
-        <PostMediaSection />
-        <PostMetadataSection />
-        <PostReactionsSection />
-        <PostStatsSection />
-        <PostTextSection />
-        <PostTimestampSection />
-        <PostTitleSection />
-        <UserAvatarSection />
-        <UserInfoSection />
-        <SponsoredContentSection />
-        <FeaturedInterviewSection />
+          {/* Right sidebar — Games (340px) */}
+          <div className="w-[340px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
+            <GamesSidebar />
+          </div>
+        </div>
       </div>
-
-      {/* Fixed mobile navigation at bottom */}
-      <div className="fixed bottom-0 left-0 w-full z-50">
-        <MobileNavigationSection />
-      </div>
-    </div>
+    </>
   );
 };
