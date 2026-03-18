@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLocation } from "wouter";
 import { AppHeaderSection } from "./sections/AppHeaderSection";
 import { FeaturedInterviewSection } from "./sections/FeaturedInterviewSection";
@@ -28,65 +29,68 @@ import { UserPostSection } from "./sections/UserPostSection";
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
 import { GamesSidebar } from "@/components/GamesSidebar";
+import { PostModal } from "@/components/PostModal";
 
 function ClickablePost({
   postId,
   children,
+  onOpen,
 }: {
   postId: string;
   children: React.ReactNode;
+  onOpen?: (id: string) => void;
 }) {
   const [, navigate] = useLocation();
   return (
     <div
       className="cursor-pointer w-full"
-      onClick={() => navigate(`/post/${postId}`)}
+      onClick={() => (onOpen ? onOpen(postId) : navigate(`/post/${postId}`))}
     >
       {children}
     </div>
   );
 }
 
-function FeedContent() {
+function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
   return (
     <>
       <FeedTitleSection />
 
-      <ClickablePost postId="fanbudi-live-game">
+      <ClickablePost postId="fanbudi-live-game" onOpen={onPostClick}>
         <PostBodySection />
       </ClickablePost>
 
-      <ClickablePost postId="jaccob-slavin-suggested">
+      <ClickablePost postId="jaccob-slavin-suggested" onOpen={onPostClick}>
         <LiveGamePromoSection />
       </ClickablePost>
 
-      <ClickablePost postId="emma-roberts-sleigh">
+      <ClickablePost postId="emma-roberts-sleigh" onOpen={onPostClick}>
         <PostWrapperSection />
       </ClickablePost>
 
       <TrendingTopicsSection />
 
-      <ClickablePost postId="isabella-davis-cheaters">
+      <ClickablePost postId="isabella-davis-cheaters" onOpen={onPostClick}>
         <MainFeedSection />
       </ClickablePost>
 
-      <ClickablePost postId="ryan-walker-post">
+      <ClickablePost postId="ryan-walker-post" onOpen={onPostClick}>
         <PostActionsSection />
       </ClickablePost>
 
-      <ClickablePost postId="samuel-parker-post">
+      <ClickablePost postId="samuel-parker-post" onOpen={onPostClick}>
         <PostHeaderSection />
       </ClickablePost>
 
-      <ClickablePost postId="isaiah-johnson-duke">
+      <ClickablePost postId="isaiah-johnson-duke" onOpen={onPostClick}>
         <UserPostSection />
       </ClickablePost>
 
-      <ClickablePost postId="seth-jarvis-thanks">
+      <ClickablePost postId="seth-jarvis-thanks" onOpen={onPostClick}>
         <PostFooterSection />
       </ClickablePost>
 
-      <ClickablePost postId="aiden-garcia-horsing">
+      <ClickablePost postId="aiden-garcia-horsing" onOpen={onPostClick}>
         <PostCommentsSection />
       </ClickablePost>
 
@@ -108,6 +112,8 @@ function FeedContent() {
 }
 
 export const Home = (): JSX.Element => {
+  const [openPostId, setOpenPostId] = useState<string | null>(null);
+
   return (
     <>
       {/* ─── MOBILE layout (hidden on lg+) ─── */}
@@ -119,6 +125,7 @@ export const Home = (): JSX.Element => {
 
         {/* Scrollable feed — padded for fixed header + bottom nav */}
         <div className="flex flex-col w-full items-start pt-[40px] pb-[56px] overflow-y-auto">
+          {/* Mobile: navigate to post page */}
           <FeedContent />
         </div>
 
@@ -153,7 +160,8 @@ export const Home = (): JSX.Element => {
 
             {/* Posts — same data as mobile, max-width constrained to match Figma */}
             <div className="flex flex-col w-full max-w-[696px] mx-auto">
-              <FeedContent />
+              {/* Desktop: open post in modal */}
+              <FeedContent onPostClick={(id) => setOpenPostId(id)} />
             </div>
           </div>
 
@@ -162,6 +170,11 @@ export const Home = (): JSX.Element => {
             <GamesSidebar />
           </div>
         </div>
+
+        {/* Post modal — desktop only */}
+        {openPostId && (
+          <PostModal postId={openPostId} onClose={() => setOpenPostId(null)} />
+        )}
       </div>
     </>
   );
