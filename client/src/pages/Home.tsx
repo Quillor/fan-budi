@@ -28,30 +28,13 @@ import { UserPostSection } from "./sections/UserPostSection";
 export const Home = (): JSX.Element => {
   return (
     <div className="flex flex-col w-full min-h-screen items-start bg-white overflow-hidden relative">
-      {/* Fixed status bar at top */}
-      <div className="flex flex-col w-full h-[50px] items-start pt-[21px] pb-0 px-0 fixed top-0 left-0 z-50 bg-white">
-        <div className="flex items-center justify-between relative self-stretch w-full flex-[0_0_auto]">
-          <div className="flex items-center justify-center gap-2.5 pl-4 pr-1.5 py-0 relative flex-1 grow">
-            <div className="relative w-fit mt-[-1.00px] [font-family:'SF_Pro-Semibold',Helvetica] font-normal text-neutral-950 text-[17px] text-center tracking-[0] leading-[22px] whitespace-nowrap">
-              9:41
-            </div>
-          </div>
-          <div className="relative w-[124px] h-2.5" />
-          <img
-            className="relative flex-1 grow"
-            alt="Levels"
-            src="/figmaAssets/levels.svg"
-          />
-        </div>
-      </div>
-
-      {/* Fixed app header below status bar */}
-      <div className="fixed top-[50px] left-0 w-full z-40 bg-white shadow-sm">
+      {/* Fixed app header at top */}
+      <div className="fixed top-0 left-0 w-full z-40 bg-white shadow-sm">
         <AppHeaderSection />
       </div>
 
-      {/* Scrollable feed content — padded top (status + header) and bottom (mobile nav) */}
-      <div className="flex flex-col w-full items-start pt-[90px] pb-[56px] overflow-y-auto">
+      {/* Scrollable feed content — padded top (header) and bottom (mobile nav) */}
+      <div className="flex flex-col w-full items-start pt-[40px] pb-[56px] overflow-y-auto">
         {/* Feed title */}
         <FeedTitleSection />
 
