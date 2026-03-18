@@ -1,164 +1,260 @@
-import { SettingsIcon } from "lucide-react";
+import { PinIcon, UsersIcon } from "lucide-react";
 
-interface NationCardProps {
+interface TeamCardProps {
   avatar: string;
   name: string;
-  subtitle: string;
-  hasNotification?: boolean;
-  pinned?: boolean;
+  league: string;
+  memberCount: string;
+  type: "pinned" | "joined" | "recommended";
+  notificationCount?: string;
 }
 
-function NationCard({ avatar, name, subtitle, hasNotification }: NationCardProps) {
+function NotificationBadge({ count }: { count: string }) {
   return (
-    <div className="flex items-center gap-3 px-4 py-2.5 w-full hover:bg-neutral-50 cursor-pointer transition-colors">
-      <div className="relative flex-shrink-0">
-        <div
-          className="w-9 h-9 rounded-full bg-cover bg-center bg-neutral-200"
-          style={{ backgroundImage: `url(${avatar})` }}
-        />
-        {hasNotification && (
-          <span className="absolute top-0 right-0 w-2 h-2 rounded-full bg-red-600 border border-white" />
-        )}
-      </div>
-      <div className="flex flex-col flex-1 min-w-0">
-        <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] truncate">
-          {name}
-        </span>
-        <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-500 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] [font-style:var(--paragraph-mini-regular-font-style)] truncate">
-          {subtitle}
-        </span>
-      </div>
+    <div className="flex items-center justify-center bg-neutral-100 rounded-full px-2.5 py-1 min-w-[36px] flex-shrink-0">
+      <span className="text-[13px] font-normal text-neutral-950 leading-[21px]">
+        {count}
+      </span>
     </div>
   );
 }
 
-const pinnedNations: NationCardProps[] = [
+function JoinButton() {
+  return (
+    <button className="flex items-center justify-center bg-neutral-100 hover:bg-neutral-200 transition-colors rounded-full px-3 py-1.5 flex-shrink-0 min-w-[48px]">
+      <span className="text-[13px] font-semibold text-neutral-900 whitespace-nowrap leading-[21px]">
+        Join
+      </span>
+    </button>
+  );
+}
+
+function TeamCard({ avatar, name, league, memberCount, type, notificationCount }: TeamCardProps) {
+  return (
+    <div className="flex items-center w-full pl-3 pr-2 py-2 gap-2 rounded hover:bg-neutral-50 cursor-pointer transition-colors">
+      {/* Team logo */}
+      <div className="relative flex-shrink-0 w-8 h-8 rounded-full overflow-hidden bg-neutral-100">
+        <img
+          src={avatar}
+          alt={name}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      </div>
+
+      {/* Name + meta */}
+      <div className="flex flex-col flex-1 min-w-0">
+        <span
+          className="uppercase text-neutral-950 leading-[1.2] truncate"
+          style={{
+            fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+            fontSize: "var(--heading-3-font-size, 24px)",
+            fontWeight: "var(--heading-3-font-weight, 600)",
+            letterSpacing: "var(--heading-3-letter-spacing, -0.48px)",
+          }}
+        >
+          {name}
+        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-neutral-500 text-[16px] leading-[1.5] font-normal whitespace-nowrap">
+            {league}
+          </span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-neutral-500 text-[16px] leading-[1.5] font-normal whitespace-nowrap">
+              {memberCount}
+            </span>
+            <UsersIcon className="w-3 h-3 text-neutral-500 flex-shrink-0" />
+          </div>
+        </div>
+      </div>
+
+      {/* Right action */}
+      {type === "pinned" && (
+        <div className="flex items-center gap-1 flex-shrink-0">
+          <div className="-rotate-45">
+            <PinIcon className="w-5 h-5 text-neutral-500" />
+          </div>
+          {notificationCount && <NotificationBadge count={notificationCount} />}
+        </div>
+      )}
+      {type === "joined" && notificationCount && (
+        <NotificationBadge count={notificationCount} />
+      )}
+      {type === "recommended" && <JoinButton />}
+    </div>
+  );
+}
+
+const pinnedTeams: TeamCardProps[] = [
   {
     avatar: "/figmaAssets/image-4.png",
-    name: "Carolina Hurricanes",
-    subtitle: "Caniacs Nation",
-    hasNotification: true,
-    pinned: true,
+    name: "Caniac Nation",
+    league: "NHL",
+    memberCount: "2.1k",
+    type: "pinned",
+    notificationCount: "9+",
   },
 ];
 
-const myNations: NationCardProps[] = [
+const joinedTeams: TeamCardProps[] = [
   {
-    avatar: "/figmaAssets/image-7.png",
-    name: "Caniacs Nation",
-    subtitle: "82.4K members · NHL",
-    hasNotification: true,
+    avatar: "/figmaAssets/image-22.png",
+    name: "Wolfpack Football Nation",
+    league: "ACC",
+    memberCount: "2.1k",
+    type: "joined",
+    notificationCount: "9+",
   },
   {
     avatar: "/figmaAssets/image-27.png",
-    name: "Duke Nation",
-    subtitle: "54.1K members · NCAA",
-    hasNotification: false,
-  },
-  {
-    avatar: "/figmaAssets/image-22.png",
-    name: "NCSU Wolfpack",
-    subtitle: "38.7K members · NCAA",
-    hasNotification: true,
+    name: "Duke Basketball Nation",
+    league: "ACC",
+    memberCount: "2.1k",
+    type: "joined",
+    notificationCount: "1+",
   },
 ];
 
-const recommendedNations: NationCardProps[] = [
+const recommendedTeams: TeamCardProps[] = [
   {
     avatar: "/figmaAssets/image-28.png",
-    name: "Carolina Panthers",
-    subtitle: "121K members · NFL",
-    hasNotification: false,
+    name: "Clemson Nation",
+    league: "ACC",
+    memberCount: "2.1k",
+    type: "recommended",
   },
   {
     avatar: "/figmaAssets/image-3.png",
-    name: "Charlotte Hornets",
-    subtitle: "73.2K members · NBA",
-    hasNotification: false,
-  },
-  {
-    avatar: "/figmaAssets/image-33.png",
-    name: "NC Courage",
-    subtitle: "28.5K members · NWSL",
-    hasNotification: false,
+    name: "Hokie Nation",
+    league: "ACC",
+    memberCount: "2.1k",
+    type: "recommended",
   },
   {
     avatar: "/figmaAssets/image-25.png",
-    name: "Durham Bulls",
-    subtitle: "14.1K members · MiLB",
-    hasNotification: false,
+    name: "Tarheel Nation",
+    league: "ACC",
+    memberCount: "2.1k",
+    type: "recommended",
   },
   {
-    avatar: "/figmaAssets/image.png",
-    name: "Winston-Salem Dash",
-    subtitle: "9.3K members · MiLB",
-    hasNotification: false,
+    avatar: "/figmaAssets/image-33.png",
+    name: "Kentucky Wildcats Nation",
+    league: "SEC",
+    memberCount: "2.1k",
+    type: "recommended",
   },
   {
     avatar: "/figmaAssets/image-14.png",
-    name: "NC Fusion",
-    subtitle: "6.8K members · USL2",
-    hasNotification: false,
+    name: "Wake Forest Nation",
+    league: "ACC",
+    memberCount: "2.1k",
+    type: "recommended",
+  },
+  {
+    avatar: "/figmaAssets/image.png",
+    name: "Georgia Tech Nation",
+    league: "ACC",
+    memberCount: "2.1k",
+    type: "recommended",
   },
 ];
 
 export function NationsSidebar() {
   return (
-    <aside className="flex flex-col h-full w-full overflow-y-auto border-r border-neutral-200 bg-white">
-      {/* Header */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-neutral-100">
-        <span className="font-heading-4 font-[number:var(--heading-4-font-weight)] text-neutral-950 text-[length:var(--heading-4-font-size)] tracking-[var(--heading-4-letter-spacing)] leading-[var(--heading-4-line-height)] [font-style:var(--heading-4-font-style)] uppercase tracking-widest text-xs">
-          Nations
+    <aside className="flex flex-col h-full w-full overflow-y-auto bg-white">
+      {/* Header — "NATIONS" in red heading font */}
+      <div className="flex items-center justify-between px-4 h-10 border-b border-neutral-100">
+        <span
+          className="text-red-600 uppercase"
+          style={{
+            fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+            fontSize: "30px",
+            fontWeight: 600,
+            letterSpacing: "-0.3px",
+          }}
+        >
+          NATIONS
         </span>
-        <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors">
-          <SettingsIcon className="w-4 h-4 text-neutral-500" />
+        {/* Settings icon (nav icon from Figma) */}
+        <button className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-neutral-100 transition-colors">
+          <img
+            src="/figmaAssets/pixel-color-override-hack.svg"
+            alt="Settings"
+            className="w-4 h-4 object-contain"
+          />
         </button>
       </div>
 
-      {/* Pinned section */}
-      <div className="flex flex-col py-2">
-        <div className="flex items-center justify-between px-4 pb-1">
-          <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-widest">
-            Pinned
+      {/* PINNED section */}
+      <div className="flex flex-col">
+        <div className="flex items-center justify-between px-4 pt-3 pb-0">
+          <span
+            className="text-red-600 uppercase"
+            style={{
+              fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+              fontSize: "var(--heading-3-font-size, 24px)",
+              fontWeight: "var(--heading-3-font-weight, 600)",
+              letterSpacing: "var(--heading-3-letter-spacing, -0.48px)",
+            }}
+          >
+            PINNED
           </span>
-          <span className="text-[10px] font-semibold text-red-500 uppercase tracking-widest cursor-pointer hover:text-red-600">
-            Edit
+          <span className="text-[17px] text-red-500 tracking-[-0.43px] cursor-pointer hover:text-red-600">
+            EDIT
           </span>
         </div>
-        {pinnedNations.map((nation) => (
-          <NationCard key={nation.name} {...nation} />
-        ))}
+        <div className="flex flex-col pl-1 pr-2 py-1">
+          {pinnedTeams.map((team) => (
+            <TeamCard key={team.name} {...team} />
+          ))}
+        </div>
       </div>
 
-      <div className="h-px bg-neutral-100 mx-4" />
-
-      {/* My Nations section */}
-      <div className="flex flex-col py-2">
-        <div className="flex items-center justify-between px-4 pb-1">
-          <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-widest">
+      {/* Nations section */}
+      <div className="flex flex-col">
+        <div className="flex items-center justify-between px-4 pt-3 pb-0">
+          <span
+            className="text-red-600 uppercase"
+            style={{
+              fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+              fontSize: "var(--heading-3-font-size, 24px)",
+              fontWeight: "var(--heading-3-font-weight, 600)",
+              letterSpacing: "var(--heading-3-letter-spacing, -0.48px)",
+            }}
+          >
             Nations
           </span>
-          <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-widest">
-            Recent
+          <span className="text-[17px] text-red-500 tracking-[-0.43px] cursor-pointer hover:text-red-600">
+            RECENT
           </span>
         </div>
-        {myNations.map((nation) => (
-          <NationCard key={nation.name} {...nation} />
-        ))}
+        <div className="flex flex-col pl-1 pr-2 py-1">
+          {joinedTeams.map((team) => (
+            <TeamCard key={team.name} {...team} />
+          ))}
+        </div>
       </div>
 
-      <div className="h-px bg-neutral-100 mx-4" />
-
-      {/* Recommended Nations */}
-      <div className="flex flex-col py-2">
-        <div className="flex items-center justify-between px-4 pb-1">
-          <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-widest">
+      {/* Recommended Nations section */}
+      <div className="flex flex-col">
+        <div className="flex items-center px-4 pt-3 pb-0">
+          <span
+            className="text-red-600 uppercase"
+            style={{
+              fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+              fontSize: "var(--heading-3-font-size, 24px)",
+              fontWeight: "var(--heading-3-font-weight, 600)",
+              letterSpacing: "var(--heading-3-letter-spacing, -0.48px)",
+            }}
+          >
             Recommended Nations
           </span>
         </div>
-        {recommendedNations.map((nation) => (
-          <NationCard key={nation.name} {...nation} />
-        ))}
+        <div className="flex flex-col pl-1 pr-2 py-1">
+          {recommendedTeams.map((team) => (
+            <TeamCard key={team.name} {...team} />
+          ))}
+        </div>
       </div>
     </aside>
   );
