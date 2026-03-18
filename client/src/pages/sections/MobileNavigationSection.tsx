@@ -37,7 +37,7 @@ const navItems = [
   {
     id: "nations",
     label: "Nations",
-    icon: "fa-solid fa-shield",
+    icon: "fa-solid fa-users",
     href: "/nations",
     hasNotification: false,
     isCenter: false,

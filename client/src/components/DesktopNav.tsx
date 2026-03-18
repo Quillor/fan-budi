@@ -4,7 +4,7 @@ const centerNavItems = [
   { icon: "fa-solid fa-house",   label: "Home",    href: "/",        notification: false },
   { icon: "fa-solid fa-circle-play", label: "Play",  href: "/play",    notification: false },
   { icon: "fa-solid fa-trophy",  label: "Games",   href: "/games",   notification: true  },
-  { icon: "fa-solid fa-shield",  label: "Nations", href: "/nations", notification: false },
+  { icon: "fa-solid fa-users",   label: "Nations", href: "/nations", notification: false },
 ];
 
 const rightNavItems = [
