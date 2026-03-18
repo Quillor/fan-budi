@@ -86,7 +86,7 @@ function TeamCard({ avatar, name, league, memberCount, type, notificationCount }
 
 const pinnedTeams: TeamCardProps[] = [
   {
-    avatar: "/figmaAssets/image-4.png",
+    avatar: "/figmaAssets/logo-caniac-nation.png",
     name: "Caniac Nation",
     league: "NHL",
     memberCount: "2.1k",
@@ -97,7 +97,7 @@ const pinnedTeams: TeamCardProps[] = [
 
 const joinedTeams: TeamCardProps[] = [
   {
-    avatar: "/figmaAssets/image-22.png",
+    avatar: "/figmaAssets/logo-wolfpack-football.png",
     name: "Wolfpack Football Nation",
     league: "ACC",
     memberCount: "2.1k",
@@ -105,7 +105,7 @@ const joinedTeams: TeamCardProps[] = [
     notificationCount: "9+",
   },
   {
-    avatar: "/figmaAssets/image-27.png",
+    avatar: "/figmaAssets/logo-duke-basketball.png",
     name: "Duke Basketball Nation",
     league: "ACC",
     memberCount: "2.1k",
@@ -116,42 +116,42 @@ const joinedTeams: TeamCardProps[] = [
 
 const recommendedTeams: TeamCardProps[] = [
   {
-    avatar: "/figmaAssets/image-28.png",
+    avatar: "/figmaAssets/logo-clemson.png",
     name: "Clemson Nation",
     league: "ACC",
     memberCount: "2.1k",
     type: "recommended",
   },
   {
-    avatar: "/figmaAssets/image-3.png",
+    avatar: "/figmaAssets/logo-hokie.png",
     name: "Hokie Nation",
     league: "ACC",
     memberCount: "2.1k",
     type: "recommended",
   },
   {
-    avatar: "/figmaAssets/image-25.png",
+    avatar: "/figmaAssets/logo-tarheel.png",
     name: "Tarheel Nation",
     league: "ACC",
     memberCount: "2.1k",
     type: "recommended",
   },
   {
-    avatar: "/figmaAssets/image-33.png",
+    avatar: "/figmaAssets/logo-kentucky.png",
     name: "Kentucky Wildcats Nation",
     league: "SEC",
     memberCount: "2.1k",
     type: "recommended",
   },
   {
-    avatar: "/figmaAssets/image-14.png",
+    avatar: "/figmaAssets/logo-wake-forest.png",
     name: "Wake Forest Nation",
     league: "ACC",
     memberCount: "2.1k",
     type: "recommended",
   },
   {
-    avatar: "/figmaAssets/image.png",
+    avatar: "/figmaAssets/logo-georgia-tech.png",
     name: "Georgia Tech Nation",
     league: "ACC",
     memberCount: "2.1k",
