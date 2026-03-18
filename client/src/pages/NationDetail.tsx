@@ -1,0 +1,294 @@
+import { useState } from "react";
+import { useParams, useLocation } from "wouter";
+import {
+  ChevronLeftIcon,
+  UsersIcon,
+  CircleIcon,
+  TrophyIcon,
+  MessageCircleIcon,
+  SendIcon,
+  SlidersHorizontalIcon,
+} from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { getNationById } from "@/data/nations";
+import { DesktopNav } from "@/components/DesktopNav";
+import { NationsSidebar } from "@/components/NationsSidebar";
+import { GamesSidebar } from "@/components/GamesSidebar";
+
+const NAV_TABS = ["Feed", "Games", "Team", "Leaderboard", "Settings"];
+
+function NationContent({ nationId }: { nationId: string }) {
+  const [, navigate] = useLocation();
+  const [activeTab, setActiveTab] = useState(0);
+  const nation = getNationById(nationId);
+
+  if (!nation) {
+    return (
+      <div className="flex flex-col items-center justify-center p-12 gap-4">
+        <p className="text-neutral-500 text-lg">Nation not found.</p>
+        <button
+          className="text-red-600 font-semibold underline"
+          onClick={() => navigate("/")}
+        >
+          Back to Feed
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col w-full">
+      {/* ── Hero header ── */}
+      <div className="relative w-full" style={{ height: 403 }}>
+        {/* Team colour background */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: `linear-gradient(160deg, ${nation.primaryColor} 0%, ${nation.gradientColor} 100%)`,
+          }}
+        />
+
+        {/* Subtle pattern overlay */}
+        <div className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage: "repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%)",
+            backgroundSize: "20px 20px",
+          }}
+        />
+
+        {/* Team logo watermark */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-[0.12]">
+          <img
+            src={nation.logo}
+            alt=""
+            className="w-72 h-72 object-contain"
+            aria-hidden="true"
+          />
+        </div>
+
+        {/* Mobile back button */}
+        <button
+          onClick={() => navigate("/")}
+          className="absolute top-4 left-4 lg:hidden w-9 h-9 flex items-center justify-center bg-black/30 rounded-full text-white hover:bg-black/50 transition-colors z-10"
+          aria-label="Go back"
+        >
+          <ChevronLeftIcon className="w-5 h-5" />
+        </button>
+
+        {/* Bottom card — slides over the hero */}
+        <div
+          className="absolute left-0 right-0 bottom-0 bg-white rounded-t-[36px] shadow-[0_0_8px_2px_rgba(0,0,0,0.5)] px-4 pt-4 pb-3 flex flex-col gap-2"
+        >
+          {/* Row 1: back (desktop) + logo + name */}
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={() => navigate("/")}
+              className="hidden lg:flex w-7 h-7 items-center justify-center rounded-full hover:bg-neutral-100 transition-colors flex-shrink-0"
+              aria-label="Go back"
+            >
+              <ChevronLeftIcon className="w-5 h-5 text-neutral-700" />
+            </button>
+
+            <div className="relative w-8 h-8 rounded-full overflow-hidden border border-white flex-shrink-0">
+              <img
+                src={nation.logo}
+                alt={nation.name}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            </div>
+
+            <span
+              className="text-neutral-950 uppercase leading-none tracking-[-0.3px]"
+              style={{
+                fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+                fontSize: "30px",
+                fontWeight: 600,
+              }}
+            >
+              {nation.name}
+            </span>
+          </div>
+
+          {/* Row 2: tags */}
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1 bg-neutral-100 rounded-lg px-1.5 py-0.5 text-xs text-neutral-700">
+              <UsersIcon className="w-3 h-3" />
+              {nation.fans} Fans
+            </span>
+            <span className="inline-flex items-center gap-1 bg-neutral-100 rounded-lg px-1.5 py-0.5 text-xs text-neutral-700">
+              <CircleIcon className="w-2 h-2 fill-red-600 text-red-600" />
+              {nation.online} Online Now
+            </span>
+          </div>
+
+          {/* Row 3: description */}
+          <p className="text-sm text-neutral-700 leading-[1.5] line-clamp-2">
+            {nation.description}
+          </p>
+
+          {/* Row 4: join button */}
+          <div className="flex items-center gap-2 mt-1">
+            <button
+              className="flex-1 h-9 rounded-lg text-white text-sm font-semibold transition-opacity hover:opacity-90"
+              style={{ backgroundColor: nation.primaryColor }}
+            >
+              Join Nation
+            </button>
+            <button className="w-9 h-9 flex items-center justify-center rounded-lg bg-neutral-100 hover:bg-neutral-200 transition-colors flex-shrink-0">
+              <SendIcon className="w-4 h-4 text-neutral-700" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Sub-navigation ── */}
+      <div className="sticky top-0 lg:top-[72px] z-20 bg-white border-b border-neutral-100 px-3 py-2">
+        <div className="flex items-center bg-neutral-100 rounded-[12px] p-1 w-full overflow-x-auto">
+          {NAV_TABS.map((tab, i) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(i)}
+              className={`flex-shrink-0 flex-1 text-[14px] font-semibold py-1.5 px-3 rounded-[10px] transition-all tracking-[0.07px] whitespace-nowrap leading-[21px] ${
+                activeTab === i
+                  ? "bg-white text-neutral-950 shadow-sm"
+                  : "text-neutral-500"
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Filter bar ── */}
+      {activeTab === 0 && (
+        <div className="flex items-center gap-2 px-4 py-2 border-b border-neutral-100">
+          <button className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600 bg-neutral-100 rounded-full px-3 py-1 hover:bg-neutral-200 transition-colors">
+            <SlidersHorizontalIcon className="w-3 h-3" />
+            Filter
+          </button>
+          {["Top", "New", "Hot"].map((f) => (
+            <button
+              key={f}
+              className="text-xs font-semibold text-neutral-500 bg-neutral-100 rounded-full px-3 py-1 hover:bg-neutral-200 transition-colors"
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* ── Tab content ── */}
+      {activeTab === 0 && (
+        <div className="flex flex-col divide-y divide-neutral-100">
+          {nation.posts.map((post) => (
+            <div key={post.id} className="flex flex-col px-4 py-3 gap-2 cursor-pointer hover:bg-neutral-50 transition-colors">
+              {/* Post header */}
+              <div className="flex items-center gap-2">
+                <Avatar className="w-8 h-8 flex-shrink-0">
+                  <AvatarImage src={post.avatar} alt={post.name} className="object-cover" />
+                  <AvatarFallback className="text-xs">{post.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col flex-1 min-w-0">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-semibold text-neutral-950 truncate">{post.name}</span>
+                    <span className="text-xs text-neutral-500 flex-shrink-0 ml-2">{post.time}</span>
+                  </div>
+                  <span className="text-xs text-neutral-500">{nation.name}</span>
+                </div>
+              </div>
+
+              {/* Post text */}
+              <p className="text-sm text-neutral-900 leading-relaxed">{post.text}</p>
+
+              {/* Action bar */}
+              <div className="flex items-center gap-4">
+                <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 transition-colors">
+                  <TrophyIcon className="w-4 h-4" strokeWidth={1.5} />
+                  <span className="text-xs">{post.likes.toLocaleString()}</span>
+                </button>
+                <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 transition-colors">
+                  <MessageCircleIcon className="w-4 h-4" strokeWidth={1.5} />
+                  <span className="text-xs">{post.comments}</span>
+                </button>
+                <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 transition-colors">
+                  <SendIcon className="w-4 h-4" strokeWidth={1.5} />
+                  <span className="text-xs">{post.shares}</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 1 && (
+        <div className="flex flex-col items-center justify-center py-16 gap-3 text-neutral-400">
+          <TrophyIcon className="w-12 h-12 opacity-30" />
+          <p className="text-sm font-medium">Games coming soon</p>
+        </div>
+      )}
+
+      {activeTab === 2 && (
+        <div className="flex flex-col items-center justify-center py-16 gap-3 text-neutral-400">
+          <UsersIcon className="w-12 h-12 opacity-30" />
+          <p className="text-sm font-medium">Team roster coming soon</p>
+        </div>
+      )}
+
+      {activeTab === 3 && (
+        <div className="flex flex-col items-center justify-center py-16 gap-3 text-neutral-400">
+          <TrophyIcon className="w-12 h-12 opacity-30" />
+          <p className="text-sm font-medium">Leaderboard coming soon</p>
+        </div>
+      )}
+
+      {activeTab === 4 && (
+        <div className="flex flex-col items-center justify-center py-16 gap-3 text-neutral-400">
+          <SlidersHorizontalIcon className="w-12 h-12 opacity-30" />
+          <p className="text-sm font-medium">Nation settings coming soon</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export const NationDetail = (): JSX.Element => {
+  const params = useParams<{ id: string }>();
+
+  return (
+    <>
+      {/* ── MOBILE layout ── */}
+      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white overflow-x-hidden">
+        <NationContent nationId={params.id} />
+      </div>
+
+      {/* ── DESKTOP layout ── */}
+      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white">
+        {/* Fixed full-width top nav */}
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+          <DesktopNav />
+        </div>
+
+        {/* 3-column layout */}
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0">
+          {/* Left sidebar */}
+          <div className="w-[340px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
+            <NationsSidebar />
+          </div>
+
+          {/* Center — Nation detail */}
+          <div className="flex-1 overflow-y-auto bg-white">
+            <div className="flex flex-col w-full max-w-[696px] mx-auto">
+              <NationContent nationId={params.id} />
+            </div>
+          </div>
+
+          {/* Right sidebar */}
+          <div className="w-[340px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
+            <GamesSidebar />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};

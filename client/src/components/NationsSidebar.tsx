@@ -1,4 +1,5 @@
 import { PinIcon, UsersIcon } from "lucide-react";
+import { useLocation } from "wouter";
 
 interface TeamCardProps {
   avatar: string;
@@ -7,6 +8,7 @@ interface TeamCardProps {
   memberCount: string;
   type: "pinned" | "joined" | "recommended";
   notificationCount?: string;
+  nationId: string;
 }
 
 function NotificationBadge({ count }: { count: string }) {
@@ -21,7 +23,10 @@ function NotificationBadge({ count }: { count: string }) {
 
 function JoinButton() {
   return (
-    <button className="flex items-center justify-center bg-neutral-100 hover:bg-neutral-200 transition-colors rounded-full px-3 py-1.5 flex-shrink-0 min-w-[48px]">
+    <button
+      onClick={(e) => e.stopPropagation()}
+      className="flex items-center justify-center bg-neutral-100 hover:bg-neutral-200 transition-colors rounded-full px-3 py-1.5 flex-shrink-0 min-w-[48px]"
+    >
       <span className="text-[13px] font-semibold text-neutral-900 whitespace-nowrap leading-[21px]">
         Join
       </span>
@@ -29,9 +34,13 @@ function JoinButton() {
   );
 }
 
-function TeamCard({ avatar, name, league, memberCount, type, notificationCount }: TeamCardProps) {
+function TeamCard({ avatar, name, league, memberCount, type, notificationCount, nationId }: TeamCardProps) {
+  const [, navigate] = useLocation();
   return (
-    <div className="flex items-center w-full pl-3 pr-2 py-2 gap-2 rounded hover:bg-neutral-50 cursor-pointer transition-colors">
+    <div
+      className="flex items-center w-full pl-3 pr-2 py-2 gap-2 rounded hover:bg-neutral-50 cursor-pointer transition-colors"
+      onClick={() => navigate(`/nation/${nationId}`)}
+    >
       {/* Team logo */}
       <div className="relative flex-shrink-0 w-8 h-8 rounded-full overflow-hidden bg-neutral-100">
         <img
@@ -92,6 +101,7 @@ const pinnedTeams: TeamCardProps[] = [
     memberCount: "2.1k",
     type: "pinned",
     notificationCount: "9+",
+    nationId: "caniac-nation",
   },
 ];
 
@@ -103,6 +113,7 @@ const joinedTeams: TeamCardProps[] = [
     memberCount: "2.1k",
     type: "joined",
     notificationCount: "9+",
+    nationId: "wolfpack-football-nation",
   },
   {
     avatar: "/figmaAssets/logo-duke-basketball.png",
@@ -111,6 +122,7 @@ const joinedTeams: TeamCardProps[] = [
     memberCount: "2.1k",
     type: "joined",
     notificationCount: "1+",
+    nationId: "duke-basketball-nation",
   },
 ];
 
@@ -121,6 +133,7 @@ const recommendedTeams: TeamCardProps[] = [
     league: "ACC",
     memberCount: "2.1k",
     type: "recommended",
+    nationId: "clemson-nation",
   },
   {
     avatar: "/figmaAssets/logo-hokie.png",
@@ -128,6 +141,7 @@ const recommendedTeams: TeamCardProps[] = [
     league: "ACC",
     memberCount: "2.1k",
     type: "recommended",
+    nationId: "hokie-nation",
   },
   {
     avatar: "/figmaAssets/logo-tarheel.png",
@@ -135,27 +149,31 @@ const recommendedTeams: TeamCardProps[] = [
     league: "ACC",
     memberCount: "2.1k",
     type: "recommended",
+    nationId: "tarheel-nation",
   },
   {
     avatar: "/figmaAssets/logo-kentucky.png",
     name: "Warrior Nation",
-    league: "SEC",
+    league: "NBA",
     memberCount: "2.1k",
     type: "recommended",
+    nationId: "warrior-nation",
   },
   {
     avatar: "/figmaAssets/logo-wake-forest.png",
     name: "Laker Nation",
-    league: "ACC",
+    league: "NBA",
     memberCount: "2.1k",
     type: "recommended",
+    nationId: "laker-nation",
   },
   {
     avatar: "/figmaAssets/logo-georgia-tech.png",
     name: "Calgary Flames",
-    league: "ACC",
+    league: "NHL",
     memberCount: "2.1k",
     type: "recommended",
+    nationId: "calgary-flames",
   },
 ];
 
@@ -175,7 +193,7 @@ export function NationsSidebar() {
         >
           NATIONS
         </span>
-        {/* Settings icon (nav icon from Figma) */}
+        {/* Settings icon */}
         <button className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-neutral-100 transition-colors">
           <img
             src="/figmaAssets/pixel-color-override-hack.svg"
