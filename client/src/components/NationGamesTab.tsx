@@ -4,125 +4,135 @@ function StatusBadge({ status, detail }: { status: GameStatus; detail: string })
   if (status === "LIVE") {
     return (
       <div className="flex items-center gap-2">
-        <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold uppercase tracking-wide">
+        <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-white text-[10px] font-bold uppercase tracking-wide">
           <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
           LIVE
         </span>
-        <span className="text-[11px] font-semibold text-neutral-500">{detail}</span>
+        <span className="text-[11px] font-semibold text-white/80">{detail}</span>
       </div>
-    );
-  }
-  if (status === "FINAL") {
-    const isWin = detail.includes("W ");
-    return (
-      <span
-        className={`text-[11px] font-bold uppercase tracking-wide ${
-          isWin ? "text-green-600" : "text-red-500"
-        }`}
-      >
-        {detail}
-      </span>
     );
   }
   if (status === "TODAY") {
     return (
       <div className="flex items-center gap-2">
-        <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold uppercase tracking-wide">
+        <span className="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur text-white text-[10px] font-bold uppercase tracking-wide">
           TODAY
         </span>
-        <span className="text-[11px] font-semibold text-neutral-500">{detail}</span>
+        <span className="text-[11px] font-semibold text-white/80">{detail}</span>
       </div>
     );
   }
+  if (status === "UPCOMING") {
+    return (
+      <span className="text-[11px] font-semibold text-white/80 uppercase tracking-wide">{detail}</span>
+    );
+  }
+  const isWin = detail.includes(" W ");
   return (
-    <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">
+    <span className={`text-[11px] font-bold uppercase tracking-wide ${isWin ? "text-green-400" : "text-red-400"}`}>
       {detail}
     </span>
   );
 }
 
-function TeamRow({
-  team,
-  isHome,
-  showScore,
-}: {
-  team: NationGame["homeTeam"];
-  isHome: boolean;
-  showScore: boolean;
-}) {
-  return (
-    <div className={`flex items-center gap-3 ${isHome ? "" : ""}`}>
-      {/* Logo */}
-      <div
-        className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden bg-neutral-100"
-        style={{ border: `2px solid ${team.primaryColor}22` }}
-      >
-        <img
-          src={team.logo}
-          alt={team.name}
-          className="w-8 h-8 object-contain"
-          onError={(e) => {
-            (e.target as HTMLImageElement).style.display = "none";
-          }}
-        />
-      </div>
-
-      {/* Name + record */}
-      <div className="flex-1 min-w-0">
-        <p className="text-[13px] font-bold text-neutral-900 leading-tight truncate">
-          {team.name}
-        </p>
-        <p className="text-[10px] text-neutral-400 font-medium">{team.record}</p>
-      </div>
-
-      {/* Score */}
-      {showScore && team.score !== undefined && (
-        <span className="text-[22px] font-black text-neutral-900 tabular-nums leading-none">
-          {team.score}
-        </span>
-      )}
-    </div>
-  );
-}
-
 function GameCard({ game }: { game: NationGame }) {
   const showScore = game.status === "LIVE" || game.status === "FINAL";
+  const home = game.homeTeam;
+  const away = game.awayTeam;
 
   return (
-    <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm overflow-hidden">
-      {/* Top accent bar */}
-      <div
-        className="h-1 w-full"
-        style={{ background: game.homeTeam.primaryColor }}
-      />
+    <div className="rounded-2xl overflow-hidden shadow-md border border-neutral-200">
 
-      <div className="px-4 py-4 flex flex-col gap-3">
-        {/* Status row */}
-        <div className="flex items-center justify-between">
-          <StatusBadge status={game.status} detail={game.statusDetail} />
-          <span className="text-[10px] text-neutral-400 font-medium text-right leading-tight max-w-[160px]">
-            {game.venue}
-          </span>
+      {/* ── TEAM MATCHUP PANEL ── */}
+      <div className="relative h-[140px] flex">
+
+        {/* Home team — left half */}
+        <div
+          className="flex-1 flex flex-col items-center justify-center gap-1.5 relative overflow-hidden"
+          style={{ backgroundColor: home.primaryColor }}
+        >
+          {/* Diagonal clip overlay on right edge */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: `linear-gradient(to bottom right, ${home.primaryColor} 60%, ${home.primaryColor}cc 100%)`,
+            }}
+          />
+          {/* Logo */}
+          <div className="relative z-10 w-14 h-14 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center border-2 border-white/30">
+            <img
+              src={home.logo}
+              alt={home.name}
+              className="w-10 h-10 object-contain"
+              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+            />
+          </div>
+          {/* Name */}
+          <p className="relative z-10 text-white text-[11px] font-bold text-center leading-tight px-2">
+            {home.name}
+          </p>
+          <p className="relative z-10 text-white/60 text-[9px] font-medium">{home.record}</p>
+          {/* Score */}
+          {showScore && home.score !== undefined && (
+            <p className="relative z-10 text-white text-[28px] font-black leading-none mt-0.5">
+              {home.score}
+            </p>
+          )}
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-neutral-100" />
-
-        {/* Teams */}
-        <div className="flex flex-col gap-3">
-          <TeamRow team={game.homeTeam} isHome showScore={showScore} />
-          <div className="flex items-center gap-3">
-            <div className="w-10 flex-shrink-0 flex items-center justify-center">
-              <span className="text-[9px] font-bold text-neutral-400 uppercase tracking-widest">
+        {/* Center pill — status */}
+        <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+          <div className="flex flex-col items-center gap-1">
+            <div className="bg-neutral-900/80 backdrop-blur-sm rounded-full px-3 py-1.5">
+              <StatusBadge status={game.status} detail={game.statusDetail} />
+            </div>
+            {!showScore && (
+              <span className="text-[10px] font-bold text-white/60 bg-neutral-900/50 rounded-full px-2 py-0.5">
                 VS
               </span>
-            </div>
-            <div className="flex-1 h-px bg-neutral-100" />
+            )}
           </div>
-          <TeamRow team={game.awayTeam} isHome={false} showScore={showScore} />
         </div>
 
-        {/* Divider */}
+        {/* Away team — right half */}
+        <div
+          className="flex-1 flex flex-col items-center justify-center gap-1.5 relative overflow-hidden"
+          style={{ backgroundColor: away.primaryColor }}
+        >
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: `linear-gradient(to bottom left, ${away.primaryColor} 60%, ${away.primaryColor}cc 100%)`,
+            }}
+          />
+          <div className="relative z-10 w-14 h-14 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center border-2 border-white/30">
+            <img
+              src={away.logo}
+              alt={away.name}
+              className="w-10 h-10 object-contain"
+              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+            />
+          </div>
+          <p className="relative z-10 text-white text-[11px] font-bold text-center leading-tight px-2">
+            {away.name}
+          </p>
+          <p className="relative z-10 text-white/60 text-[9px] font-medium">{away.record}</p>
+          {showScore && away.score !== undefined && (
+            <p className="relative z-10 text-white text-[28px] font-black leading-none mt-0.5">
+              {away.score}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* ── BOTTOM INFO ── */}
+      <div className="bg-white px-4 py-3 flex flex-col gap-2.5">
+
+        {/* Venue */}
+        <p className="text-[10px] text-neutral-400 font-medium text-center">
+          {game.venue}
+        </p>
+
         <div className="border-t border-neutral-100" />
 
         {/* Commentators */}
@@ -130,16 +140,16 @@ function GameCard({ game }: { game: NationGame }) {
           <p className="text-[9px] font-bold text-neutral-400 uppercase tracking-widest mb-2">
             Commentators
           </p>
-          <div className="flex items-start gap-4">
+          <div className="flex items-center gap-4">
             {game.commentators.map((c, i) => (
               <div key={i} className="flex items-center gap-2 flex-1 min-w-0">
                 <img
                   src={c.avatar}
                   alt={c.name}
-                  className="w-8 h-8 rounded-full object-cover flex-shrink-0 border border-neutral-200"
+                  className="w-9 h-9 rounded-full object-cover flex-shrink-0 border-2 border-neutral-200 shadow-sm"
                 />
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold text-neutral-800 leading-tight truncate">
+                  <p className="text-[11px] font-bold text-neutral-900 leading-tight truncate">
                     {c.name}
                   </p>
                   <p className="text-[9px] text-neutral-400 leading-tight truncate">
@@ -154,7 +164,7 @@ function GameCard({ game }: { game: NationGame }) {
         {/* Action button */}
         {(game.status === "LIVE" || game.status === "TODAY" || game.status === "UPCOMING") && (
           <button
-            className={`w-full py-2 rounded-xl text-[12px] font-bold transition-colors ${
+            className={`w-full py-2.5 rounded-xl text-[12px] font-bold transition-colors ${
               game.status === "LIVE"
                 ? "bg-red-600 hover:bg-red-700 text-white"
                 : "bg-neutral-100 hover:bg-neutral-200 text-neutral-700"
@@ -188,32 +198,30 @@ export function NationGamesTab({ nationId }: { nationId: string }) {
     <div className="flex flex-col gap-6 px-4 py-4">
       {live.length > 0 && (
         <section>
-          <h3 className="text-[11px] font-bold text-neutral-400 uppercase tracking-widest mb-3">
+          <h3 className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-3">
             Live Now
           </h3>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             {live.map((g) => <GameCard key={g.id} game={g} />)}
           </div>
         </section>
       )}
-
       {upcoming.length > 0 && (
         <section>
-          <h3 className="text-[11px] font-bold text-neutral-400 uppercase tracking-widest mb-3">
+          <h3 className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-3">
             Upcoming
           </h3>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             {upcoming.map((g) => <GameCard key={g.id} game={g} />)}
           </div>
         </section>
       )}
-
       {past.length > 0 && (
         <section>
-          <h3 className="text-[11px] font-bold text-neutral-400 uppercase tracking-widest mb-3">
+          <h3 className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-3">
             Recent Results
           </h3>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             {past.map((g) => <GameCard key={g.id} game={g} />)}
           </div>
         </section>
