@@ -44,12 +44,12 @@ const navItems = [
   },
 ];
 
-export const MobileNavigationSection = (): JSX.Element => {
+export const MobileNavigationSection = ({ onCreateClick }: { onCreateClick?: () => void }): JSX.Element => {
   const [location, navigate] = useLocation();
   const [activeItem, setActiveItem] = useState("home");
 
   const handleNav = (item: (typeof navItems)[number]) => {
-    if (item.isCenter) return;
+    if (item.isCenter) { onCreateClick?.(); return; }
     setActiveItem(item.id);
     if (item.href) navigate(item.href);
   };

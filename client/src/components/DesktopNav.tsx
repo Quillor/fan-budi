@@ -50,7 +50,7 @@ function NavItem({
   );
 }
 
-export function DesktopNav() {
+export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {}) {
   const [location, navigate] = useLocation();
 
   const isActive = (href: string) => {
@@ -109,6 +109,7 @@ export function DesktopNav() {
 
         {/* Red create button */}
         <button
+          onClick={onCreateClick}
           className="w-8 h-8 rounded-full bg-red-600 hover:bg-red-700 transition-colors flex items-center justify-center flex-shrink-0 ml-1"
           aria-label="Create post"
         >

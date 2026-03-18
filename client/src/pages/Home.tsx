@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { AppHeaderSection } from "./sections/AppHeaderSection";
 import { FeaturedInterviewSection } from "./sections/FeaturedInterviewSection";
@@ -30,6 +30,10 @@ import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
 import { GamesSidebar } from "@/components/GamesSidebar";
 import { PostModal } from "@/components/PostModal";
+import { PostComposer } from "@/components/PostComposer";
+import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
+import { TvIcon, MapPinIcon } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 function ClickablePost({
   postId,
@@ -111,8 +115,75 @@ function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
   );
 }
 
+/* ─── Render a user-created post card ─── */
+function UserPostCard({ post }: { post: NewPost }) {
+  return (
+    <div className="flex flex-col w-full px-4 py-3 border-b border-neutral-100 bg-white">
+      <div className="flex items-start gap-2.5">
+        <Avatar className="w-8 h-8 flex-shrink-0">
+          <AvatarImage src={post.avatar} alt={post.name} className="object-cover" />
+          <AvatarFallback className="text-xs">ME</AvatarFallback>
+        </Avatar>
+        <div className="flex flex-col flex-1 min-w-0 gap-1">
+          <div className="flex items-center gap-2">
+            <span className="text-[13px] font-bold text-neutral-900">{post.name}</span>
+            <span className="text-[11px] text-neutral-400">{post.time}</span>
+          </div>
+          {post.nationName && (
+            <span className="text-[11px] text-neutral-500 font-medium">{post.nationName}</span>
+          )}
+          <p className="text-[14px] text-neutral-800 leading-relaxed mt-0.5">{post.text}</p>
+          {post.image && (
+            <img src={post.image} alt="post media" className="mt-2 w-full max-h-[300px] object-cover rounded-xl" />
+          )}
+          {post.video && (
+            <video src={post.video} className="mt-2 w-full max-h-[300px] rounded-xl" controls />
+          )}
+          {/* Meta pills */}
+          <div className="flex flex-wrap gap-1.5 mt-1">
+            {post.tags.map((t) => (
+              <span key={t} className="text-[11px] text-blue-600 font-medium">@{t}</span>
+            ))}
+            {post.location && (
+              <span className="flex items-center gap-1 text-[11px] text-green-600 font-medium">
+                <MapPinIcon className="w-3 h-3" />{post.location}
+              </span>
+            )}
+            {post.gameName && (
+              <span className="flex items-center gap-1 text-[11px] text-red-600 font-medium">
+                <TvIcon className="w-3 h-3" />{post.gameName}
+              </span>
+            )}
+          </div>
+          {/* Action row */}
+          <div className="flex items-center gap-3 mt-1 text-neutral-400">
+            <button className="flex items-center gap-1 text-[11px] hover:text-red-500 transition-colors">
+              <i className="fa-regular fa-heart text-[12px]" /> {post.likes}
+            </button>
+            <button className="flex items-center gap-1 text-[11px] hover:text-blue-500 transition-colors">
+              <i className="fa-regular fa-comment text-[12px]" /> {post.comments}
+            </button>
+            <button className="flex items-center gap-1 text-[11px] hover:text-green-500 transition-colors">
+              <i className="fa-solid fa-share text-[11px]" /> {post.shares}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const Home = (): JSX.Element => {
   const [openPostId, setOpenPostId] = useState<string | null>(null);
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [userPosts, setUserPosts] = useState<NewPost[]>([...feedStore.posts]);
+
+  useEffect(() => {
+    return subscribeToFeed(() => setUserPosts([...feedStore.posts]));
+  }, []);
+
+  const openComposer = () => setComposerOpen(true);
+  const closeComposer = () => setComposerOpen(false);
 
   return (
     <>
@@ -125,13 +196,16 @@ export const Home = (): JSX.Element => {
 
         {/* Scrollable feed — padded for fixed header + bottom nav */}
         <div className="flex flex-col w-full items-start pt-[40px] pb-[56px] overflow-y-auto">
-          {/* Mobile: navigate to post page */}
+          {/* User-created posts appear at the top */}
+          {userPosts.filter((p) => p.variant === "create").map((p) => (
+            <UserPostCard key={p.id} post={p} />
+          ))}
           <FeedContent />
         </div>
 
         {/* Fixed mobile nav */}
         <div className="fixed bottom-0 left-0 w-full z-50">
-          <MobileNavigationSection />
+          <MobileNavigationSection onCreateClick={openComposer} />
         </div>
       </div>
 
@@ -139,11 +213,11 @@ export const Home = (): JSX.Element => {
       <div className="hidden lg:flex flex-col w-full min-h-screen bg-white">
         {/* Fixed full-width top nav */}
         <div className="fixed top-0 left-0 right-0 z-50 bg-white">
-          <DesktopNav />
+          <DesktopNav onCreateClick={openComposer} />
         </div>
 
         {/* 3-column layout below the nav */}
-        <div className="flex fixed top-[72px] left-0 right-0 bottom-0">
+        <div className="flex fixed top-[64px] left-0 right-0 bottom-0">
           {/* Left sidebar — Nations (340px) */}
           <div className="w-[340px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
             <NationsSidebar />
@@ -160,6 +234,10 @@ export const Home = (): JSX.Element => {
 
             {/* Posts — same data as mobile, max-width constrained to match Figma */}
             <div className="flex flex-col w-full max-w-[696px] mx-auto">
+              {/* User-created posts appear at the top */}
+              {userPosts.filter((p) => p.variant === "create").map((p) => (
+                <UserPostCard key={p.id} post={p} />
+              ))}
               {/* Desktop: open post in modal */}
               <FeedContent onPostClick={(id) => setOpenPostId(id)} />
             </div>
@@ -176,6 +254,11 @@ export const Home = (): JSX.Element => {
           <PostModal postId={openPostId} onClose={() => setOpenPostId(null)} />
         )}
       </div>
+
+      {/* Global create composer */}
+      {composerOpen && (
+        <PostComposer variant="create" onClose={closeComposer} />
+      )}
     </>
   );
 };
