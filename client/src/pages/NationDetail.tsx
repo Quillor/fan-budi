@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getNationById } from "@/data/nations";
+import { NationGamesTab } from "@/components/NationGamesTab";
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
 import { GamesSidebar } from "@/components/GamesSidebar";
@@ -222,10 +223,7 @@ function NationContent({ nationId }: { nationId: string }) {
       )}
 
       {activeTab === 1 && (
-        <div className="flex flex-col items-center justify-center py-16 gap-3 text-neutral-400">
-          <TrophyIcon className="w-12 h-12 opacity-30" />
-          <p className="text-sm font-medium">Games coming soon</p>
-        </div>
+        <NationGamesTab nationId={nation.id} />
       )}
 
       {activeTab === 2 && (
