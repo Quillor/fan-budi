@@ -83,10 +83,9 @@ const games: GameCardData[] = [
       logo: "/figmaAssets/game-logo-flyers.png",
       name: "FLYERS",
       record: "12-1",
-      player: "Kevin Stevens",
-      avatar: ESPN_NHL(1374),
+      player: "Jaromir Jagr",
+      avatar: ESPN_NHL(405),
       teamColor: "#e43200",
-      bgPhoto: "/figmaAssets/game-bg-flyers.png",
       align: "left",
     },
     right: {
@@ -94,9 +93,8 @@ const games: GameCardData[] = [
       name: "BRUINS",
       record: "12-1",
       player: "Patrice Bergeron",
-      avatar: ESPN_NHL(3269),
+      avatar: ESPN_NHL(2280),
       teamColor: "#f5c800",
-      bgPhoto: "/figmaAssets/game-bg-bruins.png",
       align: "right",
     },
     footerTime: "7PM TODAY",
@@ -110,7 +108,6 @@ const games: GameCardData[] = [
       player: "Michael Vick",
       avatar: ESPN_NFL(4469),
       teamColor: "#cf4420",
-      bgPhoto: "/figmaAssets/game-bg-4a.png",
       align: "left",
     },
     right: {
@@ -118,9 +115,8 @@ const games: GameCardData[] = [
       name: "TIGERS",
       record: "9-2",
       player: "Deshaun Watson",
-      avatar: ESPN_NFL(3139477),
+      avatar: ESPN_NFL(3122840),
       teamColor: "#f56600",
-      bgPhoto: "/figmaAssets/game-bg-4b.png",
       align: "right",
     },
     footerTime: "8PM TODAY",
@@ -131,14 +127,11 @@ function TeamHalf({ side, featured }: { side: TeamSide; featured?: boolean }) {
   const isLeft = side.align === "left";
   return (
     <div className="relative flex-1 h-full overflow-hidden flex flex-col justify-end pb-2 pt-1 px-1">
-      {/* Background photo (arena/stadium) */}
-      {side.bgPhoto && (
-        <img
-          src={side.bgPhoto}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        />
-      )}
+      {/* Team color solid base */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ backgroundColor: side.teamColor }}
+      />
 
       {/* Commentator headshot background */}
       {side.avatar && (

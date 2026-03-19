@@ -26,6 +26,12 @@ function TeamHalf({
   const isLeft = align === "left";
   return (
     <div className="relative flex-1 h-full overflow-hidden flex flex-col justify-end pb-2 pt-1 px-1">
+      {/* Team color solid base */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ backgroundColor: team.primaryColor }}
+      />
+
       {/* Commentator headshot background */}
       <img
         src={commentator.avatar}
