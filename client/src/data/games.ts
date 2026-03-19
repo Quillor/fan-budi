@@ -67,8 +67,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Hurricanes", abbreviation: "CAR", logo: NHL("car"), primaryColor: "#CE1126", record: "38-24-8" },
       venue: "Amalie Arena · Tampa, FL",
       commentators: [
+        { name: "Martin St. Louis", title: "Lightning Legend · HoF 2018", avatar: NHL_HS(883) },
         { name: "Glen Wesley", title: "Canes Legend · '99 Cup Run", avatar: C("glen-wesley") },
-        { name: "Martin St. Louis", title: "Lightning Legend · HoF 2018", avatar: C("martin-st-louis") },
       ],
     },
     {
@@ -94,8 +94,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Tigers", abbreviation: "CLEM", logo: NCAA("228"), primaryColor: "#F66733", record: "9-3", score: 17 },
       venue: "Carter-Finley Stadium · Raleigh, NC",
       commentators: [
-        { name: "Philip Rivers", title: "Wolfpack Legend · NFL HoF 2023", avatar: NFL_HS(14878) },
-        { name: "Brian Dawkins", title: "Clemson Alumni · NFL HoF 2018", avatar: NFL_HS(4459) },
+        { name: "Philip Rivers", title: "Wolfpack Legend · NFL HoF 2023", avatar: NFL_HS(5529) },
+        { name: "Brian Dawkins", title: "Clemson Alumni · NFL HoF 2018", avatar: NFL_HS(978) },
       ],
     },
     {
@@ -106,7 +106,7 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Tar Heels", abbreviation: "UNC", logo: NCAA("153"), primaryColor: "#4B9CD3", record: "7-5" },
       venue: "Carter-Finley Stadium · Raleigh, NC",
       commentators: [
-        { name: "Torry Holt", title: "Wolfpack Legend · NFL HoF 2019", avatar: C("torry-holt") },
+        { name: "Torry Holt", title: "Wolfpack Legend · NFL HoF 2019", avatar: NFL_HS(1757) },
         { name: "Lawrence Taylor", title: "UNC Legend · NFL HoF 1999", avatar: C("lawrence-taylor") },
       ],
     },
@@ -118,7 +118,7 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Hurricanes", abbreviation: "MIA", logo: NCAA("97"), primaryColor: "#F47321", record: "6-6" },
       venue: "Carter-Finley Stadium · Raleigh, NC",
       commentators: [
-        { name: "Philip Rivers", title: "Wolfpack Legend · NFL HoF 2023", avatar: NFL_HS(14878) },
+        { name: "Philip Rivers", title: "Wolfpack Legend · NFL HoF 2023", avatar: NFL_HS(5529) },
         { name: "Jim Kelly", title: "Miami Alumni · NFL HoF 2002", avatar: C("jim-kelly") },
       ],
     },
@@ -130,8 +130,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Wolfpack", abbreviation: "NCST", logo: NCAA("152"), primaryColor: "#CC0000", record: "8-4", score: 21 },
       venue: "JMA Wireless Dome · Syracuse, NY",
       commentators: [
-        { name: "Torry Holt", title: "Wolfpack Legend · NFL HoF 2019", avatar: C("torry-holt") },
         { name: "Floyd Little", title: "Syracuse Legend · NFL HoF 2010", avatar: C("floyd-little") },
+        { name: "Torry Holt", title: "Wolfpack Legend · NFL HoF 2019", avatar: NFL_HS(1757) },
       ],
     },
   ],
@@ -145,8 +145,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Tar Heels", abbreviation: "UNC", logo: NCAA("153"), primaryColor: "#4B9CD3", record: "21-9", score: 61 },
       venue: "Cameron Indoor Stadium · Durham, NC",
       commentators: [
-        { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(234) },
-        { name: "James Worthy", title: "Tar Heels Legend · HoF 2003", avatar: NBA_HS(1550) },
+        { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(336) },
+        { name: "James Worthy", title: "Tar Heels Legend · HoF 2003", avatar: NBA_HS(3547) },
       ],
     },
     {
@@ -157,8 +157,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Orange", abbreviation: "SYR", logo: NCAA("183"), primaryColor: "#F76900", record: "15-14" },
       venue: "Cameron Indoor Stadium · Durham, NC",
       commentators: [
-        { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(234) },
-        { name: "Dave Bing", title: "Syracuse Legend · HoF 1990", avatar: NBA_HS(401) },
+        { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(336) },
+        { name: "Dave Bing", title: "Syracuse Legend · HoF 1990", avatar: NBA_HS(4146) },
       ],
     },
     {
@@ -169,8 +169,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Blue Devils", abbreviation: "DUKE", logo: NCAA("150"), primaryColor: "#003087", record: "22-8" },
       venue: "John Paul Jones Arena · Charlottesville, VA",
       commentators: [
-        { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(234) },
-        { name: "Ralph Sampson", title: "Cavaliers Legend · HoF 2012", avatar: NBA_HS(1839) },
+        { name: "Ralph Sampson", title: "Cavaliers Legend · HoF 2012", avatar: NBA_HS(5964) },
+        { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(336) },
       ],
     },
     {
@@ -181,8 +181,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Wolfpack", abbreviation: "NCST", logo: NCAA("152"), primaryColor: "#CC0000", record: "14-16", score: 71 },
       venue: "Cameron Indoor Stadium · Durham, NC",
       commentators: [
-        { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(234) },
-        { name: "Torry Holt", title: "Wolfpack All-Time Legend", avatar: C("torry-holt") },
+        { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(336) },
+        { name: "Torry Holt", title: "Wolfpack All-Time Legend", avatar: NFL_HS(1757) },
       ],
     },
   ],
@@ -196,7 +196,7 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Seminoles", abbreviation: "FSU", logo: NCAA("52"), primaryColor: "#782F40", record: "8-4", score: 17 },
       venue: "Memorial Stadium · Clemson, SC",
       commentators: [
-        { name: "Brian Dawkins", title: "Tigers Legend · NFL HoF 2018", avatar: NFL_HS(4459) },
+        { name: "Brian Dawkins", title: "Tigers Legend · NFL HoF 2018", avatar: NFL_HS(978) },
         { name: "Deion Sanders", title: "Seminoles Legend · NFL HoF 2011", avatar: C("deion-sanders") },
       ],
     },
@@ -208,8 +208,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Yellow Jackets", abbreviation: "GT", logo: NCAA("59"), primaryColor: "#B3A369", record: "5-7" },
       venue: "Memorial Stadium · Clemson, SC",
       commentators: [
-        { name: "Brian Dawkins", title: "Tigers Legend · NFL HoF 2018", avatar: NFL_HS(4459) },
-        { name: "Calvin Johnson", title: "Yellow Jackets Legend · NFL HoF 2021", avatar: C("calvin-johnson") },
+        { name: "Brian Dawkins", title: "Tigers Legend · NFL HoF 2018", avatar: NFL_HS(978) },
+        { name: "Calvin Johnson", title: "Yellow Jackets Legend · NFL HoF 2021", avatar: NFL_HS(10447) },
       ],
     },
     {
@@ -220,7 +220,7 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Fighting Irish", abbreviation: "ND", logo: NCAA("87"), primaryColor: "#0C2340", record: "10-2" },
       venue: "Memorial Stadium · Clemson, SC",
       commentators: [
-        { name: "Brian Dawkins", title: "Tigers Legend · NFL HoF 2018", avatar: NFL_HS(4459) },
+        { name: "Brian Dawkins", title: "Tigers Legend · NFL HoF 2018", avatar: NFL_HS(978) },
         { name: "Tim Brown", title: "Notre Dame Legend · NFL HoF 2015", avatar: C("tim-brown") },
       ],
     },
@@ -232,7 +232,7 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Panthers", abbreviation: "PITT", logo: NCAA("221"), primaryColor: "#003594", record: "5-7", score: 14 },
       venue: "Memorial Stadium · Clemson, SC",
       commentators: [
-        { name: "CJ Spiller", title: "Tigers Legend · 2010 Heisman Finalist", avatar: C("cj-spiller") },
+        { name: "CJ Spiller", title: "Tigers Legend · 2010 Heisman Finalist", avatar: NFL_HS(13203) },
         { name: "Mike Ditka", title: "Pittsburgh Legend · NFL HoF 1988", avatar: C("mike-ditka") },
       ],
     },
@@ -248,7 +248,7 @@ export const nationGames: Record<string, NationGame[]> = {
       venue: "Lane Stadium · Blacksburg, VA",
       commentators: [
         { name: "Bruce Smith", title: "Hokies Legend · NFL HoF 2009", avatar: C("bruce-smith") },
-        { name: "Ray Lewis", title: "Miami Alumni · NFL HoF 2018", avatar: NFL_HS(3116385) },
+        { name: "Ray Lewis", title: "Miami Alumni · NFL HoF 2018", avatar: NFL_HS(964) },
       ],
     },
     {
@@ -260,7 +260,7 @@ export const nationGames: Record<string, NationGame[]> = {
       venue: "Lane Stadium · Blacksburg, VA",
       commentators: [
         { name: "Bruce Smith", title: "Hokies Legend · NFL HoF 2009", avatar: C("bruce-smith") },
-        { name: "Brian Dawkins", title: "Clemson Alumni · NFL HoF 2018", avatar: NFL_HS(4459) },
+        { name: "Brian Dawkins", title: "Clemson Alumni · NFL HoF 2018", avatar: NFL_HS(978) },
       ],
     },
     {
@@ -271,7 +271,7 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Panthers", abbreviation: "PITT", logo: NCAA("221"), primaryColor: "#003594", record: "5-7" },
       venue: "Lane Stadium · Blacksburg, VA",
       commentators: [
-        { name: "Michael Vick", title: "Hokies Legend · Pro Bowl 2002", avatar: NFL_HS(4469) },
+        { name: "Michael Vick", title: "Hokies Legend · Pro Bowl 2002", avatar: NFL_HS(2549) },
         { name: "Mike Ditka", title: "Pitt Alumni · NFL HoF 1988", avatar: C("mike-ditka") },
       ],
     },
@@ -284,7 +284,7 @@ export const nationGames: Record<string, NationGame[]> = {
       venue: "Lane Stadium · Blacksburg, VA",
       commentators: [
         { name: "Bruce Smith", title: "Hokies Legend · NFL HoF 2009", avatar: C("bruce-smith") },
-        { name: "Grant Hill", title: "Duke All-Time Great · HoF 2018", avatar: NBA_HS(234) },
+        { name: "Grant Hill", title: "Duke All-Time Great · HoF 2018", avatar: NBA_HS(336) },
       ],
     },
   ],
@@ -298,8 +298,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Tar Heels", abbreviation: "UNC", logo: NCAA("153"), primaryColor: "#4B9CD3", record: "21-9", score: 61 },
       venue: "Cameron Indoor Stadium · Durham, NC",
       commentators: [
-        { name: "James Worthy", title: "Tar Heels Legend · HoF 2003", avatar: NBA_HS(1550) },
-        { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(234) },
+        { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(336) },
+        { name: "James Worthy", title: "Tar Heels Legend · HoF 2003", avatar: NBA_HS(3547) },
       ],
     },
     {
@@ -311,7 +311,7 @@ export const nationGames: Record<string, NationGame[]> = {
       venue: "Dean E. Smith Center · Chapel Hill, NC",
       commentators: [
         { name: "Michael Jordan", title: "Tar Heels Legend · HoF 2009", avatar: NBA_HS(1035) },
-        { name: "Ralph Sampson", title: "Cavaliers Legend · HoF 2012", avatar: NBA_HS(1839) },
+        { name: "Ralph Sampson", title: "Cavaliers Legend · HoF 2012", avatar: NBA_HS(5964) },
       ],
     },
     {
@@ -322,8 +322,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Tar Heels", abbreviation: "UNC", logo: NCAA("153"), primaryColor: "#4B9CD3", record: "21-9" },
       venue: "PNC Arena · Raleigh, NC",
       commentators: [
-        { name: "James Worthy", title: "Tar Heels Legend · HoF 2003", avatar: NBA_HS(1550) },
-        { name: "Philip Rivers", title: "NC State All-Time Great · HoF 2023", avatar: NFL_HS(14878) },
+        { name: "Philip Rivers", title: "NC State All-Time Great · HoF 2023", avatar: NFL_HS(5529) },
+        { name: "James Worthy", title: "Tar Heels Legend · HoF 2003", avatar: NBA_HS(3547) },
       ],
     },
     {
@@ -334,8 +334,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Orange", abbreviation: "SYR", logo: NCAA("183"), primaryColor: "#F76900", record: "15-14", score: 71 },
       venue: "Dean E. Smith Center · Chapel Hill, NC",
       commentators: [
-        { name: "Phil Ford", title: "Tar Heels Legend · HoF 2021", avatar: NBA_HS(305) },
-        { name: "Dave Bing", title: "Syracuse Legend · HoF 1990", avatar: NBA_HS(401) },
+        { name: "Phil Ford", title: "Tar Heels Legend · HoF 2021", avatar: NBA_HS(4950) },
+        { name: "Dave Bing", title: "Syracuse Legend · HoF 1990", avatar: NBA_HS(4146) },
       ],
     },
   ],
@@ -349,8 +349,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Lakers", abbreviation: "LAL", logo: NBA("lal"), primaryColor: "#552583", record: "34-27", score: 84 },
       venue: "Chase Center · San Francisco, CA",
       commentators: [
-        { name: "Rick Barry", title: "Warriors Legend · HoF 1987", avatar: NBA_HS(1884) },
-        { name: "Magic Johnson", title: "Lakers Legend · HoF 2002", avatar: NBA_HS(1487) },
+        { name: "Rick Barry", title: "Warriors Legend · HoF 1987", avatar: NBA_HS(4122) },
+        { name: "Magic Johnson", title: "Lakers Legend · HoF 2002", avatar: NBA_HS(2334) },
       ],
     },
     {
@@ -361,8 +361,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Warriors", abbreviation: "GSW", logo: NBA("gs"), primaryColor: "#1D428A", record: "35-26" },
       venue: "TD Garden · Boston, MA",
       commentators: [
-        { name: "Chris Mullin", title: "Warriors Legend · HoF 2011", avatar: NBA_HS(947) },
-        { name: "Bill Russell", title: "Celtics Legend · HoF 1975", avatar: NBA_HS(1517) },
+        { name: "Bill Russell", title: "Celtics Legend · HoF 1975", avatar: NBA_HS(43113) },
+        { name: "Chris Mullin", title: "Warriors Legend · HoF 2011", avatar: NBA_HS(582) },
       ],
     },
     {
@@ -373,8 +373,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Suns", abbreviation: "PHX", logo: NBA("phx"), primaryColor: "#1D1160", record: "28-33" },
       venue: "Chase Center · San Francisco, CA",
       commentators: [
-        { name: "Nate Thurmond", title: "Warriors Legend · HoF 1984", avatar: NBA_HS(1028) },
-        { name: "Charles Barkley", title: "Suns Legend · HoF 2006", avatar: NBA_HS(432) },
+        { name: "Nate Thurmond", title: "Warriors Legend · HoF 1984", avatar: NBA_HS(4139) },
+        { name: "Charles Barkley", title: "Suns Legend · HoF 2006", avatar: NBA_HS(37) },
       ],
     },
     {
@@ -385,8 +385,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Warriors", abbreviation: "GSW", logo: NBA("gs"), primaryColor: "#1D428A", record: "35-26", score: 108 },
       venue: "Ball Arena · Denver, CO",
       commentators: [
-        { name: "Rick Barry", title: "Warriors Legend · HoF 1987", avatar: NBA_HS(1884) },
-        { name: "Alex English", title: "Nuggets Legend · HoF 1997", avatar: NBA_HS(1741) },
+        { name: "Alex English", title: "Nuggets Legend · HoF 1997", avatar: NBA_HS(4900) },
+        { name: "Rick Barry", title: "Warriors Legend · HoF 1987", avatar: NBA_HS(4122) },
       ],
     },
   ],
@@ -400,8 +400,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Lakers", abbreviation: "LAL", logo: NBA("lal"), primaryColor: "#552583", record: "34-27", score: 84 },
       venue: "Chase Center · San Francisco, CA",
       commentators: [
-        { name: "Magic Johnson", title: "Lakers Legend · HoF 2002", avatar: NBA_HS(1487) },
-        { name: "Rick Barry", title: "Warriors Legend · HoF 1987", avatar: NBA_HS(1884) },
+        { name: "Rick Barry", title: "Warriors Legend · HoF 1987", avatar: NBA_HS(4122) },
+        { name: "Magic Johnson", title: "Lakers Legend · HoF 2002", avatar: NBA_HS(2334) },
       ],
     },
     {
@@ -412,8 +412,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Celtics", abbreviation: "BOS", logo: NBA("bos"), primaryColor: "#007A33", record: "46-14" },
       venue: "Crypto.com Arena · Los Angeles, CA",
       commentators: [
-        { name: "Kareem Abdul-Jabbar", title: "Lakers Legend · HoF 1995", avatar: NBA_HS(76003) },
-        { name: "Bill Russell", title: "Celtics Legend · HoF 1975", avatar: NBA_HS(1517) },
+        { name: "Kareem Abdul-Jabbar", title: "Lakers Legend · HoF 1995", avatar: NBA_HS(4145) },
+        { name: "Bill Russell", title: "Celtics Legend · HoF 1975", avatar: NBA_HS(43113) },
       ],
     },
     {
@@ -424,8 +424,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Lakers", abbreviation: "LAL", logo: NBA("lal"), primaryColor: "#552583", record: "34-27" },
       venue: "Kaseya Center · Miami, FL",
       commentators: [
-        { name: "Shaquille O'Neal", title: "Lakers Legend · HoF 2016", avatar: NBA_HS(1948) },
-        { name: "Alonzo Mourning", title: "Heat Legend · HoF 2014", avatar: NBA_HS(1743) },
+        { name: "Alonzo Mourning", title: "Heat Legend · HoF 2014", avatar: NBA_HS(580) },
+        { name: "Shaquille O'Neal", title: "Lakers Legend · HoF 2016", avatar: NBA_HS(614) },
       ],
     },
     {
@@ -436,8 +436,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Grizzlies", abbreviation: "MEM", logo: NBA("mem"), primaryColor: "#5D76A9", record: "24-37", score: 98 },
       venue: "Crypto.com Arena · Los Angeles, CA",
       commentators: [
-        { name: "Jerry West", title: "Lakers Legend · HoF 1980", avatar: NBA_HS(765) },
-        { name: "James Worthy", title: "Lakers Legend · HoF 2003", avatar: NBA_HS(1550) },
+        { name: "Jerry West", title: "Lakers Legend · HoF 1980", avatar: NBA_HS(4151) },
+        { name: "James Worthy", title: "Lakers Legend · HoF 2003", avatar: NBA_HS(3547) },
       ],
     },
   ],
@@ -451,8 +451,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Flames", abbreviation: "CGY", logo: NHL("cgy"), primaryColor: "#C8102E", record: "34-27-9", score: 2 },
       venue: "Rogers Place · Edmonton, AB",
       commentators: [
-        { name: "Lanny McDonald", title: "Flames Legend · HoF 1992", avatar: C("lanny-mcdonald") },
         { name: "Wayne Gretzky", title: "Oilers Legend · HoF 1999", avatar: C("wayne-gretzky") },
+        { name: "Lanny McDonald", title: "Flames Legend · HoF 1992", avatar: C("lanny-mcdonald") },
       ],
     },
     {
@@ -475,8 +475,8 @@ export const nationGames: Record<string, NationGame[]> = {
       awayTeam: { name: "Flames", abbreviation: "CGY", logo: NHL("cgy"), primaryColor: "#C8102E", record: "34-27-9" },
       venue: "Scotiabank Arena · Toronto, ON",
       commentators: [
-        { name: "Joe Nieuwendyk", title: "Flames Legend · HoF 2011", avatar: C("joe-nieuwendyk") },
         { name: "Borje Salming", title: "Maple Leafs Legend · HoF 1996", avatar: C("borje-salming") },
+        { name: "Joe Nieuwendyk", title: "Flames Legend · HoF 2011", avatar: C("joe-nieuwendyk") },
       ],
     },
     {
