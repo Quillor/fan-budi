@@ -256,14 +256,16 @@ export function Games() {
         <div className="fixed top-0 left-0 right-0 z-50 bg-white">
           <DesktopNav />
         </div>
-        <div className="flex fixed top-[64px] left-0 right-0 bottom-0">
-          {/* Left sidebar */}
-          <div className="w-[340px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
-            <NationsSidebar />
-          </div>
-          {/* Center+right merged: full-width game grid */}
-          <div className="flex-1 overflow-hidden">
-            <DesktopGamesFeed onGameClick={handleGameClick} />
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] bg-white min-h-0">
+            {/* Left sidebar (356px) */}
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
+              <NationsSidebar />
+            </div>
+            {/* Center+right merged: full-width game grid */}
+            <div className="flex-1 min-w-0 overflow-hidden">
+              <DesktopGamesFeed onGameClick={handleGameClick} />
+            </div>
           </div>
         </div>
       </div>

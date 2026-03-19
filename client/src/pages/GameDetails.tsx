@@ -257,33 +257,35 @@ export function GameDetails() {
         <div className="fixed top-0 left-0 right-0 z-50 bg-white">
           <DesktopNav />
         </div>
-        <div className="flex fixed top-[64px] left-0 right-0 bottom-0">
-          {/* Left sidebar */}
-          <div className="w-[340px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
-            <NationsSidebar />
-          </div>
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] bg-white min-h-0">
 
-          {/* Center: game detail */}
-          <div className="flex-1 overflow-y-auto bg-white">
-            {/* Back link */}
-            <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 px-4 py-2 flex items-center gap-2">
-              <button
-                onClick={() => navigate("/games")}
-                className="flex items-center gap-1.5 text-neutral-500 hover:text-neutral-800 transition-colors text-[12px] font-medium"
-              >
-                <ChevronLeftIcon className="w-4 h-4" />
-                All Games
-              </button>
+            {/* Left sidebar (356px) */}
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
+              <NationsSidebar />
             </div>
-            <div className="max-w-[696px] mx-auto">
-              <GameHero game={game} />
-              <GameBody game={game} />
-            </div>
-          </div>
 
-          {/* Right: other games */}
-          <div className="w-[340px] flex-shrink-0">
-            <OtherGamesList currentId={game.id} onGameClick={handleGameClick} />
+            {/* Center: game detail */}
+            <div className="flex-1 min-w-0 overflow-y-auto bg-white">
+              <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 px-4 py-2 flex items-center gap-2">
+                <button
+                  onClick={() => navigate("/games")}
+                  className="flex items-center gap-1.5 text-neutral-500 hover:text-neutral-800 transition-colors text-[12px] font-medium"
+                >
+                  <ChevronLeftIcon className="w-4 h-4" />
+                  All Games
+                </button>
+              </div>
+              <div className="max-w-[696px] mx-auto">
+                <GameHero game={game} />
+                <GameBody game={game} />
+              </div>
+            </div>
+
+            {/* Right: other games (356px) */}
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
+              <OtherGamesList currentId={game.id} onGameClick={handleGameClick} />
+            </div>
           </div>
         </div>
       </div>

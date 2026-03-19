@@ -219,44 +219,41 @@ export function Play() {
           <DesktopNav />
         </div>
 
-        {/* 3-column layout */}
-        <div className="flex fixed top-[64px] left-0 right-0 bottom-0">
+        {/* 3-column layout — centered to 1440px */}
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-950 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] min-h-0">
 
-          {/* Left sidebar */}
-          <div className="w-[340px] flex-shrink-0 overflow-y-auto border-r border-neutral-200 bg-white">
-            <NationsSidebar />
-          </div>
+            {/* Left sidebar (356px) */}
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200 bg-white">
+              <NationsSidebar />
+            </div>
 
-          {/* Center — Play feed */}
-          <div className="flex-1 flex items-center justify-center bg-neutral-950 overflow-hidden">
-            {/* Narrow TikTok-style column */}
-            <div className="relative h-full flex flex-col" style={{ width: "390px" }}>
-
-              {/* Pill header */}
-              <div className="flex-shrink-0 flex items-center justify-between px-4 py-3 z-20">
-                <span className="text-white text-[13px] font-bold tracking-widest uppercase">
-                  For You
-                </span>
-                <div className="flex items-center gap-3">
-                  <button className="text-white/60 hover:text-white text-[13px] font-medium transition-colors">
-                    Following
-                  </button>
-                  <button className="text-white/60 hover:text-white transition-colors">
-                    <i className="fa-solid fa-magnifying-glass text-[14px]" />
-                  </button>
+            {/* Center — Play feed */}
+            <div className="flex-1 min-w-0 flex items-center justify-center bg-neutral-950 overflow-hidden">
+              <div className="relative h-full flex flex-col" style={{ width: "390px" }}>
+                <div className="flex-shrink-0 flex items-center justify-between px-4 py-3 z-20">
+                  <span className="text-white text-[13px] font-bold tracking-widest uppercase">
+                    For You
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <button className="text-white/60 hover:text-white text-[13px] font-medium transition-colors">
+                      Following
+                    </button>
+                    <button className="text-white/60 hover:text-white transition-colors">
+                      <i className="fa-solid fa-magnifying-glass text-[14px]" />
+                    </button>
+                  </div>
+                </div>
+                <div className="flex-1 min-h-0 rounded-2xl overflow-hidden shadow-2xl">
+                  <PlayFeed heightClass="h-full" />
                 </div>
               </div>
-
-              {/* Video feed */}
-              <div className="flex-1 min-h-0 rounded-2xl overflow-hidden shadow-2xl">
-                <PlayFeed heightClass="h-full" />
-              </div>
             </div>
-          </div>
 
-          {/* Right sidebar */}
-          <div className="w-[340px] flex-shrink-0 overflow-y-auto border-l border-neutral-200 bg-white">
-            <GamesSidebar />
+            {/* Right sidebar (356px) */}
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200 bg-white">
+              <GamesSidebar />
+            </div>
           </div>
         </div>
       </div>

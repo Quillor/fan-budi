@@ -216,36 +216,34 @@ export const Home = (): JSX.Element => {
           <DesktopNav onCreateClick={openComposer} />
         </div>
 
-        {/* 3-column layout below the nav */}
-        <div className="flex fixed top-[64px] left-0 right-0 bottom-0">
-          {/* Left sidebar — Nations (340px) */}
-          <div className="w-[340px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
-            <NationsSidebar />
-          </div>
+        {/* 3-column layout below the nav — centered to 1440px */}
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] bg-white min-h-0">
 
-          {/* Center feed — scrollable */}
-          <div className="flex-1 overflow-y-auto bg-white">
-            {/* "HOME FEED" section title */}
-            <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 px-4 py-2">
-              <span className="text-xs font-semibold text-neutral-950 uppercase tracking-widest">
-                Home Feed
-              </span>
+            {/* Left sidebar — Nations (356px) */}
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
+              <NationsSidebar />
             </div>
 
-            {/* Posts — same data as mobile, max-width constrained to match Figma */}
-            <div className="flex flex-col w-full max-w-[696px] mx-auto">
-              {/* User-created posts appear at the top */}
-              {userPosts.filter((p) => p.variant === "create").map((p) => (
-                <UserPostCard key={p.id} post={p} />
-              ))}
-              {/* Desktop: open post in modal */}
-              <FeedContent onPostClick={(id) => setOpenPostId(id)} />
+            {/* Center feed — scrollable */}
+            <div className="flex-1 min-w-0 overflow-y-auto bg-white">
+              <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 px-4 py-2">
+                <span className="text-xs font-semibold text-neutral-950 uppercase tracking-widest">
+                  Home Feed
+                </span>
+              </div>
+              <div className="flex flex-col w-full max-w-[696px] mx-auto">
+                {userPosts.filter((p) => p.variant === "create").map((p) => (
+                  <UserPostCard key={p.id} post={p} />
+                ))}
+                <FeedContent onPostClick={(id) => setOpenPostId(id)} />
+              </div>
             </div>
-          </div>
 
-          {/* Right sidebar — Games (340px) */}
-          <div className="w-[340px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
-            <GamesSidebar />
+            {/* Right sidebar — Games (356px) */}
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
+              <GamesSidebar />
+            </div>
           </div>
         </div>
 

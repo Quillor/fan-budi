@@ -269,23 +269,26 @@ export const NationDetail = (): JSX.Element => {
           <DesktopNav />
         </div>
 
-        {/* 3-column layout */}
-        <div className="flex fixed top-[72px] left-0 right-0 bottom-0">
-          {/* Left sidebar */}
-          <div className="w-[340px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
-            <NationsSidebar />
-          </div>
+        {/* 3-column layout — centered to 1440px */}
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] bg-white min-h-0">
 
-          {/* Center — Nation detail */}
-          <div className="flex-1 overflow-y-auto bg-white">
-            <div className="flex flex-col w-full max-w-[696px] mx-auto">
-              <NationContent nationId={params.id} rosterLayout="grid" />
+            {/* Left sidebar (356px) */}
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
+              <NationsSidebar />
             </div>
-          </div>
 
-          {/* Right sidebar */}
-          <div className="w-[340px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
-            <GamesSidebar />
+            {/* Center — Nation detail */}
+            <div className="flex-1 min-w-0 overflow-y-auto bg-white">
+              <div className="flex flex-col w-full max-w-[696px] mx-auto">
+                <NationContent nationId={params.id} rosterLayout="grid" />
+              </div>
+            </div>
+
+            {/* Right sidebar (356px) */}
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
+              <GamesSidebar />
+            </div>
           </div>
         </div>
       </div>
