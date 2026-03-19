@@ -111,28 +111,12 @@ export function Messages() {
         <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
           <div className="flex w-full max-w-[1440px] bg-white min-h-0">
 
-            {/* LEFT — Profile card of active person (or conversation list if none selected) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
-              {activeConversation ? (
-                <div className="flex flex-col h-full">
-                  {/* Back to conversations */}
-                  <button
-                    onClick={() => setActiveConversation(null)}
-                    className="flex items-center gap-2 px-4 py-3 border-b border-neutral-100 hover:bg-neutral-50 transition-colors flex-shrink-0 text-left w-full"
-                  >
-                    <i className="fa-solid fa-chevron-left text-[11px] text-neutral-400" />
-                    <span className="text-[12px] text-neutral-500 font-medium">All Messages</span>
-                  </button>
-                  <div className="flex-1 overflow-y-auto">
-                    <UserProfileCard conversation={activeConversation} />
-                  </div>
-                </div>
-              ) : (
-                <MessagesList
-                  activeId={undefined}
-                  onSelect={handleSelect}
-                />
-              )}
+            {/* LEFT — Conversation list (always visible, 356px) */}
+            <div className="w-[356px] flex-shrink-0 border-r border-neutral-200 flex flex-col min-h-0">
+              <MessagesList
+                activeId={activeConversation?.id}
+                onSelect={handleSelect}
+              />
             </div>
 
             {/* CENTER — Chat thread (or empty state) */}
@@ -140,7 +124,6 @@ export function Messages() {
               {activeConversation ? (
                 <ChatThread conversation={activeConversation} />
               ) : (
-                /* Empty state — pick a conversation */
                 <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center px-8 bg-neutral-50">
                   <div className="w-16 h-16 rounded-full bg-neutral-100 flex items-center justify-center">
                     <i className="fa-solid fa-comment text-[24px] text-neutral-300" />
@@ -159,9 +142,13 @@ export function Messages() {
               )}
             </div>
 
-            {/* RIGHT — Games sidebar (356px) */}
+            {/* RIGHT — Profile card of active person (or GamesSidebar if none selected) */}
             <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
-              <GamesSidebar />
+              {activeConversation ? (
+                <UserProfileCard conversation={activeConversation} />
+              ) : (
+                <GamesSidebar />
+              )}
             </div>
           </div>
         </div>
