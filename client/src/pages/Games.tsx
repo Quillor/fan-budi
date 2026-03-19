@@ -26,11 +26,20 @@ function TeamHalf({
   const isLeft = align === "left";
   return (
     <div className="relative flex-1 h-full overflow-hidden flex flex-col justify-end pb-2 pt-1 px-1">
+      {/* Commentator headshot background */}
+      <img
+        src={commentator.avatar}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none z-[1]"
+        style={{ objectPosition: "top center" }}
+        onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+      />
+
       {/* Team color diagonal stripe */}
       <div
         className="absolute inset-0 z-[2] pointer-events-none"
         style={{
-          background: `linear-gradient(${isLeft ? "135deg" : "225deg"}, ${team.primaryColor}99 0%, transparent 60%)`,
+          background: `linear-gradient(${isLeft ? "135deg" : "225deg"}, ${team.primaryColor}cc 0%, ${team.primaryColor}55 60%, transparent 80%)`,
         }}
       />
 
@@ -85,22 +94,12 @@ function TeamHalf({
           )}
         </div>
 
-        {/* Commentator avatar + name */}
-        <div className={`flex items-center gap-1.5 ${isLeft ? "flex-row" : "flex-row-reverse"}`}>
-          <img
-            src={commentator.avatar}
-            alt={commentator.name}
-            className="w-7 h-7 rounded-full object-cover border border-white/50 shadow flex-shrink-0"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = `https://i.pravatar.cc/80?u=${commentator.name.replace(/\s/g, "")}`;
-            }}
-          />
-          <p
-            className={`text-[#fafafa] text-[14px] font-semibold leading-[20px] drop-shadow-[0_0_8px_rgba(0,0,0,0.5)] whitespace-nowrap ${isLeft ? "text-left" : "text-right"}`}
-          >
-            {commentator.name}
-          </p>
-        </div>
+        {/* Commentator name */}
+        <p
+          className={`text-[#fafafa] text-[14px] font-semibold leading-[20px] drop-shadow-[0_0_8px_rgba(0,0,0,0.5)] whitespace-nowrap ${isLeft ? "text-left" : "text-right"}`}
+        >
+          {commentator.name}
+        </p>
       </div>
     </div>
   );

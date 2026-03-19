@@ -70,7 +70,7 @@ const games: GameCardData[] = [
       name: "UNC",
       record: "4-1",
       player: "Roy Williams",
-      avatar: "https://a.espncdn.com/i/headshots/ncb/coaches/full/2032.png",
+      avatar: NBA_CDN(703),
       teamColor: "#7da9d5",
       bgPhoto: "/figmaAssets/game-bg-unc.png",
       align: "right",
@@ -94,7 +94,7 @@ const games: GameCardData[] = [
       name: "BRUINS",
       record: "12-1",
       player: "Patrice Bergeron",
-      avatar: ESPN_NHL(3267),
+      avatar: ESPN_NHL(3269),
       teamColor: "#f5c800",
       bgPhoto: "/figmaAssets/game-bg-bruins.png",
       align: "right",
@@ -108,7 +108,7 @@ const games: GameCardData[] = [
       name: "HOKIES",
       record: "8-3",
       player: "Michael Vick",
-      avatar: "/figmaAssets/commentators/michael-vick.png",
+      avatar: ESPN_NFL(4469),
       teamColor: "#cf4420",
       bgPhoto: "/figmaAssets/game-bg-4a.png",
       align: "left",
@@ -118,7 +118,7 @@ const games: GameCardData[] = [
       name: "TIGERS",
       record: "9-2",
       player: "Deshaun Watson",
-      avatar: ESPN_NFL(3054211),
+      avatar: ESPN_NFL(3139477),
       teamColor: "#f56600",
       bgPhoto: "/figmaAssets/game-bg-4b.png",
       align: "right",
@@ -131,7 +131,7 @@ function TeamHalf({ side, featured }: { side: TeamSide; featured?: boolean }) {
   const isLeft = side.align === "left";
   return (
     <div className="relative flex-1 h-full overflow-hidden flex flex-col justify-end pb-2 pt-1 px-1">
-      {/* Background photo */}
+      {/* Background photo (arena/stadium) */}
       {side.bgPhoto && (
         <img
           src={side.bgPhoto}
@@ -140,12 +140,23 @@ function TeamHalf({ side, featured }: { side: TeamSide; featured?: boolean }) {
         />
       )}
 
+      {/* Commentator headshot background */}
+      {side.avatar && (
+        <img
+          src={side.avatar}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none z-[1]"
+          style={{ objectPosition: "top center" }}
+          onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+        />
+      )}
+
       {/* Team color diagonal stripe */}
       <div
         className="absolute z-[2] pointer-events-none"
         style={{
           inset: 0,
-          background: `linear-gradient(${isLeft ? "135deg" : "225deg"}, ${side.teamColor}99 0%, transparent 60%)`,
+          background: `linear-gradient(${isLeft ? "135deg" : "225deg"}, ${side.teamColor}cc 0%, ${side.teamColor}55 60%, transparent 80%)`,
         }}
       />
 
@@ -206,24 +217,12 @@ function TeamHalf({ side, featured }: { side: TeamSide; featured?: boolean }) {
           )}
         </div>
 
-        {/* Commentator avatar + player name */}
-        <div className={`flex items-center gap-1.5 ${isLeft ? "flex-row" : "flex-row-reverse"}`}>
-          {side.avatar && (
-            <img
-              src={side.avatar}
-              alt={side.player}
-              className="w-7 h-7 rounded-full object-cover border border-white/50 shadow flex-shrink-0"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = `https://i.pravatar.cc/80?u=${side.player.replace(/\s/g, "")}`;
-              }}
-            />
-          )}
-          <p
-            className={`text-[#fafafa] text-[14px] font-semibold leading-[20px] drop-shadow-[0_0_8px_rgba(0,0,0,0.5)] whitespace-nowrap ${isLeft ? "text-left" : "text-right"}`}
-          >
-            {side.player}
-          </p>
-        </div>
+        {/* Commentator name */}
+        <p
+          className={`text-[#fafafa] text-[14px] font-semibold leading-[20px] drop-shadow-[0_0_8px_rgba(0,0,0,0.5)] whitespace-nowrap ${isLeft ? "text-left" : "text-right"}`}
+        >
+          {side.player}
+        </p>
       </div>
     </div>
   );
