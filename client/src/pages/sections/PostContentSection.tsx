@@ -14,8 +14,8 @@ const actionItems = [
 
 export const PostContentSection = (): JSX.Element => {
   return (
-    <article className="flex flex-col items-start self-stretch w-full bg-white">
-      <div className="flex flex-col items-start px-0 py-2 self-stretch w-full bg-white border-b border-solid border-neutral-200">
+    <article className="flex flex-col items-start self-stretch w-full bg-white dark:bg-neutral-950">
+      <div className="flex flex-col items-start px-0 py-2 self-stretch w-full bg-white dark:bg-neutral-950 border-b border-solid border-neutral-200 dark:border-neutral-800">
         {/* Post header: avatar + name + timestamp + group */}
         <header className="self-stretch w-full flex flex-col items-start">
           <div className="flex flex-col items-start self-stretch w-full">
@@ -34,17 +34,17 @@ export const PostContentSection = (): JSX.Element => {
               <div className="flex flex-col items-start justify-center gap-1 flex-1">
                 {/* Name row */}
                 <div className="flex items-center justify-between self-stretch w-full">
-                  <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] whitespace-nowrap">
+                  <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] whitespace-nowrap">
                     Hannah Brooks
                   </span>
-                  <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] [font-style:var(--paragraph-mini-regular-font-style)] whitespace-nowrap">
+                  <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] [font-style:var(--paragraph-mini-regular-font-style)] whitespace-nowrap">
                     12hrs
                   </span>
                 </div>
 
                 {/* Group row */}
                 <div className="flex items-center gap-2.5 self-stretch w-full">
-                  <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] [font-style:var(--paragraph-mini-regular-font-style)] whitespace-nowrap">
+                  <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] [font-style:var(--paragraph-mini-regular-font-style)] whitespace-nowrap">
                     NCSU Wolfpack
                   </span>
                 </div>
@@ -56,7 +56,7 @@ export const PostContentSection = (): JSX.Element => {
         {/* Post body text */}
         <div className="flex flex-col items-start gap-0.5 px-0 py-2 self-stretch w-full">
           <div className="flex items-start px-4 py-0 self-stretch w-full">
-            <p className="flex-1 font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
+            <p className="flex-1 font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-900 dark:text-neutral-100 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
               Love the pregame atmosphere here at UNC v NC State with my
               FanBudis! Dave Doeren certainly has his team, and this crowd,
               hyped up to beat the &quot;Baby Blue.&quot; Wolfpack off to a good

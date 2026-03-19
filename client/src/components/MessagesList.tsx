@@ -9,23 +9,23 @@ export function MessagesList({ activeId, onSelect }: MessagesListProps) {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 flex-shrink-0">
-        <span className="text-[13px] font-bold text-neutral-950 uppercase tracking-widest">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 flex-shrink-0">
+        <span className="text-[13px] font-bold text-neutral-950 dark:text-white uppercase tracking-widest">
           Messages
         </span>
-        <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors">
-          <i className="fa-solid fa-pen-to-square text-[14px] text-neutral-500" />
+        <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+          <i className="fa-solid fa-pen-to-square text-[14px] text-neutral-500 dark:text-neutral-400" />
         </button>
       </div>
 
       {/* Search */}
-      <div className="px-4 py-2 border-b border-neutral-100 flex-shrink-0">
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-100">
+      <div className="px-4 py-2 border-b border-neutral-100 dark:border-neutral-800 flex-shrink-0">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800">
           <i className="fa-solid fa-magnifying-glass text-[11px] text-neutral-400" />
           <input
             type="text"
             placeholder="Search messages"
-            className="flex-1 bg-transparent text-[13px] text-neutral-950 placeholder-neutral-400 outline-none"
+            className="flex-1 bg-transparent text-[13px] text-neutral-950 dark:text-white placeholder-neutral-400 outline-none"
           />
         </div>
       </div>
@@ -38,8 +38,8 @@ export function MessagesList({ activeId, onSelect }: MessagesListProps) {
             <button
               key={conv.id}
               onClick={() => onSelect(conv)}
-              className={`w-full flex items-center gap-3 px-4 h-[72px] flex-shrink-0 text-left transition-colors border-b border-neutral-50 ${
-                isActive ? "bg-red-50 border-l-[3px] border-l-red-600" : "hover:bg-neutral-50"
+              className={`w-full flex items-center gap-3 px-4 h-[72px] flex-shrink-0 text-left transition-colors border-b border-neutral-50 dark:border-neutral-800 ${
+                isActive ? "bg-red-50 dark:bg-red-950/30 border-l-[3px] border-l-red-600" : "hover:bg-neutral-50 dark:hover:bg-neutral-800/50"
               }`}
             >
               {/* Avatar */}
@@ -53,7 +53,7 @@ export function MessagesList({ activeId, onSelect }: MessagesListProps) {
                   }}
                 />
                 {conv.online && (
-                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white" />
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white dark:border-neutral-900" />
                 )}
               </div>
 
@@ -62,7 +62,7 @@ export function MessagesList({ activeId, onSelect }: MessagesListProps) {
                 <div className="flex items-center justify-between gap-1">
                   {/* Name + verified */}
                   <div className="flex items-center gap-1 min-w-0">
-                    <span className={`text-[13px] leading-tight truncate ${conv.unread ? "font-bold text-neutral-950" : "font-medium text-neutral-800"}`}>
+                    <span className={`text-[13px] leading-tight truncate ${conv.unread ? "font-bold text-neutral-950 dark:text-white" : "font-medium text-neutral-800 dark:text-neutral-300"}`}>
                       {conv.name}
                     </span>
                     {conv.isVerified && (
@@ -71,7 +71,7 @@ export function MessagesList({ activeId, onSelect }: MessagesListProps) {
                   </div>
                   <span className="text-[11px] text-neutral-400 flex-shrink-0">{conv.time}</span>
                 </div>
-                <p className={`text-[12px] leading-tight mt-0.5 truncate ${conv.unread ? "text-neutral-950 font-medium" : "text-neutral-500"}`}>
+                <p className={`text-[12px] leading-tight mt-0.5 truncate ${conv.unread ? "text-neutral-950 dark:text-neutral-200 font-medium" : "text-neutral-500"}`}>
                   {conv.lastMessage}
                 </p>
               </div>

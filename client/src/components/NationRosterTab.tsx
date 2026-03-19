@@ -34,9 +34,9 @@ function PlayerCard({ player, primaryColor }: { player: Player; primaryColor: st
   const { bg, text } = positionColor(player.position);
 
   return (
-    <div className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 last:border-0 hover:bg-neutral-50 transition-colors">
+    <div className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 last:border-0 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors">
       {/* Avatar */}
-      <div className="relative flex-shrink-0 w-14 h-14 rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-200">
+      <div className="relative flex-shrink-0 w-14 h-14 rounded-2xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
         <img
           src={imgError ? FALLBACK : player.avatar}
           alt={player.name}
@@ -55,7 +55,7 @@ function PlayerCard({ player, primaryColor }: { player: Player; primaryColor: st
       {/* Info */}
       <div className="flex flex-col flex-1 min-w-0 gap-0.5">
         <div className="flex items-center gap-2">
-          <span className="text-[14px] font-bold text-neutral-900 truncate">{player.name}</span>
+          <span className="text-[14px] font-bold text-neutral-900 dark:text-white truncate">{player.name}</span>
           {player.status === "starter" && (
             <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-green-500" title="Starter" />
           )}
@@ -72,15 +72,15 @@ function PlayerCard({ player, primaryColor }: { player: Player; primaryColor: st
       {/* Stats */}
       <div className="flex items-center gap-4 flex-shrink-0">
         <div className="flex flex-col items-center">
-          <span className="text-[12px] font-bold text-neutral-900">{player.height}</span>
+          <span className="text-[12px] font-bold text-neutral-900 dark:text-white">{player.height}</span>
           <span className="text-[9px] text-neutral-400 uppercase tracking-wide font-medium">HT</span>
         </div>
-        <div className="w-px h-6 bg-neutral-200" />
+        <div className="w-px h-6 bg-neutral-200 dark:bg-neutral-700" />
         <div className="flex flex-col items-center">
-          <span className="text-[12px] font-bold text-neutral-900">{player.weight}</span>
+          <span className="text-[12px] font-bold text-neutral-900 dark:text-white">{player.weight}</span>
           <span className="text-[9px] text-neutral-400 uppercase tracking-wide font-medium">WT</span>
         </div>
-        <div className="w-px h-6 bg-neutral-200" />
+        <div className="w-px h-6 bg-neutral-200 dark:bg-neutral-700" />
         <div className="flex flex-col items-center">
           <span
             className="text-[14px] font-black"
@@ -101,7 +101,7 @@ function PlayerGridCard({ player, primaryColor }: { player: Player; primaryColor
   const { bg, text } = positionColor(player.position);
 
   return (
-    <div className="flex flex-col items-center bg-white border border-neutral-200 rounded-2xl overflow-hidden hover:shadow-md transition-shadow cursor-default">
+    <div className="flex flex-col items-center bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-2xl overflow-hidden hover:shadow-md transition-shadow cursor-default">
       {/* Color header */}
       <div
         className="w-full h-20 relative flex items-end justify-center"
@@ -128,7 +128,7 @@ function PlayerGridCard({ player, primaryColor }: { player: Player; primaryColor
       {/* Body */}
       <div className="flex flex-col items-center gap-2 pt-10 pb-4 px-3 w-full">
         <div className="flex flex-col items-center gap-1">
-          <span className="text-[14px] font-black text-neutral-900 text-center leading-tight">{player.name}</span>
+          <span className="text-[14px] font-black text-neutral-900 dark:text-white text-center leading-tight">{player.name}</span>
           <span
             className="text-[10px] font-bold px-2 py-0.5 rounded-full"
             style={{ backgroundColor: bg, color: text }}
@@ -140,12 +140,12 @@ function PlayerGridCard({ player, primaryColor }: { player: Player; primaryColor
         {/* Stats row */}
         <div className="flex items-center gap-3 w-full justify-center">
           <div className="flex flex-col items-center">
-            <span className="text-[12px] font-bold text-neutral-900">{player.height}</span>
+            <span className="text-[12px] font-bold text-neutral-900 dark:text-white">{player.height}</span>
             <span className="text-[9px] text-neutral-400 uppercase tracking-wide">Height</span>
           </div>
-          <div className="w-px h-6 bg-neutral-200" />
+          <div className="w-px h-6 bg-neutral-200 dark:bg-neutral-700" />
           <div className="flex flex-col items-center">
-            <span className="text-[12px] font-bold text-neutral-900">{player.weight}</span>
+            <span className="text-[12px] font-bold text-neutral-900 dark:text-white">{player.weight}</span>
             <span className="text-[9px] text-neutral-400 uppercase tracking-wide">Weight</span>
           </div>
         </div>
@@ -196,7 +196,7 @@ export function NationRosterTab({
   return (
     <div className="flex flex-col w-full">
       {/* Filter pills */}
-      <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 px-4 py-2.5 flex items-center gap-2 overflow-x-auto scrollbar-hide">
+      <div className="sticky top-0 z-10 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-4 py-2.5 flex items-center gap-2 overflow-x-auto scrollbar-hide">
         {allFilters.map((f) => (
           <button
             key={f}
@@ -204,7 +204,7 @@ export function NationRosterTab({
             className={`flex-shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full transition-colors border ${
               filter === f
                 ? "text-white border-transparent"
-                : "bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-neutral-100"
+                : "bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700"
             }`}
             style={filter === f ? { backgroundColor: primaryColor, borderColor: primaryColor } : {}}
           >

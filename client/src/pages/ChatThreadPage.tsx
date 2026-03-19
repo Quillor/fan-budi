@@ -11,7 +11,7 @@ export function ChatThreadPage({ params }: Props) {
   const conversation = conversations.find((c) => c.id === params.id) ?? conversations[0];
 
   return (
-    <div className="flex flex-col h-screen bg-white">
+    <div className="flex flex-col h-screen bg-white dark:bg-neutral-950">
       <ChatThread
         conversation={conversation}
         showBack

@@ -91,10 +91,10 @@ interface TeamCardProps {
 
 function TeamCard({ name, handle, avatar, lastPost, unread }: TeamCardProps) {
   return (
-    <div className="flex items-center gap-3 px-4 py-3 w-full hover:bg-neutral-50 cursor-pointer transition-colors">
+    <div className="flex items-center gap-3 px-4 py-3 w-full hover:bg-neutral-50 dark:hover:bg-neutral-900 cursor-pointer transition-colors">
       <div className="relative shrink-0">
         <div
-          className="w-10 h-10 rounded-full bg-cover bg-center bg-neutral-100"
+          className="w-10 h-10 rounded-full bg-cover bg-center bg-neutral-100 dark:bg-neutral-800"
           style={{ backgroundImage: `url(${avatar})` }}
         />
         {unread && (
@@ -102,7 +102,7 @@ function TeamCard({ name, handle, avatar, lastPost, unread }: TeamCardProps) {
         )}
       </div>
       <div className="flex flex-col flex-1 min-w-0">
-        <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] truncate">
+        <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] truncate">
           {name}
         </span>
         <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-500 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] [font-style:var(--paragraph-mini-regular-font-style)] truncate">
@@ -118,10 +118,10 @@ function TeamCard({ name, handle, avatar, lastPost, unread }: TeamCardProps) {
 
 export function NationsSidebar() {
   return (
-    <aside className="flex flex-col w-full h-full overflow-y-auto border-r border-neutral-200">
+    <aside className="flex flex-col w-full h-full overflow-y-auto border-r border-neutral-200 dark:border-neutral-800">
       {/* Sidebar header */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-neutral-100">
-        <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] uppercase tracking-widest">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-neutral-100 dark:border-neutral-800">
+        <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] uppercase tracking-widest">
           Nations
         </span>
         <button className="text-red-600 font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-[length:var(--paragraph-mini-regular-font-size)] hover:underline">

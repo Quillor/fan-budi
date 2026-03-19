@@ -207,7 +207,7 @@ function TeamHalf({ side, featured }: { side: TeamSide; featured?: boolean }) {
 
 function GameCard({ game }: { game: GameCardData }) {
   return (
-    <div className="flex flex-col border border-neutral-200 rounded-lg overflow-hidden flex-shrink-0 cursor-pointer hover:shadow-md transition-shadow">
+    <div className="flex flex-col border border-neutral-200 dark:border-neutral-700 rounded-lg overflow-hidden flex-shrink-0 cursor-pointer hover:shadow-md transition-shadow">
       {/* Image area */}
       <div
         className="flex w-full relative bg-neutral-900"
@@ -220,9 +220,9 @@ function GameCard({ game }: { game: GameCardData }) {
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between px-2 py-1 bg-white">
+      <div className="flex items-center justify-between px-2 py-1 bg-white dark:bg-neutral-900">
         <span
-          className="text-neutral-950 tracking-[-0.3px] whitespace-pre leading-none"
+          className="text-neutral-950 dark:text-white tracking-[-0.3px] whitespace-pre leading-none"
           style={{
             fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
             fontSize: "30px",
@@ -238,7 +238,7 @@ function GameCard({ game }: { game: GameCardData }) {
             <span>LIVE</span>
           </div>
         ) : (
-          <button className="flex items-center gap-1.5 bg-neutral-100 hover:bg-neutral-200 transition-colors text-neutral-900 text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px]">
+          <button className="flex items-center gap-1.5 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors text-neutral-900 dark:text-white text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px]">
             <span>Notify me</span>
           </button>
         )}
@@ -251,11 +251,11 @@ export function GamesSidebar() {
   const [activeTab, setActiveTab] = useState(1);
 
   return (
-    <aside className="flex flex-col h-full w-full overflow-y-auto bg-white">
+    <aside className="flex flex-col h-full w-full overflow-y-auto bg-white dark:bg-neutral-950">
       {/* Header */}
-      <div className="flex items-center px-4 h-10 border-b border-neutral-100">
+      <div className="flex items-center px-4 h-10 border-b border-neutral-100 dark:border-neutral-800">
         <span
-          className="text-red-600 uppercase"
+          className="text-red-600 dark:text-red-500 uppercase"
           style={{
             fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
             fontSize: "30px",
@@ -269,15 +269,15 @@ export function GamesSidebar() {
 
       {/* Segmented tab control */}
       <div className="px-2.5 py-2.5">
-        <div className="flex items-center bg-neutral-100 rounded-[10px] p-[3px] w-full">
+        <div className="flex items-center bg-neutral-100 dark:bg-neutral-800 rounded-[10px] p-[3px] w-full">
           {tabs.map((tab, i) => (
             <button
               key={tab}
               onClick={() => setActiveTab(i)}
               className={`flex-1 text-[14px] font-semibold py-1 px-2 rounded-[10px] transition-all tracking-[0.07px] whitespace-nowrap leading-[21px] ${
                 activeTab === i
-                  ? "bg-white text-neutral-950 shadow-sm"
-                  : "text-neutral-500"
+                  ? "bg-white dark:bg-neutral-700 text-neutral-950 dark:text-white shadow-sm"
+                  : "text-neutral-500 dark:text-neutral-400"
               }`}
             >
               {tab}

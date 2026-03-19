@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { DesktopNav } from "@/components/DesktopNav";
 import { MobileNavigationSection } from "@/pages/sections/MobileNavigationSection";
+import { useTheme, type ThemeMode } from "@/store/themeStore";
+import { useLanguage } from "@/store/languageStore";
 
 /* ── Toggle switch component ── */
 function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void }) {
@@ -11,7 +13,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void 
       aria-checked={checked}
       onClick={onChange}
       className={`relative inline-flex h-[22px] w-[38px] items-center rounded-full transition-colors focus:outline-none flex-shrink-0 ${
-        checked ? "bg-red-600" : "bg-neutral-300"
+        checked ? "bg-red-600" : "bg-neutral-300 dark:bg-neutral-600"
       }`}
     >
       <span
@@ -23,17 +25,107 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void 
   );
 }
 
-/* ── Settings items + state ── */
+/* ── Settings state ── */
 interface SettingsState {
   pushNotifications: boolean;
   emailNotifications: boolean;
   gameAlerts: boolean;
-  darkMode: boolean;
   privateAccount: boolean;
   twoFactor: boolean;
 }
 
-/* ── Detail panel content for each nav item ── */
+/* ── Appearance detail panel (theme + language) ── */
+function AppearancePanel() {
+  const { mode, setMode } = useTheme();
+  const { language, setLanguage, t } = useLanguage();
+
+  const themes: { value: ThemeMode; icon: string; label: string }[] = [
+    { value: "light",  icon: "fa-solid fa-sun",           label: t("theme_light") },
+    { value: "dark",   icon: "fa-solid fa-moon",          label: t("theme_dark") },
+    { value: "system", icon: "fa-solid fa-circle-half-stroke", label: t("theme_system") },
+  ];
+
+  return (
+    <div className="flex flex-col gap-6 p-6 max-w-[560px] mx-auto w-full">
+      <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("appearance")}</h2>
+
+      {/* Theme selector */}
+      <div className="flex flex-col gap-3">
+        <label className="text-[12px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
+          {t("dark_mode")}
+        </label>
+        <div className="grid grid-cols-3 gap-3">
+          {themes.map(({ value, icon, label }) => {
+            const active = mode === value;
+            return (
+              <button
+                key={value}
+                onClick={() => setMode(value)}
+                className={`flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all ${
+                  active
+                    ? "border-red-600 bg-red-50 dark:bg-red-950/30"
+                    : "border-neutral-200 dark:border-neutral-700 hover:border-neutral-300 dark:hover:border-neutral-600 bg-white dark:bg-neutral-900"
+                }`}
+              >
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                  active ? "bg-red-100 dark:bg-red-900/50" : "bg-neutral-100 dark:bg-neutral-800"
+                }`}>
+                  <i className={`${icon} text-[16px] ${active ? "text-red-600" : "text-neutral-500 dark:text-neutral-400"}`} />
+                </div>
+                <span className={`text-[13px] font-semibold ${active ? "text-red-600" : "text-neutral-700 dark:text-neutral-300"}`}>
+                  {label}
+                </span>
+                {active && <i className="fa-solid fa-circle-check text-[12px] text-red-600" />}
+              </button>
+            );
+          })}
+        </div>
+        <p className="text-[12px] text-neutral-400 dark:text-neutral-500">
+          {mode === "system"
+            ? (language === "es" ? "Sigue la configuración de tu dispositivo automáticamente." : "Automatically follows your device's system setting.")
+            : mode === "dark"
+            ? (language === "es" ? "Modo oscuro siempre activado." : "Dark mode is always on.")
+            : (language === "es" ? "Modo claro siempre activado." : "Light mode is always on.")}
+        </p>
+      </div>
+
+      {/* Language selector */}
+      <div className="flex flex-col gap-3">
+        <label className="text-[12px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
+          {t("language")}
+        </label>
+        <div className="flex flex-col gap-2">
+          {(["en", "es"] as const).map((lang) => {
+            const active = language === lang;
+            const flagEmoji = lang === "en" ? "🇺🇸" : "🇪🇸";
+            const langLabel = lang === "en" ? t("english") : t("spanish");
+            return (
+              <button
+                key={lang}
+                onClick={() => setLanguage(lang)}
+                className={`flex items-center justify-between p-4 rounded-2xl border-2 transition-all text-left ${
+                  active
+                    ? "border-red-600 bg-red-50 dark:bg-red-950/30"
+                    : "border-neutral-200 dark:border-neutral-700 hover:border-neutral-300 dark:hover:border-neutral-600 bg-white dark:bg-neutral-900"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-[22px] leading-none">{flagEmoji}</span>
+                  <span className={`text-[14px] font-semibold ${active ? "text-red-600" : "text-neutral-800 dark:text-neutral-200"}`}>
+                    {langLabel}
+                  </span>
+                </div>
+                {active && <i className="fa-solid fa-circle-check text-[14px] text-red-600" />}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Detail panel router ── */
 function DetailPanel({
   activeKey,
   state,
@@ -43,11 +135,15 @@ function DetailPanel({
   state: SettingsState;
   setState: (s: Partial<SettingsState>) => void;
 }) {
+  const { t } = useLanguage();
+
   if (!activeKey) {
     return (
-      <div className="flex flex-col items-center justify-center h-full gap-3 text-neutral-300">
+      <div className="flex flex-col items-center justify-center h-full gap-3 text-neutral-300 dark:text-neutral-700">
         <i className="fa-solid fa-gear text-[40px]" />
-        <p className="text-[14px] font-medium text-neutral-400">Select a setting to configure</p>
+        <p className="text-[14px] font-medium text-neutral-400 dark:text-neutral-500">
+          {t("language") === "Idioma" ? "Selecciona un ajuste para configurar" : "Select a setting to configure"}
+        </p>
       </div>
     );
   }
@@ -55,7 +151,7 @@ function DetailPanel({
   const panels: Record<string, JSX.Element> = {
     "edit-profile": (
       <div className="flex flex-col gap-6 p-6 max-w-[560px] mx-auto w-full">
-        <h2 className="text-[18px] font-bold text-neutral-950">Edit Profile</h2>
+        <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("edit_profile")}</h2>
         <div className="flex flex-col items-center gap-3">
           <div className="relative">
             <img src="/figmaAssets/image.png" alt="avatar" className="w-20 h-20 rounded-full object-cover" />
@@ -63,73 +159,75 @@ function DetailPanel({
               <i className="fa-solid fa-camera text-white text-[10px]" />
             </button>
           </div>
-          <button className="text-[13px] text-red-600 font-medium">Change Photo</button>
+          <button className="text-[13px] text-red-600 font-medium">{t("language") === "Idioma" ? "Cambiar Foto" : "Change Photo"}</button>
         </div>
         {[
-          { label: "Display Name", placeholder: "Your name", value: "Fan Budi User" },
-          { label: "Username", placeholder: "@username", value: "@fanbudi_user" },
-          { label: "Bio", placeholder: "Tell the world about yourself..." },
+          { label: t("language") === "Idioma" ? "Nombre" : "Display Name", placeholder: "Your name", value: "Fan Budi User" },
+          { label: t("language") === "Idioma" ? "Usuario" : "Username", placeholder: "@username", value: "@fanbudi_user" },
+          { label: t("language") === "Idioma" ? "Biografía" : "Bio", placeholder: t("language") === "Idioma" ? "Cuéntale al mundo sobre ti..." : "Tell the world about yourself..." },
         ].map(({ label, placeholder, value }) => (
           <div key={label} className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold text-neutral-600 uppercase tracking-wider">{label}</label>
+            <label className="text-[12px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">{label}</label>
             <input
               type="text"
               defaultValue={value}
               placeholder={placeholder}
-              className="w-full border border-neutral-200 rounded-xl px-3 py-2.5 text-[14px] text-neutral-900 focus:outline-none focus:border-red-400 transition-colors"
+              className="w-full border border-neutral-200 dark:border-neutral-700 rounded-xl px-3 py-2.5 text-[14px] text-neutral-900 dark:text-white bg-white dark:bg-neutral-900 focus:outline-none focus:border-red-400 transition-colors"
             />
           </div>
         ))}
         <button className="w-full h-10 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-full text-[14px] transition-colors">
-          Save Changes
+          {t("save")}
         </button>
       </div>
     ),
 
     "email-password": (
       <div className="flex flex-col gap-6 p-6 max-w-[560px] mx-auto w-full">
-        <h2 className="text-[18px] font-bold text-neutral-950">Email & Password</h2>
+        <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("email_password")}</h2>
         {[
-          { label: "Email Address", type: "email", placeholder: "your@email.com" },
-          { label: "Current Password", type: "password", placeholder: "••••••••" },
-          { label: "New Password", type: "password", placeholder: "••••••••" },
-          { label: "Confirm New Password", type: "password", placeholder: "••••••••" },
+          { label: t("language") === "Idioma" ? "Correo Electrónico" : "Email Address", type: "email", placeholder: "your@email.com" },
+          { label: t("language") === "Idioma" ? "Contraseña Actual" : "Current Password", type: "password", placeholder: "••••••••" },
+          { label: t("language") === "Idioma" ? "Nueva Contraseña" : "New Password", type: "password", placeholder: "••••••••" },
+          { label: t("language") === "Idioma" ? "Confirmar Contraseña" : "Confirm New Password", type: "password", placeholder: "••••••••" },
         ].map(({ label, type, placeholder }) => (
           <div key={label} className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold text-neutral-600 uppercase tracking-wider">{label}</label>
+            <label className="text-[12px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">{label}</label>
             <input
               type={type}
               placeholder={placeholder}
-              className="w-full border border-neutral-200 rounded-xl px-3 py-2.5 text-[14px] focus:outline-none focus:border-red-400 transition-colors"
+              className="w-full border border-neutral-200 dark:border-neutral-700 rounded-xl px-3 py-2.5 text-[14px] bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white focus:outline-none focus:border-red-400 transition-colors"
             />
           </div>
         ))}
         <button className="w-full h-10 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-full text-[14px] transition-colors">
-          Update
+          {t("save")}
         </button>
       </div>
     ),
 
     "linked-accounts": (
       <div className="flex flex-col gap-4 p-6 max-w-[560px] mx-auto w-full">
-        <h2 className="text-[18px] font-bold text-neutral-950">Linked Accounts</h2>
+        <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("linked_accounts")}</h2>
         {[
           { icon: "fa-brands fa-google", label: "Google", connected: true, color: "text-red-500" },
-          { icon: "fa-brands fa-apple", label: "Apple", connected: false, color: "text-neutral-900" },
-          { icon: "fa-brands fa-x-twitter", label: "X (Twitter)", connected: true, color: "text-neutral-900" },
+          { icon: "fa-brands fa-apple", label: "Apple", connected: false, color: "text-neutral-900 dark:text-white" },
+          { icon: "fa-brands fa-x-twitter", label: "X (Twitter)", connected: true, color: "text-neutral-900 dark:text-white" },
           { icon: "fa-brands fa-instagram", label: "Instagram", connected: false, color: "text-pink-600" },
         ].map(({ icon, label, connected, color }) => (
-          <div key={label} className="flex items-center justify-between p-4 border border-neutral-200 rounded-xl">
+          <div key={label} className="flex items-center justify-between p-4 border border-neutral-200 dark:border-neutral-700 rounded-xl bg-white dark:bg-neutral-900">
             <div className="flex items-center gap-3">
               <i className={`${icon} text-[20px] ${color}`} />
-              <span className="text-[14px] font-medium text-neutral-900">{label}</span>
+              <span className="text-[14px] font-medium text-neutral-900 dark:text-white">{label}</span>
             </div>
             <button className={`text-[13px] font-semibold px-4 py-1.5 rounded-full transition-colors ${
               connected
-                ? "border border-neutral-200 text-neutral-600 hover:bg-red-50 hover:text-red-600 hover:border-red-300"
+                ? "border border-neutral-200 dark:border-neutral-600 text-neutral-600 dark:text-neutral-300 hover:bg-red-50 hover:text-red-600 hover:border-red-300"
                 : "bg-red-600 text-white hover:bg-red-700"
             }`}>
-              {connected ? "Disconnect" : "Connect"}
+              {connected
+                ? (t("language") === "Idioma" ? "Desconectar" : "Disconnect")
+                : (t("language") === "Idioma" ? "Conectar" : "Connect")}
             </button>
           </div>
         ))}
@@ -138,19 +236,19 @@ function DetailPanel({
 
     "nation-memberships": (
       <div className="flex flex-col gap-4 p-6 max-w-[560px] mx-auto w-full">
-        <h2 className="text-[18px] font-bold text-neutral-950">Nation Memberships</h2>
+        <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("nation_memberships")}</h2>
         {[
-          { name: "Caniacs Nation", league: "NHL", members: "8.2K", joined: true },
-          { name: "Wolfpack Football Nation", league: "ACC", members: "3.4K", joined: true },
-          { name: "Duke Basketball Nation", league: "ACC", members: "12.1K", joined: true },
-        ].map(({ name, league, members, joined }) => (
-          <div key={name} className="flex items-center justify-between p-4 border border-neutral-200 rounded-xl">
+          { name: "Caniacs Nation", league: "NHL", members: "8.2K" },
+          { name: "Wolfpack Football Nation", league: "ACC", members: "3.4K" },
+          { name: "Duke Basketball Nation", league: "ACC", members: "12.1K" },
+        ].map(({ name, league, members }) => (
+          <div key={name} className="flex items-center justify-between p-4 border border-neutral-200 dark:border-neutral-700 rounded-xl bg-white dark:bg-neutral-900">
             <div className="flex flex-col gap-0.5">
-              <span className="text-[14px] font-semibold text-neutral-900">{name}</span>
-              <span className="text-[12px] text-neutral-400">{league} · {members} members</span>
+              <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{name}</span>
+              <span className="text-[12px] text-neutral-400">{league} · {members} {t("members")}</span>
             </div>
-            <button className="text-[13px] font-medium border border-neutral-200 text-neutral-600 px-4 py-1.5 rounded-full hover:bg-red-50 hover:text-red-600 hover:border-red-300 transition-colors">
-              Leave
+            <button className="text-[13px] font-medium border border-neutral-200 dark:border-neutral-600 text-neutral-600 dark:text-neutral-300 px-4 py-1.5 rounded-full hover:bg-red-50 hover:text-red-600 hover:border-red-300 transition-colors">
+              {t("leave")}
             </button>
           </div>
         ))}
@@ -159,16 +257,16 @@ function DetailPanel({
 
     "notifications-settings": (
       <div className="flex flex-col gap-2 p-6 max-w-[560px] mx-auto w-full">
-        <h2 className="text-[18px] font-bold text-neutral-950 mb-4">Notifications</h2>
+        <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white mb-4">{t("notifications")}</h2>
         {[
-          { key: "pushNotifications" as keyof SettingsState, label: "Push Notifications", desc: "Receive push notifications on your device" },
-          { key: "emailNotifications" as keyof SettingsState, label: "Email Notifications", desc: "Get notified by email for important activity" },
-          { key: "gameAlerts" as keyof SettingsState, label: "Game Alerts", desc: "Notifications before games from your nations start" },
+          { key: "pushNotifications" as keyof SettingsState, label: t("push_notifications"), desc: t("language") === "Idioma" ? "Recibe notificaciones push en tu dispositivo" : "Receive push notifications on your device" },
+          { key: "emailNotifications" as keyof SettingsState, label: t("email_notifications"), desc: t("language") === "Idioma" ? "Recibe correos para actividad importante" : "Get notified by email for important activity" },
+          { key: "gameAlerts" as keyof SettingsState, label: t("game_alerts"), desc: t("language") === "Idioma" ? "Notificaciones antes de que empiecen los juegos" : "Notifications before games from your nations start" },
         ].map(({ key, label, desc }) => (
-          <div key={key} className="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50">
+          <div key={key} className="flex items-center justify-between p-4 border border-neutral-100 dark:border-neutral-700 rounded-xl bg-neutral-50 dark:bg-neutral-900">
             <div className="flex flex-col gap-0.5">
-              <span className="text-[14px] font-semibold text-neutral-900">{label}</span>
-              <span className="text-[12px] text-neutral-400">{desc}</span>
+              <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{label}</span>
+              <span className="text-[12px] text-neutral-400 dark:text-neutral-500">{desc}</span>
             </div>
             <Toggle checked={state[key] as boolean} onChange={() => setState({ [key]: !state[key] })} />
           </div>
@@ -176,71 +274,50 @@ function DetailPanel({
       </div>
     ),
 
-    "appearance": (
-      <div className="flex flex-col gap-4 p-6 max-w-[560px] mx-auto w-full">
-        <h2 className="text-[18px] font-bold text-neutral-950">Appearance</h2>
-        <div className="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50">
-          <div className="flex flex-col gap-0.5">
-            <span className="text-[14px] font-semibold text-neutral-900">Dark Mode</span>
-            <span className="text-[12px] text-neutral-400">Switch to dark theme (coming soon)</span>
-          </div>
-          <Toggle checked={state.darkMode} onChange={() => setState({ darkMode: !state.darkMode })} />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label className="text-[12px] font-semibold text-neutral-600 uppercase tracking-wider">Language</label>
-          <select className="w-full border border-neutral-200 rounded-xl px-3 py-2.5 text-[14px] focus:outline-none focus:border-red-400">
-            <option>English (US)</option>
-            <option>Spanish</option>
-            <option>French</option>
-            <option>German</option>
-          </select>
-        </div>
-      </div>
-    ),
+    "appearance": <AppearancePanel />,
 
     "privacy": (
       <div className="flex flex-col gap-4 p-6 max-w-[560px] mx-auto w-full">
-        <h2 className="text-[18px] font-bold text-neutral-950">Privacy & Security</h2>
+        <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("privacy_security")}</h2>
         {[
-          { key: "privateAccount" as keyof SettingsState, label: "Private Account", desc: "Only approved followers can see your posts" },
-          { key: "twoFactor" as keyof SettingsState, label: "Two-Factor Authentication", desc: "Add an extra layer of security to your account" },
+          { key: "privateAccount" as keyof SettingsState, label: t("private_account"), desc: t("language") === "Idioma" ? "Solo los seguidores aprobados pueden ver tus publicaciones" : "Only approved followers can see your posts" },
+          { key: "twoFactor" as keyof SettingsState, label: t("two_factor"), desc: t("language") === "Idioma" ? "Añade una capa extra de seguridad" : "Add an extra layer of security to your account" },
         ].map(({ key, label, desc }) => (
-          <div key={key} className="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50">
+          <div key={key} className="flex items-center justify-between p-4 border border-neutral-100 dark:border-neutral-700 rounded-xl bg-neutral-50 dark:bg-neutral-900">
             <div className="flex flex-col gap-0.5">
-              <span className="text-[14px] font-semibold text-neutral-900">{label}</span>
-              <span className="text-[12px] text-neutral-400">{desc}</span>
+              <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{label}</span>
+              <span className="text-[12px] text-neutral-400 dark:text-neutral-500">{desc}</span>
             </div>
             <Toggle checked={state[key] as boolean} onChange={() => setState({ [key]: !state[key] })} />
           </div>
         ))}
-        <div className="flex flex-col gap-3 mt-2">
-          <button className="flex items-center justify-between p-4 border border-neutral-200 rounded-xl hover:bg-neutral-50 transition-colors">
-            <span className="text-[14px] font-medium text-neutral-900">Blocked Users</span>
+        {[
+          { label: t("blocked_users") },
+          { label: t("language") === "Idioma" ? "Datos y Privacidad" : "Data & Privacy" },
+        ].map(({ label }) => (
+          <button key={label} className="flex items-center justify-between p-4 border border-neutral-200 dark:border-neutral-700 rounded-xl hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors bg-white dark:bg-neutral-900">
+            <span className="text-[14px] font-medium text-neutral-900 dark:text-white">{label}</span>
             <i className="fa-solid fa-chevron-right text-[12px] text-neutral-400" />
           </button>
-          <button className="flex items-center justify-between p-4 border border-neutral-200 rounded-xl hover:bg-neutral-50 transition-colors">
-            <span className="text-[14px] font-medium text-neutral-900">Data & Privacy</span>
-            <i className="fa-solid fa-chevron-right text-[12px] text-neutral-400" />
-          </button>
-        </div>
+        ))}
       </div>
     ),
 
     "help": (
       <div className="flex flex-col gap-4 p-6 max-w-[560px] mx-auto w-full">
-        <h2 className="text-[18px] font-bold text-neutral-950">Help & Support</h2>
+        <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("help_support")}</h2>
         {[
-          { icon: "fa-solid fa-bug", label: "Report a Problem", desc: "Tell us about a bug or issue" },
-          { icon: "fa-solid fa-headset", label: "Contact Support", desc: "Get help from our team" },
-          { icon: "fa-solid fa-circle-info", label: "About Fan Budi", desc: "Version 2.4.1 · Terms & Privacy" },
+          { icon: "fa-solid fa-bug", label: t("language") === "Idioma" ? "Reportar Problema" : "Report a Problem", desc: t("language") === "Idioma" ? "Cuéntanos sobre un error" : "Tell us about a bug or issue" },
+          { icon: "fa-solid fa-headset", label: t("language") === "Idioma" ? "Contactar Soporte" : "Contact Support", desc: t("language") === "Idioma" ? "Obtén ayuda de nuestro equipo" : "Get help from our team" },
+          { icon: "fa-solid fa-circle-info", label: t("about"), desc: "v2.4.1 · Terms & Privacy" },
         ].map(({ icon, label, desc }) => (
-          <button key={label} className="flex items-center gap-4 p-4 border border-neutral-200 rounded-xl hover:bg-neutral-50 transition-colors text-left">
-            <div className="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center flex-shrink-0">
-              <i className={`${icon} text-[16px] text-neutral-600`} />
+          <button key={label} className="flex items-center gap-4 p-4 border border-neutral-200 dark:border-neutral-700 rounded-xl hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-left bg-white dark:bg-neutral-900">
+            <div className="w-10 h-10 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center flex-shrink-0">
+              <i className={`${icon} text-[16px] text-neutral-600 dark:text-neutral-400`} />
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-[14px] font-semibold text-neutral-900">{label}</span>
-              <span className="text-[12px] text-neutral-400">{desc}</span>
+              <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{label}</span>
+              <span className="text-[12px] text-neutral-400 dark:text-neutral-500">{desc}</span>
             </div>
             <i className="fa-solid fa-chevron-right text-[12px] text-neutral-400 ml-auto" />
           </button>
@@ -263,19 +340,19 @@ function SettingsNavItem({
     <div
       onClick={onClick}
       role="button"
-      className={`w-full flex items-center justify-between px-4 py-3 border-b border-neutral-100 transition-colors cursor-pointer select-none ${
-        active ? "bg-red-50" : "hover:bg-neutral-50"
+      className={`w-full flex items-center justify-between px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 transition-colors cursor-pointer select-none ${
+        active ? "bg-red-50 dark:bg-red-950/20" : "hover:bg-neutral-50 dark:hover:bg-neutral-800/50"
       }`}
     >
       <div className="flex items-center gap-3">
-        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${danger ? "bg-red-100" : "bg-neutral-100"}`}>
-          <i className={`${icon} text-[13px] ${danger ? "text-red-600" : active ? "text-red-600" : "text-neutral-600"}`} />
+        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${danger ? "bg-red-100 dark:bg-red-900/40" : "bg-neutral-100 dark:bg-neutral-800"}`}>
+          <i className={`${icon} text-[13px] ${danger ? "text-red-600" : active ? "text-red-600" : "text-neutral-600 dark:text-neutral-400"}`} />
         </div>
         <div className="flex flex-col gap-0.5">
-          <span className={`text-[14px] font-medium ${danger ? "text-red-600" : active ? "text-red-600 font-semibold" : "text-neutral-900"}`}>
+          <span className={`text-[14px] font-medium ${danger ? "text-red-600" : active ? "text-red-600 font-semibold" : "text-neutral-900 dark:text-white"}`}>
             {label}
           </span>
-          {sublabel && <span className="text-[11px] text-neutral-400">{sublabel}</span>}
+          {sublabel && <span className="text-[11px] text-neutral-400 dark:text-neutral-500">{sublabel}</span>}
         </div>
       </div>
       {toggle ? (
@@ -283,7 +360,7 @@ function SettingsNavItem({
           <Toggle checked={toggle.checked} onChange={toggle.onChange} />
         </div>
       ) : (
-        <i className={`fa-solid fa-chevron-right text-[11px] ${active ? "text-red-400" : "text-neutral-300"}`} />
+        <i className={`fa-solid fa-chevron-right text-[11px] ${active ? "text-red-400" : "text-neutral-300 dark:text-neutral-600"}`} />
       )}
     </div>
   );
@@ -291,6 +368,7 @@ function SettingsNavItem({
 
 /* ── Profile card at top of settings ── */
 function SettingsProfileCard({ onViewProfile }: { onViewProfile: () => void }) {
+  const { t } = useLanguage();
   const [showDropdown, setShowDropdown] = useState(false);
 
   const profiles = [
@@ -299,43 +377,43 @@ function SettingsProfileCard({ onViewProfile }: { onViewProfile: () => void }) {
   ];
 
   return (
-    <div className="relative flex items-center justify-between px-4 py-4 border-b border-neutral-100 bg-neutral-50">
+    <div className="relative flex items-center justify-between px-4 py-4 border-b border-neutral-100 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900">
       <div className="flex items-center gap-3 min-w-0">
-        <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 overflow-hidden border-2 border-red-200">
+        <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center flex-shrink-0 overflow-hidden border-2 border-red-200 dark:border-red-800">
           <i className="fa-solid fa-circle-user text-[28px] text-red-400" />
         </div>
         <div className="flex flex-col gap-0.5 min-w-0">
-          <span className="text-[15px] font-bold text-neutral-950 truncate">Fan Budi Media</span>
-          <span className="text-[12px] text-neutral-500">@fanbudi</span>
+          <span className="text-[15px] font-bold text-neutral-950 dark:text-white truncate">Fan Budi Media</span>
+          <span className="text-[12px] text-neutral-500 dark:text-neutral-400">@fanbudi</span>
         </div>
       </div>
       <div className="flex items-center gap-2 flex-shrink-0">
         <button
           onClick={onViewProfile}
-          className="text-[12px] font-semibold text-red-600 border border-red-200 px-3 py-1.5 rounded-full hover:bg-red-50 transition-colors"
+          className="text-[12px] font-semibold text-red-600 border border-red-200 dark:border-red-800 px-3 py-1.5 rounded-full hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors"
         >
-          View Profile
+          {t("view_profile")}
         </button>
         <button
           onClick={() => setShowDropdown((v) => !v)}
-          className="w-8 h-8 rounded-full bg-neutral-200 hover:bg-neutral-300 flex items-center justify-center transition-colors"
-          aria-label="Switch profile"
+          className="w-8 h-8 rounded-full bg-neutral-200 dark:bg-neutral-700 hover:bg-neutral-300 dark:hover:bg-neutral-600 flex items-center justify-center transition-colors"
+          aria-label={t("switch_profile")}
         >
-          <i className="fa-solid fa-chevron-down text-[10px] text-neutral-600" />
+          <i className="fa-solid fa-chevron-down text-[10px] text-neutral-600 dark:text-neutral-300" />
         </button>
       </div>
       {showDropdown && (
-        <div className="absolute right-4 top-full mt-1 w-[220px] bg-white rounded-2xl shadow-xl border border-neutral-200 z-50 overflow-hidden">
-          <div className="px-3 py-2 border-b border-neutral-100">
-            <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">Switch Profile</span>
+        <div className="absolute right-4 top-full mt-1 w-[220px] bg-white dark:bg-neutral-900 rounded-2xl shadow-xl border border-neutral-200 dark:border-neutral-700 z-50 overflow-hidden">
+          <div className="px-3 py-2 border-b border-neutral-100 dark:border-neutral-800">
+            <span className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">{t("switch_profile")}</span>
           </div>
           {profiles.map((p) => (
             <button
               key={p.id}
               onClick={() => setShowDropdown(false)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 hover:bg-neutral-50 transition-colors text-left ${p.active ? "bg-red-50/40" : ""}`}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-left ${p.active ? "bg-red-50/40 dark:bg-red-950/20" : ""}`}
             >
-              <div className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center overflow-hidden flex-shrink-0">
+              <div className="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center overflow-hidden flex-shrink-0">
                 {p.avatar ? (
                   <img src={p.avatar} alt={p.name} className="w-full h-full object-cover" />
                 ) : (
@@ -343,16 +421,16 @@ function SettingsProfileCard({ onViewProfile }: { onViewProfile: () => void }) {
                 )}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[13px] font-semibold text-neutral-900 truncate">{p.name}</p>
-                <p className="text-[11px] text-neutral-400">{p.username}</p>
+                <p className="text-[13px] font-semibold text-neutral-900 dark:text-white truncate">{p.name}</p>
+                <p className="text-[11px] text-neutral-400 dark:text-neutral-500">{p.username}</p>
               </div>
               {p.active && <i className="fa-solid fa-circle-check text-[12px] text-red-600 flex-shrink-0" />}
             </button>
           ))}
-          <div className="border-t border-neutral-100 px-3 py-2.5">
+          <div className="border-t border-neutral-100 dark:border-neutral-800 px-3 py-2.5">
             <button className="w-full flex items-center gap-2 text-[13px] text-red-600 font-semibold hover:text-red-700 transition-colors">
               <i className="fa-solid fa-plus text-[11px]" />
-              Add account
+              {t("add_account")}
             </button>
           </div>
         </div>
@@ -375,59 +453,61 @@ function SettingsNav({
   setState: (s: Partial<SettingsState>) => void;
   onViewProfile: () => void;
 }) {
+  const { t } = useLanguage();
+  const { mode, setMode } = useTheme();
+
   return (
     <div className="flex flex-col overflow-y-auto">
-      {/* Profile card */}
       <SettingsProfileCard onViewProfile={onViewProfile} />
 
-      {/* Account */}
       <div className="px-4 pt-4 pb-1">
-        <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-widest">Account</span>
+        <span className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">{t("account")}</span>
       </div>
-      <SettingsNavItem icon="fa-solid fa-user-pen" label="Edit Profile" active={activeKey === "edit-profile"} onClick={() => onSelect("edit-profile")} />
-      <SettingsNavItem icon="fa-solid fa-lock" label="Email & Password" active={activeKey === "email-password"} onClick={() => onSelect("email-password")} />
-      <SettingsNavItem icon="fa-solid fa-link" label="Linked Accounts" active={activeKey === "linked-accounts"} onClick={() => onSelect("linked-accounts")} />
-      <SettingsNavItem icon="fa-solid fa-flag" label="Nation Memberships" active={activeKey === "nation-memberships"} onClick={() => onSelect("nation-memberships")} />
+      <SettingsNavItem icon="fa-solid fa-user-pen" label={t("edit_profile")} active={activeKey === "edit-profile"} onClick={() => onSelect("edit-profile")} />
+      <SettingsNavItem icon="fa-solid fa-lock" label={t("email_password")} active={activeKey === "email-password"} onClick={() => onSelect("email-password")} />
+      <SettingsNavItem icon="fa-solid fa-link" label={t("linked_accounts")} active={activeKey === "linked-accounts"} onClick={() => onSelect("linked-accounts")} />
+      <SettingsNavItem icon="fa-solid fa-flag" label={t("nation_memberships")} active={activeKey === "nation-memberships"} onClick={() => onSelect("nation-memberships")} />
 
-      {/* Notifications */}
       <div className="px-4 pt-4 pb-1">
-        <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-widest">Notifications</span>
+        <span className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">{t("notifications")}</span>
       </div>
-      <SettingsNavItem icon="fa-solid fa-bell" label="Push Notifications" active={false} onClick={() => onSelect("notifications-settings")}
+      <SettingsNavItem icon="fa-solid fa-bell" label={t("push_notifications")} active={false} onClick={() => onSelect("notifications-settings")}
         toggle={{ checked: state.pushNotifications, onChange: () => setState({ pushNotifications: !state.pushNotifications }) }} />
-      <SettingsNavItem icon="fa-solid fa-envelope" label="Email Notifications" active={false} onClick={() => onSelect("notifications-settings")}
+      <SettingsNavItem icon="fa-solid fa-envelope" label={t("email_notifications")} active={false} onClick={() => onSelect("notifications-settings")}
         toggle={{ checked: state.emailNotifications, onChange: () => setState({ emailNotifications: !state.emailNotifications }) }} />
-      <SettingsNavItem icon="fa-solid fa-trophy" label="Game Alerts" active={false} onClick={() => onSelect("notifications-settings")}
+      <SettingsNavItem icon="fa-solid fa-trophy" label={t("game_alerts")} active={false} onClick={() => onSelect("notifications-settings")}
         toggle={{ checked: state.gameAlerts, onChange: () => setState({ gameAlerts: !state.gameAlerts }) }} />
 
-      {/* Appearance */}
       <div className="px-4 pt-4 pb-1">
-        <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-widest">Appearance</span>
+        <span className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">{t("appearance")}</span>
       </div>
-      <SettingsNavItem icon="fa-solid fa-moon" label="Dark Mode" active={false} onClick={() => onSelect("appearance")}
-        toggle={{ checked: state.darkMode, onChange: () => setState({ darkMode: !state.darkMode }) }} />
-      <SettingsNavItem icon="fa-solid fa-language" label="Language" sublabel="English (US)" active={activeKey === "appearance"} onClick={() => onSelect("appearance")} />
+      {/* Quick dark mode toggle — syncs with ThemeStore */}
+      <SettingsNavItem
+        icon={mode === "dark" ? "fa-solid fa-moon" : mode === "system" ? "fa-solid fa-circle-half-stroke" : "fa-solid fa-sun"}
+        label={t("dark_mode")}
+        sublabel={mode === "dark" ? t("theme_dark") : mode === "system" ? t("theme_system") : t("theme_light")}
+        active={activeKey === "appearance"}
+        onClick={() => onSelect("appearance")}
+      />
+      <SettingsNavItem icon="fa-solid fa-language" label={t("language")} sublabel={t("english")} active={activeKey === "appearance"} onClick={() => onSelect("appearance")} />
 
-      {/* Privacy */}
       <div className="px-4 pt-4 pb-1">
-        <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-widest">Privacy & Security</span>
+        <span className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">{t("privacy_security")}</span>
       </div>
-      <SettingsNavItem icon="fa-solid fa-user-shield" label="Private Account" active={false} onClick={() => onSelect("privacy")}
+      <SettingsNavItem icon="fa-solid fa-user-shield" label={t("private_account")} active={false} onClick={() => onSelect("privacy")}
         toggle={{ checked: state.privateAccount, onChange: () => setState({ privateAccount: !state.privateAccount }) }} />
-      <SettingsNavItem icon="fa-solid fa-shield-halved" label="Two-Factor Auth" active={false} onClick={() => onSelect("privacy")}
+      <SettingsNavItem icon="fa-solid fa-shield-halved" label={t("two_factor")} active={false} onClick={() => onSelect("privacy")}
         toggle={{ checked: state.twoFactor, onChange: () => setState({ twoFactor: !state.twoFactor }) }} />
-      <SettingsNavItem icon="fa-solid fa-ban" label="Blocked Users" active={activeKey === "privacy"} onClick={() => onSelect("privacy")} />
+      <SettingsNavItem icon="fa-solid fa-ban" label={t("blocked_users")} active={activeKey === "privacy"} onClick={() => onSelect("privacy")} />
 
-      {/* Help */}
       <div className="px-4 pt-4 pb-1">
-        <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-widest">Help & Support</span>
+        <span className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">{t("help_support")}</span>
       </div>
-      <SettingsNavItem icon="fa-solid fa-circle-question" label="Help Center" active={activeKey === "help"} onClick={() => onSelect("help")} />
-      <SettingsNavItem icon="fa-solid fa-circle-info" label="About Fan Budi" sublabel="v2.4.1" active={activeKey === "help"} onClick={() => onSelect("help")} />
+      <SettingsNavItem icon="fa-solid fa-circle-question" label={t("help_center")} active={activeKey === "help"} onClick={() => onSelect("help")} />
+      <SettingsNavItem icon="fa-solid fa-circle-info" label={t("about")} sublabel="v2.4.1" active={activeKey === "help"} onClick={() => onSelect("help")} />
 
-      {/* Sign out */}
       <div className="px-4 pt-4 pb-1" />
-      <SettingsNavItem icon="fa-solid fa-right-from-bracket" label="Sign Out" danger active={false} onClick={() => {}} />
+      <SettingsNavItem icon="fa-solid fa-right-from-bracket" label={t("sign_out")} danger active={false} onClick={() => {}} />
       <div className="h-6" />
     </div>
   );
@@ -435,12 +515,12 @@ function SettingsNav({
 
 export function Settings(): JSX.Element {
   const [, navigate] = useLocation();
+  const { t } = useLanguage();
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [state, setStateRaw] = useState<SettingsState>({
     pushNotifications: true,
     emailNotifications: false,
     gameAlerts: true,
-    darkMode: false,
     privateAccount: false,
     twoFactor: false,
   });
@@ -448,40 +528,36 @@ export function Settings(): JSX.Element {
   const setState = (partial: Partial<SettingsState>) =>
     setStateRaw((prev) => ({ ...prev, ...partial }));
 
-  const handleMobileSelect = (key: string) => {
-    setActiveKey(key);
-  };
+  const handleMobileSelect = (key: string) => setActiveKey(key);
 
   return (
     <>
       {/* ─── MOBILE ─── */}
-      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white pb-[56px]">
+      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white dark:bg-neutral-950 pb-[56px]">
         {activeKey ? (
-          /* Detail view on mobile */
           <>
-            <div className="sticky top-0 z-40 bg-white border-b border-neutral-200 flex items-center justify-between px-4 h-12">
+            <div className="sticky top-0 z-40 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between px-4 h-12">
               <button
                 onClick={() => setActiveKey(null)}
-                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               >
-                <i className="fa-solid fa-chevron-left text-[13px] text-neutral-800" />
+                <i className="fa-solid fa-chevron-left text-[13px] text-neutral-800 dark:text-white" />
               </button>
-              <span className="text-[15px] font-bold text-neutral-950">Settings</span>
+              <span className="text-[15px] font-bold text-neutral-950 dark:text-white">{t("settings")}</span>
               <div className="w-8" />
             </div>
             <DetailPanel activeKey={activeKey} state={state} setState={setState} />
           </>
         ) : (
-          /* Main settings list on mobile */
           <>
-            <div className="sticky top-0 z-40 bg-white border-b border-neutral-200 flex items-center justify-between px-4 h-12">
+            <div className="sticky top-0 z-40 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between px-4 h-12">
               <button
                 onClick={() => window.history.back()}
-                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               >
-                <i className="fa-solid fa-chevron-left text-[13px] text-neutral-800" />
+                <i className="fa-solid fa-chevron-left text-[13px] text-neutral-800 dark:text-white" />
               </button>
-              <span className="text-[15px] font-bold text-neutral-950">Settings</span>
+              <span className="text-[15px] font-bold text-neutral-950 dark:text-white">{t("settings")}</span>
               <div className="w-8" />
             </div>
             <SettingsNav
@@ -498,25 +574,22 @@ export function Settings(): JSX.Element {
         </div>
       </div>
 
-      {/* ─── DESKTOP: left = nav list, center+right merged = detail ─── */}
-      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white">
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+      {/* ─── DESKTOP ─── */}
+      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white dark:bg-neutral-950">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-neutral-950">
           <DesktopNav />
         </div>
-        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
-          <div className="flex w-full max-w-[1440px] bg-white min-h-0">
-
-            {/* Left — Settings nav (356px) */}
-            <div className="w-[356px] flex-shrink-0 border-r border-neutral-200 flex flex-col min-h-0 overflow-hidden">
-              {/* Header */}
-              <div className="flex items-center justify-between px-4 h-12 border-b border-neutral-200 flex-shrink-0">
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 dark:bg-neutral-900 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] bg-white dark:bg-neutral-950 min-h-0">
+            <div className="w-[356px] flex-shrink-0 border-r border-neutral-200 dark:border-neutral-800 flex flex-col min-h-0 overflow-hidden">
+              <div className="flex items-center justify-between px-4 h-12 border-b border-neutral-200 dark:border-neutral-800 flex-shrink-0">
                 <button
                   onClick={() => window.history.back()}
-                  className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors"
+                  className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
                 >
-                  <i className="fa-solid fa-chevron-left text-[13px] text-neutral-800" />
+                  <i className="fa-solid fa-chevron-left text-[13px] text-neutral-800 dark:text-white" />
                 </button>
-                <span className="text-[14px] font-bold text-neutral-950">Settings</span>
+                <span className="text-[14px] font-bold text-neutral-950 dark:text-white">{t("settings")}</span>
                 <div className="w-8" />
               </div>
               <SettingsNav
@@ -527,9 +600,7 @@ export function Settings(): JSX.Element {
                 onViewProfile={() => navigate("/profile/fanbudi-media")}
               />
             </div>
-
-            {/* Center + Right merged — Detail panel */}
-            <div className="flex-1 min-w-0 overflow-y-auto flex flex-col">
+            <div className="flex-1 min-w-0 overflow-y-auto flex flex-col bg-white dark:bg-neutral-950">
               <DetailPanel activeKey={activeKey} state={state} setState={setState} />
             </div>
           </div>

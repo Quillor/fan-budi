@@ -96,24 +96,24 @@ const postCards = [
 
 export const TrendingTopicsSection = (): JSX.Element => {
   return (
-    <section className="flex flex-col items-start py-2 w-full bg-neutral-100">
+    <section className="flex flex-col items-start py-2 w-full bg-neutral-100 dark:bg-neutral-900">
       {/* Header: Title + AI Summary */}
       <div className="flex flex-col items-start px-4 py-0 w-full">
-        <h3 className="font-heading-3 font-[number:var(--heading-3-font-weight)] text-neutral-950 text-[length:var(--heading-3-font-size)] tracking-[var(--heading-3-letter-spacing)] leading-[var(--heading-3-line-height)] whitespace-nowrap [font-style:var(--heading-3-font-style)]">
+        <h3 className="font-heading-3 font-[number:var(--heading-3-font-weight)] text-neutral-950 dark:text-white text-[length:var(--heading-3-font-size)] tracking-[var(--heading-3-letter-spacing)] leading-[var(--heading-3-line-height)] whitespace-nowrap [font-style:var(--heading-3-font-style)]">
           SETH JARVIS ANKLE INJURY
         </h3>
 
         <div className="flex flex-col items-start gap-2 py-2 w-full">
           {/* AI Summary badge */}
-          <div className="inline-flex items-center gap-0.5 px-1 py-0.5 bg-neutral-100 rounded-lg">
-            <SparklesIcon className="w-3 h-3 text-neutral-600" />
-            <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
+          <div className="inline-flex items-center gap-0.5 px-1 py-0.5 bg-neutral-100 dark:bg-neutral-800 rounded-lg">
+            <SparklesIcon className="w-3 h-3 text-neutral-600 dark:text-neutral-400" />
+            <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-300 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
               AI Summary
             </span>
           </div>
 
           {/* AI Summary text */}
-          <p className="font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-950 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
+          <p className="font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-950 dark:text-neutral-200 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
             Seth Jarvis had a significant ankle scare in late October 2025 after
             blocking a shot, feared to be serious but turned out better than
             expected (&quot;dodged a bullet&quot;) and he returned to play soon
@@ -128,7 +128,7 @@ export const TrendingTopicsSection = (): JSX.Element => {
           {postCards.map((post) => (
             <Card
               key={post.id}
-              className="flex flex-col w-[282px] items-start px-0 py-2 bg-white border-b border-neutral-200 shadow-shadow-sm rounded-none border-x-0 border-t-0"
+              className="flex flex-col w-[282px] items-start px-0 py-2 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 shadow-shadow-sm rounded-none border-x-0 border-t-0"
             >
               <CardContent className="flex flex-col w-full p-0">
                 {/* Author row */}
@@ -144,32 +144,32 @@ export const TrendingTopicsSection = (): JSX.Element => {
                     {/* Name + time row */}
                     <div className="flex items-center justify-between w-full">
                       <div className="inline-flex items-center gap-0.5">
-                        <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
+                        <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
                           {post.name}
                         </span>
                         {post.verified && (
                           <CheckCircleIcon className="w-3 h-3 text-neutral-600" />
                         )}
                       </div>
-                      <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
+                      <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
                         {post.time}
                       </span>
                     </div>
 
                     {/* Community name (if any) */}
                     {post.community && (
-                      <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
+                      <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
                         {post.community}
                       </span>
                     )}
 
                     {/* Badge (Official page / MVP / Top Fan) */}
                     {post.badge && (
-                      <div className="inline-flex items-center gap-0.5 px-1 py-0.5 bg-neutral-100 rounded-lg">
+                      <div className="inline-flex items-center gap-0.5 px-1 py-0.5 bg-neutral-100 dark:bg-neutral-800 rounded-lg">
                         {post.badgeIcon && (
-                          <TrophyIcon className="w-2 h-2 text-neutral-600" />
+                          <TrophyIcon className="w-2 h-2 text-neutral-600 dark:text-neutral-400" />
                         )}
-                        <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
+                        <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-300 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
                           {post.badge}
                         </span>
                       </div>
@@ -179,7 +179,7 @@ export const TrendingTopicsSection = (): JSX.Element => {
 
                 {/* Post text */}
                 <div className="flex items-start px-4 py-2 w-full">
-                  <p className="flex-1 font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
+                  <p className="flex-1 font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-900 dark:text-neutral-100 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
                     {post.text}
                   </p>
                 </div>
@@ -221,16 +221,16 @@ export const TrendingTopicsSection = (): JSX.Element => {
           ))}
 
           {/* View trending topics card */}
-          <Card className="flex flex-col w-[194px] items-start justify-between p-4 self-stretch bg-white rounded-lg border border-solid border-neutral-200 shadow-shadow-sm">
+          <Card className="flex flex-col w-[194px] items-start justify-between p-4 self-stretch bg-white dark:bg-neutral-950 rounded-lg border border-solid border-neutral-200 dark:border-neutral-800 shadow-shadow-sm">
             <CardContent className="flex flex-col items-start justify-between h-full w-full p-0 gap-4">
               <div className="flex flex-col items-center justify-center w-24 h-24">
                 <TrendingUpIcon className="w-16 h-16 text-red-600" />
               </div>
               <Button
                 variant="ghost"
-                className="h-auto min-h-8 gap-1.5 px-3 py-[5.5px] w-full bg-neutral-100 hover:bg-neutral-200 rounded-lg flex items-center justify-center"
+                className="h-auto min-h-8 gap-1.5 px-3 py-[5.5px] w-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-lg flex items-center justify-center"
               >
-                <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-900 text-[length:var(--paragraph-small-bold-font-size)] text-center tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
+                <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-900 dark:text-neutral-200 text-[length:var(--paragraph-small-bold-font-size)] text-center tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
                   View trending topics
                 </span>
               </Button>
@@ -244,9 +244,9 @@ export const TrendingTopicsSection = (): JSX.Element => {
       <div className="flex flex-col items-center justify-center gap-1 px-4 py-2 w-full">
         <Button
           variant="outline"
-          className="h-auto w-full gap-2 px-4 py-[7.5px] bg-[#ffffff1a] border border-solid border-neutral-300 shadow-shadow-sm rounded-lg flex items-center justify-center"
+          className="h-auto w-full gap-2 px-4 py-[7.5px] bg-[#ffffff1a] dark:bg-neutral-800/40 border border-solid border-neutral-300 dark:border-neutral-700 shadow-shadow-sm rounded-lg flex items-center justify-center"
         >
-          <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] text-center tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
+          <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] text-center tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
             See all posts about this
           </span>
         </Button>

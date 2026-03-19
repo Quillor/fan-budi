@@ -215,7 +215,7 @@ export function Play() {
       {/* ─── DESKTOP layout ─── */}
       <div className="hidden lg:flex flex-col w-full min-h-screen bg-neutral-950">
         {/* Fixed top nav */}
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-neutral-950">
           <DesktopNav />
         </div>
 
@@ -224,7 +224,7 @@ export function Play() {
           <div className="flex w-full max-w-[1440px] min-h-0">
 
             {/* Left sidebar (356px) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200 bg-white">
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
               <NationsSidebar />
             </div>
 

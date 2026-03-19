@@ -179,7 +179,7 @@ function UserPostCard({ post }: { post: NewPost }) {
 function FollowedPostCard({ post, profile }: { post: ProfilePost; profile: Profile }) {
   const [liked, setLiked] = useState(false);
   return (
-    <div className="flex flex-col w-full px-4 py-3 border-b border-neutral-100 bg-white">
+    <div className="flex flex-col w-full px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 bg-white dark:bg-neutral-950">
       <div className="flex items-start gap-2.5">
         <img
           src={profile.avatar}
@@ -189,17 +189,17 @@ function FollowedPostCard({ post, profile }: { post: ProfilePost; profile: Profi
         />
         <div className="flex flex-col flex-1 min-w-0 gap-1">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[13px] font-bold text-neutral-900">{profile.name}</span>
+            <span className="text-[13px] font-bold text-neutral-900 dark:text-white">{profile.name}</span>
             {profile.verified && (
               <i className="fa-solid fa-circle-check text-[10px] text-red-600" />
             )}
             {post.nationLabel && (
               <span className="text-[11px] text-neutral-400">in {post.nationLabel}</span>
             )}
-            <span className="ml-auto text-[11px] text-neutral-400">{post.time ?? "recently"}</span>
+            <span className="ml-auto text-[11px] text-neutral-400 dark:text-neutral-500">{post.time ?? "recently"}</span>
           </div>
           {post.caption && (
-            <p className="text-[13px] text-neutral-800 leading-relaxed">{post.caption}</p>
+            <p className="text-[13px] text-neutral-800 dark:text-neutral-300 leading-relaxed">{post.caption}</p>
           )}
           {post.image && (
             <img
@@ -209,7 +209,7 @@ function FollowedPostCard({ post, profile }: { post: ProfilePost; profile: Profi
               onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
             />
           )}
-          <div className="flex items-center gap-4 mt-1.5 text-neutral-400">
+          <div className="flex items-center gap-4 mt-1.5 text-neutral-400 dark:text-neutral-500">
             <button
               onClick={() => setLiked((l) => !l)}
               className={`flex items-center gap-1 text-[12px] transition-colors ${liked ? "text-red-500" : "hover:text-red-400"}`}
@@ -254,8 +254,8 @@ function FollowedFeedSection() {
 
   return (
     <div className="flex flex-col">
-      <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 px-4 py-2">
-        <span className="text-xs font-semibold text-neutral-950 uppercase tracking-widest">
+      <div className="sticky top-0 z-10 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-4 py-2">
+        <span className="text-xs font-semibold text-neutral-950 dark:text-white uppercase tracking-widest">
           Following
         </span>
       </div>
@@ -281,9 +281,9 @@ export const Home = (): JSX.Element => {
   return (
     <>
       {/* ─── MOBILE layout (hidden on lg+) ─── */}
-      <div className="flex lg:hidden flex-col w-full min-h-screen items-start bg-white overflow-hidden relative">
+      <div className="flex lg:hidden flex-col w-full min-h-screen items-start bg-white dark:bg-neutral-950 overflow-hidden relative">
         {/* Fixed app header */}
-        <div className="fixed top-0 left-0 w-full z-40 bg-white shadow-sm">
+        <div className="fixed top-0 left-0 w-full z-40 bg-white dark:bg-neutral-950 shadow-sm dark:shadow-neutral-900">
           <AppHeaderSection />
         </div>
 
@@ -304,25 +304,25 @@ export const Home = (): JSX.Element => {
       </div>
 
       {/* ─── DESKTOP layout (hidden below lg) ─── */}
-      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white">
+      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white dark:bg-neutral-950">
         {/* Fixed full-width top nav */}
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-neutral-950">
           <DesktopNav onCreateClick={openComposer} />
         </div>
 
         {/* 3-column layout below the nav — centered to 1440px */}
-        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
-          <div className="flex w-full max-w-[1440px] bg-white min-h-0">
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 dark:bg-neutral-900 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] bg-white dark:bg-neutral-950 min-h-0">
 
             {/* Left sidebar — Nations (356px) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200 dark:border-neutral-800">
               <NationsSidebar />
             </div>
 
             {/* Center feed — scrollable */}
-            <div className="flex-1 min-w-0 overflow-y-auto bg-white">
-              <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 px-4 py-2">
-                <span className="text-xs font-semibold text-neutral-950 uppercase tracking-widest">
+            <div className="flex-1 min-w-0 overflow-y-auto bg-white dark:bg-neutral-950">
+              <div className="sticky top-0 z-10 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-4 py-2">
+                <span className="text-xs font-semibold text-neutral-950 dark:text-white uppercase tracking-widest">
                   Home Feed
                 </span>
               </div>
@@ -336,7 +336,7 @@ export const Home = (): JSX.Element => {
             </div>
 
             {/* Right sidebar — Games (356px) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200 dark:border-neutral-800">
               <GamesSidebar />
             </div>
           </div>

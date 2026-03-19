@@ -73,11 +73,11 @@ function GameBody({ game }: { game: FlatGame }) {
   const tabs = ["Overview", "Commentators"];
 
   return (
-    <div className="flex flex-col bg-white">
+    <div className="flex flex-col bg-white dark:bg-neutral-950">
       {/* Team name row */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-100">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-100 dark:border-neutral-800">
         <div className="flex-1 text-center">
-          <p className="text-[14px] font-black text-neutral-900 uppercase" style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica" }}>
+          <p className="text-[14px] font-black text-neutral-900 dark:text-white uppercase" style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica" }}>
             {game.homeTeam.name}
           </p>
           <p className="text-[10px] text-neutral-400 font-medium">{game.homeTeam.record}</p>
@@ -87,7 +87,7 @@ function GameBody({ game }: { game: FlatGame }) {
           <span className="text-[10px] text-neutral-400">{game.league}</span>
         </div>
         <div className="flex-1 text-center">
-          <p className="text-[14px] font-black text-neutral-900 uppercase" style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica" }}>
+          <p className="text-[14px] font-black text-neutral-900 dark:text-white uppercase" style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica" }}>
             {game.awayTeam.name}
           </p>
           <p className="text-[10px] text-neutral-400 font-medium">{game.awayTeam.record}</p>
@@ -95,13 +95,13 @@ function GameBody({ game }: { game: FlatGame }) {
       </div>
 
       {/* Venue */}
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-neutral-100">
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800">
         <i className="fa-solid fa-location-dot text-[13px] text-red-600" />
         <span className="text-[12px] text-neutral-600 font-medium">{game.venue}</span>
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-neutral-200">
+      <div className="flex border-b border-neutral-200 dark:border-neutral-800">
         {tabs.map((tab, i) => (
           <button
             key={tab}
@@ -124,7 +124,7 @@ function GameBody({ game }: { game: FlatGame }) {
               Watch Live
             </button>
           ) : game.status !== "FINAL" ? (
-            <button className="w-full py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-bold text-[14px] rounded-2xl flex items-center justify-center gap-2 transition-colors">
+            <button className="w-full py-3 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 font-bold text-[14px] rounded-2xl flex items-center justify-center gap-2 transition-colors">
               <i className="fa-regular fa-bell text-[13px]" />
               Set Reminder
             </button>
@@ -137,9 +137,9 @@ function GameBody({ game }: { game: FlatGame }) {
               { label: "League", value: game.league },
               { label: "Venue", value: game.venue.split("·")[0].trim() },
             ].map((s) => (
-              <div key={s.label} className="bg-neutral-50 rounded-xl p-3 text-center">
+              <div key={s.label} className="bg-neutral-50 dark:bg-neutral-900 rounded-xl p-3 text-center">
                 <p className="text-[10px] text-neutral-400 uppercase tracking-wide font-bold mb-1">{s.label}</p>
-                <p className="text-[12px] font-bold text-neutral-800 leading-tight">{s.value}</p>
+                <p className="text-[12px] font-bold text-neutral-800 dark:text-neutral-200 leading-tight">{s.value}</p>
               </div>
             ))}
           </div>
@@ -150,11 +150,11 @@ function GameBody({ game }: { game: FlatGame }) {
         <div className="px-4 py-4 flex flex-col gap-3">
           <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest">On the call tonight</p>
           {game.commentators.map((c, i) => (
-            <div key={i} className="flex items-center gap-3 p-3 bg-neutral-50 rounded-2xl">
+            <div key={i} className="flex items-center gap-3 p-3 bg-neutral-50 dark:bg-neutral-900 rounded-2xl">
               <img src={c.avatar} alt={c.name}
-                className="w-14 h-14 rounded-full object-cover border-2 border-white shadow-md flex-shrink-0" />
+                className="w-14 h-14 rounded-full object-cover border-2 border-white dark:border-neutral-700 shadow-md flex-shrink-0" />
               <div className="min-w-0">
-                <p className="text-[14px] font-bold text-neutral-900">{c.name}</p>
+                <p className="text-[14px] font-bold text-neutral-900 dark:text-white">{c.name}</p>
                 <p className="text-[11px] text-neutral-500">{c.title}</p>
               </div>
             </div>
@@ -170,8 +170,8 @@ function OtherGamesList({ currentId, onGameClick }: { currentId: string; onGameC
   const others = getAllGames().filter((g) => g.id !== currentId).slice(0, 8);
 
   return (
-    <aside className="flex flex-col h-full w-full overflow-y-auto bg-white border-l border-neutral-200">
-      <div className="sticky top-0 bg-white border-b border-neutral-200 px-4 py-3 z-10">
+    <aside className="flex flex-col h-full w-full overflow-y-auto bg-white dark:bg-neutral-950 border-l border-neutral-200 dark:border-neutral-800">
+      <div className="sticky top-0 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-4 py-3 z-10">
         <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-widest">Other Games</span>
       </div>
       <div className="flex flex-col gap-2 px-3 py-3">
@@ -179,7 +179,7 @@ function OtherGamesList({ currentId, onGameClick }: { currentId: string; onGameC
           <div
             key={g.id}
             onClick={() => onGameClick(g.id)}
-            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-neutral-50 cursor-pointer transition-colors border border-neutral-100"
+            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-neutral-50 dark:hover:bg-neutral-900 cursor-pointer transition-colors border border-neutral-100 dark:border-neutral-800"
           >
             {/* Mini team split */}
             <div className="flex-shrink-0 flex rounded-lg overflow-hidden w-[64px] h-[40px]">
@@ -194,7 +194,7 @@ function OtherGamesList({ currentId, onGameClick }: { currentId: string; onGameC
             </div>
 
             <div className="flex-1 min-w-0">
-              <p className="text-[11px] font-bold text-neutral-800 leading-tight truncate">
+              <p className="text-[11px] font-bold text-neutral-800 dark:text-neutral-200 leading-tight truncate">
                 {g.homeTeam.abbreviation} vs {g.awayTeam.abbreviation}
               </p>
               <p className="text-[9px] text-neutral-400">{g.statusDetail}</p>
@@ -230,7 +230,7 @@ export function GameDetails() {
   return (
     <>
       {/* MOBILE */}
-      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white">
+      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white dark:bg-neutral-950">
         {/* Fixed back button */}
         <div className="fixed top-0 left-0 right-0 z-50 flex items-center gap-3 px-4 py-3 bg-transparent">
           <button
@@ -253,21 +253,21 @@ export function GameDetails() {
       </div>
 
       {/* DESKTOP */}
-      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white">
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white dark:bg-neutral-950">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-neutral-950">
           <DesktopNav />
         </div>
-        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
-          <div className="flex w-full max-w-[1440px] bg-white min-h-0">
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 dark:bg-neutral-900 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] bg-white dark:bg-neutral-950 min-h-0">
 
             {/* Left sidebar (356px) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200 dark:border-neutral-800">
               <NationsSidebar />
             </div>
 
             {/* Center: game detail */}
-            <div className="flex-1 min-w-0 overflow-y-auto bg-white">
-              <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 px-4 py-2 flex items-center gap-2">
+            <div className="flex-1 min-w-0 overflow-y-auto bg-white dark:bg-neutral-950">
+              <div className="sticky top-0 z-10 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-4 py-2 flex items-center gap-2">
                 <button
                   onClick={() => navigate("/games")}
                   className="flex items-center gap-1.5 text-neutral-500 hover:text-neutral-800 transition-colors text-[12px] font-medium"
@@ -283,7 +283,7 @@ export function GameDetails() {
             </div>
 
             {/* Right: other games (356px) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200 dark:border-neutral-800">
               <OtherGamesList currentId={game.id} onGameClick={handleGameClick} />
             </div>
           </div>

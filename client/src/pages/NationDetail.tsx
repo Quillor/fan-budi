@@ -79,7 +79,7 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
 
         {/* Bottom card — slides over the hero */}
         <div
-          className="absolute left-0 right-0 bottom-0 bg-white rounded-t-[36px] shadow-[0_0_8px_2px_rgba(0,0,0,0.5)] px-4 pt-4 pb-3 flex flex-col gap-2"
+          className="absolute left-0 right-0 bottom-0 bg-white dark:bg-neutral-950 rounded-t-[36px] shadow-[0_0_8px_2px_rgba(0,0,0,0.5)] px-4 pt-4 pb-3 flex flex-col gap-2"
         >
           {/* Row 1: back (desktop) + logo + name */}
           <div className="flex items-center gap-2.5">
@@ -100,7 +100,7 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
             </div>
 
             <span
-              className="text-neutral-950 uppercase leading-none tracking-[-0.3px]"
+              className="text-neutral-950 dark:text-white uppercase leading-none tracking-[-0.3px]"
               style={{
                 fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
                 fontSize: "30px",
@@ -144,16 +144,16 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
       </div>
 
       {/* ── Sub-navigation ── */}
-      <div className="sticky top-0 lg:top-[72px] z-20 bg-white border-b border-neutral-100 px-3 py-2">
-        <div className="flex items-center bg-neutral-100 rounded-[12px] p-1 w-full overflow-x-auto">
+      <div className="sticky top-0 lg:top-[72px] z-20 bg-white dark:bg-neutral-950 border-b border-neutral-100 dark:border-neutral-800 px-3 py-2">
+        <div className="flex items-center bg-neutral-100 dark:bg-neutral-800 rounded-[12px] p-1 w-full overflow-x-auto">
           {NAV_TABS.map((tab, i) => (
             <button
               key={tab}
               onClick={() => setActiveTab(i)}
               className={`flex-shrink-0 flex-1 text-[14px] font-semibold py-1.5 px-3 rounded-[10px] transition-all tracking-[0.07px] whitespace-nowrap leading-[21px] ${
                 activeTab === i
-                  ? "bg-white text-neutral-950 shadow-sm"
-                  : "text-neutral-500"
+                  ? "bg-white dark:bg-neutral-700 text-neutral-950 dark:text-white shadow-sm"
+                  : "text-neutral-500 dark:text-neutral-400"
               }`}
             >
               {tab}
@@ -258,23 +258,23 @@ export const NationDetail = (): JSX.Element => {
   return (
     <>
       {/* ── MOBILE layout ── */}
-      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white overflow-x-hidden">
+      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white dark:bg-neutral-950 overflow-x-hidden">
         <NationContent nationId={params.id} />
       </div>
 
       {/* ── DESKTOP layout ── */}
-      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white">
+      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white dark:bg-neutral-950">
         {/* Fixed full-width top nav */}
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-neutral-950">
           <DesktopNav />
         </div>
 
         {/* 3-column layout — centered to 1440px */}
-        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
-          <div className="flex w-full max-w-[1440px] bg-white min-h-0">
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 dark:bg-neutral-900 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] bg-white dark:bg-neutral-950 min-h-0">
 
             {/* Left sidebar (356px) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200 dark:border-neutral-800">
               <NationsSidebar />
             </div>
 

@@ -9,7 +9,7 @@ export function UserProfileCard({ conversation }: UserProfileCardProps) {
   const [, navigate] = useLocation();
 
   return (
-    <div className="flex flex-col h-full bg-white overflow-y-auto">
+    <div className="flex flex-col h-full bg-white dark:bg-neutral-950 overflow-y-auto">
 
       {/* Cover banner */}
       <div className={`relative w-full h-[140px] bg-gradient-to-br ${conversation.coverGradient} flex-shrink-0`}>
@@ -23,13 +23,13 @@ export function UserProfileCard({ conversation }: UserProfileCardProps) {
           <img
             src={conversation.avatar}
             alt={conversation.name}
-            className="w-20 h-20 rounded-full object-cover border-[3px] border-white shadow-md"
+            className="w-20 h-20 rounded-full object-cover border-[3px] border-white dark:border-neutral-800 shadow-md"
             onError={(e) => {
               (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${conversation.id}`;
             }}
           />
           {conversation.online && (
-            <span className="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full bg-green-500 border-2 border-white" />
+            <span className="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full bg-green-500 border-2 border-white dark:border-neutral-950" />
           )}
         </div>
       </div>
@@ -37,7 +37,7 @@ export function UserProfileCard({ conversation }: UserProfileCardProps) {
       {/* Name + verified */}
       <div className="px-4 pb-1">
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-[16px] font-bold text-neutral-950 leading-tight">{conversation.name}</span>
+          <span className="text-[16px] font-bold text-neutral-950 dark:text-white leading-tight">{conversation.name}</span>
           {conversation.isVerified && (
             <i className="fa-solid fa-circle-check text-[14px] text-red-600 flex-shrink-0" title="Verified athlete" />
           )}
@@ -50,10 +50,10 @@ export function UserProfileCard({ conversation }: UserProfileCardProps) {
         <div className="px-4 pb-2">
           <button
             onClick={() => conversation.nation && navigate(`/nation/${conversation.nation}`)}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-neutral-200 hover:bg-neutral-50 transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors"
           >
             <i className="fa-solid fa-users text-[10px] text-red-600" />
-            <span className="text-[11px] font-semibold text-neutral-700">{conversation.nationLabel}</span>
+            <span className="text-[11px] font-semibold text-neutral-700 dark:text-neutral-300">{conversation.nationLabel}</span>
           </button>
         </div>
       )}
@@ -66,14 +66,14 @@ export function UserProfileCard({ conversation }: UserProfileCardProps) {
       )}
 
       {/* Stats row */}
-      <div className="flex items-center gap-4 px-4 pb-4 border-b border-neutral-100">
+      <div className="flex items-center gap-4 px-4 pb-4 border-b border-neutral-100 dark:border-neutral-800">
         <div className="flex flex-col items-center">
-          <span className="text-[14px] font-bold text-neutral-950">{conversation.posts}</span>
+          <span className="text-[14px] font-bold text-neutral-950 dark:text-white">{conversation.posts}</span>
           <span className="text-[10px] text-neutral-400 uppercase tracking-wide">Posts</span>
         </div>
-        <div className="w-px h-8 bg-neutral-100" />
+        <div className="w-px h-8 bg-neutral-100 dark:bg-neutral-800" />
         <div className="flex flex-col items-center">
-          <span className="text-[14px] font-bold text-neutral-950">{formatFollowers(conversation.followers)}</span>
+          <span className="text-[14px] font-bold text-neutral-950 dark:text-white">{formatFollowers(conversation.followers)}</span>
           <span className="text-[10px] text-neutral-400 uppercase tracking-wide">Followers</span>
         </div>
       </div>
@@ -85,7 +85,7 @@ export function UserProfileCard({ conversation }: UserProfileCardProps) {
         </button>
         <button
           onClick={() => navigate(`/profile/${conversation.id}`)}
-          className="flex-1 h-9 rounded-full border border-neutral-200 hover:bg-neutral-50 text-neutral-700 text-[13px] font-medium transition-colors"
+          className="flex-1 h-9 rounded-full border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 text-[13px] font-medium transition-colors"
         >
           View Profile
         </button>
@@ -103,7 +103,7 @@ export function UserProfileCard({ conversation }: UserProfileCardProps) {
           { text: "Back in the gym, ready for the next one 💪", time: "1d" },
           { text: "Grateful for the fans, this community is incredible ❤️", time: "2d" },
         ].map((post, i) => (
-          <div key={i} className="flex items-start gap-2.5 p-2.5 rounded-xl bg-neutral-50">
+          <div key={i} className="flex items-start gap-2.5 p-2.5 rounded-xl bg-neutral-50 dark:bg-neutral-800/60">
             <img
               src={conversation.avatar}
               alt=""
@@ -114,7 +114,7 @@ export function UserProfileCard({ conversation }: UserProfileCardProps) {
             />
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1">
-                <span className="text-[11px] font-semibold text-neutral-900 truncate">{conversation.name}</span>
+                <span className="text-[11px] font-semibold text-neutral-900 dark:text-white truncate">{conversation.name}</span>
                 {conversation.isVerified && (
                   <i className="fa-solid fa-circle-check text-[9px] text-red-600 flex-shrink-0" />
                 )}

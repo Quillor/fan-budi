@@ -4,6 +4,7 @@ import { MobileNavigationSection } from "@/pages/sections/MobileNavigationSectio
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
 import { GamesSidebar } from "@/components/GamesSidebar";
+import { useLanguage } from "@/store/languageStore";
 
 const NBA = (id: string) => `https://cdn.nba.com/headshots/nba/latest/1040x760/${id}.png`;
 const NHL = (team: string, id: string) =>
@@ -21,7 +22,6 @@ const suggestedPeople = [
   { id: "s2", name: "Stephen Curry", subtitle: "Warrior Nation · 3.8M followers", avatar: NBA("201939"), href: "/profile/curry", verified: true },
   { id: "s3", name: "Sebastian Aho", subtitle: "Caniacs Nation · 1.2M followers", avatar: NHL("CAR", "8478427"), href: "/profile/aho", verified: true },
   { id: "s4", name: "Andrei Svechnikov", subtitle: "Caniacs Nation · 980K followers", avatar: NHL("CAR", "8480830"), href: "/profile/svech", verified: true },
-  { id: "s5", name: "Jaccob Slavin", subtitle: "Caniacs Nation · 5.2M followers", avatar: "/figmaAssets/image-4.png", href: "/profile/jaccob-slavin", verified: true },
 ];
 
 const suggestedNations = [
@@ -31,44 +31,42 @@ const suggestedNations = [
 ];
 
 const trending = [
-  { tag: "#LetsGoCanes",    posts: "14.2K posts", href: "/" },
-  { tag: "#LakeShow",       posts: "31.8K posts", href: "/" },
-  { tag: "#DubNation",      posts: "9.4K posts",  href: "/" },
-  { tag: "#GoPackGo",       posts: "6.7K posts",  href: "/" },
-  { tag: "#MarchMadness",   posts: "88.3K posts", href: "/" },
-  { tag: "#NHLPlayoffs",    posts: "22.1K posts", href: "/" },
+  { tag: "#LetsGoCanes",  posts: "14.2K posts" },
+  { tag: "#LakeShow",     posts: "31.8K posts" },
+  { tag: "#DubNation",    posts: "9.4K posts"  },
+  { tag: "#GoPackGo",     posts: "6.7K posts"  },
+  { tag: "#MarchMadness", posts: "88.3K posts" },
+  { tag: "#NHLPlayoffs",  posts: "22.1K posts" },
 ];
 
 function SearchContent() {
   const [, navigate] = useLocation();
+  const { t } = useLanguage();
   const [query, setQuery] = useState("");
   const [recentList, setRecentList] = useState(recentSearches);
 
-  const removeRecent = (id: string) =>
-    setRecentList((prev) => prev.filter((r) => r.id !== id));
+  const removeRecent = (id: string) => setRecentList((prev) => prev.filter((r) => r.id !== id));
 
   const filtered = query.length > 0
-    ? [
-        ...suggestedPeople.filter((p) => p.name.toLowerCase().includes(query.toLowerCase())),
-      ]
+    ? suggestedPeople.filter((p) => p.name.toLowerCase().includes(query.toLowerCase()))
     : null;
 
   return (
     <div className="flex flex-col h-full overflow-y-auto">
       {/* Search input */}
-      <div className="flex-shrink-0 px-4 py-3 border-b border-neutral-100 bg-white">
-        <div className="flex items-center gap-2 px-3 h-10 rounded-xl bg-neutral-50 border border-neutral-200">
+      <div className="flex-shrink-0 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+        <div className="flex items-center gap-2 px-3 h-10 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700">
           <i className="fa-solid fa-magnifying-glass text-[13px] text-neutral-400" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search with Fan Budi AI..."
-            className="flex-1 bg-transparent text-[14px] text-neutral-900 placeholder-neutral-400 outline-none"
+            placeholder={t("search_placeholder")}
+            className="flex-1 bg-transparent text-[14px] text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 outline-none"
           />
           {query.length > 0 && (
-            <button onClick={() => setQuery("")} className="text-neutral-400 hover:text-neutral-700">
+            <button onClick={() => setQuery("")} className="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300">
               <i className="fa-solid fa-xmark text-[12px]" />
             </button>
           )}
@@ -77,29 +75,28 @@ function SearchContent() {
 
       {/* Live results when typing */}
       {filtered && (
-        <div className="flex flex-col">
+        <div className="flex flex-col bg-white dark:bg-neutral-950">
           {filtered.length === 0 ? (
             <p className="text-[14px] text-neutral-400 px-4 py-8 text-center">No results for "{query}"</p>
           ) : (
             filtered.map((p) => (
-              <button
+              <div
                 key={p.id}
                 onClick={() => navigate(p.href)}
-                className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 hover:bg-neutral-50 transition-colors text-left"
+                role="button"
+                className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
               >
-                <div className="relative flex-shrink-0">
-                  <img src={p.avatar} alt={p.name} className="w-10 h-10 rounded-full object-cover bg-neutral-100"
-                    onError={(e) => { (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${p.id}`; }} />
-                </div>
+                <img src={p.avatar} alt={p.name} className="w-10 h-10 rounded-full object-cover bg-neutral-100 dark:bg-neutral-800 flex-shrink-0"
+                  onError={(e) => { (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${p.id}`; }} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1">
-                    <span className="text-[14px] font-semibold text-neutral-900">{p.name}</span>
+                    <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{p.name}</span>
                     {p.verified && <i className="fa-solid fa-circle-check text-[11px] text-red-600" />}
                   </div>
-                  <p className="text-[12px] text-neutral-400 truncate">{p.subtitle}</p>
+                  <p className="text-[12px] text-neutral-400 dark:text-neutral-500 truncate">{p.subtitle}</p>
                 </div>
-                <i className="fa-solid fa-chevron-right text-[11px] text-neutral-300" />
-              </button>
+                <i className="fa-solid fa-chevron-right text-[11px] text-neutral-300 dark:text-neutral-600" />
+              </div>
             ))
           )}
         </div>
@@ -107,36 +104,34 @@ function SearchContent() {
 
       {/* Default state */}
       {!filtered && (
-        <>
+        <div className="bg-white dark:bg-neutral-950">
           {/* Recent searches */}
           {recentList.length > 0 && (
             <div className="flex flex-col">
               <div className="flex items-center justify-between px-4 py-2">
-                <span className="text-[13px] font-bold text-red-600 uppercase tracking-wider" style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
-                  Recent Search
+                <span className="font-bold text-red-600 uppercase tracking-wider dark:text-red-500"
+                  style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
+                  {t("recent_search")}
                 </span>
-                <button
-                  onClick={() => setRecentList([])}
-                  className="text-[12px] text-red-500 font-medium"
-                >
-                  See All
+                <button onClick={() => setRecentList([])} className="text-[12px] text-red-500 font-medium">
+                  {t("see_all")}
                 </button>
               </div>
               {recentList.map((r) => (
-                <div key={r.id} className="flex items-center gap-3 px-4 py-2.5 border-b border-neutral-100">
-                  <div className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                <div key={r.id} className="flex items-center gap-3 px-4 py-2.5 border-b border-neutral-100 dark:border-neutral-800">
+                  <div className="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center flex-shrink-0 overflow-hidden">
                     {r.avatar ? (
                       <img src={r.avatar} alt="" className="w-full h-full object-cover" />
                     ) : r.type === "nation" ? (
-                      <i className="fa-solid fa-flag text-[12px] text-neutral-500" />
+                      <i className="fa-solid fa-flag text-[12px] text-neutral-500 dark:text-neutral-400" />
                     ) : (
-                      <i className="fa-solid fa-hashtag text-[12px] text-neutral-500" />
+                      <i className="fa-solid fa-hashtag text-[12px] text-neutral-500 dark:text-neutral-400" />
                     )}
                   </div>
                   <button onClick={() => navigate(r.href)} className="flex-1 text-left">
-                    <span className="text-[14px] text-neutral-900">{r.query}</span>
+                    <span className="text-[14px] text-neutral-900 dark:text-white">{r.query}</span>
                   </button>
-                  <button onClick={() => removeRecent(r.id)} className="text-neutral-300 hover:text-neutral-500 transition-colors">
+                  <button onClick={() => removeRecent(r.id)} className="text-neutral-300 dark:text-neutral-600 hover:text-neutral-500 dark:hover:text-neutral-400 transition-colors">
                     <i className="fa-solid fa-xmark text-[12px]" />
                   </button>
                 </div>
@@ -144,93 +139,104 @@ function SearchContent() {
             </div>
           )}
 
-          {/* Suggested people */}
+          {/* Suggested people — outer is div to avoid nested button issue */}
           <div className="flex flex-col mt-2">
             <div className="px-4 py-2">
-              <span className="font-bold text-red-600 uppercase tracking-wider" style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
-                Suggested
+              <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
+                style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
+                {t("suggested")}
               </span>
             </div>
             {suggestedPeople.slice(0, 4).map((p) => (
-              <button
+              <div
                 key={p.id}
-                onClick={() => navigate(p.href)}
-                className="flex items-center gap-3 px-4 py-2.5 border-b border-neutral-100 hover:bg-neutral-50 transition-colors text-left"
+                className="flex items-center gap-3 px-4 py-2.5 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors"
               >
-                <div className="relative flex-shrink-0">
-                  <img src={p.avatar} alt={p.name} className="w-10 h-10 rounded-full object-cover bg-neutral-100"
+                <div
+                  role="button"
+                  onClick={() => navigate(p.href)}
+                  className="flex items-center gap-3 flex-1 min-w-0 cursor-pointer"
+                >
+                  <img src={p.avatar} alt={p.name} className="w-10 h-10 rounded-full object-cover bg-neutral-100 dark:bg-neutral-800 flex-shrink-0"
                     onError={(e) => { (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${p.id}`; }} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1">
-                    <span className="text-[14px] font-semibold text-neutral-900">{p.name}</span>
-                    {p.verified && <i className="fa-solid fa-circle-check text-[11px] text-red-600" />}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1">
+                      <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{p.name}</span>
+                      {p.verified && <i className="fa-solid fa-circle-check text-[11px] text-red-600" />}
+                    </div>
+                    <p className="text-[12px] text-neutral-400 dark:text-neutral-500 truncate">{p.subtitle}</p>
                   </div>
-                  <p className="text-[12px] text-neutral-400 truncate">{p.subtitle}</p>
                 </div>
                 <button
-                  onClick={(e) => { e.stopPropagation(); }}
-                  className="text-[12px] font-semibold text-red-600 border border-red-200 px-3 py-1 rounded-full hover:bg-red-50 transition-colors flex-shrink-0"
+                  onClick={(e) => e.stopPropagation()}
+                  className="text-[12px] font-semibold text-red-600 border border-red-200 dark:border-red-800 px-3 py-1 rounded-full hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors flex-shrink-0"
                 >
-                  Follow
+                  {t("follow")}
                 </button>
-              </button>
+              </div>
             ))}
           </div>
 
           {/* Suggested nations */}
           <div className="flex flex-col mt-2">
             <div className="px-4 py-2">
-              <span className="font-bold text-red-600 uppercase tracking-wider" style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
-                Nations
+              <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
+                style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
+                {t("nations")}
               </span>
             </div>
             {suggestedNations.map((n) => (
-              <button
+              <div
                 key={n.id}
-                onClick={() => navigate(n.href)}
-                className="flex items-center gap-3 px-4 py-2.5 border-b border-neutral-100 hover:bg-neutral-50 transition-colors text-left"
+                className="flex items-center gap-3 px-4 py-2.5 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors"
               >
-                <div className="w-10 h-10 rounded-full overflow-hidden bg-neutral-100 flex-shrink-0">
-                  <img src={n.img} alt={n.name} className="w-full h-full object-cover"
-                    onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <span className="text-[14px] font-semibold text-neutral-900 block">{n.name}</span>
-                  <p className="text-[12px] text-neutral-400">{n.subtitle}</p>
+                <div
+                  role="button"
+                  onClick={() => navigate(n.href)}
+                  className="flex items-center gap-3 flex-1 min-w-0 cursor-pointer"
+                >
+                  <div className="w-10 h-10 rounded-full overflow-hidden bg-neutral-100 dark:bg-neutral-800 flex-shrink-0">
+                    <img src={n.img} alt={n.name} className="w-full h-full object-cover"
+                      onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[14px] font-semibold text-neutral-900 dark:text-white block">{n.name}</span>
+                    <p className="text-[12px] text-neutral-400 dark:text-neutral-500">{n.subtitle}</p>
+                  </div>
                 </div>
                 <button
-                  onClick={(e) => { e.stopPropagation(); }}
-                  className="text-[12px] font-semibold text-red-600 border border-red-200 px-3 py-1 rounded-full hover:bg-red-50 transition-colors flex-shrink-0"
+                  onClick={(e) => e.stopPropagation()}
+                  className="text-[12px] font-semibold text-red-600 border border-red-200 dark:border-red-800 px-3 py-1 rounded-full hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors flex-shrink-0"
                 >
-                  Join
+                  {t("join")}
                 </button>
-              </button>
+              </div>
             ))}
           </div>
 
           {/* Trending */}
           <div className="flex flex-col mt-2 mb-4">
             <div className="px-4 py-2">
-              <span className="font-bold text-red-600 uppercase tracking-wider" style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
-                Trending
+              <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
+                style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
+                {t("trending")}
               </span>
             </div>
-            {trending.map((t) => (
+            {trending.map((tr) => (
               <button
-                key={t.tag}
+                key={tr.tag}
                 onClick={() => navigate("/")}
-                className="flex items-center justify-between px-4 py-2.5 border-b border-neutral-100 hover:bg-neutral-50 transition-colors text-left"
+                className="flex items-center justify-between px-4 py-2.5 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors text-left"
               >
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-[14px] font-bold text-neutral-900">{t.tag}</span>
-                  <span className="text-[12px] text-neutral-400">{t.posts}</span>
+                  <span className="text-[14px] font-bold text-neutral-900 dark:text-white">{tr.tag}</span>
+                  <span className="text-[12px] text-neutral-400 dark:text-neutral-500">{tr.posts}</span>
                 </div>
-                <i className="fa-solid fa-arrow-trend-up text-[12px] text-neutral-300" />
+                <i className="fa-solid fa-arrow-trend-up text-[12px] text-neutral-300 dark:text-neutral-600" />
               </button>
             ))}
           </div>
-        </>
+        </div>
       )}
     </div>
   );
@@ -238,16 +244,18 @@ function SearchContent() {
 
 export function Search(): JSX.Element {
   const [, navigate] = useLocation();
+  const { t } = useLanguage();
 
   return (
     <>
       {/* ─── MOBILE ─── */}
-      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white pb-[56px]">
-        <div className="sticky top-0 z-40 bg-white border-b border-neutral-200 flex items-center justify-between px-4 h-12">
-          <button onClick={() => window.history.back()} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100">
-            <i className="fa-solid fa-chevron-left text-[13px] text-neutral-800" />
+      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white dark:bg-neutral-950 pb-[56px]">
+        <div className="sticky top-0 z-40 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between px-4 h-12">
+          <button onClick={() => window.history.back()}
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800">
+            <i className="fa-solid fa-chevron-left text-[13px] text-neutral-800 dark:text-white" />
           </button>
-          <span className="text-[15px] font-bold text-neutral-950">Search</span>
+          <span className="text-[15px] font-bold text-neutral-950 dark:text-white">{t("search")}</span>
           <div className="w-8" />
         </div>
         <div className="flex-1 overflow-y-auto">
@@ -259,28 +267,29 @@ export function Search(): JSX.Element {
       </div>
 
       {/* ─── DESKTOP ─── */}
-      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white">
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white dark:bg-neutral-950">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-neutral-950">
           <DesktopNav />
         </div>
-        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
-          <div className="flex w-full max-w-[1440px] bg-white min-h-0">
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 dark:bg-neutral-900 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] bg-white dark:bg-neutral-950 min-h-0">
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200 dark:border-neutral-800">
               <NationsSidebar />
             </div>
             <div className="flex-1 min-w-0 overflow-y-auto">
-              <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 flex items-center justify-between px-4 h-12">
-                <button onClick={() => window.history.back()} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100">
-                  <i className="fa-solid fa-chevron-left text-[13px] text-neutral-800" />
+              <div className="sticky top-0 z-10 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between px-4 h-12">
+                <button onClick={() => window.history.back()}
+                  className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800">
+                  <i className="fa-solid fa-chevron-left text-[13px] text-neutral-800 dark:text-white" />
                 </button>
-                <span className="text-[14px] font-bold text-neutral-950">Search</span>
+                <span className="text-[14px] font-bold text-neutral-950 dark:text-white">{t("search")}</span>
                 <div className="w-8" />
               </div>
               <div className="max-w-[696px] mx-auto">
                 <SearchContent />
               </div>
             </div>
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200 dark:border-neutral-800">
               <GamesSidebar />
             </div>
           </div>

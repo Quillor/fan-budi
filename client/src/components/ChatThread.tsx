@@ -45,13 +45,13 @@ export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) 
   };
 
   return (
-    <div className="flex flex-col h-full bg-white">
+    <div className="flex flex-col h-full bg-white dark:bg-neutral-950">
       {/* Header */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-neutral-200 flex-shrink-0 bg-white">
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 flex-shrink-0 bg-white dark:bg-neutral-950">
         {showBack && (
           <button
             onClick={onBack}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors flex-shrink-0"
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex-shrink-0"
             aria-label="Back"
           >
             <i className="fa-solid fa-chevron-left text-[14px] text-neutral-600" />
@@ -69,13 +69,13 @@ export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) 
             }}
           />
           {conversation.online && (
-            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white" />
+            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white dark:border-neutral-950" />
           )}
         </div>
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5">
-            <p className="text-[14px] font-bold text-neutral-950 leading-tight truncate">
+            <p className="text-[14px] font-bold text-neutral-950 dark:text-white leading-tight truncate">
               {conversation.name}
             </p>
             {conversation.isVerified && (
@@ -87,13 +87,13 @@ export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) 
           </p>
         </div>
 
-        <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors flex-shrink-0">
-          <i className="fa-solid fa-ellipsis text-[14px] text-neutral-500" />
+        <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex-shrink-0">
+          <i className="fa-solid fa-ellipsis text-[14px] text-neutral-500 dark:text-neutral-400" />
         </button>
       </div>
 
       {/* Messages area */}
-      <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-2 bg-white">
+      <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-2 bg-white dark:bg-neutral-950">
         {messages.map((msg) => (
           <div
             key={msg.id}
@@ -116,7 +116,7 @@ export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) 
               {/* Sender label (athlete only, non-me) */}
               {!msg.fromMe && conversation.isVerified && (
                 <div className="flex items-center gap-1 px-1">
-                  <span className="text-[10px] font-semibold text-neutral-700">{conversation.name}</span>
+                  <span className="text-[10px] font-semibold text-neutral-700 dark:text-neutral-400">{conversation.name}</span>
                   <i className="fa-solid fa-circle-check text-[8px] text-red-600" />
                 </div>
               )}
@@ -125,7 +125,7 @@ export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) 
                 className={`px-3 py-2 rounded-2xl text-[13px] leading-snug break-words ${
                   msg.fromMe
                     ? "bg-red-600 text-white rounded-br-sm"
-                    : "bg-neutral-100 text-neutral-950 rounded-bl-sm"
+                    : "bg-neutral-100 dark:bg-neutral-800 text-neutral-950 dark:text-white rounded-bl-sm"
                 }`}
               >
                 {msg.text}
@@ -140,21 +140,21 @@ export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) 
       </div>
 
       {/* Input bar */}
-      <div className="flex-shrink-0 border-t border-neutral-200 px-4 py-3 bg-white flex items-center gap-3">
+      <div className="flex-shrink-0 border-t border-neutral-200 dark:border-neutral-800 px-4 py-3 bg-white dark:bg-neutral-950 flex items-center gap-3">
         <img
           src="https://i.pravatar.cc/150?img=1"
           alt="You"
           className="w-8 h-8 rounded-full object-cover flex-shrink-0"
         />
 
-        <div className="flex-1 flex items-center gap-2 px-3 py-2 rounded-full border border-neutral-200 bg-white min-h-[36px]">
+        <div className="flex-1 flex items-center gap-2 px-3 py-2 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 min-h-[36px]">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={`Message ${conversation.name.split(" ")[0]}…`}
-            className="flex-1 bg-transparent text-[13px] text-neutral-950 placeholder-neutral-400 outline-none min-w-0"
+            className="flex-1 bg-transparent text-[13px] text-neutral-950 dark:text-white placeholder-neutral-400 outline-none min-w-0"
           />
           <button className="flex-shrink-0 text-neutral-400 hover:text-neutral-600 transition-colors">
             <i className="fa-solid fa-image text-[14px]" />
@@ -167,7 +167,7 @@ export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) 
           className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
             input.trim()
               ? "bg-red-600 hover:bg-red-700 text-white"
-              : "bg-neutral-100 text-neutral-400"
+              : "bg-neutral-100 dark:bg-neutral-800 text-neutral-400"
           }`}
           aria-label="Send"
         >

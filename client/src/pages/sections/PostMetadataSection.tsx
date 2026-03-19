@@ -24,8 +24,8 @@ const gameMetaItems = [
 
 export const PostMetadataSection = (): JSX.Element => {
   return (
-    <div className="flex flex-col items-start relative self-stretch w-full flex-[0_0_auto] bg-white">
-      <div className="flex flex-col items-start px-0 py-2 relative self-stretch w-full bg-white border-b border-solid border-neutral-200">
+    <div className="flex flex-col items-start relative self-stretch w-full flex-[0_0_auto] bg-white dark:bg-neutral-950">
+      <div className="flex flex-col items-start px-0 py-2 relative self-stretch w-full bg-white dark:bg-neutral-950 border-b border-solid border-neutral-200 dark:border-neutral-800">
         {/* Author header */}
         <div className="self-stretch w-full flex flex-col items-start relative flex-[0_0_auto]">
           <div className="flex flex-col items-start relative self-stretch w-full flex-[0_0_auto]">
@@ -44,20 +44,20 @@ export const PostMetadataSection = (): JSX.Element => {
               <div className="flex flex-col items-start justify-center gap-1 relative flex-1 grow">
                 <div className="items-center justify-between flex relative self-stretch w-full flex-[0_0_auto]">
                   <div className="inline-flex items-center justify-center relative flex-[0_0_auto]">
-                    <span className="mt-[-1.00px] text-center relative w-fit font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
+                    <span className="mt-[-1.00px] text-center relative w-fit font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
                       FanBudi Media
                     </span>
                   </div>
 
                   <div className="inline-flex items-center justify-center gap-1 relative flex-[0_0_auto]">
-                    <span className="text-center relative w-fit mt-[-1.00px] font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
+                    <span className="text-center relative w-fit mt-[-1.00px] font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
                       1hr
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2.5 relative self-stretch w-full flex-[0_0_auto]">
-                  <span className="relative w-fit mt-[-1.00px] font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] text-center tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
+                  <span className="relative w-fit mt-[-1.00px] font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] text-center tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
                     FanBudi
                   </span>
                 </div>
@@ -69,7 +69,7 @@ export const PostMetadataSection = (): JSX.Element => {
         {/* Post description */}
         <div className="flex flex-col items-start gap-0.5 px-0 py-2 relative self-stretch w-full flex-[0_0_auto]">
           <div className="flex items-start px-4 py-0 relative self-stretch w-full flex-[0_0_auto]">
-            <p className="relative flex-1 mt-[-1.00px] font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
+            <p className="relative flex-1 mt-[-1.00px] font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-900 dark:text-neutral-100 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
               Penguins @ Canes game tonight! Co-hosted by Canes alumni Justin
               Williams and Pens alumni Kevin Stevens. Join the conversation!
             </p>
@@ -77,7 +77,7 @@ export const PostMetadataSection = (): JSX.Element => {
         </div>
 
         {/* Game card with commentators */}
-        <div className="flex flex-col items-start gap-2 pt-2 pb-3 px-2 flex-1 grow rounded-xl overflow-hidden border border-solid border-neutral-200 relative self-stretch w-full">
+        <div className="flex flex-col items-start gap-2 pt-2 pb-3 px-2 flex-1 grow rounded-xl overflow-hidden border border-solid border-neutral-200 dark:border-neutral-700 relative self-stretch w-full">
           <div className="flex items-end justify-center gap-[7px] relative flex-1 self-stretch w-full grow">
             {/* Left card - Justin Williams / Hurricanes */}
             <div className="flex flex-col items-start relative flex-1 self-stretch grow">
@@ -99,7 +99,7 @@ export const PostMetadataSection = (): JSX.Element => {
                 <div className="flex flex-col h-[91px] items-start relative self-stretch w-full -mt-0.5 z-[1]">
                   <div className="gap-2 px-3 py-2 bg-[#ff0707] rounded-[0px_0px_4px_4px] flex flex-col items-start relative self-stretch w-full flex-[0_0_auto]">
                     <div className="flex items-start justify-between relative self-stretch w-full flex-[0_0_auto]">
-                      <div className="inline-flex items-center gap-2.5 relative flex-[0_0_auto] mt-[-1.00px] ml-[-1.00px] rounded-[100px] border border-solid border-neutral-200">
+                      <div className="inline-flex items-center gap-2.5 relative flex-[0_0_auto] mt-[-1.00px] ml-[-1.00px] rounded-[100px] border border-solid border-neutral-200 dark:border-neutral-600">
                         <div className="bg-[url(/figmaAssets/image-31.png)] relative w-8 h-8 bg-cover bg-[50%_50%]" />
                       </div>
                       <span className="relative w-fit mt-[-1.00px] [font-family:'Sofia_Sans_Extra_Condensed',Helvetica] font-bold text-transparent text-4xl tracking-[-0.72px] leading-[43.2px] whitespace-nowrap">
@@ -139,7 +139,7 @@ export const PostMetadataSection = (): JSX.Element => {
                 <div className="-mt-0.5 z-[1] flex flex-col items-start relative self-stretch w-full flex-[0_0_auto]">
                   <div className="gap-2 px-3 py-2 bg-black rounded flex flex-col items-start relative self-stretch w-full flex-[0_0_auto]">
                     <div className="flex items-start justify-between relative self-stretch w-full flex-[0_0_auto]">
-                      <div className="inline-flex items-center gap-2.5 relative flex-[0_0_auto] mt-[-1.00px] ml-[-1.00px] rounded-[100px] border border-solid border-neutral-200">
+                      <div className="inline-flex items-center gap-2.5 relative flex-[0_0_auto] mt-[-1.00px] ml-[-1.00px] rounded-[100px] border border-solid border-neutral-200 dark:border-neutral-600">
                         <div className="bg-[url(/figmaAssets/image-32.png)] relative w-8 h-8 bg-cover bg-[50%_50%]" />
                       </div>
                       <span className="relative w-fit mt-[-1.00px] [font-family:'Sofia_Sans_Extra_Condensed',Helvetica] font-bold text-transparent text-4xl tracking-[-0.72px] leading-[43.2px] whitespace-nowrap">
@@ -169,7 +169,7 @@ export const PostMetadataSection = (): JSX.Element => {
               <span
                 key={index}
                 className={`relative w-fit mt-[-1.00px] font-paragraph-bold font-[number:var(--paragraph-bold-font-weight)] text-[length:var(--paragraph-bold-font-size)] tracking-[var(--paragraph-bold-letter-spacing)] leading-[var(--paragraph-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-bold-font-style)] ${
-                  item.muted ? "text-neutral-500" : "text-neutral-950"
+                  item.muted ? "text-neutral-500" : "text-neutral-950 dark:text-white"
                 }`}
               >
                 {item.text}
@@ -189,11 +189,11 @@ export const PostMetadataSection = (): JSX.Element => {
               >
                 <div className="w-6 h-6 flex flex-col items-center justify-center relative">
                   <Icon
-                    className="w-4 h-4 text-neutral-600"
+                    className="w-4 h-4 text-neutral-600 dark:text-neutral-400"
                     strokeWidth={1.5}
                   />
                 </div>
-                <span className="relative flex items-center justify-center w-fit font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-600 text-[length:var(--paragraph-mini-regular-font-size)] text-center tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
+                <span className="relative flex items-center justify-center w-fit font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-600 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] text-center tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
                   {item.count}
                 </span>
               </div>

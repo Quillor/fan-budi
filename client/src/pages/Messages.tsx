@@ -19,11 +19,11 @@ export function Messages() {
   return (
     <>
       {/* ─── MOBILE layout ─── */}
-      <div className="lg:hidden flex flex-col h-screen bg-white">
+      <div className="lg:hidden flex flex-col h-screen bg-white dark:bg-neutral-950">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 pt-12 pb-3 border-b border-neutral-200 bg-white flex-shrink-0">
+        <div className="flex items-center justify-between px-4 pt-12 pb-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 flex-shrink-0">
           <span
-            className="text-[22px] font-bold text-neutral-950 uppercase tracking-widest"
+            className="text-[22px] font-bold text-neutral-950 dark:text-white uppercase tracking-widest"
             style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif" }}
           >
             Messages
@@ -34,13 +34,13 @@ export function Messages() {
         </div>
 
         {/* Search */}
-        <div className="px-4 py-2 border-b border-neutral-100 flex-shrink-0">
-          <div className="flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-100">
+        <div className="px-4 py-2 border-b border-neutral-100 dark:border-neutral-800 flex-shrink-0">
+          <div className="flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-100 dark:bg-neutral-800">
             <i className="fa-solid fa-magnifying-glass text-[12px] text-neutral-400" />
             <input
               type="text"
               placeholder="Search messages"
-              className="flex-1 bg-transparent text-[13px] text-neutral-950 placeholder-neutral-400 outline-none"
+              className="flex-1 bg-transparent text-[13px] text-neutral-950 dark:text-white placeholder-neutral-400 outline-none"
             />
           </div>
         </div>
@@ -60,7 +60,7 @@ export function Messages() {
             <button
               key={conv.id}
               onClick={() => navigate(`/messages/${conv.id}`)}
-              className="w-full flex items-center gap-3 px-4 h-[72px] text-left hover:bg-neutral-50 transition-colors border-b border-neutral-50"
+              className="w-full flex items-center gap-3 px-4 h-[72px] text-left hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors border-b border-neutral-50 dark:border-neutral-800"
             >
               <div className="relative flex-shrink-0">
                 <img
@@ -72,13 +72,13 @@ export function Messages() {
                   }}
                 />
                 {conv.online && (
-                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white" />
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white dark:border-neutral-950" />
                 )}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-1">
                   <div className="flex items-center gap-1 min-w-0">
-                    <span className={`text-[13px] leading-tight truncate ${conv.unread ? "font-bold text-neutral-950" : "font-medium text-neutral-800"}`}>
+                    <span className={`text-[13px] leading-tight truncate ${conv.unread ? "font-bold text-neutral-950 dark:text-white" : "font-medium text-neutral-800 dark:text-neutral-300"}`}>
                       {conv.name}
                     </span>
                     {conv.isVerified && (
@@ -87,7 +87,7 @@ export function Messages() {
                   </div>
                   <span className="text-[11px] text-neutral-400 flex-shrink-0">{conv.time}</span>
                 </div>
-                <p className={`text-[12px] leading-tight mt-0.5 truncate ${conv.unread ? "text-neutral-950 font-medium" : "text-neutral-500"}`}>
+                <p className={`text-[12px] leading-tight mt-0.5 truncate ${conv.unread ? "text-neutral-950 dark:text-white font-medium" : "text-neutral-500 dark:text-neutral-400"}`}>
                   {conv.lastMessage}
                 </p>
               </div>
@@ -103,16 +103,16 @@ export function Messages() {
       </div>
 
       {/* ─── DESKTOP layout ─── */}
-      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white">
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white dark:bg-neutral-950">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-neutral-950">
           <DesktopNav />
         </div>
 
-        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
-          <div className="flex w-full max-w-[1440px] bg-white min-h-0">
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 dark:bg-neutral-900 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] bg-white dark:bg-neutral-950 min-h-0">
 
             {/* LEFT — Conversation list (always visible, 356px) */}
-            <div className="w-[356px] flex-shrink-0 border-r border-neutral-200 flex flex-col min-h-0">
+            <div className="w-[356px] flex-shrink-0 border-r border-neutral-200 dark:border-neutral-800 flex flex-col min-h-0">
               <MessagesList
                 activeId={activeConversation?.id}
                 onSelect={handleSelect}
@@ -124,12 +124,12 @@ export function Messages() {
               {activeConversation ? (
                 <ChatThread conversation={activeConversation} />
               ) : (
-                <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center px-8 bg-neutral-50">
-                  <div className="w-16 h-16 rounded-full bg-neutral-100 flex items-center justify-center">
-                    <i className="fa-solid fa-comment text-[24px] text-neutral-300" />
+                <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center px-8 bg-neutral-50 dark:bg-neutral-900">
+                  <div className="w-16 h-16 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center">
+                    <i className="fa-solid fa-comment text-[24px] text-neutral-300 dark:text-neutral-600" />
                   </div>
                   <div>
-                    <p className="text-[15px] font-semibold text-neutral-950">Your Messages</p>
+                    <p className="text-[15px] font-semibold text-neutral-950 dark:text-white">Your Messages</p>
                     <p className="text-[13px] text-neutral-400 mt-1">Select a conversation to start chatting</p>
                   </div>
                   <button
@@ -143,7 +143,7 @@ export function Messages() {
             </div>
 
             {/* RIGHT — Profile card of active person (or GamesSidebar if none selected) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200 dark:border-neutral-800">
               {activeConversation ? (
                 <UserProfileCard conversation={activeConversation} />
               ) : (

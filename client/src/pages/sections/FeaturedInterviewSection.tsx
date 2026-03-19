@@ -96,13 +96,13 @@ const interviewCards = [
 
 export const FeaturedInterviewSection = (): JSX.Element => {
   return (
-    <section className="flex flex-col items-start py-2 self-stretch w-full bg-neutral-100">
+    <section className="flex flex-col items-start py-2 self-stretch w-full bg-neutral-100 dark:bg-neutral-900">
       {/* Header */}
       <div className="flex flex-col items-start px-4 py-0 self-stretch w-full">
         {/* Title row */}
         <div className="inline-flex justify-center items-center gap-1">
           <PlayIcon className="w-4 h-4 text-neutral-600 fill-neutral-600" />
-          <h3 className="font-heading-3 font-[number:var(--heading-3-font-weight)] text-neutral-950 text-[length:var(--heading-3-font-size)] tracking-[var(--heading-3-letter-spacing)] leading-[var(--heading-3-line-height)] whitespace-nowrap [font-style:var(--heading-3-font-style)]">
+          <h3 className="font-heading-3 font-[number:var(--heading-3-font-weight)] text-neutral-950 dark:text-white text-[length:var(--heading-3-font-size)] tracking-[var(--heading-3-letter-spacing)] leading-[var(--heading-3-line-height)] whitespace-nowrap [font-style:var(--heading-3-font-style)]">
             INTERVIEWS
           </h3>
         </div>
@@ -110,15 +110,15 @@ export const FeaturedInterviewSection = (): JSX.Element => {
         {/* Subtitle area */}
         <div className="flex flex-col items-start gap-2 py-2 self-stretch w-full">
           {/* Trending badge */}
-          <div className="inline-flex items-center gap-0.5 px-1 py-0.5 bg-neutral-100 rounded-lg">
-            <ArrowUpIcon className="w-2 h-2 text-neutral-600" />
-            <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
+          <div className="inline-flex items-center gap-0.5 px-1 py-0.5 bg-neutral-100 dark:bg-neutral-800 rounded-lg">
+            <ArrowUpIcon className="w-2 h-2 text-neutral-600 dark:text-neutral-400" />
+            <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-300 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
               Trending conversations
             </span>
           </div>
 
           {/* Description */}
-          <p className="self-stretch font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-950 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
+          <p className="self-stretch font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-950 dark:text-neutral-200 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
             Top interviews with the Carolina Hurricanes
           </p>
         </div>
@@ -131,7 +131,7 @@ export const FeaturedInterviewSection = (): JSX.Element => {
           {interviewCards.map((card) => (
             <Card
               key={card.id}
-              className="flex-shrink-0 w-[282px] flex flex-col items-start py-2 bg-white border-b border-neutral-200 shadow-shadow-sm rounded-none border-x-0 border-t-0"
+              className="flex-shrink-0 w-[282px] flex flex-col items-start py-2 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 shadow-shadow-sm rounded-none border-x-0 border-t-0"
             >
               <CardContent className="p-0 w-full flex flex-col">
                 {/* Author row */}
@@ -147,14 +147,14 @@ export const FeaturedInterviewSection = (): JSX.Element => {
                     {/* Name + timestamp row */}
                     <div className="flex items-center justify-between w-full">
                       <div className="inline-flex items-center gap-0.5">
-                        <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
+                        <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
                           {card.authorName}
                         </span>
                         {card.isVerified && (
                           <CheckCircleIcon className="w-3 h-3 text-neutral-600" />
                         )}
                       </div>
-                      <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
+                      <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
                         {card.timestamp}
                       </span>
                     </div>
@@ -162,14 +162,14 @@ export const FeaturedInterviewSection = (): JSX.Element => {
                     {/* Sub label */}
                     {card.isOfficialPage ? (
                       <div className="inline-flex items-start gap-1">
-                        <div className="inline-flex items-center gap-0.5 px-1 py-0.5 bg-neutral-100 rounded-lg">
-                          <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] text-center tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
+                        <div className="inline-flex items-center gap-0.5 px-1 py-0.5 bg-neutral-100 dark:bg-neutral-800 rounded-lg">
+                          <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-300 text-[length:var(--paragraph-mini-regular-font-size)] text-center tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
                             Official page
                           </span>
                         </div>
                       </div>
                     ) : (
-                      <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] text-center tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
+                      <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] text-center tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">
                         {card.authorSub}
                       </span>
                     )}
@@ -178,7 +178,7 @@ export const FeaturedInterviewSection = (): JSX.Element => {
 
                 {/* Description */}
                 <div className="flex items-start px-4 py-2 w-full">
-                  <p className="flex-1 font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
+                  <p className="flex-1 font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-900 dark:text-neutral-100 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
                     {card.description}
                   </p>
                 </div>
@@ -220,15 +220,15 @@ export const FeaturedInterviewSection = (): JSX.Element => {
           ))}
 
           {/* View trending topics card */}
-          <Card className="flex-shrink-0 w-[194px] flex flex-col items-start justify-between p-4 self-stretch bg-white rounded-lg border border-solid border-neutral-200 shadow-shadow-sm">
+          <Card className="flex-shrink-0 w-[194px] flex flex-col items-start justify-between p-4 self-stretch bg-white dark:bg-neutral-950 rounded-lg border border-solid border-neutral-200 dark:border-neutral-800 shadow-shadow-sm">
             <CardContent className="p-0 w-full h-full flex flex-col justify-between">
               <div className="flex flex-col items-start gap-2">
                 <div className="w-24 h-24 flex items-center justify-center">
                   <LineChartIcon className="w-16 h-16 text-red-600" />
                 </div>
               </div>
-              <div className="min-h-8 gap-1.5 px-3 py-[5.5px] self-stretch w-full bg-neutral-100 flex items-center justify-center rounded-lg mt-4">
-                <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-900 text-[length:var(--paragraph-small-bold-font-size)] text-center tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
+              <div className="min-h-8 gap-1.5 px-3 py-[5.5px] self-stretch w-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center rounded-lg mt-4">
+                <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-900 dark:text-neutral-200 text-[length:var(--paragraph-small-bold-font-size)] text-center tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
                   View trending topics
                 </span>
               </div>
@@ -242,7 +242,7 @@ export const FeaturedInterviewSection = (): JSX.Element => {
       <div className="flex flex-col items-center justify-center gap-1 px-4 py-2 self-stretch w-full">
         <Button
           variant="outline"
-          className="h-[38px] w-full gap-2 px-4 bg-[#ffffff1a] border border-solid border-neutral-300 shadow-shadow-sm rounded-lg font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] text-center tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]"
+          className="h-[38px] w-full gap-2 px-4 bg-[#ffffff1a] border border-solid border-neutral-300 dark:border-neutral-700 shadow-shadow-sm rounded-lg font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] text-center tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]"
         >
           See all interviews
         </Button>

@@ -130,11 +130,11 @@ function MobileGamesFeed({ onGameClick }: { onGameClick: (id: string) => void })
   const past = filtered.filter((g) => g.status === "FINAL");
 
   return (
-    <div className="flex flex-col w-full min-h-full bg-white">
+    <div className="flex flex-col w-full min-h-full bg-white dark:bg-neutral-950">
       {/* Header */}
-      <div className="sticky top-0 z-20 bg-white border-b border-neutral-200 px-4 py-3">
+      <div className="sticky top-0 z-20 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-4 py-3">
         <h1
-          className="text-[32px] font-black text-neutral-950 leading-none uppercase"
+          className="text-[32px] font-black text-neutral-950 dark:text-white leading-none uppercase"
           style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica, sans-serif" }}
         >
           Games
@@ -149,7 +149,7 @@ function MobileGamesFeed({ onGameClick }: { onGameClick: (id: string) => void })
               className={`flex-shrink-0 text-[12px] font-bold px-3 py-1.5 rounded-full transition-colors ${
                 activeLeague === l
                   ? "bg-red-600 text-white"
-                  : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                  : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
               }`}
             >
               {l}
@@ -242,7 +242,7 @@ export function Games() {
   return (
     <>
       {/* MOBILE */}
-      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white">
+      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white dark:bg-neutral-950">
         <div className="flex-1 overflow-y-auto pb-14">
           <MobileGamesFeed onGameClick={handleGameClick} />
         </div>
@@ -252,14 +252,14 @@ export function Games() {
       </div>
 
       {/* DESKTOP */}
-      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white">
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white dark:bg-neutral-950">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-neutral-950">
           <DesktopNav />
         </div>
-        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
-          <div className="flex w-full max-w-[1440px] bg-white min-h-0">
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 dark:bg-neutral-900 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] bg-white dark:bg-neutral-950 min-h-0">
             {/* Left sidebar (356px) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200 dark:border-neutral-800">
               <NationsSidebar />
             </div>
             {/* Center+right merged: full-width game grid */}

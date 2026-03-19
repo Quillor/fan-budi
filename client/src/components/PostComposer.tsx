@@ -70,7 +70,7 @@ function ComposerToolbar({
       className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-semibold transition-colors border ${
         active
           ? "bg-red-50 border-red-200 text-red-600"
-          : "bg-neutral-50 border-neutral-200 text-neutral-500 hover:bg-neutral-100"
+          : "bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700"
       }`}
     >
       {icon}
@@ -103,12 +103,12 @@ function NationPicker({ selected, onToggle }: { selected: string[]; onToggle: (i
             className={`flex items-center gap-3 p-2.5 rounded-xl border transition-colors text-left ${
               selected.includes(n.id)
                 ? "bg-red-50 border-red-300"
-                : "bg-neutral-50 border-neutral-200 hover:bg-neutral-100"
+                : "bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700"
             }`}
           >
             <img src={n.logo} alt={n.name} className="w-8 h-8 rounded-full object-cover" />
             <div className="flex-1 min-w-0">
-              <p className="text-[13px] font-bold text-neutral-900 truncate">{n.name}</p>
+              <p className="text-[13px] font-bold text-neutral-900 dark:text-white truncate">{n.name}</p>
               <p className="text-[10px] text-neutral-400">{n.league}</p>
             </div>
             {selected.includes(n.id) && <i className="fa-solid fa-circle-check text-red-600 text-[16px]" />}
@@ -133,14 +133,14 @@ function TagUserPanel({ tags, onAdd, onRemove }: { tags: string[]; onAdd: (name:
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="@username"
-          className="w-full px-3 py-2 text-[13px] rounded-xl border border-neutral-200 outline-none focus:border-red-400 bg-white"
+          className="w-full px-3 py-2 text-[13px] rounded-xl border border-neutral-200 dark:border-neutral-700 outline-none focus:border-red-400 bg-white dark:bg-neutral-900 dark:text-white"
         />
         {matches.length > 0 && (
-          <div className="absolute top-full left-0 right-0 z-50 mt-1 bg-white border border-neutral-200 rounded-xl shadow-lg overflow-hidden">
+          <div className="absolute top-full left-0 right-0 z-50 mt-1 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-lg overflow-hidden">
             {matches.map((u) => (
               <button key={u.id} type="button"
                 onClick={() => { onAdd(u.name); setQuery(""); }}
-                className="flex items-center gap-2 w-full px-3 py-2 hover:bg-neutral-50 text-left">
+                className="flex items-center gap-2 w-full px-3 py-2 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-left">
                 <img src={u.avatar} alt={u.name} className="w-6 h-6 rounded-full object-cover" />
                 <span className="text-[13px] font-medium text-neutral-800">{u.name}</span>
               </button>
@@ -151,7 +151,7 @@ function TagUserPanel({ tags, onAdd, onRemove }: { tags: string[]; onAdd: (name:
       {tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {tags.map((t) => (
-            <span key={t} className="flex items-center gap-1 bg-neutral-100 rounded-full px-2.5 py-1 text-[11px] font-medium text-neutral-700">
+            <span key={t} className="flex items-center gap-1 bg-neutral-100 dark:bg-neutral-800 rounded-full px-2.5 py-1 text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
               @{t}
               <button type="button" onClick={() => onRemove(t)} className="ml-0.5 text-neutral-400 hover:text-neutral-700">
                 <XCircleIcon className="w-3 h-3" />
@@ -198,14 +198,14 @@ function LocationPanel({ location, onChange }: { location: string; onChange: (v:
           value={query}
           onChange={(e) => { setQuery(e.target.value); onChange(e.target.value); }}
           placeholder="Enter a city or venue…"
-          className="w-full px-3 py-2 text-[13px] rounded-xl border border-neutral-200 outline-none focus:border-red-400 bg-white"
+          className="w-full px-3 py-2 text-[13px] rounded-xl border border-neutral-200 dark:border-neutral-700 outline-none focus:border-red-400 bg-white dark:bg-neutral-900 dark:text-white"
         />
         {query.length > 0 && (
-          <div className="absolute top-full left-0 right-0 z-50 mt-1 bg-white border border-neutral-200 rounded-xl shadow-lg overflow-hidden max-h-[160px] overflow-y-auto">
+          <div className="absolute top-full left-0 right-0 z-50 mt-1 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-lg overflow-hidden max-h-[160px] overflow-y-auto">
             {suggestions.map((s) => (
               <button key={s} type="button"
                 onClick={() => { onChange(s); setQuery(s); }}
-                className="flex items-center gap-2 w-full px-3 py-2 hover:bg-neutral-50 text-left text-[13px] text-neutral-700">
+                className="flex items-center gap-2 w-full px-3 py-2 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-left text-[13px] text-neutral-700 dark:text-neutral-300">
                 <MapPinIcon className="w-3 h-3 text-neutral-400 flex-shrink-0" />
                 {s}
               </button>
@@ -230,14 +230,14 @@ function GamePickerPanel({ selectedId, onSelect }: { selectedId: string; onSelec
           return (
             <button key={g.id} type="button" onClick={() => onSelect(g.id, name)}
               className={`flex items-center gap-3 p-2.5 rounded-xl border transition-colors text-left ${
-                selected ? "bg-red-50 border-red-300" : "bg-neutral-50 border-neutral-200 hover:bg-neutral-100"
+                selected ? "bg-red-50 dark:bg-red-900/20 border-red-300" : "bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700"
               }`}>
               <div className="flex -space-x-1 flex-shrink-0">
-                <img src={g.homeTeam.logo} alt="" className="w-6 h-6 rounded-full border border-white object-contain bg-neutral-100" />
-                <img src={g.awayTeam.logo} alt="" className="w-6 h-6 rounded-full border border-white object-contain bg-neutral-100" />
+                <img src={g.homeTeam.logo} alt="" className="w-6 h-6 rounded-full border border-white dark:border-neutral-700 object-contain bg-neutral-100 dark:bg-neutral-700" />
+                <img src={g.awayTeam.logo} alt="" className="w-6 h-6 rounded-full border border-white dark:border-neutral-700 object-contain bg-neutral-100 dark:bg-neutral-700" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[13px] font-bold text-neutral-900 truncate">{name}</p>
+                <p className="text-[13px] font-bold text-neutral-900 dark:text-white truncate">{name}</p>
                 <p className="text-[10px] text-neutral-400">{g.statusDetail} · {g.league}</p>
               </div>
               {g.status === "LIVE" && <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />}
@@ -279,7 +279,7 @@ function MediaPicker({ media, onSet, onRemove }: { media: { url: string; type: "
         </div>
       ) : (
         <button type="button" onClick={() => fileRef.current?.click()}
-          className="flex flex-col items-center justify-center gap-2 w-full py-5 rounded-xl border-2 border-dashed border-neutral-200 hover:border-red-300 hover:bg-red-50/30 transition-colors text-neutral-400 hover:text-red-400">
+          className="flex flex-col items-center justify-center gap-2 w-full py-5 rounded-xl border-2 border-dashed border-neutral-200 dark:border-neutral-700 hover:border-red-300 hover:bg-red-50/30 dark:hover:bg-red-900/10 transition-colors text-neutral-400 hover:text-red-400">
           <ImageIcon className="w-5 h-5" />
           <span className="text-[12px] font-medium">Click to upload photo or video</span>
         </button>
@@ -386,10 +386,10 @@ function ComposerBody({
   return (
     <div className="flex flex-col w-full">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 flex-shrink-0">
-        <span className="text-[15px] font-bold text-neutral-900">{title}</span>
+      <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 flex-shrink-0">
+        <span className="text-[15px] font-bold text-neutral-900 dark:text-white">{title}</span>
         <button type="button" onClick={onClose}
-          className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors">
+          className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
           <XIcon className="w-5 h-5 text-neutral-600" />
         </button>
       </div>
@@ -399,20 +399,20 @@ function ComposerBody({
 
         {/* Parent context for comment/reply */}
         {variant === "comment" && parentPost && (
-          <div className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl border border-neutral-200">
+          <div className="flex items-start gap-3 p-3 bg-neutral-50 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700">
             <img src={parentPost.avatar} alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-[11px] font-bold text-neutral-500 mb-0.5">{parentPost.author} · {parentPost.community}</p>
-              <p className="text-[12px] text-neutral-700 line-clamp-2">{parentPost.text}</p>
+              <p className="text-[12px] text-neutral-700 dark:text-neutral-300 line-clamp-2">{parentPost.text}</p>
             </div>
           </div>
         )}
         {variant === "reply" && parentComment && (
-          <div className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl border border-neutral-200">
+          <div className="flex items-start gap-3 p-3 bg-neutral-50 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700">
             <img src={parentComment.avatar} alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-[11px] font-bold text-neutral-500 mb-0.5">Replying to {parentComment.author}</p>
-              <p className="text-[12px] text-neutral-700 line-clamp-2">{parentComment.text}</p>
+              <p className="text-[12px] text-neutral-700 dark:text-neutral-300 line-clamp-2">{parentComment.text}</p>
             </div>
           </div>
         )}
@@ -424,7 +424,7 @@ function ComposerBody({
             <AvatarFallback className="text-xs">ME</AvatarFallback>
           </Avatar>
           <div>
-            <p className="text-[14px] font-bold text-neutral-900">You</p>
+            <p className="text-[14px] font-bold text-neutral-900 dark:text-white">You</p>
             {selectedNations.length > 0 && (
               <p className="text-[11px] text-neutral-400">
                 Posting to {selectedNations.map((id) => joinedNations.find((n) => n.id === id)?.name).filter(Boolean).join(", ")}
@@ -440,7 +440,7 @@ function ComposerBody({
           onChange={(e) => setText(e.target.value)}
           placeholder={placeholder}
           rows={4}
-          className="w-full resize-none text-[15px] text-neutral-900 placeholder-neutral-400 outline-none bg-transparent leading-relaxed"
+          className="w-full resize-none text-[15px] text-neutral-900 dark:text-white placeholder-neutral-400 outline-none bg-transparent leading-relaxed"
         />
 
         {/* Media preview */}
@@ -499,7 +499,7 @@ function ComposerBody({
       </div>
 
       {/* Bottom toolbar + post button */}
-      <div className="flex-shrink-0 border-t border-neutral-200 px-4 py-3 flex items-center justify-between gap-3 bg-white">
+      <div className="flex-shrink-0 border-t border-neutral-200 dark:border-neutral-800 px-4 py-3 flex items-center justify-between gap-3 bg-white dark:bg-neutral-950">
         <ComposerToolbar
           onNation={() => togglePanel("nations")}
           onTag={() => togglePanel("tag")}
@@ -538,7 +538,7 @@ function MobileBottomSheet({ onClose, children }: { onClose: () => void; childre
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
       {/* Sheet */}
-      <div className="relative bg-white rounded-t-3xl flex flex-col z-10 max-h-[92dvh]"
+      <div className="relative bg-white dark:bg-neutral-950 rounded-t-3xl flex flex-col z-10 max-h-[92dvh]"
         style={{ animation: "slideUp 0.28s cubic-bezier(0.32,0.72,0,1)" }}>
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1 flex-shrink-0">
@@ -569,7 +569,7 @@ function DesktopModal({ onClose, children }: { onClose: () => void; children: Re
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4"
       style={{ backgroundColor: "rgba(0,0,0,0.55)" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg flex flex-col overflow-hidden"
+      <div className="bg-white dark:bg-neutral-950 rounded-2xl shadow-2xl w-full max-w-lg flex flex-col overflow-hidden"
         style={{ maxHeight: "88vh", animation: "fadeScale 0.2s ease-out" }}>
         {children}
       </div>
@@ -644,7 +644,7 @@ export function InlineComposer({
 
       <div className="flex-1 flex flex-col gap-2">
         {/* Input row */}
-        <div className={`flex flex-col border rounded-2xl transition-all overflow-hidden ${expanded ? "border-red-300 shadow-sm" : "border-neutral-200"}`}>
+        <div className={`flex flex-col border rounded-2xl transition-all overflow-hidden ${expanded ? "border-red-300 shadow-sm" : "border-neutral-200 dark:border-neutral-700"}`}>
           {submitted ? (
             <div className="flex items-center gap-2 px-3 py-2.5">
               <i className="fa-solid fa-check text-green-500 text-[13px]" />
@@ -660,7 +660,7 @@ export function InlineComposer({
                 onFocus={() => setExpanded(true)}
                 placeholder={placeholder}
                 rows={expanded ? 3 : 1}
-                className="px-3 py-2.5 text-[13px] text-neutral-800 placeholder-neutral-400 outline-none resize-none bg-transparent leading-relaxed"
+                className="px-3 py-2.5 text-[13px] text-neutral-800 dark:text-neutral-100 placeholder-neutral-400 outline-none resize-none bg-transparent leading-relaxed"
               />
 
               {expanded && (
@@ -721,22 +721,22 @@ export function InlineComposer({
                   )}
 
                   {/* Toolbar */}
-                  <div className="flex items-center justify-between px-3 pb-2.5 gap-2 border-t border-neutral-100 pt-2">
+                  <div className="flex items-center justify-between px-3 pb-2.5 gap-2 border-t border-neutral-100 dark:border-neutral-800 pt-2">
                     <div className="flex items-center gap-1">
                       <button type="button" title="Tag" onClick={() => togglePanel("tag")}
-                        className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${openPanel === "tag" || tags.length > 0 ? "bg-blue-100 text-blue-600" : "hover:bg-neutral-100 text-neutral-400"}`}>
+                        className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${openPanel === "tag" || tags.length > 0 ? "bg-blue-100 text-blue-600" : "hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-400"}`}>
                         <TagIcon className="w-3.5 h-3.5" />
                       </button>
                       <button type="button" title="Location" onClick={() => togglePanel("location")}
-                        className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${openPanel === "location" || location ? "bg-green-100 text-green-600" : "hover:bg-neutral-100 text-neutral-400"}`}>
+                        className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${openPanel === "location" || location ? "bg-green-100 text-green-600" : "hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-400"}`}>
                         <MapPinIcon className="w-3.5 h-3.5" />
                       </button>
                       <button type="button" title="Tag Game" onClick={() => togglePanel("game")}
-                        className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${openPanel === "game" || gameId ? "bg-red-100 text-red-600" : "hover:bg-neutral-100 text-neutral-400"}`}>
+                        className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${openPanel === "game" || gameId ? "bg-red-100 text-red-600" : "hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-400"}`}>
                         <TvIcon className="w-3.5 h-3.5" />
                       </button>
                       <button type="button" title="Add media" onClick={() => fileRef.current?.click()}
-                        className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${media ? "bg-purple-100 text-purple-600" : "hover:bg-neutral-100 text-neutral-400"}`}>
+                        className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${media ? "bg-purple-100 text-purple-600" : "hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-400"}`}>
                         <ImageIcon className="w-3.5 h-3.5" />
                       </button>
                       <input ref={fileRef} type="file" accept="image/*,video/*" className="hidden" onChange={handleFile} />

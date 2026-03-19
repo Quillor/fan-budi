@@ -23,7 +23,7 @@ function MobileNationRow({ nation, onClick }: { nation: NationData; onClick: () 
   return (
     <div
       onClick={onClick}
-      className="flex items-center w-full px-4 py-3 gap-3 hover:bg-neutral-50 cursor-pointer transition-colors border-b border-neutral-100 last:border-0"
+      className="flex items-center w-full px-4 py-3 gap-3 hover:bg-neutral-50 dark:hover:bg-neutral-900 cursor-pointer transition-colors border-b border-neutral-100 dark:border-neutral-800 last:border-0"
     >
       <div className="relative flex-shrink-0 w-10 h-10 rounded-full overflow-hidden bg-neutral-100 border-2 border-white shadow-sm"
         style={{ boxShadow: `0 0 0 2px ${nation.primaryColor}44` }}>
@@ -31,7 +31,7 @@ function MobileNationRow({ nation, onClick }: { nation: NationData; onClick: () 
       </div>
 
       <div className="flex flex-col flex-1 min-w-0">
-        <span className="uppercase text-neutral-950 leading-[1.2] truncate font-bold text-[18px]"
+        <span className="uppercase text-neutral-950 dark:text-white leading-[1.2] truncate font-bold text-[18px]"
           style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica, sans-serif" }}>
           {nation.name}
         </span>
@@ -57,7 +57,7 @@ function MobileNationRow({ nation, onClick }: { nation: NationData; onClick: () 
         </div>
       )}
       {type === "joined" && (
-        <span className="text-[11px] bg-neutral-100 text-neutral-600 font-bold px-2 py-0.5 rounded-full flex-shrink-0">Joined</span>
+        <span className="text-[11px] bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 font-bold px-2 py-0.5 rounded-full flex-shrink-0">Joined</span>
       )}
       {type === "recommended" && (
         <button
@@ -80,7 +80,7 @@ function DesktopNationCard({ nation, onClick }: { nation: NationData; onClick: (
   return (
     <div
       onClick={onClick}
-      className="flex flex-col rounded-2xl border border-neutral-200 overflow-hidden cursor-pointer hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 bg-white group"
+      className="flex flex-col rounded-2xl border border-neutral-200 dark:border-neutral-700 overflow-hidden cursor-pointer hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 bg-white dark:bg-neutral-900 group"
     >
       {/* Color banner */}
       <div
@@ -101,7 +101,7 @@ function DesktopNationCard({ nation, onClick }: { nation: NationData; onClick: (
       <div className="flex flex-col gap-3 px-4 pt-9 pb-4">
         {/* Name + type */}
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-[20px] font-black uppercase leading-tight text-neutral-950 flex-1"
+          <h3 className="text-[20px] font-black uppercase leading-tight text-neutral-950 dark:text-white flex-1"
             style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica, sans-serif" }}>
             {nation.name}
           </h3>
@@ -116,30 +116,30 @@ function DesktopNationCard({ nation, onClick }: { nation: NationData; onClick: (
 
         {/* Stats row */}
         <div className="grid grid-cols-3 gap-2">
-          <div className="flex flex-col items-center bg-neutral-50 rounded-xl py-2 px-1">
+          <div className="flex flex-col items-center bg-neutral-50 dark:bg-neutral-800 rounded-xl py-2 px-1">
             <div className="flex items-center gap-1 mb-0.5">
               <UsersIcon className="w-3 h-3 text-neutral-400" />
-              <span className="text-[16px] font-black text-neutral-900"
+              <span className="text-[16px] font-black text-neutral-900 dark:text-white"
                 style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica, sans-serif" }}>
                 {nation.fans}
               </span>
             </div>
             <span className="text-[9px] text-neutral-400 uppercase font-bold tracking-wide">Members</span>
           </div>
-          <div className="flex flex-col items-center bg-neutral-50 rounded-xl py-2 px-1">
+          <div className="flex flex-col items-center bg-neutral-50 dark:bg-neutral-800 rounded-xl py-2 px-1">
             <div className="flex items-center gap-1 mb-0.5">
               <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-              <span className="text-[16px] font-black text-neutral-900"
+              <span className="text-[16px] font-black text-neutral-900 dark:text-white"
                 style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica, sans-serif" }}>
                 {nation.online}
               </span>
             </div>
             <span className="text-[9px] text-neutral-400 uppercase font-bold tracking-wide">Online</span>
           </div>
-          <div className="flex flex-col items-center bg-neutral-50 rounded-xl py-2 px-1">
+          <div className="flex flex-col items-center bg-neutral-50 dark:bg-neutral-800 rounded-xl py-2 px-1">
             <div className="flex items-center gap-1 mb-0.5">
               <TrendingUpIcon className="w-3 h-3 text-neutral-400" />
-              <span className="text-[16px] font-black text-neutral-900"
+              <span className="text-[16px] font-black text-neutral-900 dark:text-white"
                 style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica, sans-serif" }}>
                 {winRate}%
               </span>
@@ -151,7 +151,7 @@ function DesktopNationCard({ nation, onClick }: { nation: NationData; onClick: (
         {/* Posts this week */}
         <div className="flex items-center gap-2 text-[11px] text-neutral-400">
           <MessageCircleIcon className="w-3.5 h-3.5" />
-          <span><span className="font-bold text-neutral-700">{postsPerWeek}</span> posts this week</span>
+          <span><span className="font-bold text-neutral-700 dark:text-neutral-300">{postsPerWeek}</span> posts this week</span>
         </div>
 
         {/* CTA button */}
@@ -165,7 +165,7 @@ function DesktopNationCard({ nation, onClick }: { nation: NationData; onClick: (
         ) : (
           <button
             onClick={(e) => { e.stopPropagation(); onClick(); }}
-            className="w-full py-2.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-bold text-[13px] rounded-xl transition-colors"
+            className="w-full py-2.5 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 font-bold text-[13px] rounded-xl transition-colors"
           >
             View Nation
           </button>
@@ -185,10 +185,10 @@ function MobileNationsFeed({ onNationClick }: { onNationClick: (id: string) => v
   const recommended = filtered.filter((n) => !joinedIds.has(n.id) && !pinnedIds.has(n.id));
 
   return (
-    <div className="flex flex-col w-full bg-white">
+    <div className="flex flex-col w-full bg-white dark:bg-neutral-950">
       {/* Header */}
-      <div className="sticky top-0 z-20 bg-white border-b border-neutral-200 px-4 py-3">
-        <h1 className="text-[32px] font-black text-neutral-950 leading-none uppercase"
+      <div className="sticky top-0 z-20 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-4 py-3">
+        <h1 className="text-[32px] font-black text-neutral-950 dark:text-white leading-none uppercase"
           style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica, sans-serif" }}>
           Nations
         </h1>
@@ -197,7 +197,7 @@ function MobileNationsFeed({ onNationClick }: { onNationClick: (id: string) => v
           {LEAGUES.map((l) => (
             <button key={l} onClick={() => setActiveLeague(l)}
               className={`flex-shrink-0 text-[12px] font-bold px-3 py-1.5 rounded-full transition-colors ${
-                activeLeague === l ? "bg-red-600 text-white" : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                activeLeague === l ? "bg-red-600 text-white" : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
               }`}>
               {l}
             </button>
@@ -207,8 +207,8 @@ function MobileNationsFeed({ onNationClick }: { onNationClick: (id: string) => v
 
       {pinned.length > 0 && (
         <section>
-          <div className="flex items-center justify-between px-4 py-2 bg-neutral-50">
-            <span className="text-[11px] font-bold text-red-600 uppercase tracking-widest">Pinned</span>
+          <div className="flex items-center justify-between px-4 py-2 bg-neutral-50 dark:bg-neutral-900">
+            <span className="text-[11px] font-bold text-red-600 dark:text-red-500 uppercase tracking-widest">Pinned</span>
             <button className="text-[11px] font-bold text-red-500">Edit</button>
           </div>
           {pinned.map((n) => <MobileNationRow key={n.id} nation={n} onClick={() => onNationClick(n.id)} />)}
@@ -217,8 +217,8 @@ function MobileNationsFeed({ onNationClick }: { onNationClick: (id: string) => v
 
       {joined.length > 0 && (
         <section>
-          <div className="flex items-center justify-between px-4 py-2 bg-neutral-50">
-            <span className="text-[11px] font-bold text-red-600 uppercase tracking-widest">My Nations</span>
+          <div className="flex items-center justify-between px-4 py-2 bg-neutral-50 dark:bg-neutral-900">
+            <span className="text-[11px] font-bold text-red-600 dark:text-red-500 uppercase tracking-widest">My Nations</span>
             <button className="text-[11px] font-bold text-red-500">Recent</button>
           </div>
           {joined.map((n) => <MobileNationRow key={n.id} nation={n} onClick={() => onNationClick(n.id)} />)}
@@ -227,8 +227,8 @@ function MobileNationsFeed({ onNationClick }: { onNationClick: (id: string) => v
 
       {recommended.length > 0 && (
         <section>
-          <div className="flex items-center justify-between px-4 py-2 bg-neutral-50">
-            <span className="text-[11px] font-bold text-red-600 uppercase tracking-widest">Recommended Nations</span>
+          <div className="flex items-center justify-between px-4 py-2 bg-neutral-50 dark:bg-neutral-900">
+            <span className="text-[11px] font-bold text-red-600 dark:text-red-500 uppercase tracking-widest">Recommended Nations</span>
           </div>
           {recommended.map((n) => <MobileNationRow key={n.id} nation={n} onClick={() => onNationClick(n.id)} />)}
         </section>
@@ -243,10 +243,10 @@ function DesktopNationsGrid({ onNationClick }: { onNationClick: (id: string) => 
   const filtered = activeLeague === "All" ? nations : nations.filter((n) => n.league === activeLeague);
 
   return (
-    <div className="flex flex-col w-full h-full overflow-y-auto bg-white">
+    <div className="flex flex-col w-full h-full overflow-y-auto bg-white dark:bg-neutral-950">
       {/* Sticky header */}
-      <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 px-6 py-3 flex items-center justify-between">
-        <h1 className="text-[28px] font-black text-neutral-950 uppercase leading-none"
+      <div className="sticky top-0 z-10 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-6 py-3 flex items-center justify-between">
+        <h1 className="text-[28px] font-black text-neutral-950 dark:text-white uppercase leading-none"
           style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica, sans-serif" }}>
           All Nations
         </h1>
@@ -254,7 +254,7 @@ function DesktopNationsGrid({ onNationClick }: { onNationClick: (id: string) => 
           {LEAGUES.map((l) => (
             <button key={l} onClick={() => setActiveLeague(l)}
               className={`text-[11px] font-bold px-3 py-1.5 rounded-full transition-colors ${
-                activeLeague === l ? "bg-red-600 text-white" : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                activeLeague === l ? "bg-red-600 text-white" : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
               }`}>
               {l}
             </button>
@@ -279,7 +279,7 @@ export function Nations() {
   return (
     <>
       {/* MOBILE */}
-      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white">
+      <div className="flex lg:hidden flex-col w-full min-h-screen bg-white dark:bg-neutral-950">
         <div className="flex-1 overflow-y-auto pb-14">
           <MobileNationsFeed onNationClick={handleNationClick} />
         </div>
@@ -289,14 +289,14 @@ export function Nations() {
       </div>
 
       {/* DESKTOP */}
-      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white">
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+      <div className="hidden lg:flex flex-col w-full min-h-screen bg-white dark:bg-neutral-950">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-neutral-950">
           <DesktopNav />
         </div>
-        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 justify-center overflow-hidden">
-          <div className="flex w-full max-w-[1440px] bg-white min-h-0">
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 dark:bg-neutral-900 justify-center overflow-hidden">
+          <div className="flex w-full max-w-[1440px] bg-white dark:bg-neutral-950 min-h-0">
             {/* Left sidebar (356px) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200">
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200 dark:border-neutral-800">
               <NationsSidebar />
             </div>
             {/* Center + right merged: nations grid */}

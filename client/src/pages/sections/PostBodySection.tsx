@@ -11,18 +11,18 @@ const actionItems = [
 // Live game info items
 const liveInfoItems = [
   { text: "LIVE", className: "text-red-600" },
-  { text: "NOV 31", className: "text-neutral-950" },
+  { text: "NOV 31", className: "text-neutral-950 dark:text-white" },
   { text: "·", className: "text-neutral-500" },
-  { text: "7PM", className: "text-neutral-950" },
+  { text: "7PM", className: "text-neutral-950 dark:text-white" },
   { text: "·", className: "text-neutral-500" },
-  { text: "@", className: "text-neutral-950" },
-  { text: "CANES", className: "text-neutral-950" },
+  { text: "@", className: "text-neutral-950 dark:text-white" },
+  { text: "CANES", className: "text-neutral-950 dark:text-white" },
 ];
 
 export const PostBodySection = (): JSX.Element => {
   return (
-    <div className="flex flex-col items-start self-stretch w-full bg-white">
-      <div className="flex flex-col items-start px-0 py-2 self-stretch w-full bg-white border-b border-solid border-neutral-200">
+    <div className="flex flex-col items-start self-stretch w-full bg-white dark:bg-neutral-950">
+      <div className="flex flex-col items-start px-0 py-2 self-stretch w-full bg-white dark:bg-neutral-950 border-b border-solid border-neutral-200 dark:border-neutral-800">
         {/* Author header */}
         <div className="flex items-center gap-2 px-4 py-0 self-stretch w-full">
           {/* Avatar */}
@@ -38,18 +38,18 @@ export const PostBodySection = (): JSX.Element => {
             {/* Name row */}
             <div className="flex items-center justify-between self-stretch w-full">
               <ProfileLink profileId="fanbudi-media">
-                <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] whitespace-nowrap">
+                <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] whitespace-nowrap">
                   FanBudi Media
                 </span>
               </ProfileLink>
-              <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] [font-style:var(--paragraph-mini-regular-font-style)] whitespace-nowrap">
+              <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] [font-style:var(--paragraph-mini-regular-font-style)] whitespace-nowrap">
                 1hr
               </span>
             </div>
 
             {/* Handle row */}
             <div className="flex items-center gap-2.5 self-stretch w-full">
-              <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] [font-style:var(--paragraph-mini-regular-font-style)] whitespace-nowrap">
+              <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] [font-style:var(--paragraph-mini-regular-font-style)] whitespace-nowrap">
                 FanBudi
               </span>
             </div>
@@ -59,7 +59,7 @@ export const PostBodySection = (): JSX.Element => {
         {/* Post text */}
         <div className="flex flex-col items-start gap-0.5 px-0 py-2 self-stretch w-full">
           <div className="flex items-start px-4 py-0 self-stretch w-full">
-            <p className="flex-1 font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-900 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
+            <p className="flex-1 font-paragraph-regular font-[number:var(--paragraph-regular-font-weight)] text-neutral-900 dark:text-neutral-100 text-[length:var(--paragraph-regular-font-size)] tracking-[var(--paragraph-regular-letter-spacing)] leading-[var(--paragraph-regular-line-height)] [font-style:var(--paragraph-regular-font-style)]">
               Flames @ Canes game happening now! Co-hosted by Canes alumni
               Justin Williams and Flames alumni Jarome Iginla. Join the
               conversation!
@@ -88,7 +88,7 @@ export const PostBodySection = (): JSX.Element => {
 
               {/* Team avatar icons centered */}
               <div className="flex w-[116px] items-center justify-between absolute left-[calc(50.00%_-_57px)] bottom-[5px] rotate-180">
-                <div className="flex w-[23.18px] h-[23.18px] items-center gap-[6.82px] relative mb-[-2.04px] ml-[-0.68px] rounded-[68.17px] border-[0.68px] border-solid border-neutral-200 rotate-180">
+                <div className="flex w-[23.18px] h-[23.18px] items-center gap-[6.82px] relative mb-[-2.04px] ml-[-0.68px] rounded-[68.17px] border-[0.68px] border-solid border-neutral-200 dark:border-neutral-700 rotate-180">
                   <div className="relative w-[21.81px] h-[21.81px]">
                     <div className="w-full h-full flex">
                       <img
@@ -100,7 +100,7 @@ export const PostBodySection = (): JSX.Element => {
                   </div>
                 </div>
 
-                <div className="flex w-[23.18px] h-[23.18px] items-center gap-[6.82px] relative mb-[-2.04px] mr-[-0.68px] rounded-[68.17px] border-[0.68px] border-solid border-neutral-200 rotate-180">
+                <div className="flex w-[23.18px] h-[23.18px] items-center gap-[6.82px] relative mb-[-2.04px] mr-[-0.68px] rounded-[68.17px] border-[0.68px] border-solid border-neutral-200 dark:border-neutral-700 rotate-180">
                   <div className="relative w-[21.81px] h-[21.81px]">
                     <div className="w-full h-full flex">
                       <img

@@ -41,7 +41,7 @@ function GameCard({ game }: { game: NationGame }) {
   const away = game.awayTeam;
 
   return (
-    <div className="rounded-2xl overflow-hidden shadow-md border border-neutral-200">
+    <div className="rounded-2xl overflow-hidden shadow-md border border-neutral-200 dark:border-neutral-800">
 
       {/* ── TEAM MATCHUP PANEL ── */}
       <div className="relative h-[140px] flex">
@@ -126,14 +126,14 @@ function GameCard({ game }: { game: NationGame }) {
       </div>
 
       {/* ── BOTTOM INFO ── */}
-      <div className="bg-white px-4 py-3 flex flex-col gap-2.5">
+      <div className="bg-white dark:bg-neutral-950 px-4 py-3 flex flex-col gap-2.5">
 
         {/* Venue */}
         <p className="text-[10px] text-neutral-400 font-medium text-center">
           {game.venue}
         </p>
 
-        <div className="border-t border-neutral-100" />
+        <div className="border-t border-neutral-100 dark:border-neutral-800" />
 
         {/* Commentators */}
         <div>
@@ -146,10 +146,10 @@ function GameCard({ game }: { game: NationGame }) {
                 <img
                   src={c.avatar}
                   alt={c.name}
-                  className="w-9 h-9 rounded-full object-cover flex-shrink-0 border-2 border-neutral-200 shadow-sm"
+                  className="w-9 h-9 rounded-full object-cover flex-shrink-0 border-2 border-neutral-200 dark:border-neutral-700 shadow-sm"
                 />
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold text-neutral-900 leading-tight truncate">
+                  <p className="text-[11px] font-bold text-neutral-900 dark:text-white leading-tight truncate">
                     {c.name}
                   </p>
                   <p className="text-[9px] text-neutral-400 leading-tight truncate">
@@ -167,7 +167,7 @@ function GameCard({ game }: { game: NationGame }) {
             className={`w-full py-2.5 rounded-xl text-[12px] font-bold transition-colors ${
               game.status === "LIVE"
                 ? "bg-red-600 hover:bg-red-700 text-white"
-                : "bg-neutral-100 hover:bg-neutral-200 text-neutral-700"
+                : "bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200"
             }`}
           >
             {game.status === "LIVE" ? "Watch Live" : "Set Reminder"}

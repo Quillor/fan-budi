@@ -13,8 +13,8 @@ interface TeamCardProps {
 
 function NotificationBadge({ count }: { count: string }) {
   return (
-    <div className="flex items-center justify-center bg-neutral-100 rounded-full px-2.5 py-1 min-w-[36px] flex-shrink-0">
-      <span className="text-[13px] font-normal text-neutral-950 leading-[21px]">
+    <div className="flex items-center justify-center bg-neutral-100 dark:bg-neutral-800 rounded-full px-2.5 py-1 min-w-[36px] flex-shrink-0">
+      <span className="text-[13px] font-normal text-neutral-950 dark:text-white leading-[21px]">
         {count}
       </span>
     </div>
@@ -25,9 +25,9 @@ function JoinButton() {
   return (
     <button
       onClick={(e) => e.stopPropagation()}
-      className="flex items-center justify-center bg-neutral-100 hover:bg-neutral-200 transition-colors rounded-full px-3 py-1.5 flex-shrink-0 min-w-[48px]"
+      className="flex items-center justify-center bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors rounded-full px-3 py-1.5 flex-shrink-0 min-w-[48px]"
     >
-      <span className="text-[13px] font-semibold text-neutral-900 whitespace-nowrap leading-[21px]">
+      <span className="text-[13px] font-semibold text-neutral-900 dark:text-white whitespace-nowrap leading-[21px]">
         Join
       </span>
     </button>
@@ -38,11 +38,11 @@ function TeamCard({ avatar, name, league, memberCount, type, notificationCount, 
   const [, navigate] = useLocation();
   return (
     <div
-      className="flex items-center w-full pl-3 pr-2 py-2 gap-2 rounded hover:bg-neutral-50 cursor-pointer transition-colors"
+      className="flex items-center w-full pl-3 pr-2 py-2 gap-2 rounded hover:bg-neutral-50 dark:hover:bg-neutral-900 cursor-pointer transition-colors"
       onClick={() => navigate(`/nation/${nationId}`)}
     >
       {/* Team logo */}
-      <div className="relative flex-shrink-0 w-8 h-8 rounded-full overflow-hidden bg-neutral-100">
+      <div className="relative flex-shrink-0 w-8 h-8 rounded-full overflow-hidden bg-neutral-100 dark:bg-neutral-800">
         <img
           src={avatar}
           alt={name}
@@ -53,7 +53,7 @@ function TeamCard({ avatar, name, league, memberCount, type, notificationCount, 
       {/* Name + meta */}
       <div className="flex flex-col flex-1 min-w-0">
         <span
-          className="uppercase text-neutral-950 leading-[1.2] truncate"
+          className="uppercase text-neutral-950 dark:text-white leading-[1.2] truncate"
           style={{
             fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
             fontSize: "var(--heading-3-font-size, 24px)",
@@ -64,14 +64,14 @@ function TeamCard({ avatar, name, league, memberCount, type, notificationCount, 
           {name}
         </span>
         <div className="flex items-center gap-2">
-          <span className="text-neutral-500 text-[16px] leading-[1.5] font-normal whitespace-nowrap">
+          <span className="text-neutral-500 dark:text-neutral-400 text-[16px] leading-[1.5] font-normal whitespace-nowrap">
             {league}
           </span>
           <div className="flex items-center gap-1.5">
-            <span className="text-neutral-500 text-[16px] leading-[1.5] font-normal whitespace-nowrap">
+            <span className="text-neutral-500 dark:text-neutral-400 text-[16px] leading-[1.5] font-normal whitespace-nowrap">
               {memberCount}
             </span>
-            <UsersIcon className="w-3 h-3 text-neutral-500 flex-shrink-0" />
+            <UsersIcon className="w-3 h-3 text-neutral-500 dark:text-neutral-400 flex-shrink-0" />
           </div>
         </div>
       </div>
@@ -179,11 +179,11 @@ const recommendedTeams: TeamCardProps[] = [
 
 export function NationsSidebar() {
   return (
-    <aside className="flex flex-col h-full w-full overflow-y-auto bg-white">
+    <aside className="flex flex-col h-full w-full overflow-y-auto bg-white dark:bg-neutral-950">
       {/* Header — "NATIONS" in red heading font */}
-      <div className="flex items-center justify-between px-4 h-10 border-b border-neutral-100">
+      <div className="flex items-center justify-between px-4 h-10 border-b border-neutral-100 dark:border-neutral-800">
         <span
-          className="text-red-600 uppercase"
+          className="text-red-600 dark:text-red-500 uppercase"
           style={{
             fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
             fontSize: "30px",
@@ -194,7 +194,7 @@ export function NationsSidebar() {
           NATIONS
         </span>
         {/* Settings icon */}
-        <button className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-neutral-100 transition-colors">
+        <button className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
           <img
             src="/figmaAssets/pixel-color-override-hack.svg"
             alt="Settings"
