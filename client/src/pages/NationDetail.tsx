@@ -12,13 +12,14 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getNationById } from "@/data/nations";
 import { NationGamesTab } from "@/components/NationGamesTab";
+import { NationRosterTab } from "@/components/NationRosterTab";
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
 import { GamesSidebar } from "@/components/GamesSidebar";
 
 const NAV_TABS = ["Feed", "Games", "Team", "Leaderboard", "Settings"];
 
-function NationContent({ nationId }: { nationId: string }) {
+function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; rosterLayout?: "list" | "grid" }) {
   const [, navigate] = useLocation();
   const [activeTab, setActiveTab] = useState(0);
   const nation = getNationById(nationId);
@@ -227,10 +228,11 @@ function NationContent({ nationId }: { nationId: string }) {
       )}
 
       {activeTab === 2 && (
-        <div className="flex flex-col items-center justify-center py-16 gap-3 text-neutral-400">
-          <UsersIcon className="w-12 h-12 opacity-30" />
-          <p className="text-sm font-medium">Team roster coming soon</p>
-        </div>
+        <NationRosterTab
+          nationId={nation.id}
+          primaryColor={nation.primaryColor}
+          layout={rosterLayout}
+        />
       )}
 
       {activeTab === 3 && (
@@ -277,7 +279,7 @@ export const NationDetail = (): JSX.Element => {
           {/* Center — Nation detail */}
           <div className="flex-1 overflow-y-auto bg-white">
             <div className="flex flex-col w-full max-w-[696px] mx-auto">
-              <NationContent nationId={params.id} />
+              <NationContent nationId={params.id} rosterLayout="grid" />
             </div>
           </div>
 
