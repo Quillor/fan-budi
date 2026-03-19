@@ -1,6 +1,7 @@
 export interface PlayClip {
   id: string;
   thumbnail: string;
+  video?: string;
   gradientFrom: string;
   gradientTo: string;
   creator: {
@@ -23,6 +24,7 @@ export const playClips: PlayClip[] = [
   {
     id: "play-1",
     thumbnail: "/figmaAssets/plays/play-canes-goal.png",
+    video: "/videos/clip-hockey.mp4",
     gradientFrom: "#CE1126",
     gradientTo: "#3a0008",
     creator: {
@@ -43,6 +45,7 @@ export const playClips: PlayClip[] = [
   {
     id: "play-2",
     thumbnail: "/figmaAssets/plays/play-warriors-shot.png",
+    video: "/videos/clip-basketball.mp4",
     gradientFrom: "#1D428A",
     gradientTo: "#FFC72C",
     creator: {
@@ -63,6 +66,7 @@ export const playClips: PlayClip[] = [
   {
     id: "play-3",
     thumbnail: "/figmaAssets/plays/play-lakers-dunk.png",
+    video: "/videos/clip-soccer.mp4",
     gradientFrom: "#552583",
     gradientTo: "#FDB927",
     creator: {
@@ -83,6 +87,7 @@ export const playClips: PlayClip[] = [
   {
     id: "play-4",
     thumbnail: "/figmaAssets/plays/play-duke-shot.png",
+    video: "/videos/clip-sport5.mp4",
     gradientFrom: "#003087",
     gradientTo: "#001440",
     creator: {
@@ -103,6 +108,7 @@ export const playClips: PlayClip[] = [
   {
     id: "play-5",
     thumbnail: "/figmaAssets/plays/play-clemson-td.png",
+    video: "/videos/clip-football.mp4",
     gradientFrom: "#F66733",
     gradientTo: "#4a1a00",
     creator: {
