@@ -328,25 +328,23 @@ export function Play() {
               <NationsSidebar />
             </div>
 
-            {/* Center — Play feed */}
-            <div className="flex-1 min-w-0 flex items-center justify-center bg-neutral-950 overflow-hidden">
-              <div className="relative h-full flex flex-col" style={{ width: "390px" }}>
-                <div className="flex-shrink-0 flex items-center justify-between px-4 py-3 z-20">
-                  <span className="text-white text-[13px] font-bold tracking-widest uppercase">
-                    For You
-                  </span>
-                  <div className="flex items-center gap-3">
-                    <button className="text-white/60 hover:text-white text-[13px] font-medium transition-colors">
-                      Following
-                    </button>
-                    <button className="text-white/60 hover:text-white transition-colors">
-                      <i className="fa-solid fa-magnifying-glass text-[14px]" />
-                    </button>
-                  </div>
+            {/* Center — Play feed: always black, 32px padding all sides */}
+            <div className="flex-1 min-w-0 flex flex-col overflow-hidden p-8" style={{ backgroundColor: "#000" }}>
+              <div className="flex-shrink-0 flex items-center justify-between mb-3 z-20">
+                <span className="text-white text-[13px] font-bold tracking-widest uppercase">
+                  For You
+                </span>
+                <div className="flex items-center gap-3">
+                  <button className="text-white/60 hover:text-white text-[13px] font-medium transition-colors">
+                    Following
+                  </button>
+                  <button className="text-white/60 hover:text-white transition-colors">
+                    <i className="fa-solid fa-magnifying-glass text-[14px]" />
+                  </button>
                 </div>
-                <div className="flex-1 min-h-0 rounded-2xl overflow-hidden shadow-2xl">
-                  <PlayFeed heightClass="h-full" />
-                </div>
+              </div>
+              <div className="flex-1 min-h-0 rounded-2xl overflow-hidden shadow-2xl">
+                <PlayFeed heightClass="h-full" />
               </div>
             </div>
 
