@@ -1,14 +1,9 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { AppHeaderSection } from "./sections/AppHeaderSection";
-import { FeaturedInterviewSection } from "./sections/FeaturedInterviewSection";
 import { FeedTitleSection } from "./sections/FeedTitleSection";
-import { LiveGamePromoSection } from "./sections/LiveGamePromoSection";
 import { MobileNavigationSection } from "./sections/MobileNavigationSection";
-import { PostBodySection } from "./sections/PostBodySection";
-import { PostCommentsSection } from "./sections/PostCommentsSection";
 import { PostContentSection } from "./sections/PostContentSection";
-import { PostFooterSection } from "./sections/PostFooterSection";
 import { PostImageSection } from "./sections/PostImageSection";
 import { PostMediaSection } from "./sections/PostMediaSection";
 import { PostMetadataSection } from "./sections/PostMetadataSection";
@@ -16,135 +11,89 @@ import { PostReactionsSection } from "./sections/PostReactionsSection";
 import { PostStatsSection } from "./sections/PostStatsSection";
 import { PostTimestampSection } from "./sections/PostTimestampSection";
 import { PostTitleSection } from "./sections/PostTitleSection";
-import { PostWrapperSection } from "./sections/PostWrapperSection";
 import { SponsoredContentSection } from "./sections/SponsoredContentSection";
 import { TrendingTopicsSection } from "./sections/TrendingTopicsSection";
 import { UserAvatarSection } from "./sections/UserAvatarSection";
 import { UserInfoSection } from "./sections/UserInfoSection";
+import { FeaturedInterviewSection } from "./sections/FeaturedInterviewSection";
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
 import { GamesSidebar } from "@/components/GamesSidebar";
 import { PostModal } from "@/components/PostModal";
 import { PostComposer } from "@/components/PostComposer";
-/* PostCard replaces: MainFeedSection, PostActionsSection,
-   PostHeaderSection, PostTextSection, UserPostSection */
 import { PostCard } from "@/components/PostCard";
 import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
 import { followStore, subscribeToFollow } from "@/store/followStore";
 import { getProfileById, Profile, ProfilePost } from "@/data/profiles";
+import { posts as allPosts } from "@/data/posts";
 import { TvIcon, MapPinIcon, TrophyIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-/* ─── Clickable post wrapper ────────────────────────────────── */
-function ClickablePost({
+/* ─── Map badge string → PostCard variant ─────────────────────── */
+const BADGE_VARIANT = {
+  Athlete:  "athlete",
+  MVP:      "mvp",
+  Sponsored:"sponsored",
+} as const;
+
+type BadgeKey = keyof typeof BADGE_VARIANT;
+
+/* ─── Build a PostCard from a post in posts.ts ─────────────────── */
+function FeedPostCard({
   postId,
-  children,
-  onOpen,
+  onCardClick,
 }: {
   postId: string;
-  children: React.ReactNode;
-  onOpen?: (id: string) => void;
+  onCardClick?: () => void;
 }) {
-  const [, navigate] = useLocation();
+  const post = allPosts.find((p) => p.id === postId);
+  if (!post) return null;
+
+  const badges = post.badge
+    ? [{ icon: TrophyIcon, label: post.badge, variant: BADGE_VARIANT[post.badge as BadgeKey] ?? "default" as const }]
+    : undefined;
+
   return (
-    <div
-      className="cursor-pointer w-full"
-      onClick={() => (onOpen ? onOpen(postId) : navigate(`/post/${postId}`))}
-    >
-      {children}
-    </div>
+    <PostCard
+      postId={post.id}
+      avatarSrc={post.avatar}
+      avatarAlt={post.name}
+      avatarFallback={post.name.slice(0, 2).toUpperCase()}
+      name={post.name}
+      verified={post.verified}
+      community={post.community}
+      timestamp={post.time}
+      badges={badges}
+      body={post.text}
+      imageSrc={post.image}
+      likesCount={post.likes}
+      commentsCount={post.comments}
+      sharesCount={post.shares}
+      onCardClick={onCardClick}
+    />
   );
 }
 
-/* ─── Feed content (Figma design reference posts) ─────────── */
+/* ─── Feed content ────────────────────────────────────────────── */
 function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
+  const oc = (id: string) => (onPostClick ? () => onPostClick(id) : undefined);
+
   return (
     <>
       <FeedTitleSection />
 
-      <ClickablePost postId="fanbudi-live-game" onOpen={onPostClick}>
-        <PostBodySection />
-      </ClickablePost>
-
-      <ClickablePost postId="jaccob-slavin-suggested" onOpen={onPostClick}>
-        <LiveGamePromoSection />
-      </ClickablePost>
-
-      <ClickablePost postId="emma-roberts-sleigh" onOpen={onPostClick}>
-        <PostWrapperSection />
-      </ClickablePost>
+      <FeedPostCard postId="fanbudi-live-game"         onCardClick={oc("fanbudi-live-game")} />
+      <FeedPostCard postId="jaccob-slavin-suggested"   onCardClick={oc("jaccob-slavin-suggested")} />
+      <FeedPostCard postId="emma-roberts-sleigh"        onCardClick={oc("emma-roberts-sleigh")} />
 
       <TrendingTopicsSection />
 
-      {/* ── PostCard replaces MainFeedSection ── */}
-      <ClickablePost postId="isabella-davis-cheaters" onOpen={onPostClick}>
-        <PostCard
-          avatarSrc="/figmaAssets/image-7.png"
-          avatarAlt="Isabella Davis"
-          avatarFallback="ID"
-          name="Isabella Davis"
-          profileId="isabella-davis"
-          community="Caniacs Nation"
-          timestamp="9hrs"
-          body="CHEATERS NEVER WIN!"
-          imageSrc="url(../figmaAssets/-imageurl-3.png)"
-        />
-      </ClickablePost>
-
-      {/* ── PostCard replaces PostActionsSection ── */}
-      <ClickablePost postId="ryan-walker-post" onOpen={onPostClick}>
-        <PostCard
-          avatarSrc="/figmaAssets/image-22.png"
-          avatarAlt="Ryan Walker"
-          avatarFallback="RW"
-          name="Ryan Walker"
-          profileId="ryan-walker"
-          community="NCSU Wolfpack"
-          timestamp="1hr"
-          body="Way to go, Wolfpack! Let's make it happen!"
-          imageSrc="url(..//figmaAssets/-imageurl-15.png)"
-        />
-      </ClickablePost>
-
-      {/* ── PostCard replaces PostHeaderSection ── */}
-      <ClickablePost postId="samuel-parker-post" onOpen={onPostClick}>
-        <PostCard
-          avatarSrc="/figmaAssets/image-25.png"
-          avatarAlt="Samuel Parker"
-          avatarFallback="SP"
-          name="Samuel Parker"
-          profileId="samuel-parker"
-          community="Duke Nation"
-          timestamp="7hrs"
-          body="Duke is crushing it this season! They have elite length defensively and Boozer is insane. Pat Ngongba and Isaiah Evans also look great."
-          imageSrc="url(../figmaAssets/-imageurl-18.png)"
-        />
-      </ClickablePost>
-
-      {/* ── PostCard replaces UserPostSection ── */}
-      <ClickablePost postId="isaiah-johnson-duke" onOpen={onPostClick}>
-        <PostCard
-          avatarSrc="/figmaAssets/image-14.png"
-          avatarAlt="Isaiah Johnson"
-          avatarFallback="IJ"
-          name="Isaiah Johnson"
-          profileId="isaiah-johnson"
-          verified
-          community="Duke Nation"
-          timestamp="2hrs"
-          badges={[{ icon: TrophyIcon, label: "Athlete", variant: "athlete" }]}
-          body="Big game tonight — let's go Blue Devils!"
-          imageSrc="url(../figmaAssets/-imageurl-6.png)"
-        />
-      </ClickablePost>
-
-      <ClickablePost postId="seth-jarvis-thanks" onOpen={onPostClick}>
-        <PostFooterSection />
-      </ClickablePost>
-
-      <ClickablePost postId="aiden-garcia-horsing" onOpen={onPostClick}>
-        <PostCommentsSection />
-      </ClickablePost>
+      <FeedPostCard postId="isabella-davis-cheaters"   onCardClick={oc("isabella-davis-cheaters")} />
+      <FeedPostCard postId="ryan-walker-post"           onCardClick={oc("ryan-walker-post")} />
+      <FeedPostCard postId="samuel-parker-post"         onCardClick={oc("samuel-parker-post")} />
+      <FeedPostCard postId="isaiah-johnson-duke"        onCardClick={oc("isaiah-johnson-duke")} />
+      <FeedPostCard postId="seth-jarvis-thanks"         onCardClick={oc("seth-jarvis-thanks")} />
+      <FeedPostCard postId="aiden-garcia-horsing"       onCardClick={oc("aiden-garcia-horsing")} />
 
       <PostContentSection />
       <PostImageSection />
@@ -153,7 +102,7 @@ function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
       <PostReactionsSection />
       <PostStatsSection />
 
-      {/* ── PostCard replaces PostTextSection ── */}
+      {/* Extra PostCard not in posts.ts (design mock) */}
       <PostCard
         avatarSrc="/figmaAssets/image-9.png"
         avatarAlt="Madison Reed"
@@ -164,6 +113,9 @@ function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
         badges={[{ icon: TrophyIcon, label: "MVP", variant: "mvp" }]}
         body="NC State takes down No. 8 Georgia Tech, 48-36, with Caden Fordham picking off the final pass of the game. Wolfpack fans immediately rush the field. First win over a Top-10 opponent since beating No. 9 Clemson in 2021."
         imageSrc="url(../figmaAssets/-imageurl-4.png)"
+        likesCount="2.3k"
+        commentsCount="112"
+        sharesCount="440"
       />
 
       <PostTimestampSection />
@@ -176,7 +128,7 @@ function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
   );
 }
 
-/* ─── User-created post card (uses semantic tokens) ─────────── */
+/* ─── User-created post card ──────────────────────────────────── */
 function UserPostCard({ post }: { post: NewPost }) {
   return (
     <div className="flex flex-col w-full px-4 py-3 border-b border-line bg-surface">
@@ -232,63 +184,27 @@ function UserPostCard({ post }: { post: NewPost }) {
   );
 }
 
-/* ─── Followed athlete post card (uses semantic tokens) ──────── */
+/* ─── Followed athlete post card ──────────────────────────────── */
 function FollowedPostCard({ post, profile }: { post: ProfilePost; profile: Profile }) {
-  const [liked, setLiked] = useState(false);
   return (
-    <div className="flex flex-col w-full px-4 py-3 border-b border-line bg-surface">
-      <div className="flex items-start gap-2.5">
-        <img
-          src={profile.avatar}
-          alt={profile.name}
-          className="w-8 h-8 rounded-full object-cover flex-shrink-0"
-          onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-        />
-        <div className="flex flex-col flex-1 min-w-0 gap-1">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="type-small-bold text-ink-primary">{profile.name}</span>
-            {profile.verified && (
-              <i className="fa-solid fa-circle-check text-[10px] text-brand" />
-            )}
-            {post.nationLabel && (
-              <span className="type-mini text-ink-tertiary">in {post.nationLabel}</span>
-            )}
-            <span className="ml-auto type-mini text-ink-tertiary">{post.time ?? "recently"}</span>
-          </div>
-          {post.caption && (
-            <p className="type-small text-ink-secondary leading-relaxed">{post.caption}</p>
-          )}
-          {post.image && (
-            <img
-              src={post.image}
-              alt=""
-              className="mt-1.5 w-full max-h-[280px] object-cover rounded-xl"
-              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-            />
-          )}
-          <div className="flex items-center gap-4 mt-1.5 text-ink-tertiary">
-            <button
-              onClick={() => setLiked((l) => !l)}
-              className={`flex items-center gap-1 type-mini transition-colors ${liked ? "text-brand" : "hover:text-brand"}`}
-            >
-              <i className={`${liked ? "fa-solid" : "fa-regular"} fa-heart text-[13px]`} />
-              <span>{post.likes}</span>
-            </button>
-            <button className="flex items-center gap-1 type-mini hover:text-state-info-fg transition-colors">
-              <i className="fa-regular fa-comment text-[13px]" />
-              <span>{post.comments}</span>
-            </button>
-            <button className="flex items-center gap-1 type-mini hover:text-state-success-fg transition-colors">
-              <i className="fa-solid fa-share text-[12px]" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <PostCard
+      avatarSrc={profile.avatar}
+      avatarAlt={profile.name}
+      avatarFallback={profile.name.slice(0, 2).toUpperCase()}
+      name={profile.name}
+      verified={profile.verified}
+      community={post.nationLabel ?? profile.community}
+      timestamp={post.time ?? "recently"}
+      body={post.caption}
+      imageSrc={post.image}
+      likesCount={post.likes}
+      commentsCount={post.comments}
+      sharesCount="0"
+    />
   );
 }
 
-/* ─── Recent posts from followed profiles ────────────────────── */
+/* ─── Recent posts from followed profiles ─────────────────────── */
 function FollowedFeedSection() {
   const [followedIds, setFollowedIds] = useState<string[]>(() => followStore.getFollowed());
 
@@ -312,9 +228,7 @@ function FollowedFeedSection() {
   return (
     <div className="flex flex-col">
       <div className="sticky top-0 z-10 bg-surface border-b border-line px-4 py-2">
-        <span className="type-mini-bold text-ink-primary uppercase tracking-widest">
-          Following
-        </span>
+        <span className="type-mini-bold text-ink-primary uppercase tracking-widest">Following</span>
       </div>
       {recentPosts.map(({ post, profile }) => (
         <FollowedPostCard key={`${profile.id}-${post.id}`} post={post} profile={profile} />
@@ -323,7 +237,7 @@ function FollowedFeedSection() {
   );
 }
 
-/* ─── Page ───────────────────────────────────────────────────── */
+/* ─── Page ────────────────────────────────────────────────────── */
 export const Home = (): JSX.Element => {
   const [openPostId, setOpenPostId] = useState<string | null>(null);
   const [composerOpen, setComposerOpen] = useState(false);
@@ -367,9 +281,7 @@ export const Home = (): JSX.Element => {
             </div>
             <div className="flex-1 min-w-0 overflow-y-auto bg-surface">
               <div className="sticky top-0 z-10 bg-surface border-b border-line px-4 py-2">
-                <span className="type-mini-bold text-ink-primary uppercase tracking-widest">
-                  Home Feed
-                </span>
+                <span className="type-mini-bold text-ink-primary uppercase tracking-widest">Home Feed</span>
               </div>
               <div className="flex flex-col w-full max-w-[696px] mx-auto">
                 {userPosts.filter((p) => p.variant === "create").map((p) => (

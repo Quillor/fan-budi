@@ -6,67 +6,40 @@ import { GamesSidebar } from "@/components/GamesSidebar";
 import { MobileNavigationSection } from "@/pages/sections/MobileNavigationSection";
 import { getProfileById, Profile, ProfilePost } from "@/data/profiles";
 import { followStore, subscribeToFollow } from "@/store/followStore";
+import { PostCard } from "@/components/PostCard";
+import { TrophyIcon } from "lucide-react";
+
+/* ─── Map badge string → PostCard variant ─────────────────────── */
+const BADGE_VARIANT = {
+  Athlete:  "athlete",
+  MVP:      "mvp",
+  Sponsored:"sponsored",
+} as const;
+type BadgeKey = keyof typeof BADGE_VARIANT;
 
 /* ─── Post card used inside the profile feed ─── */
 function ProfilePostCard({ post, profile }: { post: ProfilePost; profile: Profile }) {
-  const [liked, setLiked] = useState(false);
+  const badges = profile.badge
+    ? [{ icon: TrophyIcon, label: profile.badge, variant: BADGE_VARIANT[profile.badge as BadgeKey] ?? "default" as const }]
+    : undefined;
+
   return (
-    <div className="flex flex-col w-full px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 bg-white dark:bg-neutral-950">
-      <div className="flex items-start gap-2.5">
-        <img
-          src={profile.avatar}
-          alt={profile.name}
-          className="w-9 h-9 rounded-full object-cover flex-shrink-0"
-          onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-        />
-        <div className="flex flex-col flex-1 min-w-0 gap-1">
-          {/* Author row */}
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[13px] font-bold text-neutral-900 dark:text-white leading-none">{profile.name}</span>
-            {profile.verified && (
-              <i className="fa-solid fa-circle-check text-[11px] text-red-600" />
-            )}
-            {post.nationLabel && (
-              <span className="text-[11px] text-neutral-400 font-medium">in {post.nationLabel}</span>
-            )}
-            <span className="text-[11px] text-neutral-400 ml-auto">{post.time ?? "recently"}</span>
-          </div>
-
-          {/* Caption */}
-          {post.caption && (
-            <p className="text-[13px] text-neutral-800 dark:text-neutral-300 leading-relaxed">{post.caption}</p>
-          )}
-
-          {/* Image */}
-          {post.image && (
-            <img
-              src={post.image}
-              alt=""
-              className="mt-1.5 w-full max-h-[320px] object-cover rounded-xl"
-              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-            />
-          )}
-
-          {/* Action row */}
-          <div className="flex items-center gap-4 mt-1.5 text-neutral-400">
-            <button
-              onClick={() => setLiked((l) => !l)}
-              className={`flex items-center gap-1 text-[12px] transition-colors ${liked ? "text-red-500" : "hover:text-red-400"}`}
-            >
-              <i className={`${liked ? "fa-solid" : "fa-regular"} fa-heart text-[13px]`} />
-              <span>{post.likes}</span>
-            </button>
-            <button className="flex items-center gap-1 text-[12px] hover:text-blue-400 transition-colors">
-              <i className="fa-regular fa-comment text-[13px]" />
-              <span>{post.comments}</span>
-            </button>
-            <button className="flex items-center gap-1 text-[12px] hover:text-green-400 transition-colors">
-              <i className="fa-solid fa-share text-[12px]" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <PostCard
+      avatarSrc={profile.avatar}
+      avatarAlt={profile.name}
+      avatarFallback={profile.name.slice(0, 2).toUpperCase()}
+      name={profile.name}
+      profileId={profile.id}
+      verified={profile.verified}
+      community={post.nationLabel ?? profile.community}
+      timestamp={post.time ?? "recently"}
+      badges={badges}
+      body={post.caption}
+      imageSrc={post.image}
+      likesCount={post.likes}
+      commentsCount={post.comments}
+      sharesCount="0"
+    />
   );
 }
 
@@ -123,7 +96,6 @@ function ProfileCenter({ profile }: { profile: Profile }) {
               }}
             />
           </div>
-          {/* Follow + Message buttons */}
           <div className="flex items-center gap-2 pt-12">
             <button className="w-9 h-9 rounded-full border border-neutral-200 dark:border-neutral-700 flex items-center justify-center hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">
               <i className="fa-regular fa-envelope text-[14px] text-neutral-700 dark:text-neutral-300" />
@@ -137,26 +109,17 @@ function ProfileCenter({ profile }: { profile: Profile }) {
               }`}
             >
               {following ? (
-                <>
-                  <i className="fa-solid fa-check text-[11px]" />
-                  Following
-                </>
+                <><i className="fa-solid fa-check text-[11px]" />Following</>
               ) : (
-                <>
-                  <i className="fa-solid fa-user-plus text-[11px]" />
-                  Follow
-                </>
+                <><i className="fa-solid fa-user-plus text-[11px]" />Follow</>
               )}
             </button>
           </div>
         </div>
 
-        {/* Name + username + verified */}
         <div className="flex items-center gap-1.5 mb-0.5">
           <span className="text-[16px] font-bold text-neutral-950 dark:text-white">{profile.name}</span>
-          {profile.verified && (
-            <i className="fa-solid fa-circle-check text-[14px] text-red-600" />
-          )}
+          {profile.verified && <i className="fa-solid fa-circle-check text-[14px] text-red-600" />}
           {profile.badge && (
             <span className="text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 px-2 py-0.5 rounded-full">
               {profile.badge}
@@ -167,7 +130,6 @@ function ProfileCenter({ profile }: { profile: Profile }) {
           <p className="text-[13px] text-neutral-500 dark:text-neutral-400 mb-1">{profile.username}</p>
         )}
 
-        {/* Community tag */}
         <button
           onClick={() => {
             const nationId = profile.posts[0]?.nation;
@@ -179,13 +141,11 @@ function ProfileCenter({ profile }: { profile: Profile }) {
           {profile.community}
         </button>
 
-        {/* Bio */}
         <p className="text-[13px] text-neutral-700 dark:text-neutral-300 leading-relaxed mb-3">{profile.bio}</p>
 
-        {/* Stats row */}
         <div className="flex items-center gap-6 py-3 border-t border-neutral-100 dark:border-neutral-800">
           {[
-            { label: "Posts", value: profile.postsCount },
+            { label: "Posts",     value: profile.postsCount },
             { label: "Followers", value: profile.followers },
             { label: "Following", value: profile.following },
           ].map(({ label, value }) => (
@@ -248,7 +208,6 @@ function ProfileCenter({ profile }: { profile: Profile }) {
 /* ─── Main export ─── */
 export const UserProfile = (): JSX.Element => {
   const params = useParams<{ id: string }>();
-  const [, navigate] = useLocation();
 
   const profile = getProfileById(params.id);
 
@@ -256,10 +215,7 @@ export const UserProfile = (): JSX.Element => {
     return (
       <div className="flex flex-col w-full min-h-screen items-center justify-center bg-white">
         <p className="text-neutral-500">Profile not found.</p>
-        <button
-          className="mt-4 text-red-500 underline"
-          onClick={() => window.history.back()}
-        >
+        <button className="mt-4 text-red-500 underline" onClick={() => window.history.back()}>
           Go back
         </button>
       </div>
@@ -275,15 +231,12 @@ export const UserProfile = (): JSX.Element => {
         </div>
         <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 dark:bg-neutral-900 justify-center overflow-hidden">
           <div className="flex w-full max-w-[1440px] bg-white dark:bg-neutral-950 min-h-0">
-            {/* Left — Nations */}
             <div className="w-[356px] flex-shrink-0 overflow-y-auto border-r border-neutral-200 dark:border-neutral-800">
               <NationsSidebar />
             </div>
-            {/* Center — Profile */}
             <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
               <ProfileCenter profile={profile} />
             </div>
-            {/* Right — Games */}
             <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200 dark:border-neutral-800">
               <GamesSidebar />
             </div>

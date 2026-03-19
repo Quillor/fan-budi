@@ -1,12 +1,14 @@
 /**
- * PostCard — unified post component replacing:
- *   PostHeaderSection, MainFeedSection, PostActionsSection,
- *   PostTextSection, UserPostSection
+ * PostCard — unified, self-contained post component.
  *
- * To add a new post variant, pass different props — no new component needed.
- * To change a style globally, edit the class strings here (ONE place).
+ * • Navigates to PostDetails on card click (or calls onCardClick for desktop modal).
+ * • Trophy button toggles liked state with a subtle burst animation.
+ * • Comment button navigates to the post and scrolls to the comments section.
+ * • Share button uses the native Web Share API on mobile, a popover on desktop.
  */
-import { type LucideIcon, MessageCircleIcon, SendIcon, TrophyIcon } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { useLocation } from "wouter";
+import { type LucideIcon, TrophyIcon, MessageCircleIcon, SendIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { ProfileLink } from "@/components/ProfileLink";
@@ -16,47 +18,40 @@ import { useLanguage } from "@/store/languageStore";
 export interface PostCardBadge {
   icon?: LucideIcon;
   label: string;
-  /** "athlete" | "mvp" | "sponsored" | "verified" — controls badge colour */
   variant?: "athlete" | "mvp" | "sponsored" | "verified" | "default";
 }
 
-export interface PostCardStat {
-  icon: LucideIcon;
-  count: string;
-  label?: string;
-}
-
 export interface PostCardProps {
-  /** Author */
   avatarSrc: string;
   avatarAlt: string;
   avatarFallback: string;
   name: string;
   profileId?: string;
-  /** Whether to render a verified checkmark next to the name */
   verified?: boolean;
-  /** Secondary line (community name, team name, etc.) */
   community?: string;
-  /** Relative time string */
   timestamp: string;
-  /** Badges rendered under the author secondary line */
   badges?: PostCardBadge[];
 
-  /** Content */
   body?: string;
-  /** Full-bleed image below the body text */
   imageSrc?: string;
   imageAlt?: string;
-  /** Stats row at the bottom */
-  stats?: PostCardStat[];
 
-  /** Presentational wrapper options */
+  postId?: string;
+  likesCount?: string;
+  commentsCount?: string;
+  sharesCount?: string;
+
+  /** Desktop override — open modal instead of navigating */
+  onCardClick?: () => void;
+
   className?: string;
-  /** Whether to suppress the bottom border (e.g. last card in a list) */
   noBorder?: boolean;
+
+  /** Legacy — still accepted but overridden by the above counts when present */
+  stats?: { icon: LucideIcon; count: string; label?: string }[];
 }
 
-/* ─── Badge variant styles ────────────────────────────────────── */
+/* ─── Badge colours ──────────────────────────────────────────── */
 const BADGE_STYLES: Record<string, string> = {
   athlete:   "bg-surface-overlay text-ink-on-badge",
   mvp:       "bg-surface-overlay text-ink-on-badge",
@@ -65,12 +60,79 @@ const BADGE_STYLES: Record<string, string> = {
   default:   "bg-surface-overlay text-ink-on-badge",
 };
 
-/* ─── Default stats (trophy / comment / share) ───────────────── */
-const DEFAULT_STATS: PostCardStat[] = [
-  { icon: TrophyIcon,        count: "1.2k" },
-  { icon: MessageCircleIcon, count: "85"   },
-  { icon: SendIcon,          count: "572"  },
-];
+/* ─── Subtle burst particle (5 particles emitted on like) ─────── */
+function TrophyBurstEffect() {
+  return (
+    <span className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
+      {[0, 72, 144, 216, 288].map((deg, i) => (
+        <span
+          key={i}
+          className="absolute w-1.5 h-1.5 rounded-full bg-red-500"
+          style={{
+            animation: `fb-particle 0.55s ease-out ${i * 30}ms forwards`,
+            "--tx": `${Math.cos((deg * Math.PI) / 180) * 18}px`,
+            "--ty": `${Math.sin((deg * Math.PI) / 180) * 18}px`,
+          } as React.CSSProperties}
+        />
+      ))}
+    </span>
+  );
+}
+
+/* ─── Desktop share popover ──────────────────────────────────── */
+function SharePopover({ postId, onClose }: { postId: string; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const url = `${window.location.origin}/post/${postId}`;
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) onClose();
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [onClose]);
+
+  const options = [
+    {
+      label: "Copy link",
+      icon: "fa-link",
+      action: () => { navigator.clipboard.writeText(url); onClose(); },
+    },
+    {
+      label: "Share on X",
+      icon: "fa-brands fa-x-twitter",
+      action: () => { window.open(`https://x.com/intent/tweet?url=${encodeURIComponent(url)}`, "_blank"); onClose(); },
+    },
+    {
+      label: "Share on WhatsApp",
+      icon: "fa-brands fa-whatsapp",
+      action: () => { window.open(`https://wa.me/?text=${encodeURIComponent(url)}`, "_blank"); onClose(); },
+    },
+    {
+      label: "Share on Facebook",
+      icon: "fa-brands fa-facebook",
+      action: () => { window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank"); onClose(); },
+    },
+  ];
+
+  return (
+    <div
+      ref={ref}
+      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 bg-surface-raised border border-line rounded-xl shadow-xl overflow-hidden min-w-[180px]"
+    >
+      {options.map(({ label, icon, action }) => (
+        <button
+          key={label}
+          onClick={(e) => { e.stopPropagation(); action(); }}
+          className="flex items-center gap-3 w-full px-4 py-2.5 type-small text-ink-primary hover:bg-surface-overlay transition-colors text-left"
+        >
+          <i className={`${icon} w-4 text-center text-ink-secondary text-[14px]`} />
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /* ─── Component ──────────────────────────────────────────────── */
 export function PostCard({
@@ -86,29 +148,89 @@ export function PostCard({
   body,
   imageSrc,
   imageAlt,
-  stats = DEFAULT_STATS,
+  postId,
+  likesCount,
+  commentsCount,
+  sharesCount,
+  onCardClick,
   className = "",
   noBorder = false,
+  stats,
 }: PostCardProps) {
   const { t } = useLanguage();
+  const [, navigate] = useLocation();
+  const [liked, setLiked] = useState(false);
+  const [burst, setBurst] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+
+  // Resolve counts: explicit props beat legacy stats array
+  const lCount = likesCount ?? stats?.find((s) => s.icon === TrophyIcon)?.count ?? "0";
+  const cCount = commentsCount ?? stats?.find((s) => s.icon === MessageCircleIcon)?.count ?? "0";
+  const sCount = sharesCount ?? stats?.find((s) => s.icon === SendIcon)?.count ?? "0";
+
+  const navigateToPost = () => {
+    if (onCardClick) {
+      onCardClick();
+    } else if (postId) {
+      window.scrollTo(0, 0);
+      navigate(`/post/${postId}`);
+    }
+  };
+
+  const handleTrophy = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const wasLiked = liked;
+    setLiked((v) => !v);
+    if (!wasLiked) {
+      setBurst(true);
+      setTimeout(() => setBurst(false), 700);
+    }
+  };
+
+  const handleComment = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (postId) {
+      sessionStorage.setItem("fb-scroll-target", "comments");
+      if (onCardClick) {
+        onCardClick();
+      } else {
+        window.scrollTo(0, 0);
+        navigate(`/post/${postId}`);
+      }
+    }
+  };
+
+  const handleShare = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (navigator.share && postId) {
+      navigator.share({
+        title: name,
+        text: body ?? "",
+        url: `${window.location.origin}/post/${postId}`,
+      }).catch(() => {});
+    } else {
+      setShareOpen((v) => !v);
+    }
+  };
 
   return (
     <article
       className={[
         "flex flex-col items-start w-full bg-surface",
         !noBorder && "border-b border-line",
+        postId ? "cursor-pointer" : "",
         className,
       ]
         .filter(Boolean)
         .join(" ")}
+      onClick={navigateToPost}
     >
-      {/* ── Post header ── */}
+      {/* ── Header ── */}
       <div className="flex flex-col items-start px-0 py-2 w-full">
         <div className="flex items-center gap-2 px-4 w-full">
-          {/* Avatar */}
           {profileId ? (
             <ProfileLink profileId={profileId}>
-              <Avatar className="w-8 h-8 shrink-0">
+              <Avatar className="w-8 h-8 shrink-0" onClick={(e) => e.stopPropagation()}>
                 <AvatarImage src={avatarSrc} alt={avatarAlt} className="object-cover" />
                 <AvatarFallback className="type-mini">{avatarFallback}</AvatarFallback>
               </Avatar>
@@ -120,46 +242,39 @@ export function PostCard({
             </Avatar>
           )}
 
-          {/* Name + meta */}
           <div className="flex flex-col items-start justify-center gap-1 flex-1">
-            {/* Name row */}
             <div className="flex items-center justify-between w-full">
               <div className="inline-flex items-center gap-0.5">
                 {profileId ? (
                   <ProfileLink profileId={profileId}>
-                    <span className="type-small-bold text-ink-primary whitespace-nowrap">
+                    <span
+                      className="type-small-bold text-ink-primary whitespace-nowrap"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       {name}
                     </span>
                   </ProfileLink>
                 ) : (
-                  <span className="type-small-bold text-ink-primary whitespace-nowrap">
-                    {name}
-                  </span>
+                  <span className="type-small-bold text-ink-primary whitespace-nowrap">{name}</span>
                 )}
                 {verified && (
                   <svg
                     className="w-3 h-3 text-icon-secondary ml-0.5 flex-shrink-0"
-                    viewBox="0 0 12 12" fill="currentColor" aria-label={t("verified")}
+                    viewBox="0 0 12 12"
+                    fill="currentColor"
+                    aria-label={t("verified")}
                   >
                     <path d="M6 1L7.5 3.5H10L8 5.5L9 8L6 6.5L3 8L4 5.5L2 3.5H4.5L6 1Z" />
                   </svg>
                 )}
               </div>
-              <span className="type-mini text-ink-secondary whitespace-nowrap">
-                {timestamp}
-              </span>
+              <span className="type-mini text-ink-secondary whitespace-nowrap">{timestamp}</span>
             </div>
 
-            {/* Community */}
             {community && (
-              <div className="flex items-center w-full">
-                <span className="type-mini text-ink-secondary whitespace-nowrap">
-                  {community}
-                </span>
-              </div>
+              <span className="type-mini text-ink-secondary whitespace-nowrap">{community}</span>
             )}
 
-            {/* Badges */}
             {badges && badges.length > 0 && (
               <div className="inline-flex items-center gap-1 flex-wrap">
                 {badges.map((badge, i) => {
@@ -181,7 +296,6 @@ export function PostCard({
           </div>
         </div>
 
-        {/* ── Body text ── */}
         {body && (
           <div className="px-4 py-2 w-full">
             <p className="type-body text-ink-secondary w-full">{body}</p>
@@ -189,32 +303,65 @@ export function PostCard({
         )}
       </div>
 
-      {/* ── Full-bleed image ── */}
+      {/* ── Image ── */}
       {imageSrc && (
         <div
           className="h-[375px] w-full bg-cover bg-center"
-          style={{ backgroundImage: imageSrc?.startsWith("url(") ? imageSrc : `url(${imageSrc})` }}
+          style={{ backgroundImage: imageSrc.startsWith("url(") ? imageSrc : `url(${imageSrc})` }}
           role="img"
           aria-label={imageAlt ?? name}
         />
       )}
 
-      {/* ── Stats / action row ── */}
-      {stats && stats.length > 0 && (
-        <div className="flex items-center gap-3 px-4 py-1.5">
-          {stats.map(({ icon: Icon, count, label }, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={label ?? count}
-              className="inline-flex items-center gap-1.5 cursor-pointer hover:opacity-70 transition-opacity"
-            >
-              <Icon className="w-4 h-4 text-icon-secondary" strokeWidth={1.5} />
-              <span className="type-mini text-ink-tertiary">{count}</span>
-            </button>
-          ))}
+      {/* ── Action row ── */}
+      <div className="flex items-center gap-3 px-4 py-2" onClick={(e) => e.stopPropagation()}>
+        {/* Trophy / Reaction */}
+        <button
+          type="button"
+          onClick={handleTrophy}
+          aria-label="React"
+          className={`relative inline-flex items-center gap-1.5 transition-colors ${
+            liked ? "text-brand" : "text-ink-tertiary hover:text-brand"
+          }`}
+        >
+          <span className={`transition-transform ${liked ? "fb-trophy-pop" : ""}`}>
+            <TrophyIcon
+              className="w-4 h-4"
+              strokeWidth={liked ? 2.5 : 1.5}
+              fill={liked ? "currentColor" : "none"}
+            />
+          </span>
+          <span className="type-mini">{lCount}</span>
+          {burst && <TrophyBurstEffect />}
+        </button>
+
+        {/* Comment */}
+        <button
+          type="button"
+          onClick={handleComment}
+          aria-label="Comment"
+          className="inline-flex items-center gap-1.5 text-ink-tertiary hover:text-brand transition-colors"
+        >
+          <MessageCircleIcon className="w-4 h-4" strokeWidth={1.5} />
+          <span className="type-mini">{cCount}</span>
+        </button>
+
+        {/* Share */}
+        <div className="relative">
+          <button
+            type="button"
+            onClick={handleShare}
+            aria-label="Share"
+            className="inline-flex items-center gap-1.5 text-ink-tertiary hover:text-brand transition-colors"
+          >
+            <SendIcon className="w-4 h-4" strokeWidth={1.5} />
+            <span className="type-mini">{sCount}</span>
+          </button>
+          {shareOpen && postId && (
+            <SharePopover postId={postId} onClose={() => setShareOpen(false)} />
+          )}
         </div>
-      )}
+      </div>
     </article>
   );
 }

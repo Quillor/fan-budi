@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, useLocation } from "wouter";
 import {
   ChevronLeftIcon, MoreVerticalIcon, TrophyIcon, MessageCircleIcon, SendIcon, CheckCircleIcon,
@@ -11,6 +11,64 @@ import type { ComposerParentPost } from "@/components/PostComposer";
 import { PostComposer } from "@/components/PostComposer";
 import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
 
+/* ─── Subtle burst particles (same as in PostCard) ─────────── */
+function TrophyBurstEffect() {
+  return (
+    <span className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
+      {[0, 72, 144, 216, 288].map((deg, i) => (
+        <span
+          key={i}
+          className="absolute w-1.5 h-1.5 rounded-full bg-red-500"
+          style={{
+            animation: `fb-particle 0.55s ease-out ${i * 30}ms forwards`,
+            "--tx": `${Math.cos((deg * Math.PI) / 180) * 18}px`,
+            "--ty": `${Math.sin((deg * Math.PI) / 180) * 18}px`,
+          } as React.CSSProperties}
+        />
+      ))}
+    </span>
+  );
+}
+
+/* ─── Desktop share popover ──────────────────────────────────── */
+function SharePopover({ postId, onClose }: { postId: string; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const url = `${window.location.origin}/post/${postId}`;
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) onClose();
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [onClose]);
+
+  const options = [
+    { label: "Copy link",           icon: "fa-solid fa-link",          action: () => { navigator.clipboard.writeText(url); onClose(); } },
+    { label: "Share on X",          icon: "fa-brands fa-x-twitter",    action: () => { window.open(`https://x.com/intent/tweet?url=${encodeURIComponent(url)}`, "_blank"); onClose(); } },
+    { label: "Share on WhatsApp",   icon: "fa-brands fa-whatsapp",     action: () => { window.open(`https://wa.me/?text=${encodeURIComponent(url)}`, "_blank"); onClose(); } },
+    { label: "Share on Facebook",   icon: "fa-brands fa-facebook",     action: () => { window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank"); onClose(); } },
+  ];
+
+  return (
+    <div
+      ref={ref}
+      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-xl overflow-hidden min-w-[190px]"
+    >
+      {options.map(({ label, icon, action }) => (
+        <button
+          key={label}
+          onClick={action}
+          className="flex items-center gap-3 w-full px-4 py-2.5 text-[13px] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-left"
+        >
+          <i className={`${icon} w-4 text-center text-neutral-400 text-[14px]`} />
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export const PostDetails = (): JSX.Element => {
   const params = useParams<{ id: string }>();
   const [, navigate] = useLocation();
@@ -19,6 +77,22 @@ export const PostDetails = (): JSX.Element => {
   const [newComments, setNewComments] = useState<NewPost[]>(
     feedStore.comments[params.id] ?? []
   );
+  const [liked, setLiked] = useState(false);
+  const [burst, setBurst] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const commentsRef = useRef<HTMLDivElement>(null);
+
+  /* ── Scroll to top on mount, then handle comment-scroll intent ── */
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const target = sessionStorage.getItem("fb-scroll-target");
+    if (target === "comments") {
+      sessionStorage.removeItem("fb-scroll-target");
+      requestAnimationFrame(() => {
+        commentsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }, [params.id]);
 
   useEffect(() => {
     return subscribeToFeed(() =>
@@ -41,23 +115,49 @@ export const PostDetails = (): JSX.Element => {
     );
   }
 
+  const totalComments = post.commentsList.length + newComments.length;
+
+  const handleTrophy = () => {
+    const wasLiked = liked;
+    setLiked((v) => !v);
+    if (!wasLiked) {
+      setBurst(true);
+      setTimeout(() => setBurst(false), 700);
+    }
+  };
+
+  const handleShare = () => {
+    if (navigator.share) {
+      navigator.share({ title: post.name, text: post.text, url: `${window.location.origin}/post/${post.id}` }).catch(() => {});
+    } else {
+      setShareOpen((v) => !v);
+    }
+  };
+
   return (
     <div className="flex flex-col w-full min-h-screen bg-white dark:bg-neutral-950 relative">
       {/* Sticky top header */}
       <div className="sticky top-0 z-40 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between px-4 py-3">
-        <button onClick={() => navigate("/")}
-          className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors" aria-label="Go back">
+        <button
+          onClick={() => navigate("/")}
+          className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+          aria-label="Go back"
+        >
           <ChevronLeftIcon className="w-5 h-5 text-neutral-950 dark:text-white" />
         </button>
         <span className="text-[15px] font-bold text-neutral-950 dark:text-white">{post.community}</span>
-        <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors" aria-label="More options">
+        <button
+          className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+          aria-label="More options"
+        >
           <MoreVerticalIcon className="w-5 h-5 text-neutral-950 dark:text-white" />
         </button>
       </div>
 
       {/* Scrollable content */}
       <div className="flex flex-col w-full pb-[80px]">
-        {/* Post card */}
+
+        {/* ── Post card ── */}
         <div className="flex flex-col items-start px-0 py-2 w-full bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800">
           <div className="flex items-center gap-2 px-4 py-0 w-full">
             <Avatar className="w-8 h-8 shrink-0">
@@ -68,50 +168,95 @@ export const PostDetails = (): JSX.Element => {
               <div className="flex items-center justify-between w-full">
                 <div className="inline-flex items-center gap-0.5">
                   <span className="text-[13px] font-bold text-neutral-950 dark:text-white whitespace-nowrap">{post.name}</span>
-                  {post.verified && <CheckCircleIcon className="w-3 h-3 text-neutral-600" />}
+                  {post.verified && <CheckCircleIcon className="w-3 h-3 text-red-600 ml-0.5" />}
                 </div>
                 <span className="text-[11px] text-neutral-500">{post.time}</span>
               </div>
               <span className="text-[11px] text-neutral-500">{post.community}</span>
               {post.badge && (
-                <Badge variant="secondary" className="inline-flex items-center gap-0.5 px-1 py-0.5 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-[11px] text-neutral-900 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 border-0">
+                <Badge
+                  variant="secondary"
+                  className="inline-flex items-center gap-0.5 px-1 py-0.5 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-[11px] text-neutral-900 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 border-0"
+                >
                   <TrophyIcon className="w-3 h-3 text-neutral-600" />{post.badge}
                 </Badge>
               )}
             </div>
           </div>
+
           <div className="flex items-start px-4 py-2 w-full">
             <p className="flex-1 text-[14px] text-neutral-900 dark:text-neutral-100 leading-relaxed">{post.text}</p>
           </div>
+
           {post.image && (
             <div className="w-full relative" style={{ paddingBottom: "100%" }}>
-              <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${post.image})` }} />
+              <div
+                className="absolute inset-0 bg-cover bg-center"
+                style={{ backgroundImage: `url(${post.image})` }}
+              />
             </div>
           )}
-          <div className="flex items-center gap-3 px-4 py-2 w-full">
-            <button className="inline-flex items-center gap-1 text-[12px] text-neutral-600">
-              <TrophyIcon className="w-4 h-4" strokeWidth={1.5} />{post.likes}
+
+          {/* ── Action row (with real data + interactive) ── */}
+          <div className="flex items-center gap-4 px-4 py-2 w-full">
+            {/* Trophy */}
+            <button
+              onClick={handleTrophy}
+              className={`relative inline-flex items-center gap-1.5 text-[12px] transition-colors ${liked ? "text-red-600" : "text-neutral-500 hover:text-red-500"}`}
+              aria-label="React"
+            >
+              <span className={liked ? "fb-trophy-pop" : ""}>
+                <TrophyIcon
+                  className="w-4 h-4"
+                  strokeWidth={liked ? 2.5 : 1.5}
+                  fill={liked ? "currentColor" : "none"}
+                />
+              </span>
+              <span>{post.likes}</span>
+              {burst && <TrophyBurstEffect />}
             </button>
-            <button className="inline-flex items-center gap-1 text-[12px] text-neutral-600">
-              <MessageCircleIcon className="w-4 h-4" strokeWidth={1.5} />{post.comments}
+
+            {/* Comment — scrolls to comments section */}
+            <button
+              onClick={() => commentsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              className="inline-flex items-center gap-1.5 text-[12px] text-neutral-500 hover:text-blue-500 transition-colors"
+              aria-label="Comments"
+            >
+              <MessageCircleIcon className="w-4 h-4" strokeWidth={1.5} />
+              <span>{totalComments}</span>
             </button>
-            <button className="inline-flex items-center gap-1 text-[12px] text-neutral-600">
-              <SendIcon className="w-4 h-4" strokeWidth={1.5} />{post.shares}
-            </button>
+
+            {/* Share */}
+            <div className="relative">
+              <button
+                onClick={handleShare}
+                className="inline-flex items-center gap-1.5 text-[12px] text-neutral-500 hover:text-green-500 transition-colors"
+                aria-label="Share"
+              >
+                <SendIcon className="w-4 h-4" strokeWidth={1.5} />
+                <span>{post.shares}</span>
+              </button>
+              {shareOpen && (
+                <SharePopover postId={post.id} onClose={() => setShareOpen(false)} />
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Comments */}
-        <div className="flex flex-col w-full">
+        {/* ── Comments ── */}
+        <div ref={commentsRef} id="comments" className="flex flex-col w-full">
           <div className="px-4 py-2 border-b border-neutral-100 dark:border-neutral-800">
             <span className="text-[13px] font-bold text-neutral-950 dark:text-white">
-              Comments ({post.commentsList.length + newComments.length})
+              Comments ({totalComments})
             </span>
           </div>
 
-          {/* New user comments */}
+          {/* New user-submitted comments */}
           {newComments.map((c) => (
-            <div key={c.id} className="flex flex-col px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 bg-blue-50/30 dark:bg-blue-900/10">
+            <div
+              key={c.id}
+              className="flex flex-col px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 bg-blue-50/30 dark:bg-blue-900/10"
+            >
               <div className="flex items-start gap-3">
                 <Avatar className="w-7 h-7 shrink-0">
                   <AvatarImage src={c.avatar} className="object-cover" />
@@ -126,9 +271,12 @@ export const PostDetails = (): JSX.Element => {
             </div>
           ))}
 
-          {/* Original comments */}
+          {/* Original post comments */}
           {post.commentsList.map((c) => (
-            <div key={c.id} className="flex flex-col items-start px-4 py-3 w-full border-b border-neutral-100 dark:border-neutral-800">
+            <div
+              key={c.id}
+              className="flex flex-col items-start px-4 py-3 w-full border-b border-neutral-100 dark:border-neutral-800"
+            >
               <div className="flex items-start gap-3 w-full">
                 <Avatar className="w-7 h-7 shrink-0 mt-0.5">
                   <AvatarImage src={c.avatar} alt={c.name} className="object-cover" />
@@ -162,10 +310,8 @@ export const PostDetails = (): JSX.Element => {
                     </button>
                   </div>
 
-                  {/* Reply composer — desktop inline, mobile opens bottom sheet */}
                   {replyTo === c.id && (
                     <>
-                      {/* Desktop inline */}
                       <div className="hidden lg:block mt-2">
                         {parentPost && (
                           <InlineComposer
@@ -175,7 +321,6 @@ export const PostDetails = (): JSX.Element => {
                           />
                         )}
                       </div>
-                      {/* Mobile bottom sheet */}
                       <div className="lg:hidden">
                         <PostComposer
                           variant="reply"
@@ -194,30 +339,23 @@ export const PostDetails = (): JSX.Element => {
       </div>
 
       {/* Fixed bottom comment composer */}
-      <div className="fixed bottom-0 left-0 w-full bg-white border-t border-neutral-200 px-4 py-3 z-50">
-        {/* Mobile: tap to open full bottom-sheet composer */}
+      <div className="fixed bottom-0 left-0 w-full bg-white dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800 px-4 py-3 z-50">
         <div className="lg:hidden">
-          <div
-            onClick={() => setMobileComposerOpen(true)}
-            className="flex items-center gap-2"
-          >
+          <div onClick={() => setMobileComposerOpen(true)} className="flex items-center gap-2 cursor-text">
             <Avatar className="w-8 h-8 shrink-0">
               <AvatarImage src="/figmaAssets/image-3.png" alt="You" className="object-cover" />
               <AvatarFallback className="text-xs">ME</AvatarFallback>
             </Avatar>
-            <div className="flex flex-1 items-center bg-neutral-100 rounded-full px-4 py-2.5 cursor-text">
+            <div className="flex flex-1 items-center bg-neutral-100 dark:bg-neutral-800 rounded-full px-4 py-2.5">
               <span className="text-[13px] text-neutral-400">Leave a comment…</span>
             </div>
           </div>
         </div>
-
-        {/* Desktop: always-visible inline composer */}
         <div className="hidden lg:block">
           {parentPost && <InlineComposer variant="comment" parentPost={parentPost} />}
         </div>
       </div>
 
-      {/* Mobile comment bottom sheet */}
       {mobileComposerOpen && parentPost && (
         <PostComposer
           variant="comment"

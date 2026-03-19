@@ -5,9 +5,69 @@ import { GamesSidebar } from "@/components/GamesSidebar";
 import { MobileNavigationSection } from "./sections/MobileNavigationSection";
 import { playClips, formatCount, PlayClip } from "@/data/plays";
 
-function HeartIcon({ filled }: { filled: boolean }) {
+/* ── Trophy icon for Watch clips ── */
+function TrophyIcon({ filled }: { filled: boolean }) {
   return (
-    <i className={`${filled ? "fa-solid" : "fa-regular"} fa-heart text-white text-[22px] drop-shadow`} />
+    <svg
+      viewBox="0 0 24 24"
+      width={24}
+      height={24}
+      stroke="white"
+      strokeWidth={filled ? 0 : 1.8}
+      fill={filled ? "white" : "none"}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="drop-shadow"
+      style={{ filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.5))" }}
+    >
+      <path d="M6 9H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3" />
+      <path d="M18 9h3a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3" />
+      <path d="M6 4h12v9a6 6 0 0 1-12 0V4z" />
+      <path d="M9 21h6" />
+      <path d="M12 17v4" />
+    </svg>
+  );
+}
+
+/* ── Centered mega-trophy burst shown on like in Watch ── */
+function TrophyMegaBurst() {
+  return (
+    <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-40">
+      {/* Glow ring */}
+      <span
+        className="absolute rounded-full bg-red-600/30"
+        style={{
+          width: 160, height: 160,
+          animation: "fb-glow-pulse 0.9s ease-in-out forwards",
+        }}
+      />
+      {/* Main trophy */}
+      <span
+        className="relative flex items-center justify-center"
+        style={{ animation: "fb-trophy-mega 0.85s cubic-bezier(0.34,1.56,0.64,1) forwards" }}
+        aria-hidden
+      >
+        <svg viewBox="0 0 24 24" width={80} height={80} fill="#dc2626" stroke="none">
+          <path d="M6 9H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3" stroke="#dc2626" strokeWidth="1.5" fill="none" />
+          <path d="M18 9h3a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3" stroke="#dc2626" strokeWidth="1.5" fill="none" />
+          <path d="M6 4h12v9a6 6 0 0 1-12 0V4z" fill="#dc2626" />
+          <path d="M9 21h6" stroke="#dc2626" strokeWidth="1.5" fill="none" />
+          <path d="M12 17v4" stroke="#dc2626" strokeWidth="1.5" fill="none" />
+        </svg>
+      </span>
+      {/* Sparks */}
+      {[0, 60, 120, 180, 240, 300].map((deg, i) => (
+        <span
+          key={i}
+          className="absolute w-2 h-2 rounded-full bg-red-500"
+          style={{
+            animation: `fb-particle 0.7s ease-out ${i * 40}ms forwards`,
+            "--tx": `${Math.cos((deg * Math.PI) / 180) * 52}px`,
+            "--ty": `${Math.sin((deg * Math.PI) / 180) * 52}px`,
+          } as React.CSSProperties}
+        />
+      ))}
+    </div>
   );
 }
 
@@ -24,7 +84,7 @@ function ActionButton({
 }) {
   return (
     <button
-      onClick={onClick}
+      onClick={(e) => { e.stopPropagation(); onClick?.(); }}
       className="flex flex-col items-center gap-1 bg-transparent border-none cursor-pointer p-0 group"
     >
       <div className="w-11 h-11 rounded-full bg-black/30 backdrop-blur flex items-center justify-center group-hover:bg-black/50 transition-colors">
@@ -48,10 +108,16 @@ function ClipCard({
   const [shareCount] = useState(clip.shares);
   const [following, setFollowing] = useState(clip.creator.following);
   const [paused, setPaused] = useState(false);
+  const [showMegaBurst, setShowMegaBurst] = useState(false);
 
   const toggleLike = () => {
+    const wasLiked = liked;
     setLiked((v) => !v);
-    setLikeCount((c) => (liked ? c - 1 : c + 1));
+    setLikeCount((c) => (wasLiked ? c - 1 : c + 1));
+    if (!wasLiked) {
+      setShowMegaBurst(true);
+      setTimeout(() => setShowMegaBurst(false), 950);
+    }
   };
 
   return (
@@ -68,6 +134,9 @@ function ClipCard({
       {/* Gradient overlays */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent pointer-events-none" />
+
+      {/* Mega trophy burst on like */}
+      {showMegaBurst && <TrophyMegaBurst />}
 
       {/* Tap-to-pause hit area */}
       <div
@@ -104,11 +173,11 @@ function ClipCard({
           </button>
         </div>
 
-        {/* Like */}
+        {/* Trophy / Reaction */}
         <ActionButton
-          icon={<HeartIcon filled={liked} />}
+          icon={<TrophyIcon filled={liked} />}
           label={formatCount(likeCount)}
-          onClick={(e) => { e?.stopPropagation(); toggleLike(); }}
+          onClick={toggleLike}
           active={liked}
         />
 
