@@ -3,13 +3,107 @@ import { useLocation } from "wouter";
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
 import { MobileNavigationSection } from "./sections/MobileNavigationSection";
-import { getAllGames, FlatGame, GameStatus } from "@/data/games";
-import { TvIcon } from "lucide-react";
+import { getAllGames, FlatGame, GameStatus, GameTeam, Commentator } from "@/data/games";
 
 const LEAGUES = ["All", "NHL", "NBA", "CBB", "CFB"];
 
 function statusOrder(s: GameStatus) {
   return { LIVE: 0, TODAY: 1, UPCOMING: 2, FINAL: 3 }[s];
+}
+
+/* ─── Team half panel (matches GamesSidebar style) ─── */
+function TeamHalf({
+  team,
+  commentator,
+  align,
+  showScore,
+}: {
+  team: GameTeam;
+  commentator: Commentator;
+  align: "left" | "right";
+  showScore: boolean;
+}) {
+  const isLeft = align === "left";
+  return (
+    <div className="relative flex-1 h-full overflow-hidden flex flex-col justify-end pb-2 pt-1 px-1">
+      {/* Team color diagonal stripe */}
+      <div
+        className="absolute inset-0 z-[2] pointer-events-none"
+        style={{
+          background: `linear-gradient(${isLeft ? "135deg" : "225deg"}, ${team.primaryColor}99 0%, transparent 60%)`,
+        }}
+      />
+
+      {/* Dark gradient at bottom for text legibility */}
+      <div
+        className="absolute bottom-0 z-[3] pointer-events-none"
+        style={{
+          left: isLeft ? "auto" : 0,
+          right: isLeft ? 0 : "auto",
+          width: "75%",
+          height: "72px",
+          background: "linear-gradient(169deg, rgba(0,0,0,0) 22%, rgba(0,0,0,0.85) 84%)",
+        }}
+      />
+
+      {/* Content */}
+      <div className={`relative z-[4] flex flex-col gap-px ${isLeft ? "items-start" : "items-end"}`}>
+        {/* Team logo + abbreviation + record */}
+        <div className={`flex items-center gap-1 w-full ${isLeft ? "flex-row" : "flex-row-reverse"}`}>
+          <div className="relative flex-shrink-0 w-8 h-8 rounded-full overflow-hidden border border-white bg-white/10">
+            <img
+              src={team.logo}
+              alt={team.name}
+              className="absolute inset-0 w-full h-full object-contain p-0.5"
+              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+            />
+          </div>
+
+          <p
+            className={`flex-1 min-w-0 text-[#fafafa] leading-[1.2] tracking-[-0.4px] drop-shadow-[0_0_8px_rgba(0,0,0,0.5)] ${isLeft ? "text-left" : "text-right"}`}
+            style={{
+              fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+              fontSize: "18px",
+              fontWeight: 600,
+            }}
+          >
+            {team.record ? `${team.abbreviation} · ${team.record}` : team.abbreviation}
+          </p>
+
+          {/* Score */}
+          {showScore && team.score !== undefined && (
+            <span
+              className="text-[#fafafa] drop-shadow-[0_0_8px_rgba(0,0,0,0.5)] leading-[1.2] tracking-[-1.1px] flex-shrink-0"
+              style={{
+                fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+                fontSize: "50px",
+                fontWeight: 800,
+              }}
+            >
+              {team.score}
+            </span>
+          )}
+        </div>
+
+        {/* Commentator avatar + name */}
+        <div className={`flex items-center gap-1.5 ${isLeft ? "flex-row" : "flex-row-reverse"}`}>
+          <img
+            src={commentator.avatar}
+            alt={commentator.name}
+            className="w-7 h-7 rounded-full object-cover border border-white/50 shadow flex-shrink-0"
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = `https://i.pravatar.cc/80?u=${commentator.name.replace(/\s/g, "")}`;
+            }}
+          />
+          <p
+            className={`text-[#fafafa] text-[14px] font-semibold leading-[20px] drop-shadow-[0_0_8px_rgba(0,0,0,0.5)] whitespace-nowrap ${isLeft ? "text-left" : "text-right"}`}
+          >
+            {commentator.name}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 /* ─── Shared game card ─── */
@@ -23,96 +117,48 @@ function GameCard({
   onClick: () => void;
 }) {
   const showScore = game.status === "LIVE" || game.status === "FINAL";
-  const imgH = compact ? "h-[100px]" : "h-[140px]";
 
   return (
     <div
       onClick={onClick}
-      className="flex flex-col border border-neutral-200 dark:border-neutral-700 rounded-2xl overflow-hidden cursor-pointer hover:shadow-lg transition-shadow bg-white dark:bg-neutral-900"
+      className="flex flex-col border border-neutral-200 dark:border-neutral-700 rounded-lg overflow-hidden cursor-pointer hover:shadow-md transition-shadow"
     >
-      {/* Team split panel */}
-      <div className={`flex w-full relative bg-neutral-900 ${imgH}`}>
-        {/* Left team */}
-        <div
-          className="flex-1 h-full relative overflow-hidden flex flex-col items-center justify-center gap-1"
-          style={{ background: `linear-gradient(135deg, ${game.homeTeam.primaryColor}cc, ${game.homeTeam.primaryColor}66)` }}
-        >
-          <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur flex items-center justify-center border-2 border-white/30">
-            <img src={game.homeTeam.logo} alt={game.homeTeam.name} className="w-9 h-9 object-contain"
-              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
-          </div>
-          {showScore && game.homeTeam.score !== undefined && (
-            <span className="text-white font-black text-[28px] leading-none drop-shadow">{game.homeTeam.score}</span>
-          )}
-          {!compact && (
-            <div className="text-center px-1">
-              <p className="text-white text-[11px] font-bold leading-tight drop-shadow">{game.homeTeam.name}</p>
-              <p className="text-white/60 text-[9px]">{game.homeTeam.record}</p>
-            </div>
-          )}
-        </div>
-
-        {/* Center divider + status */}
-        <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center z-10 gap-1">
-          <div className="w-px h-full bg-white/20 absolute" />
-          <div className="relative z-10 bg-neutral-900/80 backdrop-blur rounded-full px-2 py-1">
-            {game.status === "LIVE" ? (
-              <div className="flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-                <span className="text-[9px] font-bold text-white uppercase">LIVE</span>
-              </div>
-            ) : (
-              <span className="text-[9px] font-bold text-white/70 uppercase tracking-wide">vs</span>
-            )}
-          </div>
-        </div>
-
-        {/* Right team */}
-        <div
-          className="flex-1 h-full relative overflow-hidden flex flex-col items-center justify-center gap-1"
-          style={{ background: `linear-gradient(225deg, ${game.awayTeam.primaryColor}cc, ${game.awayTeam.primaryColor}66)` }}
-        >
-          <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur flex items-center justify-center border-2 border-white/30">
-            <img src={game.awayTeam.logo} alt={game.awayTeam.name} className="w-9 h-9 object-contain"
-              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
-          </div>
-          {showScore && game.awayTeam.score !== undefined && (
-            <span className="text-white font-black text-[28px] leading-none drop-shadow">{game.awayTeam.score}</span>
-          )}
-          {!compact && (
-            <div className="text-center px-1">
-              <p className="text-white text-[11px] font-bold leading-tight drop-shadow">{game.awayTeam.name}</p>
-              <p className="text-white/60 text-[9px]">{game.awayTeam.record}</p>
-            </div>
-          )}
-        </div>
+      {/* Split panel */}
+      <div
+        className="flex w-full relative bg-neutral-900"
+        style={{ height: compact ? "122px" : "145px" }}
+      >
+        <TeamHalf team={game.homeTeam} commentator={game.commentators[0]} align="left" showScore={showScore} />
+        <div className="absolute inset-y-0 left-1/2 w-px bg-white/20 z-10" />
+        <TeamHalf team={game.awayTeam} commentator={game.commentators[1]} align="right" showScore={showScore} />
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between px-3 py-2 bg-white dark:bg-neutral-900">
-        <div className="flex flex-col">
-          <div className="flex items-center gap-1.5">
-            <span className="text-neutral-950 dark:text-white font-bold text-[13px]">
-              {game.homeTeam.abbreviation} vs {game.awayTeam.abbreviation}
-            </span>
-            <span className="text-[9px] font-bold bg-neutral-100 dark:bg-neutral-700 text-neutral-500 dark:text-neutral-400 px-1.5 py-0.5 rounded-full uppercase">{game.league}</span>
-          </div>
-          <span className="text-[10px] text-neutral-500">{game.statusDetail}</span>
-        </div>
+      <div className="flex items-center justify-between px-2 py-1 bg-white dark:bg-neutral-900">
+        <span
+          className="text-neutral-950 dark:text-white tracking-[-0.3px] whitespace-nowrap leading-none"
+          style={{
+            fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+            fontSize: "26px",
+            fontWeight: 600,
+          }}
+        >
+          {game.statusDetail}
+        </span>
 
         {game.status === "LIVE" ? (
-          <div className="flex items-center gap-1 bg-red-600 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-xl flex-shrink-0">
-            <TvIcon className="w-3 h-3" />
-            <span>Watch Live</span>
+          <div className="flex items-center gap-1.5 bg-red-600 text-white text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px] fb-live-glow flex-shrink-0">
+            <span className="w-2 h-2 rounded-full bg-white animate-pulse flex-shrink-0" />
+            <span>LIVE</span>
           </div>
         ) : game.status === "FINAL" ? (
           <span className={`text-[11px] font-bold flex-shrink-0 ${game.statusDetail.includes("W ") ? "text-green-600" : "text-red-500"}`}>
-            {game.statusDetail}
+            FINAL
           </span>
         ) : (
-          <button className="flex items-center gap-1 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors text-neutral-700 dark:text-neutral-200 text-[10px] font-bold px-2.5 py-1.5 rounded-xl flex-shrink-0">
+          <button className="flex items-center gap-1.5 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors text-neutral-900 dark:text-white text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px] flex-shrink-0">
             <i className="fa-regular fa-bell text-[10px]" />
-            <span>Remind me</span>
+            <span>Notify me</span>
           </button>
         )}
       </div>

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { TvIcon } from "lucide-react";
 
 const tabs = ["Recent", "Today", "Upcoming"];
 
@@ -8,6 +7,7 @@ interface TeamSide {
   name: string;
   record?: string;
   player: string;
+  avatar?: string;
   score?: string;
   teamColor: string;
   bgPhoto?: string;
@@ -23,6 +23,10 @@ interface GameCardData {
   liveText?: string;
 }
 
+const ESPN_NHL = (id: number) => `https://a.espncdn.com/i/headshots/nhl/players/full/${id}.png`;
+const ESPN_NFL = (id: number) => `https://a.espncdn.com/i/headshots/nfl/players/full/${id}.png`;
+const NBA_CDN  = (id: number) => `https://cdn.nba.com/headshots/nba/latest/1040x760/${id}.png`;
+
 const games: GameCardData[] = [
   // Card 1 — Featured LIVE: Flames vs Hurricanes
   {
@@ -31,6 +35,7 @@ const games: GameCardData[] = [
       logo: "/figmaAssets/game-logo-flames.png",
       name: "FLAMES",
       player: "Jarome Iginla",
+      avatar: ESPN_NHL(3188),
       score: "2",
       teamColor: "#faaf19",
       align: "left",
@@ -39,6 +44,7 @@ const games: GameCardData[] = [
       logo: "/figmaAssets/game-logo-hurricanes.png",
       name: "HURRICANES",
       player: "Justin Williams",
+      avatar: ESPN_NHL(2270),
       score: "1",
       teamColor: "#b00505",
       align: "right",
@@ -54,6 +60,7 @@ const games: GameCardData[] = [
       name: "DUKE",
       record: "4-1",
       player: "Christian Laettner",
+      avatar: NBA_CDN(2440),
       teamColor: "#00009c",
       bgPhoto: "/figmaAssets/game-bg-duke.png",
       align: "left",
@@ -63,6 +70,7 @@ const games: GameCardData[] = [
       name: "UNC",
       record: "4-1",
       player: "Roy Williams",
+      avatar: "https://a.espncdn.com/i/headshots/ncb/coaches/full/2032.png",
       teamColor: "#7da9d5",
       bgPhoto: "/figmaAssets/game-bg-unc.png",
       align: "right",
@@ -76,6 +84,7 @@ const games: GameCardData[] = [
       name: "FLYERS",
       record: "12-1",
       player: "Kevin Stevens",
+      avatar: ESPN_NHL(1374),
       teamColor: "#e43200",
       bgPhoto: "/figmaAssets/game-bg-flyers.png",
       align: "left",
@@ -85,19 +94,21 @@ const games: GameCardData[] = [
       name: "BRUINS",
       record: "12-1",
       player: "Patrice Bergeron",
+      avatar: ESPN_NHL(3267),
       teamColor: "#f5c800",
       bgPhoto: "/figmaAssets/game-bg-bruins.png",
       align: "right",
     },
     footerTime: "7PM TODAY",
   },
-  // Card 4
+  // Card 4 — Hokies vs Tigers
   {
     left: {
       logo: "/figmaAssets/game-logo-4a.png",
       name: "HOKIES",
       record: "8-3",
       player: "Michael Vick",
+      avatar: "/figmaAssets/commentators/michael-vick.png",
       teamColor: "#cf4420",
       bgPhoto: "/figmaAssets/game-bg-4a.png",
       align: "left",
@@ -107,6 +118,7 @@ const games: GameCardData[] = [
       name: "TIGERS",
       record: "9-2",
       player: "Deshaun Watson",
+      avatar: ESPN_NFL(3054211),
       teamColor: "#f56600",
       bgPhoto: "/figmaAssets/game-bg-4b.png",
       align: "right",
@@ -194,12 +206,24 @@ function TeamHalf({ side, featured }: { side: TeamSide; featured?: boolean }) {
           )}
         </div>
 
-        {/* Player name */}
-        <p
-          className={`text-[#fafafa] text-[16px] font-semibold leading-[24px] drop-shadow-[0_0_8px_rgba(0,0,0,0.5)] whitespace-nowrap ${isLeft ? "text-left" : "text-right"}`}
-        >
-          {side.player}
-        </p>
+        {/* Commentator avatar + player name */}
+        <div className={`flex items-center gap-1.5 ${isLeft ? "flex-row" : "flex-row-reverse"}`}>
+          {side.avatar && (
+            <img
+              src={side.avatar}
+              alt={side.player}
+              className="w-7 h-7 rounded-full object-cover border border-white/50 shadow flex-shrink-0"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = `https://i.pravatar.cc/80?u=${side.player.replace(/\s/g, "")}`;
+              }}
+            />
+          )}
+          <p
+            className={`text-[#fafafa] text-[14px] font-semibold leading-[20px] drop-shadow-[0_0_8px_rgba(0,0,0,0.5)] whitespace-nowrap ${isLeft ? "text-left" : "text-right"}`}
+          >
+            {side.player}
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -233,12 +257,13 @@ function GameCard({ game }: { game: GameCardData }) {
         </span>
 
         {game.isLive ? (
-          <div className="flex items-center gap-1 bg-red-600 text-white text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px]">
-            <TvIcon className="w-3 h-3" />
+          <div className="flex items-center gap-1.5 bg-red-600 text-white text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px] fb-live-glow">
+            <span className="w-2 h-2 rounded-full bg-white animate-pulse flex-shrink-0" />
             <span>LIVE</span>
           </div>
         ) : (
           <button className="flex items-center gap-1.5 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors text-neutral-900 dark:text-white text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px]">
+            <i className="fa-regular fa-bell text-[10px]" />
             <span>Notify me</span>
           </button>
         )}
