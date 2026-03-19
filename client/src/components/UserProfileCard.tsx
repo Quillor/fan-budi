@@ -84,10 +84,10 @@ export function UserProfileCard({ conversation }: UserProfileCardProps) {
           Follow
         </button>
         <button
-          onClick={() => conversation.nation && navigate(`/nation/${conversation.nation}`)}
+          onClick={() => navigate(`/profile/${conversation.id}`)}
           className="flex-1 h-9 rounded-full border border-neutral-200 hover:bg-neutral-50 text-neutral-700 text-[13px] font-medium transition-colors"
         >
-          View Nation
+          View Profile
         </button>
       </div>
 
