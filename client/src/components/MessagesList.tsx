@@ -1,0 +1,80 @@
+import { conversations, type Conversation } from "@/data/messagesData";
+
+interface MessagesListProps {
+  activeId?: string;
+  onSelect: (conv: Conversation) => void;
+}
+
+export function MessagesList({ activeId, onSelect }: MessagesListProps) {
+  return (
+    <div className="flex flex-col h-full">
+      {/* Header */}
+      <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 flex-shrink-0">
+        <span className="text-[13px] font-bold text-neutral-950 uppercase tracking-widest">
+          Messages
+        </span>
+        <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors">
+          <i className="fa-solid fa-pen-to-square text-[14px] text-neutral-500" />
+        </button>
+      </div>
+
+      {/* Search */}
+      <div className="px-4 py-2 border-b border-neutral-100 flex-shrink-0">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-100">
+          <i className="fa-solid fa-magnifying-glass text-[11px] text-neutral-400" />
+          <input
+            type="text"
+            placeholder="Search messages"
+            className="flex-1 bg-transparent text-[13px] text-neutral-950 placeholder-neutral-400 outline-none"
+          />
+        </div>
+      </div>
+
+      {/* Conversation list */}
+      <div className="flex-1 overflow-y-auto">
+        {conversations.map((conv) => {
+          const isActive = activeId === conv.id;
+          return (
+            <button
+              key={conv.id}
+              onClick={() => onSelect(conv)}
+              className={`w-full flex items-center gap-3 px-4 h-[72px] flex-shrink-0 text-left transition-colors ${
+                isActive ? "bg-neutral-100" : "hover:bg-neutral-50"
+              }`}
+            >
+              {/* Avatar */}
+              <div className="relative flex-shrink-0">
+                <img
+                  src={conv.avatar}
+                  alt={conv.name}
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+                {conv.online && (
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white" />
+                )}
+              </div>
+
+              {/* Text */}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between">
+                  <span className={`text-[13px] leading-tight ${conv.unread ? "font-bold text-neutral-950" : "font-medium text-neutral-800"}`}>
+                    {conv.name}
+                  </span>
+                  <span className="text-[11px] text-neutral-400 flex-shrink-0 ml-2">{conv.time}</span>
+                </div>
+                <p className={`text-[12px] leading-tight mt-0.5 truncate ${conv.unread ? "text-neutral-950 font-medium" : "text-neutral-500"}`}>
+                  {conv.lastMessage}
+                </p>
+              </div>
+
+              {/* Unread dot */}
+              {conv.unread && (
+                <div className="w-2 h-2 rounded-full bg-red-600 flex-shrink-0" />
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

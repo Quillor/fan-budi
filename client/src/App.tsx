@@ -13,6 +13,8 @@ import { Nations } from "@/pages/Nations";
 import { PostDetails } from "@/pages/PostDetails";
 import { UserProfile } from "@/pages/UserProfile";
 import { NationDetail } from "@/pages/NationDetail";
+import { Messages } from "@/pages/Messages";
+import { ChatThreadPage } from "@/pages/ChatThreadPage";
 
 function Router() {
   return (
@@ -22,6 +24,8 @@ function Router() {
       <Route path="/games" component={Games} />
       <Route path="/games/:id" component={GameDetails} />
       <Route path="/nations" component={Nations} />
+      <Route path="/messages" component={Messages} />
+      <Route path="/messages/:id" component={ChatThreadPage} />
       <Route path="/post/:id" component={PostDetails} />
       <Route path="/profile/:id" component={UserProfile} />
       <Route path="/nation/:id" component={NationDetail} />

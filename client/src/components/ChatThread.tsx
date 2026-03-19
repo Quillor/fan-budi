@@ -1,0 +1,157 @@
+import { useState, useRef, useEffect } from "react";
+import { messagesByConversation, type Conversation, type Message } from "@/data/messagesData";
+
+interface ChatThreadProps {
+  conversation: Conversation;
+  onBack?: () => void;
+  showBack?: boolean;
+}
+
+export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) {
+  const [messages, setMessages] = useState<Message[]>(
+    () => messagesByConversation[conversation.id] ?? []
+  );
+  const [input, setInput] = useState("");
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMessages(messagesByConversation[conversation.id] ?? []);
+    setInput("");
+  }, [conversation.id]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  const sendMessage = () => {
+    const text = input.trim();
+    if (!text) return;
+    const msg: Message = {
+      id: `m${Date.now()}`,
+      conversationId: conversation.id,
+      text,
+      fromMe: true,
+      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    };
+    setMessages((prev) => [...prev, msg]);
+    setInput("");
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  };
+
+  return (
+    <div className="flex flex-col h-full bg-white">
+      {/* Header */}
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-neutral-200 flex-shrink-0 bg-white">
+        {showBack && (
+          <button
+            onClick={onBack}
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors flex-shrink-0 mr-1"
+            aria-label="Back"
+          >
+            <i className="fa-solid fa-chevron-left text-[14px] text-neutral-600" />
+          </button>
+        )}
+
+        {/* Avatar + online */}
+        <div className="relative flex-shrink-0">
+          <img
+            src={conversation.avatar}
+            alt={conversation.name}
+            className="w-9 h-9 rounded-full object-cover"
+          />
+          {conversation.online && (
+            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white" />
+          )}
+        </div>
+
+        <div className="flex-1 min-w-0">
+          <p className="text-[14px] font-bold text-neutral-950 leading-tight truncate">
+            {conversation.name}
+          </p>
+          <p className="text-[11px] text-neutral-400 leading-tight">
+            {conversation.online ? "Active now" : "Offline"}
+          </p>
+        </div>
+
+        <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors flex-shrink-0">
+          <i className="fa-solid fa-ellipsis text-[14px] text-neutral-500" />
+        </button>
+      </div>
+
+      {/* Messages area */}
+      <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-2">
+        {messages.map((msg) => (
+          <div
+            key={msg.id}
+            className={`flex ${msg.fromMe ? "justify-end" : "justify-start"} items-end gap-2`}
+          >
+            {!msg.fromMe && (
+              <img
+                src={conversation.avatar}
+                alt={conversation.name}
+                className="w-7 h-7 rounded-full object-cover flex-shrink-0 mb-0.5"
+              />
+            )}
+            <div className="flex flex-col gap-0.5 max-w-[70%]">
+              <div
+                className={`px-3 py-2 rounded-2xl text-[13px] leading-snug break-words ${
+                  msg.fromMe
+                    ? "bg-red-600 text-white rounded-br-sm"
+                    : "bg-neutral-100 text-neutral-950 rounded-bl-sm"
+                }`}
+              >
+                {msg.text}
+              </div>
+              <span className={`text-[10px] text-neutral-400 ${msg.fromMe ? "text-right" : "text-left"}`}>
+                {msg.time}
+              </span>
+            </div>
+          </div>
+        ))}
+        <div ref={bottomRef} />
+      </div>
+
+      {/* Input bar */}
+      <div className="flex-shrink-0 border-t border-neutral-200 px-4 py-3 bg-white flex items-center gap-3">
+        <img
+          src="https://i.pravatar.cc/150?img=1"
+          alt="You"
+          className="w-8 h-8 rounded-full object-cover flex-shrink-0"
+        />
+
+        <div className="flex-1 flex items-center gap-2 px-3 py-2 rounded-full border border-neutral-200 bg-white min-h-[36px]">
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Type a message…"
+            className="flex-1 bg-transparent text-[13px] text-neutral-950 placeholder-neutral-400 outline-none min-w-0"
+          />
+          <button className="flex-shrink-0 text-neutral-400 hover:text-neutral-600 transition-colors">
+            <i className="fa-solid fa-image text-[14px]" />
+          </button>
+        </div>
+
+        <button
+          onClick={sendMessage}
+          disabled={!input.trim()}
+          className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
+            input.trim()
+              ? "bg-red-600 hover:bg-red-700 text-white"
+              : "bg-neutral-100 text-neutral-400"
+          }`}
+          aria-label="Send"
+        >
+          <i className="fa-solid fa-paper-plane text-[12px]" />
+        </button>
+      </div>
+    </div>
+  );
+}

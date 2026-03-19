@@ -8,8 +8,8 @@ const centerNavItems = [
 ];
 
 const rightNavItems = [
-  { icon: "fa-solid fa-bell",    label: "Notifications", notification: true  },
-  { icon: "fa-solid fa-comment", label: "Messages",      notification: true  },
+  { icon: "fa-solid fa-bell",    label: "Notifications", href: null,         notification: true  },
+  { icon: "fa-solid fa-comment", label: "Messages",      href: "/messages",  notification: true  },
 ];
 
 function NavItem({
@@ -126,6 +126,8 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
               icon={item.icon}
               label={item.label}
               notification={item.notification}
+              active={item.href ? isActive(item.href) : false}
+              onClick={item.href ? () => navigate(item.href!) : undefined}
             />
           ))}
 
