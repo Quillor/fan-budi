@@ -85,10 +85,10 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => navigate("/")}
-              className="hidden lg:flex w-7 h-7 items-center justify-center rounded-full hover:bg-neutral-100 transition-colors flex-shrink-0"
+              className="hidden lg:flex w-7 h-7 items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex-shrink-0"
               aria-label="Go back"
             >
-              <ChevronLeftIcon className="w-5 h-5 text-neutral-700" />
+              <ChevronLeftIcon className="w-5 h-5 text-neutral-700 dark:text-neutral-300" />
             </button>
 
             <div className="relative w-8 h-8 rounded-full overflow-hidden border border-white flex-shrink-0">
@@ -113,18 +113,18 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
 
           {/* Row 2: tags */}
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 bg-neutral-100 rounded-lg px-1.5 py-0.5 text-xs text-neutral-700">
+            <span className="inline-flex items-center gap-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg px-1.5 py-0.5 text-xs text-neutral-700 dark:text-neutral-300">
               <UsersIcon className="w-3 h-3" />
               {nation.fans} Fans
             </span>
-            <span className="inline-flex items-center gap-1 bg-neutral-100 rounded-lg px-1.5 py-0.5 text-xs text-neutral-700">
+            <span className="inline-flex items-center gap-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg px-1.5 py-0.5 text-xs text-neutral-700 dark:text-neutral-300">
               <CircleIcon className="w-2 h-2 fill-red-600 text-red-600" />
               {nation.online} Online Now
             </span>
           </div>
 
           {/* Row 3: description */}
-          <p className="text-sm text-neutral-700 leading-[1.5] line-clamp-2">
+          <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-[1.5] line-clamp-2">
             {nation.description}
           </p>
 
@@ -136,8 +136,8 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
             >
               Join Nation
             </button>
-            <button className="w-9 h-9 flex items-center justify-center rounded-lg bg-neutral-100 hover:bg-neutral-200 transition-colors flex-shrink-0">
-              <SendIcon className="w-4 h-4 text-neutral-700" />
+            <button className="w-9 h-9 flex items-center justify-center rounded-lg bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors flex-shrink-0">
+              <SendIcon className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
             </button>
           </div>
         </div>
@@ -164,15 +164,15 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
 
       {/* ── Filter bar ── */}
       {activeTab === 0 && (
-        <div className="flex items-center gap-2 px-4 py-2 border-b border-neutral-100">
-          <button className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600 bg-neutral-100 rounded-full px-3 py-1 hover:bg-neutral-200 transition-colors">
+        <div className="flex items-center gap-2 px-4 py-2 border-b border-neutral-100 dark:border-neutral-800">
+          <button className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600 dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-800 rounded-full px-3 py-1 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors">
             <SlidersHorizontalIcon className="w-3 h-3" />
             Filter
           </button>
           {["Top", "New", "Hot"].map((f) => (
             <button
               key={f}
-              className="text-xs font-semibold text-neutral-500 bg-neutral-100 rounded-full px-3 py-1 hover:bg-neutral-200 transition-colors"
+              className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 rounded-full px-3 py-1 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors"
             >
               {f}
             </button>
@@ -182,9 +182,9 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
 
       {/* ── Tab content ── */}
       {activeTab === 0 && (
-        <div className="flex flex-col divide-y divide-neutral-100">
+        <div className="flex flex-col divide-y divide-neutral-100 dark:divide-neutral-800">
           {nation.posts.map((post) => (
-            <div key={post.id} className="flex flex-col px-4 py-3 gap-2 cursor-pointer hover:bg-neutral-50 transition-colors">
+            <div key={post.id} className="flex flex-col px-4 py-3 gap-2 cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors">
               {/* Post header */}
               <div className="flex items-center gap-2">
                 <Avatar className="w-8 h-8 flex-shrink-0">
@@ -193,7 +193,7 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
                 </Avatar>
                 <div className="flex flex-col flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-neutral-950 truncate">{post.name}</span>
+                    <span className="text-sm font-semibold text-neutral-950 dark:text-white truncate">{post.name}</span>
                     <span className="text-xs text-neutral-500 flex-shrink-0 ml-2">{post.time}</span>
                   </div>
                   <span className="text-xs text-neutral-500">{nation.name}</span>
@@ -201,19 +201,19 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
               </div>
 
               {/* Post text */}
-              <p className="text-sm text-neutral-900 leading-relaxed">{post.text}</p>
+              <p className="text-sm text-neutral-900 dark:text-neutral-100 leading-relaxed">{post.text}</p>
 
               {/* Action bar */}
               <div className="flex items-center gap-4">
-                <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 transition-colors">
+                <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">
                   <TrophyIcon className="w-4 h-4" strokeWidth={1.5} />
                   <span className="text-xs">{post.likes.toLocaleString()}</span>
                 </button>
-                <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 transition-colors">
+                <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">
                   <MessageCircleIcon className="w-4 h-4" strokeWidth={1.5} />
                   <span className="text-xs">{post.comments}</span>
                 </button>
-                <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 transition-colors">
+                <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">
                   <SendIcon className="w-4 h-4" strokeWidth={1.5} />
                   <span className="text-xs">{post.shares}</span>
                 </button>
@@ -279,14 +279,14 @@ export const NationDetail = (): JSX.Element => {
             </div>
 
             {/* Center — Nation detail */}
-            <div className="flex-1 min-w-0 overflow-y-auto bg-white">
+            <div className="flex-1 min-w-0 overflow-y-auto bg-white dark:bg-neutral-950">
               <div className="flex flex-col w-full max-w-[696px] mx-auto">
                 <NationContent nationId={params.id} rosterLayout="grid" />
               </div>
             </div>
 
             {/* Right sidebar (356px) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200">
+            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200 dark:border-neutral-800">
               <GamesSidebar />
             </div>
           </div>

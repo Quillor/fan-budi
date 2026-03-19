@@ -151,9 +151,9 @@ function PlayerGridCard({ player, primaryColor }: { player: Player; primaryColor
         </div>
 
         {player.status === "starter" && (
-          <div className="flex items-center gap-1.5 bg-green-50 border border-green-200 rounded-full px-2.5 py-1">
+          <div className="flex items-center gap-1.5 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-700 rounded-full px-2.5 py-1">
             <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-            <span className="text-[9px] font-bold text-green-700 uppercase tracking-wide">Starter</span>
+            <span className="text-[9px] font-bold text-green-700 dark:text-green-400 uppercase tracking-wide">Starter</span>
           </div>
         )}
       </div>
@@ -243,17 +243,17 @@ export function NationRosterTab({
         <div className="flex flex-col">
           {starters.length > 0 && (
             <section>
-              <div className="flex items-center gap-2 px-4 py-2 bg-neutral-50 border-b border-neutral-100">
+              <div className="flex items-center gap-2 px-4 py-2 bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-100 dark:border-neutral-800">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest">Starters</span>
+                <span className="text-[10px] font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest">Starters</span>
               </div>
               {starters.map((p) => <PlayerCard key={p.id} player={p} primaryColor={primaryColor} />)}
             </section>
           )}
           {bench.length > 0 && (
             <section>
-              <div className="px-4 py-2 bg-neutral-50 border-b border-neutral-100">
-                <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest">Bench / Depth</span>
+              <div className="px-4 py-2 bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-100 dark:border-neutral-800">
+                <span className="text-[10px] font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest">Bench / Depth</span>
               </div>
               {bench.map((p) => <PlayerCard key={p.id} player={p} primaryColor={primaryColor} />)}
             </section>

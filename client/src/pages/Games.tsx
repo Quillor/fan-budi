@@ -28,7 +28,7 @@ function GameCard({
   return (
     <div
       onClick={onClick}
-      className="flex flex-col border border-neutral-200 rounded-2xl overflow-hidden cursor-pointer hover:shadow-lg transition-shadow bg-white"
+      className="flex flex-col border border-neutral-200 dark:border-neutral-700 rounded-2xl overflow-hidden cursor-pointer hover:shadow-lg transition-shadow bg-white dark:bg-neutral-900"
     >
       {/* Team split panel */}
       <div className={`flex w-full relative bg-neutral-900 ${imgH}`}>
@@ -89,13 +89,13 @@ function GameCard({
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between px-3 py-2 bg-white">
+      <div className="flex items-center justify-between px-3 py-2 bg-white dark:bg-neutral-900">
         <div className="flex flex-col">
           <div className="flex items-center gap-1.5">
-            <span className="text-neutral-950 font-bold text-[13px]">
+            <span className="text-neutral-950 dark:text-white font-bold text-[13px]">
               {game.homeTeam.abbreviation} vs {game.awayTeam.abbreviation}
             </span>
-            <span className="text-[9px] font-bold bg-neutral-100 text-neutral-500 px-1.5 py-0.5 rounded-full uppercase">{game.league}</span>
+            <span className="text-[9px] font-bold bg-neutral-100 dark:bg-neutral-700 text-neutral-500 dark:text-neutral-400 px-1.5 py-0.5 rounded-full uppercase">{game.league}</span>
           </div>
           <span className="text-[10px] text-neutral-500">{game.statusDetail}</span>
         </div>
@@ -110,7 +110,7 @@ function GameCard({
             {game.statusDetail}
           </span>
         ) : (
-          <button className="flex items-center gap-1 bg-neutral-100 hover:bg-neutral-200 transition-colors text-neutral-700 text-[10px] font-bold px-2.5 py-1.5 rounded-xl flex-shrink-0">
+          <button className="flex items-center gap-1 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors text-neutral-700 dark:text-neutral-200 text-[10px] font-bold px-2.5 py-1.5 rounded-xl flex-shrink-0">
             <i className="fa-regular fa-bell text-[10px]" />
             <span>Remind me</span>
           </button>
@@ -198,11 +198,11 @@ function DesktopGamesFeed({ onGameClick }: { onGameClick: (id: string) => void }
   const filtered = activeLeague === "All" ? all : all.filter((g) => g.league === activeLeague);
 
   return (
-    <div className="flex flex-col w-full h-full overflow-y-auto bg-white">
+    <div className="flex flex-col w-full h-full overflow-y-auto bg-white dark:bg-neutral-950">
       {/* Sticky header */}
-      <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 px-6 py-3 flex items-center justify-between">
+      <div className="sticky top-0 z-10 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-6 py-3 flex items-center justify-between">
         <h1
-          className="text-[28px] font-black text-neutral-950 uppercase leading-none"
+          className="text-[28px] font-black text-neutral-950 dark:text-white uppercase leading-none"
           style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica, sans-serif" }}
         >
           Games
@@ -215,7 +215,7 @@ function DesktopGamesFeed({ onGameClick }: { onGameClick: (id: string) => void }
               className={`text-[11px] font-bold px-3 py-1.5 rounded-full transition-colors ${
                 activeLeague === l
                   ? "bg-red-600 text-white"
-                  : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                  : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
               }`}
             >
               {l}
