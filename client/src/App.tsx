@@ -17,6 +17,7 @@ import { Messages } from "@/pages/Messages";
 import { ChatThreadPage } from "@/pages/ChatThreadPage";
 import { Settings } from "@/pages/Settings";
 import { Notifications } from "@/pages/Notifications";
+import { Search } from "@/pages/Search";
 
 function Router() {
   return (
@@ -33,6 +34,7 @@ function Router() {
       <Route path="/nation/:id" component={NationDetail} />
       <Route path="/settings" component={Settings} />
       <Route path="/notifications" component={Notifications} />
+      <Route path="/search" component={Search} />
       <Route component={NotFound} />
     </Switch>
   );

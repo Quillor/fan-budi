@@ -8,16 +8,17 @@ export const AppHeaderSection = (): JSX.Element => {
 
   return (
     <header className="flex w-full justify-between px-4 py-0 items-center bg-white h-10">
-      {/* Left: Profile + Search */}
+      {/* Left: Settings (profile) + Search */}
       <div className="inline-flex items-center gap-0">
         <button
-          onClick={() => navigate("/profile/fanbudi-media")}
+          onClick={() => navigate("/settings")}
           className="relative w-10 h-10 bg-transparent rounded-lg p-2.5 flex items-center justify-center hover:bg-neutral-50 transition-colors"
-          aria-label="Profile"
+          aria-label="Settings"
         >
-          <img className="w-4 h-4 object-contain" alt="Profile" src="/figmaAssets/pixel-color-override-hack-5.svg" />
+          <img className="w-4 h-4 object-contain" alt="Settings" src="/figmaAssets/pixel-color-override-hack-5.svg" />
         </button>
         <button
+          onClick={() => navigate("/search")}
           className="relative w-10 h-10 bg-transparent rounded-lg p-2.5 flex items-center justify-center hover:bg-neutral-50 transition-colors"
           aria-label="Search"
         >

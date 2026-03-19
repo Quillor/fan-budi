@@ -260,9 +260,10 @@ function SettingsNavItem({
   onClick: () => void; toggle?: { checked: boolean; onChange: () => void }; danger?: boolean;
 }) {
   return (
-    <button
+    <div
       onClick={onClick}
-      className={`w-full flex items-center justify-between px-4 py-3 border-b border-neutral-100 transition-colors text-left ${
+      role="button"
+      className={`w-full flex items-center justify-between px-4 py-3 border-b border-neutral-100 transition-colors cursor-pointer select-none ${
         active ? "bg-red-50" : "hover:bg-neutral-50"
       }`}
     >
@@ -278,11 +279,85 @@ function SettingsNavItem({
         </div>
       </div>
       {toggle ? (
-        <Toggle checked={toggle.checked} onChange={(e) => { e; toggle.onChange(); }} />
+        <div onClick={(e) => { e.stopPropagation(); toggle.onChange(); }}>
+          <Toggle checked={toggle.checked} onChange={toggle.onChange} />
+        </div>
       ) : (
         <i className={`fa-solid fa-chevron-right text-[11px] ${active ? "text-red-400" : "text-neutral-300"}`} />
       )}
-    </button>
+    </div>
+  );
+}
+
+/* ── Profile card at top of settings ── */
+function SettingsProfileCard({ onViewProfile }: { onViewProfile: () => void }) {
+  const [showDropdown, setShowDropdown] = useState(false);
+
+  const profiles = [
+    { id: "fanbudi-media", name: "Fan Budi Media", username: "@fanbudi", avatar: null, active: true },
+    { id: "lebron", name: "LeBron James", username: "@kingjames", avatar: "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png", active: false },
+  ];
+
+  return (
+    <div className="relative flex items-center justify-between px-4 py-4 border-b border-neutral-100 bg-neutral-50">
+      <div className="flex items-center gap-3 min-w-0">
+        <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 overflow-hidden border-2 border-red-200">
+          <i className="fa-solid fa-circle-user text-[28px] text-red-400" />
+        </div>
+        <div className="flex flex-col gap-0.5 min-w-0">
+          <span className="text-[15px] font-bold text-neutral-950 truncate">Fan Budi Media</span>
+          <span className="text-[12px] text-neutral-500">@fanbudi</span>
+        </div>
+      </div>
+      <div className="flex items-center gap-2 flex-shrink-0">
+        <button
+          onClick={onViewProfile}
+          className="text-[12px] font-semibold text-red-600 border border-red-200 px-3 py-1.5 rounded-full hover:bg-red-50 transition-colors"
+        >
+          View Profile
+        </button>
+        <button
+          onClick={() => setShowDropdown((v) => !v)}
+          className="w-8 h-8 rounded-full bg-neutral-200 hover:bg-neutral-300 flex items-center justify-center transition-colors"
+          aria-label="Switch profile"
+        >
+          <i className="fa-solid fa-chevron-down text-[10px] text-neutral-600" />
+        </button>
+      </div>
+      {showDropdown && (
+        <div className="absolute right-4 top-full mt-1 w-[220px] bg-white rounded-2xl shadow-xl border border-neutral-200 z-50 overflow-hidden">
+          <div className="px-3 py-2 border-b border-neutral-100">
+            <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">Switch Profile</span>
+          </div>
+          {profiles.map((p) => (
+            <button
+              key={p.id}
+              onClick={() => setShowDropdown(false)}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 hover:bg-neutral-50 transition-colors text-left ${p.active ? "bg-red-50/40" : ""}`}
+            >
+              <div className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center overflow-hidden flex-shrink-0">
+                {p.avatar ? (
+                  <img src={p.avatar} alt={p.name} className="w-full h-full object-cover" />
+                ) : (
+                  <i className="fa-solid fa-circle-user text-[20px] text-neutral-400" />
+                )}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[13px] font-semibold text-neutral-900 truncate">{p.name}</p>
+                <p className="text-[11px] text-neutral-400">{p.username}</p>
+              </div>
+              {p.active && <i className="fa-solid fa-circle-check text-[12px] text-red-600 flex-shrink-0" />}
+            </button>
+          ))}
+          <div className="border-t border-neutral-100 px-3 py-2.5">
+            <button className="w-full flex items-center gap-2 text-[13px] text-red-600 font-semibold hover:text-red-700 transition-colors">
+              <i className="fa-solid fa-plus text-[11px]" />
+              Add account
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -292,14 +367,19 @@ function SettingsNav({
   onSelect,
   state,
   setState,
+  onViewProfile,
 }: {
   activeKey: string | null;
   onSelect: (key: string) => void;
   state: SettingsState;
   setState: (s: Partial<SettingsState>) => void;
+  onViewProfile: () => void;
 }) {
   return (
     <div className="flex flex-col overflow-y-auto">
+      {/* Profile card */}
+      <SettingsProfileCard onViewProfile={onViewProfile} />
+
       {/* Account */}
       <div className="px-4 pt-4 pb-1">
         <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-widest">Account</span>
@@ -409,6 +489,7 @@ export function Settings(): JSX.Element {
               onSelect={handleMobileSelect}
               state={state}
               setState={setState}
+              onViewProfile={() => navigate("/profile/fanbudi-media")}
             />
           </>
         )}
@@ -443,6 +524,7 @@ export function Settings(): JSX.Element {
                 onSelect={setActiveKey}
                 state={state}
                 setState={setState}
+                onViewProfile={() => navigate("/profile/fanbudi-media")}
               />
             </div>
 

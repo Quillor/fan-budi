@@ -2,6 +2,105 @@ import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import { notifications } from "@/data/notificationsData";
 
+/* ── Search dropdown data ── */
+const searchRecent = [
+  { label: "Caniacs Nation", icon: "fa-solid fa-flag", href: "/nation/caniac-nation" },
+  { label: "LeBron James", icon: "fa-solid fa-user", href: "/profile/lebron" },
+  { label: "#LetsGoCanes", icon: "fa-solid fa-hashtag", href: "/" },
+];
+const searchSuggested = [
+  { name: "Sebastian Aho", sub: "Caniacs Nation · 1.2M", avatar: "https://assets.nhle.com/mugs/nhl/20242025/CAR/8478427.png", href: "/profile/aho" },
+  { name: "Stephen Curry", sub: "Warrior Nation · 3.8M", avatar: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png", href: "/profile/curry" },
+];
+const searchTrending = [
+  { tag: "#LetsGoCanes", posts: "14.2K posts" },
+  { tag: "#LakeShow",    posts: "31.8K posts" },
+  { tag: "#NHLPlayoffs", posts: "22.1K posts" },
+  { tag: "#MarchMadness",posts: "88.3K posts" },
+];
+
+function SearchDropdown({ query, onClose }: { query: string; onClose: () => void }) {
+  const [, navigate] = useLocation();
+  const go = (href: string) => { navigate(href); onClose(); };
+
+  const filteredSuggested = query.length > 0
+    ? searchSuggested.filter((s) => s.name.toLowerCase().includes(query.toLowerCase()))
+    : searchSuggested;
+
+  return (
+    <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-2xl shadow-2xl border border-neutral-200 z-[110] overflow-hidden max-h-[480px] overflow-y-auto">
+      {/* Recent */}
+      {!query && (
+        <div>
+          <div className="px-4 pt-3 pb-1 flex items-center justify-between">
+            <span className="text-[11px] font-bold text-red-600 uppercase tracking-wider" style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "13px" }}>Recent</span>
+            <button className="text-[11px] text-red-500 font-medium">Clear</button>
+          </div>
+          {searchRecent.map((r) => (
+            <button key={r.label} onClick={() => go(r.href)}
+              className="w-full flex items-center gap-3 px-4 py-2 hover:bg-neutral-50 transition-colors text-left">
+              <div className="w-7 h-7 rounded-full bg-neutral-100 flex items-center justify-center flex-shrink-0">
+                <i className={`${r.icon} text-[11px] text-neutral-500`} />
+              </div>
+              <span className="text-[13px] text-neutral-800">{r.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Suggested people */}
+      <div>
+        <div className="px-4 pt-3 pb-1">
+          <span className="text-[11px] font-bold text-red-600 uppercase tracking-wider" style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "13px" }}>
+            {query ? "Results" : "Suggested"}
+          </span>
+        </div>
+        {filteredSuggested.length === 0 && (
+          <p className="px-4 py-2 text-[13px] text-neutral-400">No results for "{query}"</p>
+        )}
+        {filteredSuggested.map((s) => (
+          <button key={s.name} onClick={() => go(s.href)}
+            className="w-full flex items-center gap-3 px-4 py-2 hover:bg-neutral-50 transition-colors text-left">
+            <img src={s.avatar} alt={s.name} className="w-8 h-8 rounded-full object-cover bg-neutral-100 flex-shrink-0"
+              onError={(e) => { (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${s.name}`; }} />
+            <div className="flex-1 min-w-0">
+              <p className="text-[13px] font-semibold text-neutral-900">{s.name}</p>
+              <p className="text-[11px] text-neutral-400 truncate">{s.sub}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {/* Trending — only when no query */}
+      {!query && (
+        <div className="border-t border-neutral-100 mt-1">
+          <div className="px-4 pt-3 pb-1">
+            <span className="text-[11px] font-bold text-red-600 uppercase tracking-wider" style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "13px" }}>Trending</span>
+          </div>
+          {searchTrending.map((t) => (
+            <button key={t.tag} onClick={() => go("/")}
+              className="w-full flex items-center justify-between px-4 py-2 hover:bg-neutral-50 transition-colors text-left">
+              <div>
+                <p className="text-[13px] font-bold text-neutral-900">{t.tag}</p>
+                <p className="text-[11px] text-neutral-400">{t.posts}</p>
+              </div>
+              <i className="fa-solid fa-arrow-trend-up text-[11px] text-neutral-300" />
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* See all */}
+      <div className="border-t border-neutral-100 px-4 py-2.5">
+        <button onClick={() => go("/search")}
+          className="w-full text-[13px] font-semibold text-red-600 hover:text-red-700 text-center py-1 transition-colors">
+          See all search results
+        </button>
+      </div>
+    </div>
+  );
+}
+
 const centerNavItems = [
   { icon: "fa-solid fa-house",       label: "Home",    href: "/",        notification: false },
   { icon: "fa-solid fa-circle-play", label: "Play",    href: "/play",    notification: false },
@@ -95,11 +194,14 @@ function NotifDropdown({ onClose, onSeeAll }: { onClose: () => void; onSeeAll: (
 export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {}) {
   const [location, navigate] = useLocation();
   const [showNotif, setShowNotif] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const notifRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
-  /* Close dropdown when clicking outside */
+  /* Close notification dropdown when clicking outside */
   useEffect(() => {
     if (!showNotif) return;
     const handler = (e: MouseEvent) => {
@@ -110,6 +212,18 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [showNotif]);
+
+  /* Close search dropdown when clicking outside */
+  useEffect(() => {
+    if (!showSearch) return;
+    const handler = (e: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+        setShowSearch(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [showSearch]);
 
   const isActive = (href: string) => {
     if (href === "/")
@@ -140,15 +254,29 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
               onClick={() => navigate(item.href)}
             />
           ))}
-          <div className="flex-1 min-w-0 ml-2">
-            <div className="flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-50 border border-neutral-200">
+          <div ref={searchRef} className="relative flex-1 min-w-0 ml-2">
+            <div className={`flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-50 border transition-colors ${showSearch ? "border-red-300 bg-white" : "border-neutral-200"}`}>
               <i className="fa-solid fa-magnifying-glass text-[12px] text-neutral-400 flex-shrink-0" />
               <input
                 type="text"
                 placeholder="Search Fan Budi"
+                value={searchQuery}
+                onFocus={() => setShowSearch(true)}
+                onChange={(e) => { setSearchQuery(e.target.value); setShowSearch(true); }}
                 className="flex-1 bg-transparent text-xs text-neutral-950 placeholder-neutral-400 outline-none min-w-0"
               />
+              {searchQuery && (
+                <button onClick={() => { setSearchQuery(""); }} className="text-neutral-400 hover:text-neutral-700 flex-shrink-0">
+                  <i className="fa-solid fa-xmark text-[10px]" />
+                </button>
+              )}
             </div>
+            {showSearch && (
+              <SearchDropdown
+                query={searchQuery}
+                onClose={() => { setShowSearch(false); setSearchQuery(""); }}
+              />
+            )}
           </div>
           <button
             onClick={onCreateClick}
