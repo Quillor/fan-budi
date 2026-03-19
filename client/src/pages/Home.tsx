@@ -32,6 +32,8 @@ import { GamesSidebar } from "@/components/GamesSidebar";
 import { PostModal } from "@/components/PostModal";
 import { PostComposer } from "@/components/PostComposer";
 import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
+import { followStore, subscribeToFollow } from "@/store/followStore";
+import { getProfileById, Profile, ProfilePost } from "@/data/profiles";
 import { TvIcon, MapPinIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
@@ -173,6 +175,97 @@ function UserPostCard({ post }: { post: NewPost }) {
   );
 }
 
+/* ─── A single post card from a followed athlete's profile ─── */
+function FollowedPostCard({ post, profile }: { post: ProfilePost; profile: Profile }) {
+  const [liked, setLiked] = useState(false);
+  return (
+    <div className="flex flex-col w-full px-4 py-3 border-b border-neutral-100 bg-white">
+      <div className="flex items-start gap-2.5">
+        <img
+          src={profile.avatar}
+          alt={profile.name}
+          className="w-8 h-8 rounded-full object-cover flex-shrink-0"
+          onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+        />
+        <div className="flex flex-col flex-1 min-w-0 gap-1">
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="text-[13px] font-bold text-neutral-900">{profile.name}</span>
+            {profile.verified && (
+              <i className="fa-solid fa-circle-check text-[10px] text-red-600" />
+            )}
+            {post.nationLabel && (
+              <span className="text-[11px] text-neutral-400">in {post.nationLabel}</span>
+            )}
+            <span className="ml-auto text-[11px] text-neutral-400">{post.time ?? "recently"}</span>
+          </div>
+          {post.caption && (
+            <p className="text-[13px] text-neutral-800 leading-relaxed">{post.caption}</p>
+          )}
+          {post.image && (
+            <img
+              src={post.image}
+              alt=""
+              className="mt-1.5 w-full max-h-[280px] object-cover rounded-xl"
+              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+            />
+          )}
+          <div className="flex items-center gap-4 mt-1.5 text-neutral-400">
+            <button
+              onClick={() => setLiked((l) => !l)}
+              className={`flex items-center gap-1 text-[12px] transition-colors ${liked ? "text-red-500" : "hover:text-red-400"}`}
+            >
+              <i className={`${liked ? "fa-solid" : "fa-regular"} fa-heart text-[13px]`} />
+              <span>{post.likes}</span>
+            </button>
+            <button className="flex items-center gap-1 text-[12px] hover:text-blue-400 transition-colors">
+              <i className="fa-regular fa-comment text-[13px]" />
+              <span>{post.comments}</span>
+            </button>
+            <button className="flex items-center gap-1 text-[12px] hover:text-green-400 transition-colors">
+              <i className="fa-solid fa-share text-[12px]" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Section showing recent posts from all followed profiles ─── */
+function FollowedFeedSection() {
+  const [followedIds, setFollowedIds] = useState<string[]>(() => followStore.getFollowed());
+
+  useEffect(() => {
+    return subscribeToFollow(() => setFollowedIds([...followStore.getFollowed()]));
+  }, []);
+
+  const followedProfiles = followedIds
+    .map((id) => getProfileById(id))
+    .filter((p): p is Profile => p !== undefined);
+
+  if (followedProfiles.length === 0) return null;
+
+  const recentPosts: { post: ProfilePost; profile: Profile }[] = [];
+  for (const profile of followedProfiles) {
+    for (const post of profile.posts.slice(0, 3)) {
+      recentPosts.push({ post, profile });
+    }
+  }
+
+  return (
+    <div className="flex flex-col">
+      <div className="sticky top-0 z-10 bg-white border-b border-neutral-200 px-4 py-2">
+        <span className="text-xs font-semibold text-neutral-950 uppercase tracking-widest">
+          Following
+        </span>
+      </div>
+      {recentPosts.map(({ post, profile }) => (
+        <FollowedPostCard key={`${profile.id}-${post.id}`} post={post} profile={profile} />
+      ))}
+    </div>
+  );
+}
+
 export const Home = (): JSX.Element => {
   const [openPostId, setOpenPostId] = useState<string | null>(null);
   const [composerOpen, setComposerOpen] = useState(false);
@@ -200,6 +293,7 @@ export const Home = (): JSX.Element => {
           {userPosts.filter((p) => p.variant === "create").map((p) => (
             <UserPostCard key={p.id} post={p} />
           ))}
+          <FollowedFeedSection />
           <FeedContent />
         </div>
 
@@ -236,6 +330,7 @@ export const Home = (): JSX.Element => {
                 {userPosts.filter((p) => p.variant === "create").map((p) => (
                   <UserPostCard key={p.id} post={p} />
                 ))}
+                <FollowedFeedSection />
                 <FeedContent onPostClick={(id) => setOpenPostId(id)} />
               </div>
             </div>
