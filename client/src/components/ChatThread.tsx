@@ -51,19 +51,22 @@ export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) 
         {showBack && (
           <button
             onClick={onBack}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors flex-shrink-0 mr-1"
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors flex-shrink-0"
             aria-label="Back"
           >
             <i className="fa-solid fa-chevron-left text-[14px] text-neutral-600" />
           </button>
         )}
 
-        {/* Avatar + online */}
+        {/* Avatar */}
         <div className="relative flex-shrink-0">
           <img
             src={conversation.avatar}
             alt={conversation.name}
             className="w-9 h-9 rounded-full object-cover"
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${conversation.id}`;
+            }}
           />
           {conversation.online && (
             <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white" />
@@ -71,9 +74,14 @@ export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) 
         </div>
 
         <div className="flex-1 min-w-0">
-          <p className="text-[14px] font-bold text-neutral-950 leading-tight truncate">
-            {conversation.name}
-          </p>
+          <div className="flex items-center gap-1.5">
+            <p className="text-[14px] font-bold text-neutral-950 leading-tight truncate">
+              {conversation.name}
+            </p>
+            {conversation.isVerified && (
+              <i className="fa-solid fa-circle-check text-[12px] text-red-600 flex-shrink-0" title="Verified athlete" />
+            )}
+          </div>
           <p className="text-[11px] text-neutral-400 leading-tight">
             {conversation.online ? "Active now" : "Offline"}
           </p>
@@ -85,20 +93,34 @@ export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) 
       </div>
 
       {/* Messages area */}
-      <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-2">
+      <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-2 bg-white">
         {messages.map((msg) => (
           <div
             key={msg.id}
             className={`flex ${msg.fromMe ? "justify-end" : "justify-start"} items-end gap-2`}
           >
             {!msg.fromMe && (
-              <img
-                src={conversation.avatar}
-                alt={conversation.name}
-                className="w-7 h-7 rounded-full object-cover flex-shrink-0 mb-0.5"
-              />
+              <div className="relative flex-shrink-0">
+                <img
+                  src={conversation.avatar}
+                  alt={conversation.name}
+                  className="w-7 h-7 rounded-full object-cover mb-0.5"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${conversation.id}`;
+                  }}
+                />
+              </div>
             )}
-            <div className="flex flex-col gap-0.5 max-w-[70%]">
+
+            <div className="flex flex-col gap-0.5 max-w-[72%]">
+              {/* Sender label (athlete only, non-me) */}
+              {!msg.fromMe && conversation.isVerified && (
+                <div className="flex items-center gap-1 px-1">
+                  <span className="text-[10px] font-semibold text-neutral-700">{conversation.name}</span>
+                  <i className="fa-solid fa-circle-check text-[8px] text-red-600" />
+                </div>
+              )}
+
               <div
                 className={`px-3 py-2 rounded-2xl text-[13px] leading-snug break-words ${
                   msg.fromMe
@@ -108,7 +130,7 @@ export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) 
               >
                 {msg.text}
               </div>
-              <span className={`text-[10px] text-neutral-400 ${msg.fromMe ? "text-right" : "text-left"}`}>
+              <span className={`text-[10px] text-neutral-400 px-1 ${msg.fromMe ? "text-right" : "text-left"}`}>
                 {msg.time}
               </span>
             </div>
@@ -131,7 +153,7 @@ export function ChatThread({ conversation, onBack, showBack }: ChatThreadProps) 
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Type a message…"
+            placeholder={`Message ${conversation.name.split(" ")[0]}…`}
             className="flex-1 bg-transparent text-[13px] text-neutral-950 placeholder-neutral-400 outline-none min-w-0"
           />
           <button className="flex-shrink-0 text-neutral-400 hover:text-neutral-600 transition-colors">

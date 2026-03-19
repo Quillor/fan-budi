@@ -38,8 +38,8 @@ export function MessagesList({ activeId, onSelect }: MessagesListProps) {
             <button
               key={conv.id}
               onClick={() => onSelect(conv)}
-              className={`w-full flex items-center gap-3 px-4 h-[72px] flex-shrink-0 text-left transition-colors ${
-                isActive ? "bg-neutral-100" : "hover:bg-neutral-50"
+              className={`w-full flex items-center gap-3 px-4 h-[72px] flex-shrink-0 text-left transition-colors border-b border-neutral-50 ${
+                isActive ? "bg-red-50 border-l-[3px] border-l-red-600" : "hover:bg-neutral-50"
               }`}
             >
               {/* Avatar */}
@@ -48,6 +48,9 @@ export function MessagesList({ activeId, onSelect }: MessagesListProps) {
                   src={conv.avatar}
                   alt={conv.name}
                   className="w-10 h-10 rounded-full object-cover"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${conv.id}`;
+                  }}
                 />
                 {conv.online && (
                   <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white" />
@@ -56,11 +59,17 @@ export function MessagesList({ activeId, onSelect }: MessagesListProps) {
 
               {/* Text */}
               <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between">
-                  <span className={`text-[13px] leading-tight ${conv.unread ? "font-bold text-neutral-950" : "font-medium text-neutral-800"}`}>
-                    {conv.name}
-                  </span>
-                  <span className="text-[11px] text-neutral-400 flex-shrink-0 ml-2">{conv.time}</span>
+                <div className="flex items-center justify-between gap-1">
+                  {/* Name + verified */}
+                  <div className="flex items-center gap-1 min-w-0">
+                    <span className={`text-[13px] leading-tight truncate ${conv.unread ? "font-bold text-neutral-950" : "font-medium text-neutral-800"}`}>
+                      {conv.name}
+                    </span>
+                    {conv.isVerified && (
+                      <i className="fa-solid fa-circle-check text-[10px] text-red-600 flex-shrink-0" />
+                    )}
+                  </div>
+                  <span className="text-[11px] text-neutral-400 flex-shrink-0">{conv.time}</span>
                 </div>
                 <p className={`text-[12px] leading-tight mt-0.5 truncate ${conv.unread ? "text-neutral-950 font-medium" : "text-neutral-500"}`}>
                   {conv.lastMessage}
