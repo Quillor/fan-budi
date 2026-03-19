@@ -50,38 +50,36 @@ function TrophyMegaBurst() {
         }}
       />
 
-      {/* 3D spinning gold trophy */}
+      {/* Gold trophy — flat bounce/wiggle pop */}
       <span
         className="relative flex items-center justify-center"
-        style={{ animation: "fb-trophy-mega 0.85s cubic-bezier(0.34,1.56,0.64,1) forwards" }}
+        style={{ animation: "fb-trophy-bounce 1.0s ease-out forwards" }}
         aria-hidden
       >
-        <span style={{ display: "inline-block", perspective: "400px", animation: "fb-trophy-spin 1.1s ease-out forwards" }}>
-          <svg viewBox="0 0 24 24" width={88} height={88}>
-            <defs>
-              <linearGradient id="goldBody" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#FFEC5C" />
-                <stop offset="38%" stopColor="#FFD700" />
-                <stop offset="72%" stopColor="#FFA500" />
-                <stop offset="100%" stopColor="#E07B00" />
-              </linearGradient>
-              <linearGradient id="goldShine" x1="0%" y1="0%" x2="80%" y2="100%">
-                <stop offset="0%" stopColor="#FFFDE0" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#FFD700" stopOpacity="0" />
-              </linearGradient>
-              <filter id="trophyGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="1.2" result="blur" />
-                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-            </defs>
-            <path d="M6 9H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3" stroke="#FFA500" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-            <path d="M18 9h3a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3" stroke="#FFA500" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-            <path d="M6 4h12v9a6 6 0 0 1-12 0V4z" fill="url(#goldBody)" filter="url(#trophyGlow)" />
-            <path d="M8.5 4.5h4v6.5a3 3 0 0 1-1.5 2.6V4.5z" fill="url(#goldShine)" opacity="0.4" />
-            <path d="M9 21h6" stroke="#FFD700" strokeWidth="2" strokeLinecap="round" />
-            <path d="M12 17v4" stroke="#FFA500" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-        </span>
+        <svg viewBox="0 0 24 24" width={88} height={88}>
+          <defs>
+            <linearGradient id="goldBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFEC5C" />
+              <stop offset="38%" stopColor="#FFD700" />
+              <stop offset="72%" stopColor="#FFA500" />
+              <stop offset="100%" stopColor="#E07B00" />
+            </linearGradient>
+            <linearGradient id="goldShine" x1="0%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stopColor="#FFFDE0" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#FFD700" stopOpacity="0" />
+            </linearGradient>
+            <filter id="trophyGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="1.2" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <path d="M6 9H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3" stroke="#FFA500" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <path d="M18 9h3a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3" stroke="#FFA500" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <path d="M6 4h12v9a6 6 0 0 1-12 0V4z" fill="url(#goldBody)" filter="url(#trophyGlow)" />
+          <path d="M8.5 4.5h4v6.5a3 3 0 0 1-1.5 2.6V4.5z" fill="url(#goldShine)" opacity="0.4" />
+          <path d="M9 21h6" stroke="#FFD700" strokeWidth="2" strokeLinecap="round" />
+          <path d="M12 17v4" stroke="#FFA500" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
       </span>
 
       {/* Colorful confetti */}
