@@ -115,6 +115,23 @@ const translations = {
     /* Post actions */
     what_on_mind: "What's on your mind?",
     add_to_post: "Add to post",
+
+    /* Post badges / labels */
+    verified: "Verified",
+    sponsored: "Sponsored",
+    athlete: "Athlete",
+    mvp: "MVP",
+
+    /* Feed CTAs */
+    view_trending_topics: "View trending topics",
+    see_all_posts_about: "See all posts about this",
+    suggested_profile: "Suggested profile to follow",
+    join_event: "Join",
+    sign_up: "Sign up",
+
+    /* Common UI */
+    following_feed: "Following",
+    home_feed: "Home Feed",
   },
 
   es: {
@@ -226,6 +243,23 @@ const translations = {
     /* Post actions */
     what_on_mind: "¿Qué estás pensando?",
     add_to_post: "Añadir a publicación",
+
+    /* Post badges / labels */
+    verified: "Verificado",
+    sponsored: "Patrocinado",
+    athlete: "Atleta",
+    mvp: "MVP",
+
+    /* Feed CTAs */
+    view_trending_topics: "Ver temas en tendencia",
+    see_all_posts_about: "Ver todas las publicaciones sobre esto",
+    suggested_profile: "Perfil sugerido para seguir",
+    join_event: "Unirse",
+    sign_up: "Registrarse",
+
+    /* Common UI */
+    following_feed: "Siguiendo",
+    home_feed: "Inicio",
   },
 } as const;
 
