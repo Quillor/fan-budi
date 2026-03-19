@@ -84,8 +84,8 @@ export function UserProfileCard({ conversation }: UserProfileCardProps) {
           Follow
         </button>
         <button
-          onClick={() => navigate(`/profile/${conversation.id}`)}
-          className="flex-1 h-9 rounded-full border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 text-[13px] font-medium transition-colors"
+          className="flex-1 h-9 rounded-full border border-neutral-200 dark:border-neutral-700 text-neutral-400 dark:text-neutral-600 text-[13px] font-medium cursor-default"
+          disabled
         >
           View Profile
         </button>

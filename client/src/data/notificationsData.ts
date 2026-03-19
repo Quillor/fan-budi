@@ -23,7 +23,7 @@ export const notifications: Notification[] = [
     verified: true,
     text: "LeBron James started following you.",
     time: "2m",
-    link: "/profile/lebron",
+    link: "/",
     read: false,
   },
   {
@@ -56,7 +56,7 @@ export const notifications: Notification[] = [
     verified: true,
     text: "Stephen Curry posted in Warrior Nation: \"739 threes and counting 🎯\"",
     time: "2h",
-    link: "/profile/curry",
+    link: "/",
     read: false,
   },
   {

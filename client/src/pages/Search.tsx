@@ -12,16 +12,16 @@ const NHL = (team: string, id: string) =>
 
 const recentSearches = [
   { id: "r1", query: "Caniacs Nation", type: "nation", href: "/nation/caniac-nation" },
-  { id: "r2", query: "LeBron James", type: "person", avatar: NBA("2544"), href: "/profile/lebron" },
-  { id: "r3", query: "Sebastian Aho", type: "person", avatar: NHL("CAR", "8478427"), href: "/profile/aho" },
+  { id: "r2", query: "LeBron James", type: "person", avatar: NBA("2544"), href: "#" },
+  { id: "r3", query: "Sebastian Aho", type: "person", avatar: NHL("CAR", "8478427"), href: "#" },
   { id: "r4", query: "#LetsGoCanes", type: "hashtag", href: "/" },
 ];
 
 const suggestedPeople = [
-  { id: "s1", name: "LeBron James", subtitle: "Laker Nation · 4.2M followers", avatar: NBA("2544"), href: "/profile/lebron", verified: true },
-  { id: "s2", name: "Stephen Curry", subtitle: "Warrior Nation · 3.8M followers", avatar: NBA("201939"), href: "/profile/curry", verified: true },
-  { id: "s3", name: "Sebastian Aho", subtitle: "Caniacs Nation · 1.2M followers", avatar: NHL("CAR", "8478427"), href: "/profile/aho", verified: true },
-  { id: "s4", name: "Andrei Svechnikov", subtitle: "Caniacs Nation · 980K followers", avatar: NHL("CAR", "8480830"), href: "/profile/svech", verified: true },
+  { id: "s1", name: "LeBron James", subtitle: "Laker Nation · 4.2M followers", avatar: NBA("2544"), href: "#", verified: true },
+  { id: "s2", name: "Stephen Curry", subtitle: "Warrior Nation · 3.8M followers", avatar: NBA("201939"), href: "#", verified: true },
+  { id: "s3", name: "Sebastian Aho", subtitle: "Caniacs Nation · 1.2M followers", avatar: NHL("CAR", "8478427"), href: "#", verified: true },
+  { id: "s4", name: "Andrei Svechnikov", subtitle: "Caniacs Nation · 980K followers", avatar: NHL("CAR", "8480830"), href: "#", verified: true },
 ];
 
 const suggestedNations = [
@@ -82,7 +82,7 @@ function SearchContent() {
             filtered.map((p) => (
               <div
                 key={p.id}
-                onClick={() => navigate(p.href)}
+                onClick={() => p.href !== "#" && navigate(p.href)}
                 role="button"
                 className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
               >
@@ -128,7 +128,7 @@ function SearchContent() {
                       <i className="fa-solid fa-hashtag text-[12px] text-neutral-500 dark:text-neutral-400" />
                     )}
                   </div>
-                  <button onClick={() => navigate(r.href)} className="flex-1 text-left">
+                  <button onClick={() => r.href !== "#" && navigate(r.href)} className="flex-1 text-left">
                     <span className="text-[14px] text-neutral-900 dark:text-white">{r.query}</span>
                   </button>
                   <button onClick={() => removeRecent(r.id)} className="text-neutral-300 dark:text-neutral-600 hover:text-neutral-500 dark:hover:text-neutral-400 transition-colors">
@@ -154,7 +154,7 @@ function SearchContent() {
               >
                 <div
                   role="button"
-                  onClick={() => navigate(p.href)}
+                  onClick={() => p.href !== "#" && navigate(p.href)}
                   className="flex items-center gap-3 flex-1 min-w-0 cursor-pointer"
                 >
                   <img src={p.avatar} alt={p.name} className="w-10 h-10 rounded-full object-cover bg-neutral-100 dark:bg-neutral-800 flex-shrink-0"

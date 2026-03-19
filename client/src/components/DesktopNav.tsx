@@ -6,12 +6,12 @@ import { useLanguage } from "@/store/languageStore";
 /* ── Search dropdown data ── */
 const searchRecent = [
   { label: "Caniacs Nation", icon: "fa-solid fa-flag", href: "/nation/caniac-nation" },
-  { label: "LeBron James", icon: "fa-solid fa-user", href: "/profile/lebron" },
+  { label: "LeBron James", icon: "fa-solid fa-user", href: "#" },
   { label: "#LetsGoCanes", icon: "fa-solid fa-hashtag", href: "/" },
 ];
 const searchSuggested = [
-  { name: "Sebastian Aho", sub: "Caniacs Nation · 1.2M", avatar: "https://assets.nhle.com/mugs/nhl/20242025/CAR/8478427.png", href: "/profile/aho" },
-  { name: "Stephen Curry", sub: "Warrior Nation · 3.8M", avatar: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png", href: "/profile/curry" },
+  { name: "Sebastian Aho", sub: "Caniacs Nation · 1.2M", avatar: "https://assets.nhle.com/mugs/nhl/20242025/CAR/8478427.png", href: "#" },
+  { name: "Stephen Curry", sub: "Warrior Nation · 3.8M", avatar: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png", href: "#" },
 ];
 const searchTrending = [
   { tag: "#LetsGoCanes", posts: "14.2K posts" },
@@ -23,7 +23,7 @@ const searchTrending = [
 function SearchDropdown({ query, onClose }: { query: string; onClose: () => void }) {
   const [, navigate] = useLocation();
   const { t } = useLanguage();
-  const go = (href: string) => { navigate(href); onClose(); };
+  const go = (href: string) => { if (href !== "#") navigate(href); onClose(); };
 
   const filteredSuggested = query.length > 0
     ? searchSuggested.filter((s) => s.name.toLowerCase().includes(query.toLowerCase()))
