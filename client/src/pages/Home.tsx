@@ -65,6 +65,7 @@ function FeedPostCard({
       badges={badges}
       body={post.text}
       imageSrc={post.image}
+      videoSrc={post.video}
       likesCount={post.likes}
       commentsCount={post.comments}
       sharesCount={post.shares}
@@ -92,6 +93,11 @@ function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
       <FeedPostCard postId="isaiah-johnson-duke"        onCardClick={oc("isaiah-johnson-duke")} />
       <FeedPostCard postId="seth-jarvis-thanks"         onCardClick={oc("seth-jarvis-thanks")} />
       <FeedPostCard postId="aiden-garcia-horsing"       onCardClick={oc("aiden-garcia-horsing")} />
+      <FeedPostCard postId="caniacs-sizzle-reel"        onCardClick={oc("caniacs-sizzle-reel")} />
+      <FeedPostCard postId="duke-interview-full"        onCardClick={oc("duke-interview-full")} />
+      <FeedPostCard postId="duke-interview-clip1"       onCardClick={oc("duke-interview-clip1")} />
+      <FeedPostCard postId="wolfpack-touchdown"         onCardClick={oc("wolfpack-touchdown")} />
+      <FeedPostCard postId="wolfpack-goat-moments"      onCardClick={oc("wolfpack-goat-moments")} />
 
       <PostContentSection />
       <PostImageSection />

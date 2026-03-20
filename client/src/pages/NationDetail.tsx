@@ -205,6 +205,30 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
               {/* Post text */}
               <p className="text-sm text-neutral-900 dark:text-neutral-100 leading-relaxed">{post.text}</p>
 
+              {/* Post image */}
+              {post.image && (
+                <div
+                  className="h-[280px] w-full rounded-lg bg-cover bg-center"
+                  style={{ backgroundImage: `url(${post.image})` }}
+                />
+              )}
+
+              {/* Post video */}
+              {post.video && !post.image && (
+                <div className="w-full bg-black rounded-lg overflow-hidden" style={{ maxHeight: "360px" }}>
+                  <video
+                    src={post.video}
+                    className="w-full"
+                    style={{ maxHeight: "360px", objectFit: "contain", display: "block" }}
+                    muted
+                    playsInline
+                    controls
+                    preload="metadata"
+                    onClick={(e) => e.stopPropagation()}
+                  />
+                </div>
+              )}
+
               {/* Action bar */}
               <div className="flex items-center gap-4">
                 <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">

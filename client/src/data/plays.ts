@@ -1,4 +1,11 @@
 import sizzleVid from "@assets/sizzle_1773964953089.mp4";
+import dukeInterview0Vid from "@assets/Duke-Interview-0-20_1773965824899.mov";
+import dukeInterview20Vid from "@assets/Duke-Interview-20-100_1773965824899.mov";
+import dukeInterviewFullVid from "@assets/Duke-Interview_1773965824899.mov";
+import wolfpackClipVid from "@assets/Video-0-20_1773965867918.mov";
+import wolfpackSizzleVid from "@assets/sizzle_1773965885290.mov";
+import wolfpackGoatVid from "@assets/the_goat_1773965885290.mov";
+import wolfpackTDVid from "@assets/Wolfpack-touchdown_1773965885290.mp4";
 import btStorm1Vid from "@assets/Behind-the-storm-25-1_1773964953089.mp4";
 import btStorm2Vid from "@assets/Behind-the-storm_1_00-2_1773964953089.mp4";
 import btStorm3Vid from "@assets/Behind-the-storm_1_20-3_1773964953089.mp4";
@@ -42,6 +49,8 @@ export interface PlayClip {
 }
 
 const CANES_AVATAR = "/figmaAssets/logo-caniac-nation.png";
+const DUKE_AVATAR = "/figmaAssets/logo-duke-basketball.png";
+const WOLFPACK_AVATAR = "/figmaAssets/logo-wolfpack-football.png";
 const U1 = "/figmaAssets/image-7.png";
 const U2 = "/figmaAssets/image-3.png";
 const U3 = "/figmaAssets/image-5.png";
@@ -51,6 +60,20 @@ const creator = {
   avatar: CANES_AVATAR,
   name: "Caniac Nation",
   handle: "@caniac_nation",
+  following: false,
+};
+
+const dukeCreator = {
+  avatar: DUKE_AVATAR,
+  name: "Duke Basketball Nation",
+  handle: "@duke_basketball",
+  following: false,
+};
+
+const wolfpackCreator = {
+  avatar: WOLFPACK_AVATAR,
+  name: "Wolfpack Football Nation",
+  handle: "@wolfpack_nation",
   following: false,
 };
 
@@ -287,6 +310,150 @@ export const playClips: PlayClip[] = [
       { id: "c2", author: "RaleighOriginal", avatar: U4, text: "Watching him grow up right in front of our eyes since he was drafted. So proud of this kid 🥹🔴", time: "11h", likes: 934, replies: [] },
       { id: "c3", author: "NHLNextGen", avatar: U1, text: "The determination in his eyes when he talks about winning the Cup is different. He wants it BAD", time: "10h", likes: 756, replies: [] },
       { id: "c4", author: "CaniacMom_NC", avatar: U2, text: "My whole family adopted him as an honorary member after this video 😭💙 What a human being", time: "9h", likes: 543, replies: [] },
+    ],
+  },
+  {
+    id: "play-duke-interview-1",
+    video: dukeInterview0Vid,
+    creator: dukeCreator,
+    nation: "Duke Basketball Nation",
+    nationId: "duke-basketball-nation",
+    nationLogo: DUKE_AVATAR,
+    caption: "COOPER FLAGG is a generational talent — Duke Basketball's brightest star in a candid sit-down 🎙️💙 The future of college basketball is in Durham. #DukeBlue #CooperFlagg #GoDuke #CameronCrazies",
+    likes: 94200,
+    comments: 4610,
+    shares: 21800,
+    sport: "CBB",
+    initialComments: [
+      { id: "c1", author: "CameronCrazy_1", avatar: U1, text: "The way he carries himself at 18 years old is INSANE. Future Hall of Famer, I said what I said 💙", time: "3h", likes: 1843, replies: [
+        { id: "c1r1", author: "DukeBlueForever", avatar: U2, text: "The next great Duke player in a long line of legends. Cameron Indoor is going to be ELECTRIC", time: "2h", likes: 721, replies: [] },
+      ]},
+      { id: "c2", author: "BlueDevilDave", avatar: U3, text: "The depth of this interview surprised me. He's articulate, humble and hungry. Classic Duke player 💙", time: "2h", likes: 934, replies: [] },
+      { id: "c3", author: "ACC_Hoops_Nation", avatar: U4, text: "Duke is in GREAT hands with this kid. Rest of the ACC is in trouble 😤", time: "1h", likes: 612, replies: [] },
+    ],
+  },
+  {
+    id: "play-duke-interview-2",
+    video: dukeInterview20Vid,
+    creator: dukeCreator,
+    nation: "Duke Basketball Nation",
+    nationId: "duke-basketball-nation",
+    nationLogo: DUKE_AVATAR,
+    caption: "Part 2 of our exclusive Duke Basketball sit-down 🎙️💙 Hear what it means to wear Duke Blue and compete in the greatest rivalry in college hoops. The intensity never stops at Cameron. #GoDuke #DukeBball #CameronIndoor",
+    likes: 71300,
+    comments: 3140,
+    shares: 15600,
+    sport: "CBB",
+    initialComments: [
+      { id: "c1", author: "Duke1906", avatar: U2, text: "The rivalry content always hits different. No other fanbase in basketball has this energy 💙🔵", time: "4h", likes: 1256, replies: [] },
+      { id: "c2", author: "KVille_Camper", avatar: U4, text: "Camped out in K-Ville for 3 weeks and content like this makes every cold night worth it 🏕️💙", time: "3h", likes: 892, replies: [
+        { id: "c2r1", author: "Cameron_Crazy_OG", avatar: U1, text: "K-Ville campers are the backbone of Duke basketball. We see you 💙🫡", time: "2h", likes: 445, replies: [] },
+      ]},
+      { id: "c3", author: "TarHeel_Hater_JK", avatar: U3, text: "Even as a UNC fan I have to admit this content is well done. The rivalry makes both programs better", time: "2h", likes: 567, replies: [] },
+    ],
+  },
+  {
+    id: "play-duke-interview-full",
+    video: dukeInterviewFullVid,
+    creator: dukeCreator,
+    nation: "Duke Basketball Nation",
+    nationId: "duke-basketball-nation",
+    nationLogo: DUKE_AVATAR,
+    caption: "THE FULL SIT-DOWN — Duke Basketball's most in-depth player interview of the season 🎙️💙 From Cameron Indoor to the NBA draft, what it truly takes to be a Blue Devil. Nothing cut, nothing edited. Pure Duke. #GoDuke #DukeBasketball #March",
+    likes: 118000,
+    comments: 6820,
+    shares: 34500,
+    sport: "CBB",
+    initialComments: [
+      { id: "c1", author: "GoDuke_Always", avatar: U1, text: "This is the best Duke content I've seen all season. Whoever runs this account deserves a raise 💙", time: "5h", likes: 2341, replies: [
+        { id: "c1r1", author: "DukeSocialTeam", avatar: DUKE_AVATAR, text: "We appreciate every single Cameron Crazy 💙 This is what we do it for!", time: "4h", likes: 1102, replies: [] },
+      ]},
+      { id: "c2", author: "DraftProspect_Watch", avatar: U3, text: "The maturity, the vision, the work ethic — this kid is going to thrive at the next level. Mark the date", time: "4h", likes: 1567, replies: [] },
+      { id: "c3", author: "NCAA_Hoops_Fan", avatar: U2, text: "Duke consistently puts out the best player content in college basketball. No debate 💙🏀", time: "3h", likes: 923, replies: [] },
+      { id: "c4", author: "BlueDevilMom", avatar: U4, text: "Cried watching this. The love these players have for Duke is so genuine 🥹💙", time: "2h", likes: 712, replies: [] },
+    ],
+  },
+  {
+    id: "play-wolfpack-clip",
+    video: wolfpackClipVid,
+    creator: wolfpackCreator,
+    nation: "Wolfpack Football Nation",
+    nationId: "wolfpack-football-nation",
+    nationLogo: WOLFPACK_AVATAR,
+    caption: "WOLFPACK FOOTBALL IS BACK AND WE ARE NOT PLAYING AROUND 🐺🔴 Carter-Finley is shaking. The Pack is ready. GO PACK!! #GoPack #WolfpackFootball #NCState #PackPride",
+    likes: 58100,
+    comments: 2870,
+    shares: 13200,
+    sport: "CFB",
+    initialComments: [
+      { id: "c1", author: "PackFanatic_NC", avatar: U2, text: "The energy in this video is EXACTLY what Carter-Finley looks like on a Saturday night. We are THAT team 🐺🔴", time: "2h", likes: 1123, replies: [
+        { id: "c1r1", author: "WolfpackPride_State", avatar: U4, text: "Red Sea in full effect. Pack fans never fail to show up 🔴⬜", time: "1h", likes: 487, replies: [] },
+      ]},
+      { id: "c2", author: "NCState_Faithful", avatar: U3, text: "People outside the ACC don't know how special Wolfpack football is. Content like this shows the world 🌍", time: "1h", likes: 734, replies: [] },
+      { id: "c3", author: "GoPack_Always", avatar: U1, text: "This is the year. The team is different. Pack is READY. 🐺🏈", time: "45m", likes: 521, replies: [] },
+    ],
+  },
+  {
+    id: "play-wolfpack-sizzle",
+    video: wolfpackSizzleVid,
+    creator: wolfpackCreator,
+    nation: "Wolfpack Football Nation",
+    nationId: "wolfpack-football-nation",
+    nationLogo: WOLFPACK_AVATAR,
+    caption: "THE 2024-25 WOLFPACK FOOTBALL SEASON SIZZLE REEL 🐺⚡🔴 Every hit, every touchdown, every moment that sent Carter-Finley into absolute chaos this season. This team showed up and showed OUT. Pack Pride never fades. #WolfpackNation #GoPack",
+    likes: 87400,
+    comments: 4230,
+    shares: 22100,
+    sport: "CFB",
+    initialComments: [
+      { id: "c1", author: "Wolfpack_OG", avatar: U1, text: "This sizzle reel hit me RIGHT in the chest. What a season. What a team. What a fanbase 🐺❤️", time: "6h", likes: 2156, replies: [
+        { id: "c1r1", author: "RedWhiteAndWolfpack", avatar: U3, text: "The best teams have the best fans. Wolfpack faithful showed up every single week 🔴⬜", time: "5h", likes: 934, replies: [] },
+      ]},
+      { id: "c2", author: "PackFootball_NC", avatar: U2, text: "The production quality on this video is INSANE. NC State football is operating at another level 🔴", time: "5h", likes: 1423, replies: [] },
+      { id: "c3", author: "CarterFinley_Faithful", avatar: U4, text: "I was at 7 of these games and every single one gave me chills. Pack football is special 🐺🏈", time: "4h", likes: 867, replies: [] },
+      { id: "c4", author: "ACC_Football_Fan", avatar: U1, text: "Wolfpack is quietly one of the most exciting teams in the ACC and people STILL sleep on them. Not for long.", time: "3h", likes: 634, replies: [] },
+    ],
+  },
+  {
+    id: "play-wolfpack-goat",
+    video: wolfpackGoatVid,
+    creator: wolfpackCreator,
+    nation: "Wolfpack Football Nation",
+    nationId: "wolfpack-football-nation",
+    nationLogo: WOLFPACK_AVATAR,
+    caption: "THE GOAT PLAYS OF THE SEASON 🐺🏈🔴 Wolfpack greatest moments compilation — the hits, the grabs, the runs that sent Carter-Finley into PURE CHAOS. Save this. Watch it on repeat. Pack football is elite. #GoPack #WolfpackNation #GOAT",
+    likes: 103000,
+    comments: 5140,
+    shares: 31700,
+    sport: "CFB",
+    initialComments: [
+      { id: "c1", author: "PackGOAT_Nation", avatar: U3, text: "Every single play on here gave me flashbacks and I love every single one of them 🐺🔴", time: "8h", likes: 2891, replies: [
+        { id: "c1r1", author: "WolfpackWatcher", avatar: U1, text: "The moment-to-moment breakdown in this edit is incredible. Pack social team cooked 🐺", time: "7h", likes: 1234, replies: [] },
+      ]},
+      { id: "c2", author: "NCState_Legacy", avatar: U4, text: "Future Wolfpack fans are going to look back at this era and know they watched something special happening in real time", time: "7h", likes: 1678, replies: [] },
+      { id: "c3", author: "GoPackGoPack", avatar: U2, text: "The soundtrack on this made it 10x better. Pack editors are on a different level 🎬🐺", time: "6h", likes: 923, replies: [] },
+    ],
+  },
+  {
+    id: "play-wolfpack-td",
+    video: wolfpackTDVid,
+    creator: wolfpackCreator,
+    nation: "Wolfpack Football Nation",
+    nationId: "wolfpack-football-nation",
+    nationLogo: WOLFPACK_AVATAR,
+    caption: "TOUCHDOWN WOLFPACK!!! 🐺🔴⬜🏈 The crowd goes ABSOLUTELY INSANE at Carter-Finley Stadium as the Pack punches it in! Red Sea erupts! This is what Wolfpack football is ALL ABOUT. GO PACK!! #GoPack #NCState #Touchdown",
+    likes: 142000,
+    comments: 7890,
+    shares: 48300,
+    sport: "CFB",
+    initialComments: [
+      { id: "c1", author: "TDWolfpack", avatar: U2, text: "The crowd reaction on this one is UNREAL. I was in section 117 for this TD and I'm still recovering 🐺🔴", time: "10h", likes: 3412, replies: [
+        { id: "c1r1", author: "PackFan_Section117", avatar: U4, text: "Were you next to me?? I remember this exact play — the whole row just LOST it 😭🐺", time: "9h", likes: 1567, replies: [] },
+        { id: "c1r2", author: "WolfpackArmy", avatar: U1, text: "Carter-Finley when this team scores is the loudest place in the ACC, no contest", time: "8h", likes: 892, replies: [] },
+      ]},
+      { id: "c2", author: "PackNation_Forever", avatar: U3, text: "This single video made 3 of my friends who aren't even sports fans say 'I want to go to a Wolfpack game' 😤🐺", time: "9h", likes: 2134, replies: [] },
+      { id: "c3", author: "GoPack_NC", avatar: U2, text: "The pure joy on every single face in that end zone. THIS is why we Pack 🐺🔴⬜", time: "7h", likes: 1456, replies: [] },
+      { id: "c4", author: "WolfpackDD", avatar: U4, text: "Loudest moment of the season. You can FEEL the electricity through the screen. All hail the Wolfpack 🐺", time: "6h", likes: 1023, replies: [] },
     ],
   },
 ];

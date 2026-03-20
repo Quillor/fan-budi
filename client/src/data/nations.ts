@@ -1,3 +1,12 @@
+import sizzleVid from "@assets/sizzle_1773964953089.mp4";
+import dukeInterview0Vid from "@assets/Duke-Interview-0-20_1773965824899.mov";
+import dukeInterview20Vid from "@assets/Duke-Interview-20-100_1773965824899.mov";
+import dukeInterviewFullVid from "@assets/Duke-Interview_1773965824899.mov";
+import wolfpackClipVid from "@assets/Video-0-20_1773965867918.mov";
+import wolfpackSizzleVid from "@assets/sizzle_1773965885290.mov";
+import wolfpackGoatVid from "@assets/the_goat_1773965885290.mov";
+import wolfpackTDVid from "@assets/Wolfpack-touchdown_1773965885290.mp4";
+
 export interface NationPost {
   id: string;
   avatar: string;
@@ -5,6 +14,7 @@ export interface NationPost {
   time: string;
   text: string;
   image?: string;
+  video?: string;
   likes: number;
   comments: number;
   shares: number;
@@ -68,6 +78,17 @@ export const nations: NationData[] = [
         comments: 134,
         shares: 88,
       },
+      {
+        id: "4",
+        avatar: "/figmaAssets/logo-caniac-nation.png",
+        name: "Caniac Nation",
+        time: "2hrs",
+        text: "The 2024-25 Caniacs season sizzle reel is here 🔴🏒⚡ Every big hit, every sick goal, every moment that sent PNC Arena into chaos. Watch it on repeat. #LetsGoCanes",
+        video: sizzleVid,
+        likes: 5200,
+        comments: 312,
+        shares: 189,
+      },
     ],
   },
   {
@@ -103,6 +124,50 @@ export const nations: NationData[] = [
         comments: 67,
         shares: 34,
       },
+      {
+        id: "3",
+        avatar: "/figmaAssets/logo-wolfpack-football.png",
+        name: "Wolfpack Football Nation",
+        time: "1hr",
+        text: "TOUCHDOWN WOLFPACK!!! 🐺🔴⬜🏈 Carter-Finley erupts as the Pack punches it in! THIS is Wolfpack football at its finest. GO PACK!! #GoPack #NCState",
+        video: wolfpackTDVid,
+        likes: 4800,
+        comments: 271,
+        shares: 163,
+      },
+      {
+        id: "4",
+        avatar: "/figmaAssets/logo-wolfpack-football.png",
+        name: "Wolfpack Football Nation",
+        time: "3hrs",
+        text: "THE GOAT MOMENTS OF THE SEASON are right here 🐺🏈 Every hit, every catch, every play that made Carter-Finley go absolutely INSANE. Save this video. #WolfpackNation #GoPack",
+        video: wolfpackGoatVid,
+        likes: 3600,
+        comments: 198,
+        shares: 124,
+      },
+      {
+        id: "5",
+        avatar: "/figmaAssets/logo-wolfpack-football.png",
+        name: "Wolfpack Football Nation",
+        time: "5hrs",
+        text: "The 2024-25 Wolfpack Football season sizzle reel — every moment that defined this team 🐺⚡🔴 Pack Pride never fades. #GoPack #WolfpackFootball",
+        video: wolfpackSizzleVid,
+        likes: 2900,
+        comments: 156,
+        shares: 98,
+      },
+      {
+        id: "6",
+        avatar: "/figmaAssets/logo-wolfpack-football.png",
+        name: "Wolfpack Football Nation",
+        time: "8hrs",
+        text: "WOLFPACK FOOTBALL IS BACK AND WE ARE NOT PLAYING AROUND 🐺🔴 Carter-Finley is shaking. The Pack is ready. GO PACK!! #GoPack #PackPride",
+        video: wolfpackClipVid,
+        likes: 2100,
+        comments: 118,
+        shares: 76,
+      },
     ],
   },
   {
@@ -137,6 +202,39 @@ export const nations: NationData[] = [
         likes: 2700,
         comments: 182,
         shares: 97,
+      },
+      {
+        id: "3",
+        avatar: "/figmaAssets/logo-duke-basketball.png",
+        name: "Duke Basketball Nation",
+        time: "30m",
+        text: "COOPER FLAGG sits down for a candid conversation 🎙️💙 The future of college basketball is in Durham. Watch the full interview — you will NOT regret it. #GoDuke #CooperFlagg #DukeBlue",
+        video: dukeInterviewFullVid,
+        likes: 7800,
+        comments: 445,
+        shares: 267,
+      },
+      {
+        id: "4",
+        avatar: "/figmaAssets/logo-duke-basketball.png",
+        name: "Duke Basketball Nation",
+        time: "2hrs",
+        text: "Part 1 of our exclusive player interview series 🎙️💙 Hear what it truly means to wear Duke Blue and compete in Cameron Indoor. #CameronCrazies #DukeBball #GoDuke",
+        video: dukeInterview0Vid,
+        likes: 5400,
+        comments: 312,
+        shares: 198,
+      },
+      {
+        id: "5",
+        avatar: "/figmaAssets/logo-duke-basketball.png",
+        name: "Duke Basketball Nation",
+        time: "4hrs",
+        text: "The conversation continues 🎙️💙 Our players open up about the rivalry, the legacy, and what Duke basketball means to them. Part 2 of the full interview. #GoDuke #BlueDevilsForever",
+        video: dukeInterview20Vid,
+        likes: 4200,
+        comments: 256,
+        shares: 152,
       },
     ],
   },

@@ -1,3 +1,9 @@
+import dukeInterviewFullVid from "@assets/Duke-Interview_1773965824899.mov";
+import dukeInterview0Vid from "@assets/Duke-Interview-0-20_1773965824899.mov";
+import wolfpackTDVid from "@assets/Wolfpack-touchdown_1773965885290.mp4";
+import wolfpackGoatVid from "@assets/the_goat_1773965885290.mov";
+import sizzleVid from "@assets/sizzle_1773964953089.mp4";
+
 export interface Comment {
   id: string;
   avatar: string;
@@ -19,6 +25,7 @@ export interface Post {
   time: string;
   text: string;
   image?: string;
+  video?: string;
   likes: string;
   comments: string;
   shares: string;
@@ -502,6 +509,94 @@ export const posts: Post[] = [
         text: "Only at a Canes game would this even make sense. I love this fanbase.",
         likes: 199,
       },
+    ],
+  },
+  {
+    id: "caniacs-sizzle-reel",
+    community: "Caniacs Nation",
+    avatar: "/figmaAssets/logo-caniac-nation.png",
+    name: "Caniac Nation",
+    verified: true,
+    time: "2hrs",
+    text: "The 2024-25 Caniacs season sizzle reel is HERE 🔴🏒⚡ Every big hit, every sick goal, every PNC Arena moment that gave us chills. Watch it on repeat. This team is SPECIAL. #LetsGoCanes #CaniacNation",
+    video: sizzleVid,
+    likes: "5.2k",
+    comments: "312",
+    shares: "189",
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-7.png", name: "Isabella Davis", time: "1hr", community: "Caniacs Nation", badge: "Top Fan", text: "Every single second of this gave me chills. PNC was absolutely ROCKING this season 🔴🏒", likes: 892 },
+      { id: "c2", avatar: "/figmaAssets/image-3.png", name: "Ryan Walker", time: "1hr", community: "Caniacs Nation", text: "The highlight reel never gets old. This team is built different. LGC!! 🔴", likes: 612 },
+      { id: "c3", avatar: "/figmaAssets/image-5.png", name: "Samuel Parker", time: "45m", community: "Caniacs Nation", badge: "MVP", text: "Season sizzle reels always hit different. Re-living every one of those moments 🥹🔴", likes: 435 },
+    ],
+  },
+  {
+    id: "duke-interview-full",
+    community: "Duke Basketball Nation",
+    avatar: "/figmaAssets/logo-duke-basketball.png",
+    name: "Duke Basketball Nation",
+    verified: true,
+    time: "30m",
+    text: "COOPER FLAGG sits down for the full candid conversation 🎙️💙 From Cameron Indoor to the NBA — what it truly means to be a Blue Devil. Watch it all the way through. #GoDuke #CooperFlagg #DukeBlue #CameronCrazies",
+    video: dukeInterviewFullVid,
+    likes: "7.8k",
+    comments: "445",
+    shares: "267",
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-7.png", name: "Ashley Brooks", time: "25m", community: "Duke Basketball Nation", badge: "Top Fan", text: "This interview hits different. The way he talks about Duke means everything 💙", likes: 1123 },
+      { id: "c2", avatar: "/figmaAssets/image-27.png", name: "Isaiah Johnson", time: "20m", community: "Duke Basketball Nation", text: "Watched this 3 times already. Cooper Flagg is going to be a legend in Durham 💙🏀", likes: 789 },
+      { id: "c3", avatar: "/figmaAssets/image-3.png", name: "Tyler James", time: "15m", community: "Duke Basketball Nation", text: "Cameron Indoor + Cooper Flagg = the future of college basketball. Full stop. 💙", likes: 567 },
+    ],
+  },
+  {
+    id: "duke-interview-clip1",
+    community: "Duke Basketball Nation",
+    avatar: "/figmaAssets/logo-duke-basketball.png",
+    name: "Duke Basketball Nation",
+    verified: true,
+    time: "2hrs",
+    text: "Part 1 of our exclusive player interview series 🎙️💙 Hear what it truly means to wear Duke Blue and compete in the most electric arena in college basketball. Part 2 coming soon! #CameronCrazies #DukeBball #GoDuke",
+    video: dukeInterview0Vid,
+    likes: "5.4k",
+    comments: "312",
+    shares: "198",
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-14.png", name: "Liam Johnson", time: "1hr", community: "Duke Basketball Nation", badge: "Top Fan", text: "The authenticity in this interview is unreal. These guys love Duke with everything they have 💙", likes: 734 },
+      { id: "c2", avatar: "/figmaAssets/image-7.png", name: "Ashley Brooks", time: "1hr", community: "Duke Basketball Nation", text: "Can't wait for Part 2! The way he describes playing in Cameron gave me goosebumps 💙🏀", likes: 521 },
+    ],
+  },
+  {
+    id: "wolfpack-touchdown",
+    community: "Wolfpack Football Nation",
+    avatar: "/figmaAssets/logo-wolfpack-football.png",
+    name: "Wolfpack Football Nation",
+    verified: true,
+    time: "1hr",
+    text: "TOUCHDOWN WOLFPACK!!! 🐺🔴⬜🏈 The crowd at Carter-Finley goes ABSOLUTELY INSANE as the Pack punches it in! This is what Wolfpack football is ALL ABOUT. GO PACK!! #GoPack #NCState #WolfpackFootball",
+    video: wolfpackTDVid,
+    likes: "4.8k",
+    comments: "271",
+    shares: "163",
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-3.png", name: "Jake Morrison", time: "50m", community: "Wolfpack Football Nation", badge: "Top Fan", text: "I was IN the stadium for this and the noise was unreal. Carter-Finley at its finest 🐺🔴", likes: 923 },
+      { id: "c2", avatar: "/figmaAssets/image-5.png", name: "Megan Clark", time: "40m", community: "Wolfpack Football Nation", text: "The Red Sea absolutely ERUPTED on this play. Pack football is so special 🐺🔴⬜", likes: 634 },
+      { id: "c3", avatar: "/figmaAssets/image-22.png", name: "Ryan Walker", time: "30m", community: "Wolfpack Football Nation", text: "You can literally feel the electricity through the screen. GO PACK!!! 🐺", likes: 412 },
+    ],
+  },
+  {
+    id: "wolfpack-goat-moments",
+    community: "Wolfpack Football Nation",
+    avatar: "/figmaAssets/logo-wolfpack-football.png",
+    name: "Wolfpack Football Nation",
+    verified: true,
+    time: "3hrs",
+    text: "THE GOAT MOMENTS OF THE SEASON 🐺🏈🔴 Every hit, every catch, every run that made Carter-Finley lose its mind. Pack football at the absolute highest level. Save this video and watch it on repeat. #GoPack #WolfpackNation",
+    video: wolfpackGoatVid,
+    likes: "3.6k",
+    comments: "198",
+    shares: "124",
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-5.png", name: "Megan Clark", time: "2hrs", community: "Wolfpack Football Nation", badge: "Top Fan", text: "Every single clip on here is burned into my memory. What a season 🐺🔴⬜", likes: 712 },
+      { id: "c2", avatar: "/figmaAssets/image-3.png", name: "Jake Morrison", time: "2hrs", community: "Wolfpack Football Nation", text: "The Pack is operating at a different level right now. Rest of the ACC is on notice 🐺", likes: 489 },
     ],
   },
 ];

@@ -35,6 +35,7 @@ export interface PostCardProps {
   body?: string;
   imageSrc?: string;
   imageAlt?: string;
+  videoSrc?: string;
 
   postId?: string;
   likesCount?: string;
@@ -148,6 +149,7 @@ export function PostCard({
   body,
   imageSrc,
   imageAlt,
+  videoSrc,
   postId,
   likesCount,
   commentsCount,
@@ -311,6 +313,22 @@ export function PostCard({
           role="img"
           aria-label={imageAlt ?? name}
         />
+      )}
+
+      {/* ── Video ── */}
+      {videoSrc && !imageSrc && (
+        <div className="w-full bg-black overflow-hidden" style={{ maxHeight: "480px" }}>
+          <video
+            src={videoSrc}
+            className="w-full"
+            style={{ maxHeight: "480px", objectFit: "contain", display: "block" }}
+            muted
+            playsInline
+            controls
+            preload="metadata"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
       )}
 
       {/* ── Action row ── */}
