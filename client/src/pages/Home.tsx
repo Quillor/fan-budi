@@ -103,12 +103,12 @@ function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
 
       <TrendingTopicsSection />
 
-      <FeedPostCard postId="isabella-davis-cheaters"   onCardClick={oc("isabella-davis-cheaters")} />
-      <FeedPostCard postId="ryan-walker-post"           onCardClick={oc("ryan-walker-post")} />
-      <FeedPostCard postId="samuel-parker-post"         onCardClick={oc("samuel-parker-post")} />
+      <FeedPostCard postId="curry-49-warriors"           onCardClick={oc("curry-49-warriors")} />
+      <FeedPostCard postId="unc-sdsu-blowout"            onCardClick={oc("unc-sdsu-blowout")} />
+      <FeedPostCard postId="clemson-mascot-meme"         onCardClick={oc("clemson-mascot-meme")} />
       <FeedPostCard postId="isaiah-johnson-duke"        onCardClick={oc("isaiah-johnson-duke")} />
       <FeedPostCard postId="seth-jarvis-thanks"         onCardClick={oc("seth-jarvis-thanks")} />
-      <FeedPostCard postId="aiden-garcia-horsing"       onCardClick={oc("aiden-garcia-horsing")} />
+      <FeedPostCard postId="lebron-second-decision"      onCardClick={oc("lebron-second-decision")} />
       <FeedPostCard postId="caniacs-sizzle-reel"        onCardClick={oc("caniacs-sizzle-reel")} />
       <FeedPostCard postId="duke-interview-full"        onCardClick={oc("duke-interview-full")} />
       <FeedPostCard postId="duke-interview-clip1"       onCardClick={oc("duke-interview-clip1")} />
