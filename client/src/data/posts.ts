@@ -30,6 +30,8 @@ export interface Post {
   comments: string;
   shares: string;
   commentsList: Comment[];
+  /** Topic tags used for search matching */
+  tags?: string[];
 }
 
 export const posts: Post[] = [
@@ -599,8 +601,196 @@ export const posts: Post[] = [
       { id: "c2", avatar: "/figmaAssets/image-3.png", name: "Jake Morrison", time: "2hrs", community: "Wolfpack Football Nation", text: "The Pack is operating at a different level right now. Rest of the ACC is on notice 🐺", likes: 489 },
     ],
   },
+
+  /* ── Seth Jarvis Ankle Injury — trending topic carousel posts ── */
+  {
+    id: "jarvis-injury-hurricanes",
+    community: "Caniacs Nation",
+    avatar: "/figmaAssets/image-20.png",
+    name: "Carolina Hurricanes",
+    verified: true,
+    badge: "Official page",
+    time: "1hr",
+    text: "Seth Jarvis has suffered an ankle injury. More to come. #LetsGoCanes #SethJarvis",
+    image: "/figmaAssets/-imageurl-5.png",
+    likes: "1.2k",
+    comments: "85",
+    shares: "572",
+    tags: ["jarvis", "seth jarvis", "ankle", "ankle injury", "injury"],
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-33.png", name: "Aiden Garcia", time: "45m", community: "Caniacs Nation", badge: "MVP", text: "Nooooo not Jarvis 😭 Praying it's not serious. This team needs him.", likes: 412 },
+      { id: "c2", avatar: "/figmaAssets/image-14.png", name: "Liam Johnson", time: "30m", community: "Caniacs Nation", badge: "Top Fan", text: "Come on hockey gods, please let it be minor. #LetsGoCanes", likes: 287 },
+    ],
+  },
+  {
+    id: "jarvis-injury-fanbudi",
+    community: "FanBudi",
+    avatar: "/figmaAssets/image-12.png",
+    name: "FanBudi Media",
+    time: "1hr",
+    text: "We are learning more about Seth Jarvis' ankle injury. Initial reports suggest it's better than feared — Jarvis is described as 'day-to-day.' Stay tuned for updates. #SethJarvis #AnkleInjury #Caniacs",
+    image: "/figmaAssets/-imageurl-6.png",
+    likes: "1.2k",
+    comments: "85",
+    shares: "572",
+    tags: ["jarvis", "seth jarvis", "ankle", "ankle injury", "injury"],
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-15.png", name: "Ava Anderson", time: "50m", community: "Caniacs Nation", badge: "Top Fan", text: "'Day-to-day' is the best news we could have gotten. Let's go Canes! 🔴", likes: 523 },
+      { id: "c2", avatar: "/figmaAssets/image-5.png", name: "Hannah Brooks", time: "35m", community: "Caniacs Nation", text: "Praying he heals up fast. The locker room needs that energy.", likes: 198 },
+    ],
+  },
+  {
+    id: "jarvis-injury-aiden",
+    community: "Caniacs Nation",
+    avatar: "/figmaAssets/image-33.png",
+    name: "Aiden Garcia",
+    badge: "MVP",
+    time: "14hrs",
+    text: "Seth Jarvis' ankle died for this season and we will not forget its sacrifice. In all seriousness though — get well soon #7. PNC Arena is a different building with you in it. #LetsGoCanes #SethJarvis",
+    image: "/figmaAssets/-imageurl-7.png",
+    likes: "1.2k",
+    comments: "85",
+    shares: "572",
+    tags: ["jarvis", "seth jarvis", "ankle", "ankle injury", "injury"],
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-14.png", name: "Liam Johnson", time: "13hrs", community: "Caniacs Nation", badge: "Top Fan", text: "The ankle sacrifice post we needed 😂 But seriously heal up King.", likes: 634 },
+    ],
+  },
+  {
+    id: "jarvis-injury-liam",
+    community: "Caniacs Nation",
+    avatar: "/figmaAssets/image-14.png",
+    name: "Liam Johnson",
+    badge: "Top Fan",
+    time: "4hrs",
+    text: "Jarvis on one ankle is still outworking half the league. Can you imagine what he does when he's 100%? The future is BRIGHT in Raleigh. #LetsGoCanes #SethJarvis #CaniacNation",
+    image: "/figmaAssets/-imageurl-8.png",
+    likes: "1.2k",
+    comments: "85",
+    shares: "572",
+    tags: ["jarvis", "seth jarvis", "ankle", "ankle injury", "injury"],
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-15.png", name: "Ava Anderson", time: "3hrs", community: "Caniacs Nation", badge: "Top Fan", text: "No lies detected. The kid plays hurt better than most play healthy.", likes: 445 },
+    ],
+  },
+  {
+    id: "jarvis-injury-ava",
+    community: "Caniacs Nation",
+    avatar: "/figmaAssets/image-15.png",
+    name: "Ava Anderson",
+    badge: "Top Fan",
+    time: "8hrs",
+    text: "Ya'll have 2 ankles and yet can't compare to a man with only one. Seth Jarvis is built different and Caniacs Nation knows it. Rest up #7 💪🔴 #LetsGoCanes #SethJarvis",
+    image: "/figmaAssets/-imageurl-9.png",
+    likes: "1.2k",
+    comments: "85",
+    shares: "572",
+    tags: ["jarvis", "seth jarvis", "ankle", "ankle injury", "injury"],
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-33.png", name: "Aiden Garcia", time: "7hrs", community: "Caniacs Nation", badge: "MVP", text: "Lmaooo but the truth was spoken today. Love this team so much.", likes: 712 },
+    ],
+  },
+
+  /* ── Featured Interviews carousel posts ── */
+  {
+    id: "interview-seth-jarvis-season",
+    community: "FanBudi",
+    avatar: "/figmaAssets/image-17.png",
+    name: "FanBudi Media",
+    time: "1hr",
+    text: "Exclusive interview with Seth Jarvis on his outlook this season. He talks recovery, expectations, and what the Canes locker room feels like heading into the stretch run. Don't miss this one. #SethJarvis #Caniacs #LetsGoCanes",
+    image: "/figmaAssets/-imageurl-11.png",
+    likes: "1.2k",
+    comments: "85",
+    shares: "572",
+    tags: ["interview", "seth jarvis", "canes", "jarvis"],
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-33.png", name: "Aiden Garcia", time: "45m", community: "Caniacs Nation", badge: "MVP", text: "He's so composed for his age. This kid is going to be a star for a LONG time in Raleigh.", likes: 534 },
+      { id: "c2", avatar: "/figmaAssets/image-14.png", name: "Liam Johnson", time: "30m", community: "Caniacs Nation", badge: "Top Fan", text: "Every interview makes me more of a fan. Genuine, hard-working, team-first. 🔴", likes: 312 },
+    ],
+  },
+  {
+    id: "interview-behind-the-storm",
+    community: "Caniacs Nation",
+    avatar: "/figmaAssets/image-20.png",
+    name: "Carolina Hurricanes",
+    verified: true,
+    badge: "Official page",
+    time: "1hr",
+    text: "Go Behind the Storm with the Carolina Hurricanes all season long. Exclusive access, locker room moments, and candid conversations with your favorite players. Presented by FanBudi. #LetsGoCanes #BehindTheStorm",
+    image: "/figmaAssets/-imageurl-24.svg",
+    likes: "1.2k",
+    comments: "85",
+    shares: "572",
+    tags: ["interview", "behind the storm", "canes", "hurricanes"],
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-15.png", name: "Ava Anderson", time: "55m", community: "Caniacs Nation", badge: "Top Fan", text: "Behind the Storm content is ALWAYS elite. More of this please! 🔴🏒", likes: 678 },
+    ],
+  },
+  {
+    id: "interview-off-ice",
+    community: "FanBudi",
+    avatar: "/figmaAssets/image-19.png",
+    name: "FanBudi Media",
+    time: "1hr",
+    text: "Interview with the team off the ice. See your favorite Canes players in a completely different light — their hobbies, their families, and what they do when the pads come off. 🏒❤️ #Caniacs #LetsGoCanes #OffIce",
+    image: "/figmaAssets/-imageurl-12.png",
+    likes: "1.2k",
+    comments: "85",
+    shares: "572",
+    tags: ["interview", "off ice", "canes", "hurricanes"],
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-33.png", name: "Aiden Garcia", time: "45m", community: "Caniacs Nation", badge: "MVP", text: "Love seeing the human side of these guys. This is what FanBudi does best.", likes: 421 },
+    ],
+  },
+  {
+    id: "interview-ehlers-season",
+    community: "Caniacs Nation",
+    avatar: "/figmaAssets/image-20.png",
+    name: "Carolina Hurricanes",
+    verified: true,
+    badge: "Official page",
+    time: "1hr",
+    text: "Nikolaj Ehlers joins the show to discuss his season with the Carolina Hurricanes. He talks about life in Raleigh, adjusting to the system, and what it means to play in front of Caniacs Nation. 🔴🏒 #Ehlers #LetsGoCanes",
+    image: "/figmaAssets/-imageurl-13.png",
+    likes: "1.2k",
+    comments: "85",
+    shares: "572",
+    tags: ["interview", "ehlers", "nikolaj ehlers", "canes", "hurricanes"],
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-14.png", name: "Liam Johnson", time: "50m", community: "Caniacs Nation", badge: "Top Fan", text: "Ehlers is such a joy to watch AND listen to. What a pickup. 🔴", likes: 589 },
+    ],
+  },
+  {
+    id: "interview-miller",
+    community: "FanBudi",
+    avatar: "/figmaAssets/image-21.png",
+    name: "FanBudi Media",
+    time: "1hr",
+    text: "An exclusive post-game interview with K'Andre Miller. He opens up about the physicality, the transition, and why Caniacs Nation is the best fanbase he's ever played for. Presented by FanBudi. #KAndreMiller #LetsGoCanes",
+    image: "/figmaAssets/-imageurl-14.png",
+    likes: "1.2k",
+    comments: "85",
+    shares: "572",
+    tags: ["interview", "k'andre miller", "miller", "canes"],
+    commentsList: [
+      { id: "c1", avatar: "/figmaAssets/image-15.png", name: "Ava Anderson", time: "45m", community: "Caniacs Nation", badge: "Top Fan", text: "Miller saying we're the best fanbase literally made my week 🔴😭", likes: 823 },
+    ],
+  },
 ];
 
 export function getPostById(id: string): Post | undefined {
   return posts.find((p) => p.id === id);
+}
+
+/** Full-text + tag search across all posts */
+export function searchPosts(query: string): Post[] {
+  if (!query.trim()) return [];
+  const q = query.toLowerCase();
+  return posts.filter((p) =>
+    p.text.toLowerCase().includes(q) ||
+    p.name.toLowerCase().includes(q) ||
+    p.community.toLowerCase().includes(q) ||
+    p.tags?.some((t) => t.includes(q) || q.includes(t))
+  );
 }

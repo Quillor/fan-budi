@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useLocation } from "wouter";
 import { MobileNavigationSection } from "@/pages/sections/MobileNavigationSection";
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
 import { GamesSidebar } from "@/components/GamesSidebar";
+import { PostCard } from "@/components/PostCard";
+import { searchPosts } from "@/data/posts";
 import { useLanguage } from "@/store/languageStore";
 
 const NBA = (id: string) => `https://cdn.nba.com/headshots/nba/latest/1040x760/${id}.png`;
@@ -42,14 +44,22 @@ const trending = [
 function SearchContent() {
   const [, navigate] = useLocation();
   const { t } = useLanguage();
-  const [query, setQuery] = useState("");
+  /* Pre-fill from ?q= URL param when arriving from "See all posts about this" */
+  const [query, setQuery] = useState<string>(() => {
+    try { return new URLSearchParams(window.location.search).get("q") ?? ""; } catch { return ""; }
+  });
   const [recentList, setRecentList] = useState(recentSearches);
 
   const removeRecent = (id: string) => setRecentList((prev) => prev.filter((r) => r.id !== id));
 
-  const filtered = query.length > 0
+  const filteredPeople = query.length > 0
     ? suggestedPeople.filter((p) => p.name.toLowerCase().includes(query.toLowerCase()))
     : null;
+
+  const matchedPosts = useMemo(() => searchPosts(query), [query]);
+
+  /* Show results panel whenever there's a query */
+  const filtered = filteredPeople;
 
   return (
     <div className="flex flex-col h-full overflow-y-auto">
@@ -73,31 +83,75 @@ function SearchContent() {
         </div>
       </div>
 
-      {/* Live results when typing */}
-      {filtered && (
+      {/* Results when query is active */}
+      {query.length > 0 && (
         <div className="flex flex-col bg-white dark:bg-neutral-950">
-          {filtered.length === 0 ? (
-            <p className="text-[14px] text-neutral-400 px-4 py-8 text-center">No results for "{query}"</p>
-          ) : (
-            filtered.map((p) => (
-              <div
-                key={p.id}
-                onClick={() => p.href !== "#" && navigate(p.href)}
-                role="button"
-                className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
-              >
-                <img src={p.avatar} alt={p.name} className="w-10 h-10 rounded-full object-cover bg-neutral-100 dark:bg-neutral-800 flex-shrink-0"
-                  onError={(e) => { (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${p.id}`; }} />
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1">
-                    <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{p.name}</span>
-                    {p.verified && <i className="fa-solid fa-circle-check text-[11px] text-red-600" />}
-                  </div>
-                  <p className="text-[12px] text-neutral-400 dark:text-neutral-500 truncate">{p.subtitle}</p>
-                </div>
-                <i className="fa-solid fa-chevron-right text-[11px] text-neutral-300 dark:text-neutral-600" />
+
+          {/* ── Matched posts ── */}
+          {matchedPosts.length > 0 && (
+            <>
+              <div className="px-4 pt-3 pb-1">
+                <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
+                  style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
+                  Posts
+                </span>
               </div>
-            ))
+              {matchedPosts.map((post) => (
+                <PostCard
+                  key={post.id}
+                  postId={post.id}
+                  avatarSrc={post.avatar}
+                  avatarAlt={post.name}
+                  avatarFallback={post.name.slice(0, 2).toUpperCase()}
+                  name={post.name}
+                  verified={post.verified}
+                  community={post.community}
+                  timestamp={post.time}
+                  body={post.text}
+                  imageSrc={post.image}
+                  videoSrc={post.video}
+                  likesCount={post.likes}
+                  commentsCount={post.comments}
+                  sharesCount={post.shares}
+                />
+              ))}
+            </>
+          )}
+
+          {/* ── People results ── */}
+          {filtered && filtered.length > 0 && (
+            <>
+              <div className="px-4 pt-3 pb-1">
+                <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
+                  style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
+                  People
+                </span>
+              </div>
+              {filtered.map((p) => (
+                <div
+                  key={p.id}
+                  onClick={() => p.href !== "#" && navigate(p.href)}
+                  role="button"
+                  className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
+                >
+                  <img src={p.avatar} alt={p.name} className="w-10 h-10 rounded-full object-cover bg-neutral-100 dark:bg-neutral-800 flex-shrink-0"
+                    onError={(e) => { (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${p.id}`; }} />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1">
+                      <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{p.name}</span>
+                      {p.verified && <i className="fa-solid fa-circle-check text-[11px] text-red-600" />}
+                    </div>
+                    <p className="text-[12px] text-neutral-400 dark:text-neutral-500 truncate">{p.subtitle}</p>
+                  </div>
+                  <i className="fa-solid fa-chevron-right text-[11px] text-neutral-300 dark:text-neutral-600" />
+                </div>
+              ))}
+            </>
+          )}
+
+          {/* ── Empty state ── */}
+          {matchedPosts.length === 0 && (!filtered || filtered.length === 0) && (
+            <p className="text-[14px] text-neutral-400 px-4 py-8 text-center">No results for &ldquo;{query}&rdquo;</p>
           )}
         </div>
       )}
