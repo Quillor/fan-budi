@@ -236,31 +236,55 @@ function ExpandableCaption({ text }: { text: string }) {
   const capped = text.slice(0, 500);
   const needsTruncation = text.length > 0;
 
+  /*
+   * WCAG AA requires 4.5:1 contrast for normal text.
+   * Videos can be any colour, so a plain drop-shadow is never enough.
+   * Collapsed: multi-layer text-shadow burns the text into any frame.
+   * Expanded: solid dark backdrop card → white text = ~12:1 contrast.
+   */
+  const vidTextShadow =
+    "0 0 6px rgba(0,0,0,1), 0 1px 3px rgba(0,0,0,1), 0 2px 8px rgba(0,0,0,0.9)";
+
   return (
     <>
-      {/* Dark overlay behind caption when expanded */}
+      {/* Dim overlay — behind everything so text stays readable */}
       {expanded && (
         <div
           className="absolute inset-0 z-20 pointer-events-auto"
-          style={{ background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 40%, transparent 100%)" }}
+          style={{ background: "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.65) 40%, transparent 100%)" }}
           onClick={() => setExpanded(false)}
         />
       )}
-      <div className="relative z-21 pointer-events-auto">
+
+      {/* z-30 so we always sit above the z-20 overlay */}
+      <div className="relative z-30 pointer-events-auto">
         {expanded ? (
-          <div>
-            <p className="text-white text-[13px] font-medium leading-snug drop-shadow">{capped}</p>
-            <button onClick={() => setExpanded(false)}
-              className="text-white/70 text-[12px] font-semibold mt-1 hover:text-white transition-colors">
+          /* Solid dark card — white on rgba(0,0,0,0.82) ≈ 11:1 contrast ✓ AA */
+          <div className="bg-black/[0.82] rounded-xl px-3 py-2.5 backdrop-blur-sm">
+            <p className="text-white text-[13px] font-medium leading-snug">
+              {capped}
+            </p>
+            <button
+              onClick={() => setExpanded(false)}
+              className="text-white text-[12px] font-semibold mt-1.5 underline-offset-2 hover:underline transition-all"
+            >
               less
             </button>
           </div>
         ) : (
           <div>
-            <p className="text-white text-[13px] font-medium leading-snug drop-shadow line-clamp-2">{text}</p>
+            <p
+              className="text-white text-[13px] font-medium leading-snug line-clamp-2"
+              style={{ textShadow: vidTextShadow }}
+            >
+              {text}
+            </p>
             {needsTruncation && (
-              <button onClick={() => setExpanded(true)}
-                className="text-white/70 text-[12px] font-semibold mt-0.5 hover:text-white transition-colors">
+              <button
+                onClick={() => setExpanded(true)}
+                className="text-white text-[12px] font-semibold mt-0.5"
+                style={{ textShadow: vidTextShadow }}
+              >
                 more
               </button>
             )}
