@@ -26,7 +26,7 @@ import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
 import { followStore, subscribeToFollow } from "@/store/followStore";
 import { getProfileById, Profile, ProfilePost } from "@/data/profiles";
 import { posts as allPosts } from "@/data/posts";
-import { TvIcon, MapPinIcon, TrophyIcon } from "lucide-react";
+import { TrophyIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 /* ─── Map badge string → PostCard variant ─────────────────────── */
@@ -131,56 +131,19 @@ function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
 /* ─── User-created post card ──────────────────────────────────── */
 function UserPostCard({ post }: { post: NewPost }) {
   return (
-    <div className="flex flex-col w-full px-4 py-3 border-b border-line bg-surface">
-      <div className="flex items-start gap-2.5">
-        <Avatar className="w-8 h-8 flex-shrink-0">
-          <AvatarImage src={post.avatar} alt={post.name} className="object-cover" />
-          <AvatarFallback className="type-mini">ME</AvatarFallback>
-        </Avatar>
-        <div className="flex flex-col flex-1 min-w-0 gap-1">
-          <div className="flex items-center gap-2">
-            <span className="type-small-bold text-ink-primary">{post.name}</span>
-            <span className="type-mini text-ink-tertiary">{post.time}</span>
-          </div>
-          {post.nationName && (
-            <span className="type-mini text-ink-secondary font-medium">{post.nationName}</span>
-          )}
-          <p className="type-small text-ink-secondary leading-relaxed mt-0.5">{post.text}</p>
-          {post.image && (
-            <img src={post.image} alt="post media" className="mt-2 w-full max-h-[300px] object-cover rounded-xl" />
-          )}
-          {post.video && (
-            <video src={post.video} className="mt-2 w-full max-h-[300px] rounded-xl" controls />
-          )}
-          <div className="flex flex-wrap gap-1.5 mt-1">
-            {post.tags.map((t) => (
-              <span key={t} className="type-mini text-state-info-fg font-medium">@{t}</span>
-            ))}
-            {post.location && (
-              <span className="flex items-center gap-1 type-mini text-state-success-fg font-medium">
-                <MapPinIcon className="w-3 h-3" />{post.location}
-              </span>
-            )}
-            {post.gameName && (
-              <span className="flex items-center gap-1 type-mini text-brand font-medium">
-                <TvIcon className="w-3 h-3" />{post.gameName}
-              </span>
-            )}
-          </div>
-          <div className="flex items-center gap-3 mt-1 text-ink-tertiary">
-            <button className="flex items-center gap-1 type-mini hover:text-brand transition-colors">
-              <i className="fa-regular fa-heart text-[12px]" /> {post.likes}
-            </button>
-            <button className="flex items-center gap-1 type-mini hover:text-state-info-fg transition-colors">
-              <i className="fa-regular fa-comment text-[12px]" /> {post.comments}
-            </button>
-            <button className="flex items-center gap-1 type-mini hover:text-state-success-fg transition-colors">
-              <i className="fa-solid fa-share text-[11px]" /> {post.shares}
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <PostCard
+      avatarSrc={post.avatar}
+      avatarAlt={post.name}
+      avatarFallback={post.name.slice(0, 2).toUpperCase()}
+      name={post.name}
+      community={post.nationName ?? post.community}
+      timestamp={post.time}
+      body={post.text}
+      imageSrc={post.image}
+      likesCount={String(post.likes)}
+      commentsCount={String(post.comments)}
+      sharesCount={String(post.shares)}
+    />
   );
 }
 
