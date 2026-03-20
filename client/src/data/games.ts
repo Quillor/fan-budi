@@ -614,7 +614,7 @@ export const nationGames: Record<string, NationGame[]> = {
   ],
 };
 
-const nationLeague: Record<string, string> = {
+export const nationLeague: Record<string, string> = {
   "caniac-nation": "NHL",
   "calgary-flames": "NHL",
   "caniac-nation-extra": "NHL",

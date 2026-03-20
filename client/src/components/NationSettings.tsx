@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { NationData } from "@/data/nations";
 import { useToast } from "@/hooks/use-toast";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 type View = "list" | "prefs" | "notifs" | "edit" | "fans" | "mod";
 
@@ -473,15 +474,16 @@ export function NationSettings({ nation }: { nation: NationData }) {
               <span className="flex-1 text-[14px] font-medium text-neutral-900 dark:text-white truncate">
                 {fan.name}
               </span>
-              <select
-                value={fan.role}
-                onChange={(e) => handleRoleChange(fan.id, e.target.value)}
-                className="text-[12px] font-semibold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg px-2 py-1.5 text-neutral-600 dark:text-neutral-300 focus:outline-none cursor-pointer"
-              >
-                {ROLES.map((r) => (
-                  <option key={r} value={r}>{r}</option>
-                ))}
-              </select>
+              <Select value={fan.role} onValueChange={(v) => handleRoleChange(fan.id, v)}>
+                <SelectTrigger className="h-8 w-[110px] text-[12px] font-semibold border-neutral-200 dark:border-neutral-700 rounded-lg px-2 text-neutral-600 dark:text-neutral-300">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {ROLES.map((r) => (
+                    <SelectItem key={r} value={r}>{r}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <button
                 type="button"
                 onClick={() => handleRemoveFan(fan.id)}

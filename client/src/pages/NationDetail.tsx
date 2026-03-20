@@ -16,7 +16,6 @@ import { NationLeaderboard } from "@/components/NationLeaderboard";
 import { NationSettings } from "@/components/NationSettings";
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
-import { GamesSidebar } from "@/components/GamesSidebar";
 
 const NAV_TABS = ["Feed", "Games", "Team", "Leaderboard", "Settings"];
 
@@ -294,7 +293,7 @@ export const NationDetail = (): JSX.Element => {
           <DesktopNav />
         </div>
 
-        {/* 3-column layout — centered to 1440px */}
+        {/* 2-column layout — centered to 1440px */}
         <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 dark:bg-neutral-900 justify-center overflow-hidden">
           <div className="flex w-full max-w-[1440px] bg-white dark:bg-neutral-950 min-h-0">
 
@@ -303,16 +302,11 @@ export const NationDetail = (): JSX.Element => {
               <NationsSidebar />
             </div>
 
-            {/* Center — Nation detail */}
+            {/* Center — Nation detail (fills remaining space) */}
             <div className="flex-1 min-w-0 overflow-y-auto bg-white dark:bg-neutral-950">
-              <div className="flex flex-col w-full max-w-[696px] mx-auto">
+              <div className="flex flex-col w-full max-w-[860px] mx-auto">
                 <NationContent nationId={params.id} rosterLayout="grid" />
               </div>
-            </div>
-
-            {/* Right sidebar (356px) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200 dark:border-neutral-800">
-              <GamesSidebar />
             </div>
           </div>
         </div>

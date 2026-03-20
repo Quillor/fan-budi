@@ -112,7 +112,7 @@ function TeamHalf({
 }
 
 /* ─── Shared game card ─── */
-function GameCard({
+export function GameCard({
   game,
   compact = false,
   onClick,

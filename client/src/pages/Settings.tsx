@@ -5,6 +5,7 @@ import { MobileNavigationSection } from "@/pages/sections/MobileNavigationSectio
 import { useTheme, type ThemeMode } from "@/store/themeStore";
 import { useLanguage } from "@/store/languageStore";
 import { useUser } from "@/store/userStore";
+import { nationStats } from "@/data/adminData";
 
 /* ── Toggle switch component ── */
 function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void }) {
@@ -35,10 +36,10 @@ interface SettingsState {
   twoFactor: boolean;
 }
 
-/* ── Appearance detail panel (theme + language) ── */
-function AppearancePanel() {
+/* ── Dark Mode detail panel ── */
+function DarkModePanel() {
   const { mode, setMode } = useTheme();
-  const { language, setLanguage, t } = useLanguage();
+  const { language, t } = useLanguage();
 
   const themes: { value: ThemeMode; icon: string; label: string }[] = [
     { value: "light",  icon: "fa-solid fa-sun",           label: t("theme_light") },
@@ -48,13 +49,9 @@ function AppearancePanel() {
 
   return (
     <div className="flex flex-col gap-6 p-6 max-w-[560px] mx-auto w-full">
-      <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("appearance")}</h2>
+      <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("dark_mode")}</h2>
 
-      {/* Theme selector */}
       <div className="flex flex-col gap-3">
-        <label className="text-[12px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
-          {t("dark_mode")}
-        </label>
         <div className="grid grid-cols-3 gap-3">
           {themes.map(({ value, icon, label }) => {
             const active = mode === value;
@@ -89,39 +86,190 @@ function AppearancePanel() {
             : (language === "es" ? "Modo claro siempre activado." : "Light mode is always on.")}
         </p>
       </div>
+    </div>
+  );
+}
 
-      {/* Language selector */}
-      <div className="flex flex-col gap-3">
-        <label className="text-[12px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
-          {t("language")}
-        </label>
-        <div className="flex flex-col gap-2">
-          {(["en", "es"] as const).map((lang) => {
-            const active = language === lang;
-            const flagEmoji = lang === "en" ? "🇺🇸" : "🇪🇸";
-            const langLabel = lang === "en" ? t("english") : t("spanish");
-            return (
-              <button
-                key={lang}
-                onClick={() => setLanguage(lang)}
-                className={`flex items-center justify-between p-4 rounded-2xl border-2 transition-all text-left ${
-                  active
-                    ? "border-red-600 bg-red-50 dark:bg-red-950/30"
-                    : "border-neutral-200 dark:border-neutral-700 hover:border-neutral-300 dark:hover:border-neutral-600 bg-white dark:bg-neutral-900"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span className="text-[22px] leading-none">{flagEmoji}</span>
-                  <span className={`text-[14px] font-semibold ${active ? "text-red-600" : "text-neutral-800 dark:text-neutral-200"}`}>
-                    {langLabel}
-                  </span>
-                </div>
-                {active && <i className="fa-solid fa-circle-check text-[14px] text-red-600" />}
-              </button>
-            );
-          })}
-        </div>
+/* ── Language detail panel ── */
+function LanguagePanel() {
+  const { language, setLanguage, t } = useLanguage();
+
+  return (
+    <div className="flex flex-col gap-6 p-6 max-w-[560px] mx-auto w-full">
+      <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("language")}</h2>
+
+      <div className="flex flex-col gap-2">
+        {(["en", "es"] as const).map((lang) => {
+          const active = language === lang;
+          const flagEmoji = lang === "en" ? "🇺🇸" : "🇪🇸";
+          const langLabel = lang === "en" ? t("english") : t("spanish");
+          return (
+            <button
+              key={lang}
+              onClick={() => setLanguage(lang)}
+              className={`flex items-center justify-between p-4 rounded-2xl border-2 transition-all text-left ${
+                active
+                  ? "border-red-600 bg-red-50 dark:bg-red-950/30"
+                  : "border-neutral-200 dark:border-neutral-700 hover:border-neutral-300 dark:hover:border-neutral-600 bg-white dark:bg-neutral-900"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="text-[22px] leading-none">{flagEmoji}</span>
+                <span className={`text-[14px] font-semibold ${active ? "text-red-600" : "text-neutral-800 dark:text-neutral-200"}`}>
+                  {langLabel}
+                </span>
+              </div>
+              {active && <i className="fa-solid fa-circle-check text-[14px] text-red-600" />}
+            </button>
+          );
+        })}
       </div>
+    </div>
+  );
+}
+
+/* ── Push Notifications detail panel ── */
+function PushNotificationsPanel() {
+  const { t } = useLanguage();
+  const isEs = t("language") === "Idioma";
+  const [toggles, setToggles] = useState({
+    newFollower: true,
+    postLiked: true,
+    commentReply: true,
+    nationActivity: false,
+    gameReminders: true,
+    directMessages: true,
+  });
+
+  const scenarios = [
+    { key: "newFollower" as const, label: isEs ? "Nuevo seguidor" : "New Follower", desc: isEs ? "Cuando alguien te sigue" : "When someone follows you" },
+    { key: "postLiked" as const, label: isEs ? "Publicación con Me Gusta" : "Post Liked", desc: isEs ? "Cuando alguien da me gusta a tu publicación" : "When someone likes your post" },
+    { key: "commentReply" as const, label: isEs ? "Respuesta a comentario" : "Comment Reply", desc: isEs ? "Cuando alguien responde tu comentario" : "When someone replies to your comment" },
+    { key: "nationActivity" as const, label: isEs ? "Actividad de la nación" : "Nation Activity", desc: isEs ? "Actualizaciones de tus naciones" : "Updates from your nations" },
+    { key: "gameReminders" as const, label: isEs ? "Recordatorios de juegos" : "Game Reminders", desc: isEs ? "Antes de que empiecen los juegos" : "Before your nation's games start" },
+    { key: "directMessages" as const, label: isEs ? "Mensajes directos" : "Direct Messages", desc: isEs ? "Cuando recibes un mensaje nuevo" : "When you receive a new message" },
+  ];
+
+  return (
+    <div className="flex flex-col gap-2 p-6 max-w-[560px] mx-auto w-full">
+      <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white mb-4">{t("push_notifications")}</h2>
+      {scenarios.map(({ key, label, desc }) => (
+        <div key={key} className="flex items-center justify-between p-4 border border-neutral-100 dark:border-neutral-700 rounded-xl bg-neutral-50 dark:bg-neutral-900">
+          <div className="flex flex-col gap-0.5 flex-1 min-w-0 pr-3">
+            <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{label}</span>
+            <span className="text-[12px] text-neutral-400 dark:text-neutral-500">{desc}</span>
+          </div>
+          <Toggle checked={toggles[key]} onChange={() => setToggles((prev) => ({ ...prev, [key]: !prev[key] }))} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ── Email Notifications detail panel ── */
+function EmailNotificationsPanel() {
+  const { t } = useLanguage();
+  const isEs = t("language") === "Idioma";
+  const [toggles, setToggles] = useState({
+    newFollower: false,
+    postLiked: false,
+    commentReply: true,
+    nationActivity: true,
+    gameReminders: false,
+    weeklyDigest: true,
+  });
+
+  const scenarios = [
+    { key: "newFollower" as const, label: isEs ? "Nuevo seguidor" : "New Follower", desc: isEs ? "Email cuando alguien te sigue" : "Email when someone follows you" },
+    { key: "postLiked" as const, label: isEs ? "Publicación con Me Gusta" : "Post Liked", desc: isEs ? "Email cuando dan me gusta a tu publicación" : "Email when someone likes your post" },
+    { key: "commentReply" as const, label: isEs ? "Respuesta a comentario" : "Comment Reply", desc: isEs ? "Email cuando responden tu comentario" : "Email when someone replies to your comment" },
+    { key: "nationActivity" as const, label: isEs ? "Actualizaciones de la nación" : "Nation Updates", desc: isEs ? "Noticias importantes de tus naciones" : "Important updates from your nations" },
+    { key: "gameReminders" as const, label: isEs ? "Recordatorios de juegos" : "Game Start Reminders", desc: isEs ? "Email antes de juegos importantes" : "Email before important games start" },
+    { key: "weeklyDigest" as const, label: isEs ? "Resumen semanal" : "Weekly Digest", desc: isEs ? "Un resumen de tu actividad semanal" : "A summary of your weekly activity" },
+  ];
+
+  return (
+    <div className="flex flex-col gap-2 p-6 max-w-[560px] mx-auto w-full">
+      <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white mb-4">{t("email_notifications")}</h2>
+      {scenarios.map(({ key, label, desc }) => (
+        <div key={key} className="flex items-center justify-between p-4 border border-neutral-100 dark:border-neutral-700 rounded-xl bg-neutral-50 dark:bg-neutral-900">
+          <div className="flex flex-col gap-0.5 flex-1 min-w-0 pr-3">
+            <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{label}</span>
+            <span className="text-[12px] text-neutral-400 dark:text-neutral-500">{desc}</span>
+          </div>
+          <Toggle checked={toggles[key]} onChange={() => setToggles((prev) => ({ ...prev, [key]: !prev[key] }))} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ── Nation Memberships panel ── */
+function NationMembershipsPanel() {
+  const { t } = useLanguage();
+  const isEs = t("language") === "Idioma";
+
+  const ADMIN_IDS = new Set(["caniac-nation", "wolfpack-football-nation", "duke-basketball-nation"]);
+  type SortMode = "all" | "admin" | "member";
+  const [sortMode, setSortMode] = useState<SortMode>("all");
+
+  const filtered = nationStats.filter((n) => {
+    if (sortMode === "admin") return ADMIN_IDS.has(n.id);
+    if (sortMode === "member") return !ADMIN_IDS.has(n.id);
+    return true;
+  });
+
+  return (
+    <div className="flex flex-col gap-4 p-6 max-w-[560px] mx-auto w-full">
+      <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("nation_memberships")}</h2>
+
+      {/* Sort tabs */}
+      <div className="flex gap-2">
+        {(["all", "admin", "member"] as SortMode[]).map((mode) => {
+          const labels = { all: isEs ? "Todos" : "All", admin: "Admin", member: isEs ? "Miembro" : "Member" };
+          return (
+            <button
+              key={mode}
+              onClick={() => setSortMode(mode)}
+              className={`px-3 py-1.5 rounded-full text-[12px] font-semibold transition-colors ${
+                sortMode === mode
+                  ? "bg-red-600 text-white"
+                  : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
+              }`}
+            >
+              {labels[mode]}
+            </button>
+          );
+        })}
+      </div>
+
+      {filtered.map((nation) => {
+        const isAdmin = ADMIN_IDS.has(nation.id);
+        return (
+          <div key={nation.id} className="flex items-center gap-3 p-4 border border-neutral-200 dark:border-neutral-700 rounded-xl bg-white dark:bg-neutral-900">
+            <img
+              src={nation.logo}
+              alt={nation.name}
+              className="w-10 h-10 rounded-full object-cover flex-shrink-0 border border-neutral-200 dark:border-neutral-700"
+              onError={(e) => { (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${nation.id}`; }}
+            />
+            <div className="flex-1 flex flex-col gap-0.5 min-w-0">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[14px] font-semibold text-neutral-900 dark:text-white truncate">{nation.name}</span>
+                {isAdmin && (
+                  <span className="flex-shrink-0 text-[10px] font-bold bg-red-100 dark:bg-red-900/40 text-red-600 px-1.5 py-0.5 rounded-md uppercase tracking-wide">
+                    Admin
+                  </span>
+                )}
+              </div>
+              <span className="text-[12px] text-neutral-400">{nation.league} · {(nation.members / 1000).toFixed(1)}K {t("members")}</span>
+            </div>
+            <button className="text-[13px] font-medium border border-neutral-200 dark:border-neutral-600 text-neutral-600 dark:text-neutral-300 px-4 py-1.5 rounded-full hover:bg-red-50 hover:text-red-600 hover:border-red-300 transition-colors flex-shrink-0">
+              {t("leave")}
+            </button>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -291,47 +439,15 @@ function DetailPanel({
       </div>
     ),
 
-    "nation-memberships": (
-      <div className="flex flex-col gap-4 p-6 max-w-[560px] mx-auto w-full">
-        <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("nation_memberships")}</h2>
-        {[
-          { name: "Caniacs Nation", league: "NHL", members: "8.2K" },
-          { name: "Wolfpack Football Nation", league: "ACC", members: "3.4K" },
-          { name: "Duke Basketball Nation", league: "ACC", members: "12.1K" },
-        ].map(({ name, league, members }) => (
-          <div key={name} className="flex items-center justify-between p-4 border border-neutral-200 dark:border-neutral-700 rounded-xl bg-white dark:bg-neutral-900">
-            <div className="flex flex-col gap-0.5">
-              <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{name}</span>
-              <span className="text-[12px] text-neutral-400">{league} · {members} {t("members")}</span>
-            </div>
-            <button className="text-[13px] font-medium border border-neutral-200 dark:border-neutral-600 text-neutral-600 dark:text-neutral-300 px-4 py-1.5 rounded-full hover:bg-red-50 hover:text-red-600 hover:border-red-300 transition-colors">
-              {t("leave")}
-            </button>
-          </div>
-        ))}
-      </div>
-    ),
+    "nation-memberships": <NationMembershipsPanel />,
 
-    "notifications-settings": (
-      <div className="flex flex-col gap-2 p-6 max-w-[560px] mx-auto w-full">
-        <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white mb-4">{t("notifications")}</h2>
-        {[
-          { key: "pushNotifications" as keyof SettingsState, label: t("push_notifications"), desc: t("language") === "Idioma" ? "Recibe notificaciones push en tu dispositivo" : "Receive push notifications on your device" },
-          { key: "emailNotifications" as keyof SettingsState, label: t("email_notifications"), desc: t("language") === "Idioma" ? "Recibe correos para actividad importante" : "Get notified by email for important activity" },
-          { key: "gameAlerts" as keyof SettingsState, label: t("game_alerts"), desc: t("language") === "Idioma" ? "Notificaciones antes de que empiecen los juegos" : "Notifications before games from your nations start" },
-        ].map(({ key, label, desc }) => (
-          <div key={key} className="flex items-center justify-between p-4 border border-neutral-100 dark:border-neutral-700 rounded-xl bg-neutral-50 dark:bg-neutral-900">
-            <div className="flex flex-col gap-0.5">
-              <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{label}</span>
-              <span className="text-[12px] text-neutral-400 dark:text-neutral-500">{desc}</span>
-            </div>
-            <Toggle checked={state[key] as boolean} onChange={() => setState({ [key]: !state[key] })} />
-          </div>
-        ))}
-      </div>
-    ),
+    "notifications-push": <PushNotificationsPanel />,
 
-    "appearance": <AppearancePanel />,
+    "notifications-email": <EmailNotificationsPanel />,
+
+    "dark-mode": <DarkModePanel />,
+
+    "language": <LanguagePanel />,
 
     "privacy": (
       <div className="flex flex-col gap-4 p-6 max-w-[560px] mx-auto w-full">
@@ -528,25 +644,20 @@ function SettingsNav({
       <div className="px-4 pt-4 pb-1">
         <span className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">{t("notifications")}</span>
       </div>
-      <SettingsNavItem icon="fa-solid fa-bell" label={t("push_notifications")} active={false} onClick={() => onSelect("notifications-settings")}
-        toggle={{ checked: state.pushNotifications, onChange: () => setState({ pushNotifications: !state.pushNotifications }) }} />
-      <SettingsNavItem icon="fa-solid fa-envelope" label={t("email_notifications")} active={false} onClick={() => onSelect("notifications-settings")}
-        toggle={{ checked: state.emailNotifications, onChange: () => setState({ emailNotifications: !state.emailNotifications }) }} />
-      <SettingsNavItem icon="fa-solid fa-trophy" label={t("game_alerts")} active={false} onClick={() => onSelect("notifications-settings")}
-        toggle={{ checked: state.gameAlerts, onChange: () => setState({ gameAlerts: !state.gameAlerts }) }} />
+      <SettingsNavItem icon="fa-solid fa-bell" label={t("push_notifications")} active={activeKey === "notifications-push"} onClick={() => onSelect("notifications-push")} />
+      <SettingsNavItem icon="fa-solid fa-envelope" label={t("email_notifications")} active={activeKey === "notifications-email"} onClick={() => onSelect("notifications-email")} />
 
       <div className="px-4 pt-4 pb-1">
         <span className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">{t("appearance")}</span>
       </div>
-      {/* Quick dark mode toggle — syncs with ThemeStore */}
       <SettingsNavItem
         icon={mode === "dark" ? "fa-solid fa-moon" : mode === "system" ? "fa-solid fa-circle-half-stroke" : "fa-solid fa-sun"}
         label={t("dark_mode")}
         sublabel={mode === "dark" ? t("theme_dark") : mode === "system" ? t("theme_system") : t("theme_light")}
-        active={activeKey === "appearance"}
-        onClick={() => onSelect("appearance")}
+        active={activeKey === "dark-mode"}
+        onClick={() => onSelect("dark-mode")}
       />
-      <SettingsNavItem icon="fa-solid fa-language" label={t("language")} sublabel={t("english")} active={activeKey === "appearance"} onClick={() => onSelect("appearance")} />
+      <SettingsNavItem icon="fa-solid fa-language" label={t("language")} active={activeKey === "language"} onClick={() => onSelect("language")} />
 
       <div className="px-4 pt-4 pb-1">
         <span className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">{t("privacy_security")}</span>

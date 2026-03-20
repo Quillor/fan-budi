@@ -185,6 +185,7 @@ function NavItem({
 
 /* ── Compact search icon + overlay expansion ── */
 function CompactSearch({ t }: { t: (k: string) => string }) {
+  const [, navigate] = useLocation();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
@@ -243,6 +244,12 @@ function CompactSearch({ t }: { t: (k: string) => string }) {
           placeholder={t("search_fn")}
           value={query}
           onChange={(e) => { setQuery(e.target.value); setShowDropdown(true); }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && query.trim()) {
+              navigate(`/search?q=${encodeURIComponent(query.trim())}`);
+              closeSearch();
+            }
+          }}
           className="flex-1 bg-transparent text-xs text-neutral-950 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 outline-none min-w-0"
           data-testid="input-search-compact"
         />
@@ -348,6 +355,12 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
                 value={searchQuery}
                 onFocus={() => setShowSearch(true)}
                 onChange={(e) => { setSearchQuery(e.target.value); setShowSearch(true); }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && searchQuery.trim()) {
+                    navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+                    setShowSearch(false);
+                  }
+                }}
                 className="flex-1 bg-transparent text-xs text-neutral-950 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 outline-none min-w-0"
                 data-testid="input-search-inline"
               />

@@ -7,6 +7,82 @@ import {
 } from "lucide-react";
 import { registerVideoPlay } from "@/lib/videoRegistry";
 
+/* ─── Progress scrubber ─── */
+function VideoScrubber({ videoRef }: { videoRef: React.RefObject<HTMLVideoElement> }) {
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    const onTimeUpdate = () => { if (!dragging) setProgress(vid.currentTime); };
+    const onLoadedMeta = () => setDuration(vid.duration);
+    vid.addEventListener("timeupdate", onTimeUpdate);
+    vid.addEventListener("loadedmetadata", onLoadedMeta);
+    if (vid.duration) setDuration(vid.duration);
+    return () => {
+      vid.removeEventListener("timeupdate", onTimeUpdate);
+      vid.removeEventListener("loadedmetadata", onLoadedMeta);
+    };
+  }, [videoRef, dragging]);
+
+  const seekTo = useCallback((clientX: number) => {
+    const bar = barRef.current;
+    const vid = videoRef.current;
+    if (!bar || !vid || !vid.duration) return;
+    const rect = bar.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    const newTime = ratio * vid.duration;
+    vid.currentTime = newTime;
+    setProgress(newTime);
+  }, [videoRef]);
+
+  const onMouseDown = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    setDragging(true);
+    seekTo(e.clientX);
+    const onMove = (ev: MouseEvent) => seekTo(ev.clientX);
+    const onUp = () => { setDragging(false); window.removeEventListener("mousemove", onMove); window.removeEventListener("mouseup", onUp); };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+  }, [seekTo]);
+
+  const onTouchStart = useCallback((e: React.TouchEvent) => {
+    e.stopPropagation();
+    setDragging(true);
+    seekTo(e.touches[0].clientX);
+    const onMove = (ev: TouchEvent) => seekTo(ev.touches[0].clientX);
+    const onEnd = () => { setDragging(false); window.removeEventListener("touchmove", onMove); window.removeEventListener("touchend", onEnd); };
+    window.addEventListener("touchmove", onMove);
+    window.addEventListener("touchend", onEnd);
+  }, [seekTo]);
+
+  const pct = duration > 0 ? (progress / duration) * 100 : 0;
+
+  return (
+    <div className="absolute bottom-0 left-0 right-0 z-40 px-0 pb-1 pt-3" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 100%)" }}>
+      <div
+        ref={barRef}
+        className="relative w-full h-[3px] bg-white/30 cursor-pointer group"
+        onMouseDown={onMouseDown}
+        onTouchStart={onTouchStart}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div
+          className="absolute left-0 top-0 h-full bg-white transition-none rounded-full"
+          style={{ width: `${pct}%` }}
+        />
+        <div
+          className={`absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-white shadow-md transition-opacity ${dragging ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+          style={{ left: `calc(${pct}% - 6px)` }}
+        />
+      </div>
+    </div>
+  );
+}
+
 /* ─── Shared data shape ─── */
 export interface VideoPostItem {
   id: string;
@@ -169,7 +245,7 @@ function VideoCard({
       </div>
 
       {/* ── BOTTOM INFO ── */}
-      <div className="absolute bottom-0 left-0 right-16 z-30 px-4 pb-6 pt-10">
+      <div className="absolute bottom-4 left-0 right-16 z-30 px-4 pb-0 pt-10">
         <div className="flex items-center gap-2 mb-1">
           <img
             src={item.authorAvatar}
@@ -189,6 +265,9 @@ function VideoCard({
           {item.body}
         </p>
       </div>
+
+      {/* ── SCRUBBER ── */}
+      <VideoScrubber videoRef={videoRef} />
     </div>
   );
 }
