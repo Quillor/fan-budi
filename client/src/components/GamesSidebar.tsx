@@ -115,11 +115,12 @@ function TeamHalf({ side, featured }: { side: TeamSide; featured?: boolean }) {
           className={`flex items-center gap-1 w-full ${isLeft ? "flex-row" : "flex-row-reverse"}`}
         >
           {/* Logo */}
-          <div className="relative flex-shrink-0 w-8 h-8 rounded-full overflow-hidden border border-white">
+          <div className="relative flex-shrink-0 w-8 h-8 rounded-full overflow-hidden border border-white bg-white/20">
             <img
               src={side.logo}
               alt={side.name}
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-contain p-0.5"
+              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
             />
           </div>
 

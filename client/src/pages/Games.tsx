@@ -65,7 +65,7 @@ function TeamHalf({
       <div className={`relative z-[4] flex flex-col gap-px ${isLeft ? "items-start" : "items-end"}`}>
         {/* Team logo + abbreviation + record */}
         <div className={`flex items-center gap-1 w-full ${isLeft ? "flex-row" : "flex-row-reverse"}`}>
-          <div className="relative flex-shrink-0 w-8 h-8 rounded-full overflow-hidden border border-white bg-white/10">
+          <div className="relative flex-shrink-0 w-8 h-8 rounded-full overflow-hidden border border-white bg-white/20">
             <img
               src={team.logo}
               alt={team.name}
