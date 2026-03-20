@@ -621,13 +621,13 @@ const nationLeague: Record<string, string> = {
   "warrior-nation": "NBA",
   "laker-nation": "NBA",
   "laker-nation-extra": "NBA",
-  "duke-basketball-nation": "CBB",
-  "tarheel-nation": "CBB",
-  "duke-extra": "CBB",
-  "wolfpack-football-nation": "CFB",
-  "clemson-nation": "CFB",
-  "hokie-nation": "CFB",
-  "clemson-extra": "CFB",
+  "duke-basketball-nation": "ACC",
+  "tarheel-nation": "ACC",
+  "duke-extra": "ACC",
+  "wolfpack-football-nation": "ACC",
+  "clemson-nation": "ACC",
+  "hokie-nation": "ACC",
+  "clemson-extra": "ACC",
 };
 
 export interface FlatGame extends NationGame {

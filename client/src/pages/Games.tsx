@@ -5,7 +5,7 @@ import { NationsSidebar } from "@/components/NationsSidebar";
 import { MobileNavigationSection } from "./sections/MobileNavigationSection";
 import { getAllGames, FlatGame, GameStatus, GameTeam, Commentator } from "@/data/games";
 
-const LEAGUES = ["All", "NHL", "NBA", "CBB", "CFB"];
+const LEAGUES = ["All", "NHL", "NBA", "ACC"];
 
 function statusOrder(s: GameStatus) {
   return { LIVE: 0, TODAY: 1, UPCOMING: 2, FINAL: 3 }[s];
