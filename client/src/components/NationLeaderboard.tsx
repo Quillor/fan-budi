@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { getLeaderboard, formatPoints, LeaderboardEntry } from "@/data/leaderboard";
 
@@ -28,16 +29,30 @@ function LeaderRow({
   entry,
   rank,
   primaryColor,
+  isHighlighted,
 }: {
   entry: LeaderboardEntry;
   rank: number;
   primaryColor: string;
+  isHighlighted?: boolean;
 }) {
   const isTop3 = rank <= 3;
+  const rowRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isHighlighted && rowRef.current) {
+      setTimeout(() => {
+        rowRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 400);
+    }
+  }, [isHighlighted]);
 
   return (
     <Link to={`/profile/${entry.userId}`}>
-      <div className={`flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors cursor-pointer ${isTop3 ? "bg-white dark:bg-neutral-950" : ""}`}>
+      <div
+        ref={rowRef}
+        data-user-id={entry.userId}
+        className={`flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors cursor-pointer ${isTop3 ? "bg-white dark:bg-neutral-950" : ""} ${isHighlighted ? "ring-2 ring-amber-400 dark:ring-amber-500 bg-amber-50/60 dark:bg-amber-900/20 rounded-lg" : ""}`}>
 
         {/* Rank number */}
         <div className="flex-shrink-0 w-8 text-center">
@@ -109,9 +124,11 @@ function LeaderRow({
 export function NationLeaderboard({
   nationId,
   primaryColor,
+  highlightUserId,
 }: {
   nationId: string;
   primaryColor: string;
+  highlightUserId?: string;
 }) {
   const entries = getLeaderboard(nationId);
 
@@ -143,6 +160,7 @@ export function NationLeaderboard({
             entry={entry}
             rank={i + 1}
             primaryColor={primaryColor}
+            isHighlighted={highlightUserId === entry.userId}
           />
         ))}
       </div>
@@ -154,6 +172,7 @@ export function NationLeaderboard({
           entry={entry}
           rank={i + 4}
           primaryColor={primaryColor}
+          isHighlighted={highlightUserId === entry.userId}
         />
       ))}
     </div>

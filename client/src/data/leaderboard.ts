@@ -200,7 +200,7 @@ export function getUserRankings(userId: string): UserRanking[] {
   const results: UserRanking[] = [];
   const nationMeta: Record<string, { name: string; logo: string; primaryColor: string }> = {
     "caniac-nation":           { name: "Caniac Nation",           logo: "/figmaAssets/logo-caniac-nation.png",    primaryColor: "#CE1126" },
-    "wolfpack-football-nation":{ name: "Wolfpack Football Nation", logo: "/figmaAssets/logo-wolfpack.png",         primaryColor: "#CC0000" },
+    "wolfpack-football-nation":{ name: "Wolfpack Football Nation", logo: "/figmaAssets/logo-wolfpack-football.png", primaryColor: "#CC0000" },
     "duke-basketball-nation":  { name: "Duke Basketball Nation",   logo: "/figmaAssets/logo-duke-basketball.png", primaryColor: "#003087" },
     "clemson-nation":          { name: "Clemson Nation",           logo: "/figmaAssets/logo-clemson.png",          primaryColor: "#F66733" },
     "hokie-nation":            { name: "Hokie Nation",             logo: "/figmaAssets/logo-hokie.png",            primaryColor: "#CF4420" },

@@ -1,5 +1,5 @@
-import { useState, useMemo } from "react";
-import { useParams, useLocation } from "wouter";
+import { useState, useMemo, useEffect } from "react";
+import { useParams, useLocation, useSearch } from "wouter";
 import {
   ChevronLeftIcon,
   UsersIcon,
@@ -22,9 +22,19 @@ const NAV_TABS = ["Feed", "Games", "Team", "Leaderboard", "Settings"];
 
 function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; rosterLayout?: "list" | "grid" }) {
   const [, navigate] = useLocation();
-  const [activeTab, setActiveTab] = useState(0);
+  const searchString = useSearch();
+  const searchParams = new URLSearchParams(searchString);
+  const tabParam = searchParams.get("tab");
+  const highlightUser = searchParams.get("highlight") ?? undefined;
+
+  const initialTab = tabParam === "leaderboard" ? 3 : 0;
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [videoModalId, setVideoModalId] = useState<string | null>(null);
   const nation = getNationById(nationId);
+
+  useEffect(() => {
+    if (tabParam === "leaderboard") setActiveTab(3);
+  }, [tabParam]);
 
   const nationVideoItems = useMemo<VideoPostItem[]>(() =>
     (nation?.posts ?? [])
@@ -238,7 +248,7 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
       )}
 
       {activeTab === 3 && (
-        <NationLeaderboard nationId={nation.id} primaryColor={nation.primaryColor} />
+        <NationLeaderboard nationId={nation.id} primaryColor={nation.primaryColor} highlightUserId={highlightUser} />
       )}
 
       {activeTab === 4 && (

@@ -44,55 +44,63 @@ function ProfilePostCard({ post, profile }: { post: ProfilePost; profile: Profil
   );
 }
 
-/* ─── Nation leaderboard rankings strip ─── */
-function NationRankings({ profileId }: { profileId: string }) {
+/* ─── Nation Rankings tab content ─── */
+function NationRankingsTab({ profileId }: { profileId: string }) {
   const [, navigate] = useLocation();
   const rankings = getUserRankings(profileId);
 
-  if (rankings.length === 0) return null;
+  if (rankings.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center py-16 gap-2 text-neutral-400">
+        <TrophyIcon className="w-7 h-7 opacity-40" />
+        <p className="text-[13px]">No rankings yet</p>
+      </div>
+    );
+  }
 
   const RANK_MEDAL = ["🥇", "🥈", "🥉"];
 
   return (
-    <div className="border-t border-neutral-100 dark:border-neutral-800 pt-3 pb-1">
-      <div className="flex items-center gap-1.5 mb-2">
-        <TrophyIcon className="w-3.5 h-3.5 text-amber-500" />
-        <span className="text-[12px] font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
-          Nation Rankings
-        </span>
+    <div className="flex flex-col">
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800">
+        <TrophyIcon className="w-4 h-4 text-amber-500" />
+        <span className="text-[13px] font-bold text-neutral-900 dark:text-white">Your Nation Rankings</span>
       </div>
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col">
         {rankings.map((r) => (
           <button
             key={r.nationId}
-            onClick={() => navigate(`/nation/${r.nationId}`)}
-            className="flex items-center gap-2.5 w-full text-left rounded-xl px-2 py-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors"
+            data-testid={`ranking-${r.nationId}`}
+            onClick={() => navigate(`/nation/${r.nationId}?tab=leaderboard&highlight=${profileId}`)}
+            className="flex items-center gap-3 w-full text-left px-4 py-3.5 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors"
           >
-            {/* Nation logo */}
             <div
-              className="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center overflow-hidden"
-              style={{ backgroundColor: r.primaryColor + "22" }}
+              className="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center overflow-hidden"
+              style={{ backgroundColor: r.primaryColor + "18" }}
             >
               <img
                 src={r.nationLogo}
                 alt={r.nationName}
-                className="w-5 h-5 object-contain"
+                className="w-6 h-6 object-contain"
                 onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
               />
             </div>
 
-            {/* Nation name */}
-            <span className="flex-1 text-[12px] font-medium text-neutral-700 dark:text-neutral-300 truncate">
-              {r.nationName}
-            </span>
+            <div className="flex-1 min-w-0">
+              <span className="text-[14px] font-semibold text-neutral-900 dark:text-white block truncate">
+                {r.nationName}
+              </span>
+              <span className="text-[12px] text-neutral-500 dark:text-neutral-400">
+                View full leaderboard
+              </span>
+            </div>
 
-            {/* Rank + points */}
-            <div className="flex items-center gap-1.5 flex-shrink-0">
-              <span className="text-[14px] leading-none">
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <span className="text-[18px] leading-none">
                 {r.rank <= 3 ? RANK_MEDAL[r.rank - 1] : `#${r.rank}`}
               </span>
               <span
-                className="text-[11px] font-bold"
+                className="text-[13px] font-bold"
                 style={{ color: r.primaryColor }}
               >
                 {formatPoints(r.points)}
@@ -108,7 +116,7 @@ function NationRankings({ profileId }: { profileId: string }) {
 /* ─── The scrollable center profile column content ─── */
 function ProfileCenter({ profile }: { profile: Profile }) {
   const [following, setFollowing] = useState(() => followStore.isFollowing(profile.id));
-  const [activeTab, setActiveTab] = useState<"posts" | "replies" | "media">("posts");
+  const [activeTab, setActiveTab] = useState<"posts" | "replies" | "media" | "rankings">("posts");
   const [, navigate] = useLocation();
 
   useEffect(() => {
@@ -218,14 +226,14 @@ function ProfileCenter({ profile }: { profile: Profile }) {
           ))}
         </div>
 
-        <NationRankings profileId={profile.id} />
       </div>
 
       {/* Tabs */}
       <div className="flex border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 sticky top-12 z-10">
-        {(["posts", "replies", "media"] as const).map((tab) => (
+        {(["posts", "replies", "media", "rankings"] as const).map((tab) => (
           <button
             key={tab}
+            data-testid={`tab-${tab}`}
             onClick={() => setActiveTab(tab)}
             className={`flex-1 py-3 text-[13px] font-semibold capitalize transition-colors border-b-2 ${
               activeTab === tab
@@ -238,7 +246,7 @@ function ProfileCenter({ profile }: { profile: Profile }) {
         ))}
       </div>
 
-      {/* Post feed */}
+      {/* Tab content */}
       <div className="flex flex-col">
         {activeTab === "posts" && profile.posts.map((post) => (
           <ProfilePostCard key={post.id} post={post} profile={profile} />
@@ -263,6 +271,9 @@ function ProfileCenter({ profile }: { profile: Profile }) {
               </div>
             ))}
           </div>
+        )}
+        {activeTab === "rankings" && (
+          <NationRankingsTab profileId={profile.id} />
         )}
       </div>
     </div>
