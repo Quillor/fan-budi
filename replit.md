@@ -37,6 +37,8 @@ Stack: React 18 + TypeScript + Express + Vite + Tailwind CSS v3 + shadcn/ui.
 | `/admin/monetization` | Business Monetization |
 | `/admin/creator-monetization` | Creator Monetization table |
 | `/admin/creator-monetization/:id` | Creator Detail (performance + top posts) |
+| `/admin/business-advertisers` | Business Advertisers list |
+| `/admin/business-advertisers/:id` | Business Detail (performance, sponsored posts, tagged creators, upload) |
 
 ### Layout
 - **Mobile** (`< lg`): AppHeaderSection (fixed top) + scrollable feed + MobileNavigationSection (fixed bottom, 5 items)

@@ -163,6 +163,7 @@ export const adminKpiCards: KpiCard[] = [
   { id: "onboarding", title: "Onboarding Funnel", value: "67%", change: "+3% completion", changeType: "up", icon: "fa-solid fa-user-plus", route: "/admin/onboarding", color: "#0EA5E9" },
   { id: "monetization", title: "Monetization", value: "$42.8K", change: "+22% MRR", changeType: "up", icon: "fa-solid fa-dollar-sign", route: "/admin/monetization", color: "#22C55E" },
   { id: "creator-monetization", title: "Creator Revenue", value: "$338K", change: "11 creators", changeType: "up", icon: "fa-solid fa-hand-holding-dollar", route: "/admin/creator-monetization", color: "#059669" },
+  { id: "business-advertisers", title: "Ad Revenue", value: "$1.1M", change: "10 advertisers", changeType: "up", icon: "fa-solid fa-building", route: "/admin/business-advertisers", color: "#3B82F6" },
 ];
 
 export const moderationItems: ModerationItem[] = [
@@ -343,6 +344,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     items: [
       { label: "Business Monetization", route: "/admin/monetization", icon: "fa-solid fa-dollar-sign" },
       { label: "Creator Monetization", route: "/admin/creator-monetization", icon: "fa-solid fa-hand-holding-dollar" },
+      { label: "Business Advertisers", route: "/admin/business-advertisers", icon: "fa-solid fa-building" },
     ],
   },
 ];
@@ -521,4 +523,214 @@ export const creatorAccounts: CreatorAccount[] = [
 
 export function getCreatorById(id: string): CreatorAccount | undefined {
   return creatorAccounts.find((c) => c.id === id);
+}
+
+export type BusinessCategory = "sports-apparel" | "food-beverage" | "tech" | "fitness" | "automotive" | "financial" | "healthcare" | "travel";
+
+export interface SponsoredPost {
+  id: string;
+  title: string;
+  image?: string;
+  nation: string;
+  status: "active" | "paused" | "completed" | "scheduled";
+  impressions: number;
+  clicks: number;
+  ctr: number;
+  spend: number;
+  taggedCreators: string[];
+  datePublished: string;
+}
+
+export interface BusinessPerformancePoint {
+  date: string;
+  spend: number;
+  impressions: number;
+  clicks: number;
+  conversions: number;
+  roi: number;
+}
+
+export interface BusinessAdvertiser {
+  id: string;
+  name: string;
+  logo: string;
+  category: BusinessCategory;
+  contactName: string;
+  contactEmail: string;
+  nation: string;
+  joinDate: string;
+  accountAge: string;
+  totalSpend: number;
+  monthlyBudget: number;
+  spendChange: number;
+  totalImpressions: number;
+  totalClicks: number;
+  avgCtr: number;
+  activeCampaigns: number;
+  totalPosts: number;
+  avgRoi: number;
+  sponsoredPosts: SponsoredPost[];
+  performanceHistory: BusinessPerformancePoint[];
+}
+
+const CATEGORY_LABELS: Record<BusinessCategory, string> = {
+  "sports-apparel": "Sports Apparel",
+  "food-beverage": "Food & Beverage",
+  "tech": "Technology",
+  "fitness": "Fitness",
+  "automotive": "Automotive",
+  "financial": "Financial",
+  "healthcare": "Healthcare",
+  "travel": "Travel",
+};
+
+export { CATEGORY_LABELS };
+
+function genBizPerformance(baseSpend: number, months: number): BusinessPerformancePoint[] {
+  const pts: BusinessPerformancePoint[] = [];
+  const now = new Date(2026, 2, 20);
+  for (let i = months - 1; i >= 0; i--) {
+    const d = new Date(now);
+    d.setMonth(d.getMonth() - i);
+    const noise = 0.7 + Math.random() * 0.6;
+    const growth = 1 + (months - i) * 0.03;
+    const spend = Math.round(baseSpend * noise * growth);
+    const impressions = Math.round(spend * (40 + Math.random() * 30));
+    const clicks = Math.round(impressions * (0.02 + Math.random() * 0.04));
+    pts.push({
+      date: d.toISOString().slice(0, 10),
+      spend,
+      impressions,
+      clicks,
+      conversions: Math.round(clicks * (0.05 + Math.random() * 0.1)),
+      roi: parseFloat((1.5 + Math.random() * 3.5).toFixed(1)),
+    });
+  }
+  return pts;
+}
+
+function genSponsoredPosts(bizId: string, bizName: string, nation: string, count: number, spendBase: number): SponsoredPost[] {
+  const titles = [
+    `${bizName} Game Day Special`, `${bizName} Fan Exclusive Offer`, `${bizName} Season Kickoff`,
+    `${bizName} Championship Sale`, `${bizName} VIP Access Promo`, `${bizName} Halftime Deal`,
+    `${bizName} All-Star Weekend`, `${bizName} Draft Day Special`, `${bizName} Playoff Push`,
+    `${bizName} Holiday Bundle`, `${bizName} Spring Collection`, `${bizName} Summer Series`,
+  ];
+  const statuses: SponsoredPost["status"][] = ["active", "active", "completed", "paused", "scheduled", "active", "completed", "completed"];
+  const creatorPool = creatorAccounts.filter(c => c.nation === nation || Math.random() > 0.6).map(c => c.id);
+  return Array.from({ length: count }, (_, i) => {
+    const impressions = Math.round(15000 + Math.random() * 120000);
+    const clicks = Math.round(impressions * (0.02 + Math.random() * 0.04));
+    const tagCount = Math.min(1 + Math.floor(Math.random() * 3), creatorPool.length);
+    const shuffled = [...creatorPool].sort(() => Math.random() - 0.5);
+    return {
+      id: `${bizId}-post-${i}`,
+      title: titles[i % titles.length],
+      nation,
+      status: statuses[i % statuses.length],
+      impressions,
+      clicks,
+      ctr: parseFloat(((clicks / impressions) * 100).toFixed(1)),
+      spend: Math.round(spendBase * (0.3 + Math.random() * 0.7)),
+      taggedCreators: shuffled.slice(0, tagCount),
+      datePublished: `${Math.floor(Math.random() * 60) + 1} days ago`,
+    };
+  });
+}
+
+export const businessAdvertisers: BusinessAdvertiser[] = [
+  {
+    id: "carolina-ale-house", name: "Carolina Ale House", logo: "https://i.pravatar.cc/150?u=carolinaale",
+    category: "food-beverage", contactName: "Mike Patterson", contactEmail: "mike@carolinaale.com",
+    nation: "Caniac Nation", joinDate: "Jun 2024", accountAge: "1y 9m",
+    totalSpend: 87600, monthlyBudget: 8500, spendChange: 18,
+    totalImpressions: 4200000, totalClicks: 126000, avgCtr: 3.0, activeCampaigns: 4, totalPosts: 24, avgRoi: 3.2,
+    sponsoredPosts: genSponsoredPosts("carolina-ale-house", "Carolina Ale House", "Caniac Nation", 8, 3200),
+    performanceHistory: genBizPerformance(7800, 18),
+  },
+  {
+    id: "nike-durham", name: "Nike Durham", logo: "https://i.pravatar.cc/150?u=nikedurham",
+    category: "sports-apparel", contactName: "Sarah Lin", contactEmail: "sarah@nike.com",
+    nation: "Duke Basketball", joinDate: "Jan 2025", accountAge: "1y 2m",
+    totalSpend: 245000, monthlyBudget: 22000, spendChange: 32,
+    totalImpressions: 12800000, totalClicks: 512000, avgCtr: 4.0, activeCampaigns: 6, totalPosts: 38, avgRoi: 4.1,
+    sponsoredPosts: genSponsoredPosts("nike-durham", "Nike Durham", "Duke Basketball", 10, 8200),
+    performanceHistory: genBizPerformance(20000, 14),
+  },
+  {
+    id: "in-n-out-la", name: "In-N-Out Burger LA", logo: "https://i.pravatar.cc/150?u=innout",
+    category: "food-beverage", contactName: "Carlos Vega", contactEmail: "carlos@innout.com",
+    nation: "Laker Nation", joinDate: "Mar 2025", accountAge: "1y",
+    totalSpend: 156000, monthlyBudget: 14000, spendChange: 26,
+    totalImpressions: 8400000, totalClicks: 294000, avgCtr: 3.5, activeCampaigns: 5, totalPosts: 30, avgRoi: 3.8,
+    sponsoredPosts: genSponsoredPosts("in-n-out-la", "In-N-Out Burger", "Laker Nation", 9, 5800),
+    performanceHistory: genBizPerformance(12800, 12),
+  },
+  {
+    id: "under-armour-vt", name: "Under Armour VT", logo: "https://i.pravatar.cc/150?u=uavt",
+    category: "sports-apparel", contactName: "James Turner", contactEmail: "james@underarmour.com",
+    nation: "Virginia Tech", joinDate: "Aug 2024", accountAge: "1y 7m",
+    totalSpend: 134000, monthlyBudget: 11500, spendChange: 14,
+    totalImpressions: 6900000, totalClicks: 241500, avgCtr: 3.5, activeCampaigns: 3, totalPosts: 22, avgRoi: 2.9,
+    sponsoredPosts: genSponsoredPosts("under-armour-vt", "Under Armour", "Virginia Tech", 7, 6400),
+    performanceHistory: genBizPerformance(10200, 16),
+  },
+  {
+    id: "fitlife-gym", name: "FitLife Gym", logo: "https://i.pravatar.cc/150?u=fitlife",
+    category: "fitness", contactName: "Amy Brooks", contactEmail: "amy@fitlifegym.com",
+    nation: "Warrior Nation", joinDate: "Nov 2024", accountAge: "1y 4m",
+    totalSpend: 42800, monthlyBudget: 3800, spendChange: 9,
+    totalImpressions: 2100000, totalClicks: 73500, avgCtr: 3.5, activeCampaigns: 2, totalPosts: 14, avgRoi: 2.4,
+    sponsoredPosts: genSponsoredPosts("fitlife-gym", "FitLife Gym", "Warrior Nation", 6, 2100),
+    performanceHistory: genBizPerformance(3400, 15),
+  },
+  {
+    id: "flames-auto", name: "Flames Auto Group", logo: "https://i.pravatar.cc/150?u=flamesauto",
+    category: "automotive", contactName: "Derek Olsen", contactEmail: "derek@flamesauto.com",
+    nation: "Calgary Flames", joinDate: "Apr 2024", accountAge: "1y 11m",
+    totalSpend: 98400, monthlyBudget: 7200, spendChange: -4,
+    totalImpressions: 3600000, totalClicks: 108000, avgCtr: 3.0, activeCampaigns: 2, totalPosts: 18, avgRoi: 2.1,
+    sponsoredPosts: genSponsoredPosts("flames-auto", "Flames Auto", "Calgary Flames", 6, 4800),
+    performanceHistory: genBizPerformance(6800, 20),
+  },
+  {
+    id: "clemson-credit", name: "Clemson Credit Union", logo: "https://i.pravatar.cc/150?u=clemsoncredit",
+    category: "financial", contactName: "Patricia Wells", contactEmail: "patricia@clemsoncredit.com",
+    nation: "Clemson", joinDate: "Jul 2024", accountAge: "1y 8m",
+    totalSpend: 56200, monthlyBudget: 4200, spendChange: 12,
+    totalImpressions: 2800000, totalClicks: 84000, avgCtr: 3.0, activeCampaigns: 2, totalPosts: 12, avgRoi: 2.7,
+    sponsoredPosts: genSponsoredPosts("clemson-credit", "Clemson Credit Union", "Clemson", 5, 3400),
+    performanceHistory: genBizPerformance(3800, 17),
+  },
+  {
+    id: "tar-heel-travel", name: "Tar Heel Travel Co", logo: "https://i.pravatar.cc/150?u=tarheeltravel",
+    category: "travel", contactName: "Rachel Kim", contactEmail: "rachel@tarheeltravel.com",
+    nation: "UNC Tar Heels", joinDate: "Sep 2024", accountAge: "1y 6m",
+    totalSpend: 38400, monthlyBudget: 3100, spendChange: 22,
+    totalImpressions: 1900000, totalClicks: 57000, avgCtr: 3.0, activeCampaigns: 2, totalPosts: 10, avgRoi: 3.5,
+    sponsoredPosts: genSponsoredPosts("tar-heel-travel", "Tar Heel Travel", "UNC Tar Heels", 5, 2400),
+    performanceHistory: genBizPerformance(2800, 16),
+  },
+  {
+    id: "wolfpack-wellness", name: "Wolfpack Wellness", logo: "https://i.pravatar.cc/150?u=wolfpackwell",
+    category: "healthcare", contactName: "David Park", contactEmail: "david@wolfpackwell.com",
+    nation: "Wolfpack Football", joinDate: "Oct 2024", accountAge: "1y 5m",
+    totalSpend: 28600, monthlyBudget: 2400, spendChange: 7,
+    totalImpressions: 1200000, totalClicks: 36000, avgCtr: 3.0, activeCampaigns: 1, totalPosts: 8, avgRoi: 2.2,
+    sponsoredPosts: genSponsoredPosts("wolfpack-wellness", "Wolfpack Wellness", "Wolfpack Football", 4, 1800),
+    performanceHistory: genBizPerformance(2200, 14),
+  },
+  {
+    id: "bay-area-tech", name: "Bay Area Tech Hub", logo: "https://i.pravatar.cc/150?u=bayareatech",
+    category: "tech", contactName: "Kevin Zhao", contactEmail: "kevin@bayareatech.com",
+    nation: "Warrior Nation", joinDate: "Dec 2024", accountAge: "1y 3m",
+    totalSpend: 182000, monthlyBudget: 16000, spendChange: 38,
+    totalImpressions: 9200000, totalClicks: 368000, avgCtr: 4.0, activeCampaigns: 5, totalPosts: 28, avgRoi: 4.6,
+    sponsoredPosts: genSponsoredPosts("bay-area-tech", "Bay Area Tech Hub", "Warrior Nation", 8, 7200),
+    performanceHistory: genBizPerformance(14400, 13),
+  },
+];
+
+export function getBusinessById(id: string): BusinessAdvertiser | undefined {
+  return businessAdvertisers.find((b) => b.id === id);
 }

@@ -60,6 +60,8 @@ const OnboardingFunnel   = lazy(() => import("@/pages/admin/OnboardingFunnel").t
 const MonetizationPage   = lazy(() => import("@/pages/admin/Monetization").then(m => ({ default: m.Monetization })));
 const CreatorMonetization = lazy(() => import("@/pages/admin/CreatorMonetization").then(m => ({ default: m.CreatorMonetization })));
 const CreatorDetail      = lazy(() => import("@/pages/admin/CreatorDetail").then(m => ({ default: m.CreatorDetail })));
+const BusinessAdvertisers = lazy(() => import("@/pages/admin/BusinessAdvertisers").then(m => ({ default: m.BusinessAdvertisers })));
+const BusinessDetail     = lazy(() => import("@/pages/admin/BusinessDetail").then(m => ({ default: m.BusinessDetail })));
 
 function PageLoader() {
   return (
@@ -105,6 +107,8 @@ function Router() {
         <Route path="/admin/monetization" component={MonetizationPage} />
         <Route path="/admin/creator-monetization/:id" component={CreatorDetail} />
         <Route path="/admin/creator-monetization" component={CreatorMonetization} />
+        <Route path="/admin/business-advertisers/:id" component={BusinessDetail} />
+        <Route path="/admin/business-advertisers" component={BusinessAdvertisers} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>
