@@ -17,7 +17,7 @@ function GameHero({ game }: { game: FlatGame }) {
         className="flex-1 flex flex-col items-center justify-center gap-2"
         style={{ background: `linear-gradient(135deg, ${game.homeTeam.primaryColor}, ${game.homeTeam.primaryColor}99)` }}
       >
-        <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur flex items-center justify-center border-2 border-white/40 shadow-lg">
+        <div className="w-20 h-20 rounded-full bg-white backdrop-blur flex items-center justify-center border-2 border-white/40 shadow-lg">
           <img src={game.homeTeam.logo} alt={game.homeTeam.name} className="w-14 h-14 object-contain"
             onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
         </div>
@@ -50,7 +50,7 @@ function GameHero({ game }: { game: FlatGame }) {
         className="flex-1 flex flex-col items-center justify-center gap-2"
         style={{ background: `linear-gradient(225deg, ${game.awayTeam.primaryColor}, ${game.awayTeam.primaryColor}99)` }}
       >
-        <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur flex items-center justify-center border-2 border-white/40 shadow-lg">
+        <div className="w-20 h-20 rounded-full bg-white backdrop-blur flex items-center justify-center border-2 border-white/40 shadow-lg">
           <img src={game.awayTeam.logo} alt={game.awayTeam.name} className="w-14 h-14 object-contain"
             onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
         </div>

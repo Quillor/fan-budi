@@ -59,7 +59,7 @@ function GameCard({ game }: { game: NationGame }) {
             }}
           />
           {/* Logo */}
-          <div className="relative z-10 w-14 h-14 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center border-2 border-white/30">
+          <div className="relative z-10 w-14 h-14 rounded-full bg-white backdrop-blur-sm flex items-center justify-center border-2 border-white/30">
             <img
               src={home.logo}
               alt={home.name}
@@ -105,7 +105,7 @@ function GameCard({ game }: { game: NationGame }) {
               background: `linear-gradient(to bottom left, ${away.primaryColor} 60%, ${away.primaryColor}cc 100%)`,
             }}
           />
-          <div className="relative z-10 w-14 h-14 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center border-2 border-white/30">
+          <div className="relative z-10 w-14 h-14 rounded-full bg-white backdrop-blur-sm flex items-center justify-center border-2 border-white/30">
             <img
               src={away.logo}
               alt={away.name}
