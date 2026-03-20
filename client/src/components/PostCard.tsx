@@ -6,13 +6,142 @@
  * • Comment button navigates to the post and scrolls to the comments section.
  * • Share button uses the native Web Share API on mobile, a popover on desktop.
  */
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { useLocation } from "wouter";
-import { type LucideIcon, TrophyIcon, MessageCircleIcon, SendIcon } from "lucide-react";
+import { type LucideIcon, TrophyIcon, MessageCircleIcon, SendIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { ProfileLink } from "@/components/ProfileLink";
 import { useLanguage } from "@/store/languageStore";
+
+import { registerVideoPlay, unregisterVideo } from "@/lib/videoRegistry";
+
+/* ─── FeedVideoPlayer ───────────────────────────────────────────
+   Auto-plays when ≥50% visible. Single mute/unmute button.
+   Tap the video to toggle pause.
+──────────────────────────────────────────────────────────────── */
+function FeedVideoPlayer({ src }: { src: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const userPausedRef = useRef(false);
+
+  /* IntersectionObserver — auto-play when ≥50% on screen */
+  useEffect(() => {
+    const video = videoRef.current;
+    const container = containerRef.current;
+    if (!video || !container) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const { isIntersecting } = entries[0];
+        if (isIntersecting && !userPausedRef.current) {
+          registerVideoPlay(video);
+          video.play()
+            .then(() => setPlaying(true))
+            .catch(() => {});
+        } else if (!isIntersecting) {
+          video.pause();
+          setPlaying(false);
+        }
+      },
+      { threshold: 0.5 },
+    );
+
+    observer.observe(container);
+    return () => {
+      observer.disconnect();
+      unregisterVideo(video);
+    };
+  }, []);
+
+  /* Sync external pauses (e.g. another video taking over) */
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const onPause = () => {
+      if (_currentVideo !== video) setPlaying(false);
+    };
+    const onPlay = () => setPlaying(true);
+    video.addEventListener("pause", onPause);
+    video.addEventListener("play", onPlay);
+    return () => {
+      video.removeEventListener("pause", onPause);
+      video.removeEventListener("play", onPlay);
+    };
+  }, []);
+
+  const togglePlay = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      userPausedRef.current = false;
+      registerVideoPlay(video);
+      video.play().catch(() => {});
+    } else {
+      userPausedRef.current = true;
+      video.pause();
+    }
+  }, []);
+
+  const toggleMute = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative w-full bg-black overflow-hidden"
+      style={{ aspectRatio: "16/9", maxHeight: "480px" }}
+    >
+      <video
+        ref={videoRef}
+        src={src}
+        className="w-full h-full object-contain"
+        muted
+        playsInline
+        loop
+        preload="metadata"
+      />
+
+      {/* Tap-to-pause overlay — covers the full video */}
+      <div
+        className="absolute inset-0 z-10 flex items-center justify-center cursor-pointer"
+        onClick={togglePlay}
+        aria-label={playing ? "Pause" : "Play"}
+        data-testid="button-feed-video-toggle"
+      >
+        {/* Play icon shown only while paused */}
+        {!playing && (
+          <div className="w-14 h-14 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center pointer-events-none">
+            <svg viewBox="0 0 24 24" className="w-7 h-7 text-white fill-white ml-1" aria-hidden>
+              <polygon points="5,3 19,12 5,21" />
+            </svg>
+          </div>
+        )}
+      </div>
+
+      {/* Mute button — bottom-right corner */}
+      <button
+        onClick={toggleMute}
+        data-testid="button-feed-video-mute"
+        aria-label={muted ? "Unmute" : "Mute"}
+        className="absolute bottom-2.5 right-2.5 z-20 w-8 h-8 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center border border-white/20 hover:bg-black/80 transition-colors"
+      >
+        {muted
+          ? <VolumeXIcon className="w-4 h-4 text-white" strokeWidth={1.8} />
+          : <Volume2Icon className="w-4 h-4 text-white" strokeWidth={1.8} />
+        }
+      </button>
+    </div>
+  );
+}
 
 /* ─── Types ─────────────────────────────────────────────────── */
 export interface PostCardBadge {
@@ -317,17 +446,8 @@ export function PostCard({
 
       {/* ── Video ── */}
       {videoSrc && !imageSrc && (
-        <div className="w-full bg-black overflow-hidden" style={{ maxHeight: "480px" }}>
-          <video
-            src={videoSrc}
-            className="w-full"
-            style={{ maxHeight: "480px", objectFit: "contain", display: "block" }}
-            muted
-            playsInline
-            controls
-            preload="metadata"
-            onClick={(e) => e.stopPropagation()}
-          />
+        <div className="w-full" onClick={(e) => e.stopPropagation()}>
+          <FeedVideoPlayer src={videoSrc} />
         </div>
       )}
 

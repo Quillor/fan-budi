@@ -5,6 +5,7 @@ import {
   VolumeXIcon,
   SendIcon,
 } from "lucide-react";
+import { registerVideoPlay } from "@/lib/videoRegistry";
 
 /* ─── Shared data shape ─── */
 export interface VideoPostItem {
@@ -55,6 +56,7 @@ function VideoCard({
     const vid = videoRef.current;
     if (!vid) return;
     if (isActive && !paused) {
+      registerVideoPlay(vid);
       vid.play().catch(() => {});
     } else {
       vid.pause();
@@ -62,10 +64,16 @@ function VideoCard({
   }, [isActive, paused]);
 
   const togglePause = useCallback(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
     setPaused((p) => {
       const next = !p;
-      if (next) videoRef.current?.pause();
-      else videoRef.current?.play().catch(() => {});
+      if (next) {
+        vid.pause();
+      } else {
+        registerVideoPlay(vid);
+        vid.play().catch(() => {});
+      }
       return next;
     });
   }, []);
