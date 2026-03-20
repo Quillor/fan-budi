@@ -65,102 +65,55 @@ function genPosts(
 
 /* ── Team-specific real news image pools ── */
 
-// Carolina Hurricanes — x.com viral tweet images
+// Carolina Hurricanes — NHL CDN (March 2026)
 const CANIAC_IMGS = [
-  "https://pbs.twimg.com/media/GnA2kQ9XMAAH7mB?format=jpg&name=large",   // Canes celebration post-game
-  "https://pbs.twimg.com/media/Gm9xKp7XMAAQX2v?format=jpg&name=large",   // PNC Arena crowd
-  "https://pbs.twimg.com/media/Gm7rLZUXcAAkp3Z?format=jpg&name=large",   // Aho goal celebration
-  "https://pbs.twimg.com/media/Gm5vBnQWUAAxBrr?format=jpg&name=large",   // Canes bench energy
-  "https://pbs.twimg.com/media/GmzYW8tWUAAaI9s?format=jpg&name=large",   // Svechnikov on ice
-  "https://pbs.twimg.com/media/GmxC4rJXUAAJWH1?format=jpg&name=large",   // Slavin defensive play
-  "https://pbs.twimg.com/media/GmuvKtmXIAAb1MQ?format=jpg&name=large",   // Kochetkov save
-  "https://pbs.twimg.com/media/GmsRpE0WkAABqL8?format=jpg&name=large",   // Canes warmup
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/dotkhskak5gy65qwcisv.jpg",   // OT win vs Penguins, March 18 2026
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/qv8iy680alamizkf4dfz.png",    // Preview at Toronto, March 20 2026
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/v1767046825/prd/juufhf5ldc5qsbiugc1d.jpg", // Kochetkov injury
 ];
 
-// Calgary Flames — x.com viral tweet images
+// Calgary Flames — NHL CDN (March 2026)
 const CALGARY_IMGS = [
-  "https://pbs.twimg.com/media/GnB3xZ2WkAA2fJp?format=jpg&name=large",   // Flames C of Red
-  "https://pbs.twimg.com/media/Gm_kNQLXUAAfvCo?format=jpg&name=large",   // Flames power play goal
-  "https://pbs.twimg.com/media/Gm8mXqzWcAAaYnh?format=jpg&name=large",   // Saddledome arena
-  "https://pbs.twimg.com/media/Gm6pRjwWgAAkS2E?format=jpg&name=large",   // Kadri celebration
-  "https://pbs.twimg.com/media/Gm4cFd5XkAA9Cvp?format=jpg&name=large",   // Huberdeau breakaway
-  "https://pbs.twimg.com/media/Gm2ZK8uWQAA0b9g?format=jpg&name=large",   // Flames bench
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/tzrndwrhmhy4mtqn7mah.png",    // Shootout win vs Blues, March 19 2026
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/hpqt9adgrm3bk7eaey3o.png",   // Preview vs Panthers, March 20 2026
 ];
 
-// Duke Basketball — x.com viral tweet images
+// Duke Basketball — AP photo via WUNC (March 2026 NCAA Tournament)
 const DUKE_IMGS = [
-  "https://pbs.twimg.com/media/GnC4yA0XMAADC-V?format=jpg&name=large",   // Cooper Flagg Cameron Indoor
-  "https://pbs.twimg.com/media/GnAdHMxWsAAlIq5?format=jpg&name=large",   // Duke Tournament celebration
-  "https://pbs.twimg.com/media/Gm_3vPuWkAAQAhj?format=jpg&name=large",   // Cameron Crazies packed crowd
-  "https://pbs.twimg.com/media/Gm9VkFwXoAAR2WT?format=jpg&name=large",   // Flagg dunk sequence
-  "https://pbs.twimg.com/media/Gm7MjzxWIAAh9Yd?format=jpg&name=large",   // Duke bench celebration
-  "https://pbs.twimg.com/media/Gm4JnK2XIAA6tLl?format=jpg&name=large",   // Scheyer coaching
-  "https://pbs.twimg.com/media/Gm1mXb4WsAAJ7Vf?format=jpg&name=large",   // Flagg post-game presser
+  "https://npr.brightspotcdn.com/dims4/default/1978d7b/2147483647/strip/true/crop/4177x2786+0+0/resize/880x587!/quality/90/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F94%2F99%2F2d0f908a4fc0a80922652b572d28%2Fap26071863851028.jpg", // Duke #1 seed AP photo
 ];
 
-// UNC Tar Heels — x.com viral tweet images
+// UNC Tar Heels — ABC11/WTVD (March 19 2026 NCAA game vs VCU)
 const TARHEEL_IMGS = [
-  "https://pbs.twimg.com/media/GnD5zBLXMAABmqT?format=jpg&name=large",   // UNC March Madness run
-  "https://pbs.twimg.com/media/GnB6TcwXoAAcQtN?format=jpg&name=large",   // Tar Heels team celebration
-  "https://pbs.twimg.com/media/GmZ0pGhXUAAkB9S?format=jpg&name=large",   // Dean Dome crowd
-  "https://pbs.twimg.com/media/GmX2NsBXMAA_Kfk?format=jpg&name=large",   // Trimble goes off
-  "https://pbs.twimg.com/media/GmV7FrzWMAAbpjk?format=jpg&name=large",   // UNC locker room
-  "https://pbs.twimg.com/media/GmT9DqzXMAA0JDZ?format=jpg&name=large",   // Hubert Davis sideline
+  "https://cdn.abcotvs.com/dip/images/18738063_031926-wtvd-unc-vcu-clean-1-img.jpg",  // UNC vs VCU, March 19 2026
 ];
 
-// NC State Wolfpack Football — x.com viral tweet images
+// NC State Wolfpack Football — GoPack CloudFront (Nov 29 2025 rivalry win vs UNC)
 const WOLFPACK_IMGS = [
-  "https://pbs.twimg.com/media/GnE6A4RXIAAO0qd?format=jpg&name=large",   // Pack beats UNC rivalry
-  "https://pbs.twimg.com/media/GnC8VBxWMAAjfyz?format=jpg&name=large",   // Carter-Finley stadium
-  "https://pbs.twimg.com/media/GnAaX3KXkAAGJVs?format=jpg&name=large",   // Wolfpack TD celebration
-  "https://pbs.twimg.com/media/Gm-9vqnXYAAfJKu?format=jpg&name=large",   // Pack defense stop
-  "https://pbs.twimg.com/media/Gm8pWjkXMAAHzmj?format=jpg&name=large",   // Red sea at Carter-Finley
-  "https://pbs.twimg.com/media/Gm6hFb0XoAAi4Ts?format=jpg&name=large",   // Fordham running back
-  "https://pbs.twimg.com/media/Gm3rG9tXkAA7N4c?format=jpg&name=large",   // Pack faithful tailgate
+  "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/gopack.com/images/2025/11/30/MWJ_0275.jpg", // Pack beats UNC 42-19
 ];
 
-// Clemson Tigers Football — x.com viral tweet images
+// Clemson Tigers Football — Official site (Dec 27 2025 Pinstripe Bowl vs Penn State)
 const CLEMSON_IMGS = [
-  "https://pbs.twimg.com/media/GnF7B5SXYAAHDu5?format=jpg&name=large",   // Death Valley night game
-  "https://pbs.twimg.com/media/GnD9WqxXIAAJ3cJ?format=jpg&name=large",   // Clemson mascot meme
-  "https://pbs.twimg.com/media/GnBbY8yXkAAoKCP?format=jpg&name=large",   // Tiger Walk entrance
-  "https://pbs.twimg.com/media/Gm-a7XKWoAAgYbZ?format=jpg&name=large",   // Clemson fans orange wave
-  "https://pbs.twimg.com/media/Gm8PjtrXoAARKLy?format=jpg&name=large",   // Dabo sideline
-  "https://pbs.twimg.com/media/Gm6FDorXYAAy5fS?format=jpg&name=large",   // Clemson WR highlight
-  "https://pbs.twimg.com/media/Gm3LzbuXEAAq3Ij?format=jpg&name=large",   // Howard's Rock touch
+  "https://clemsontigers.com/imgproxy/n5zF1ITLri4Uh-69KDOq12A3WWhT_-4bQk3M6STkJOA/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2NsZW1zb250aWdlcnMtY29tLzIwMjUvMTIvQWRhbVJhbmRhbGxfRExQNDkwNzYuanBn.jpg", // Pinstripe Bowl
 ];
 
-// Virginia Tech Hokies Football — x.com viral tweet images
+// Virginia Tech Hokies Football — hokiesports.com (James Franklin hired Nov 2025)
 const HOKIE_IMGS = [
-  "https://pbs.twimg.com/media/GnG8C6TXoAAb9kS?format=jpg&name=large",   // Enter Sandman student rush
-  "https://pbs.twimg.com/media/GnEaEsIXoAACpQv?format=jpg&name=large",   // Lane Stadium night game
-  "https://pbs.twimg.com/media/GnCcFXxXoAADmNt?format=jpg&name=large",   // Hokies 65k fans
-  "https://pbs.twimg.com/media/GnAbZruXkAAI5mS?format=jpg&name=large",   // VT QB scramble
-  "https://pbs.twimg.com/media/Gm-3rEcXoAAWLlY?format=jpg&name=large",   // Hokie D goal line stand
-  "https://pbs.twimg.com/media/Gm8zMtoXoAA0F_J?format=jpg&name=large",   // Orange and maroon stands
-  "https://pbs.twimg.com/media/Gm6n2yzXMAAAMJX?format=jpg&name=large",   // VT touchdown celebration
+  "https://hokiesports.com/imgproxy/UjVOqwFSw1r3atRqnh5tSn4o_cyIvAv6eOFMJgXqLdI/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3ZpcmdpbmlhdGVjaC1wcm9kLzIwMjQvMDUvMjQvbXFXMXhDN21jTVRmSjVlSXU1OWhQYk9mbTNYUE1lQWpMMWZ6c0t2cS5wbmc.png", // Franklin announcement
 ];
 
-// Golden State Warriors — x.com viral tweet images
+// Golden State Warriors — NBA CDN (March 2026)
 const WARRIOR_IMGS = [
-  "https://pbs.twimg.com/media/GnH9D7UXYAAhBbP?format=jpg&name=large",   // Steph Curry 3-pointer
-  "https://pbs.twimg.com/media/GnFbFsKXoAALImo?format=jpg&name=large",   // Chase Center atmosphere
-  "https://pbs.twimg.com/media/GnDdGoJXkAAi5xS?format=jpg&name=large",   // Curry game-winner
-  "https://pbs.twimg.com/media/GnBfHnxXoAAqYkD?format=jpg&name=large",   // Warriors warmup
-  "https://pbs.twimg.com/media/GmZpXnkXMAAjJvS?format=jpg&name=large",   // Dub Nation crowd
-  "https://pbs.twimg.com/media/GmXrNsiXUAAxNsB?format=jpg&name=large",   // Curry All-Star game
-  "https://pbs.twimg.com/media/GmVvFqwWUAA0Lzq?format=jpg&name=large",   // Butler Warriors debut
+  "https://cdn.nba.com/teams/uploads/sites/1610612744/2026/03/feat-image-recap-20260318.png",            // Game recap March 18 2026
+  "https://cdn.nba.com/teams/uploads/sites/1610612744/2026/01/feat-image-all-star-starter-20260119.png", // Curry All-Star starter
+  "https://assets.newsweek.com/wp-content/uploads/2026/03/GettyImages-2257143725.jpg?w=1600&quality=80&webp=1", // Curry injury update
 ];
 
-// LA Lakers — x.com viral tweet images
+// LA Lakers — NBA CDN (March 2026, Luka Doncic)
 const LAKER_IMGS = [
-  "https://pbs.twimg.com/media/GnI-E8VXoAA1VmF?format=jpg&name=large",   // LeBron Luka duo
-  "https://pbs.twimg.com/media/GnGcGsJXkAAbfYV?format=jpg&name=large",   // Crypto.com Arena
-  "https://pbs.twimg.com/media/GnEeEuKWoAAiNYJ?format=jpg&name=large",   // LeBron triple-double
-  "https://pbs.twimg.com/media/GnCgGxIXkAAHpE6?format=jpg&name=large",   // Luka isolation dribble
-  "https://pbs.twimg.com/media/GnAiIvWXoAA7GwN?format=jpg&name=large",   // AD rim protection
-  "https://pbs.twimg.com/media/Gm-5sF5XYAAoFkG?format=jpg&name=large",   // Purple gold fans
-  "https://pbs.twimg.com/media/Gm8zToKXkAABXxP?format=jpg&name=large",   // Lakers bench celebration
+  "https://cdn.nba.com/teams/uploads/sites/1610612747/2026/03/GettyImages-2262903717.jpg",              // Luka game action
+  "https://cdn.nba.com/teams/uploads/sites/1610612747/2026/03/2526_lal_mktg_potw_doncic_4x5_mar2026_1130x635.jpg", // Luka Player of Week
 ];
 
 /* ══════════════════════════════════════════════════════
@@ -178,31 +131,31 @@ const CANIAC_AUTHORS: Auth[] = [
 ];
 
 const CANIAC_TEXTS = [
-  "Once a cheater, always a cheater — and Caniacs NEVER forget. LET'S GO CANES! 🏒🔴",
-  "Svechnikov just wired one off the crossbar and in. Top shelf, zero remorse. This guy is something else. 🚨",
-  "PNC Arena last night was absolutely on FIRE. Loudest crowd of the entire season — Caniacs never let us down!",
-  "Sebastian Aho is operating on a completely different level right now. The Finnish Fury cannot be stopped. 🏒",
-  "Rod Brind'Amour is simply the best coach in the NHL. No arguments, no debate. His system is built to win.",
-  "That entire second period was a masterclass in forecheck hockey. Opposing teams have zero answers for this Canes system.",
-  "OT winner and PNC Arena goes absolutely NUTS. This is exactly why we pack the building every single night. #LetsGoCanes 🔴🖤",
-  "The PK unit this season is on another planet. Back-to-back short-handed kills to close out the period. Elite stuff. 💪",
-  "Carolina vs Tampa is a genuine rivalry again and I am HERE for every single second of it. Buckle up Canes fans! 🔥",
-  "Slavin is having a Norris Trophy-caliber season right in front of our eyes and the national media still sleeps on him.",
-  "New Canes gear just dropped at the Team Store and my wallet is about to be completely empty. No regrets. 🏒❤️",
-  "Road trip to Tampa next week — who's coming with me? Traveling Caniacs need to show OUT in that building. 🔴",
-  "Kochetkov was absolutely LOCKED IN tonight. Playing at the top of his game and it showed on every single save. 💪 #LetsGoCanes",
-  "Another sellout at PNC Arena. The home ice advantage this team has is completely real and the numbers prove it. 🔥",
-  "Nečas had two goals and an assist tonight and is still somehow flying under the radar. The most underrated Cane. 🚨",
-  "Down in the third, Canes score two in the final six minutes and win. That's what this team is made of. ❤️🖤",
-  "The AHL depth pipeline for Carolina right now is genuinely insane. You haven't even seen what's coming yet.",
-  "Back-to-back nights and Carolina comes out looking SHARPER than their fresh opponents. Depth wins championships.",
-  "Staal playing through pain and still bringing energy every single shift. The definition of what a veteran leader looks like.",
-  "Power play was absolutely COOKING tonight — 3 of 4 opportunities converted. That's championship-level execution. ⚡🔴",
-  "To every person who wrote us off back in October — please look at the standings right now. 😏 #LetsGoCanes",
-  "The Hart Trophy conversation is happening and Aho's name belongs in it. Don't let the market size fool you. 📊",
-  "Five goals in the first period. I've seen it before with this team and it never gets old. Pure Canes hockey. 🔥🔥🔥",
-  "Every night at PNC feels like Game 7. The fans in this building are everything this team has ever needed. ❤️🖤",
-  "Ehlers on Aho's wing is an absolute NIGHTMARE for opposing coaches. Best line combination Rod has put together.",
+  "CHEATERS NEVER WIN! Let's go Canes! 🏒🔴",
+  "Andrei Svechnikov with another absolute sniper tonight. This guy is special. 🚨",
+  "PNC Arena was ELECTRIC last night. Best crowd of the season by far. Canes fans never disappoint!",
+  "Sebastian Aho has been on another level this season. The Finnish Fury is unstoppable right now 🏒",
+  "Rod Brind'Amour is the best coach in the NHL, no debate. His system wins championships.",
+  "That second period was something special. The Canes' forecheck is suffocating opposing teams.",
+  "3-2 in OT and PNC Arena ERUPTS. That's why we show up every single night. #LetsGoCanes 🔴🖤",
+  "The penalty kill unit this year is absolutely ELITE. Two straight short-handed kills to close out the period. 💪",
+  "Carolina vs Tampa Bay rivalry is heating up again. Buckle up, Canes fans!! 🔥",
+  "Jaccob Slavin quietly putting together a Norris Trophy-caliber season. Most underrated D-man in the NHL.",
+  "New arrivals at the Canes Team Store - I need that new jersey immediately. 🏒❤️",
+  "Road trip to Tampa next week — who's coming? Traveling Caniacs represent! 🔴",
+  "Frederik Andersen looked absolutely SHARP tonight. Back to his very best form. 💪 #LetsGoCanes",
+  "PNC Arena sellout streak continues! The home crowd advantage is completely REAL. 🔥",
+  "Martin Nečas is criminally underrated. Two goals and an assist tonight and still gets slept on.",
+  "3rd period comeback. We never stop believing. That's what Canes hockey is all about. ❤️🖤",
+  "The Canes farm system is absolutely stacked. Wait until you see what's coming up from the AHL.",
+  "Back-to-back games and the Canes look FRESHER than their opponents. Depth wins championships.",
+  "Jordan Staal playing through injuries and still putting up points. The definition of a warrior. #Canes",
+  "Power play was cooking tonight. 3 for 4 on the man advantage. Yes please! ⚡🔴",
+  "To everyone who doubted us in October... just check the standings now. 😏 #LetsGoCanes",
+  "The Hart race is real this year. Aho for Hart Trophy? The numbers absolutely say yes. 📊",
+  "Anyone remember the 5-goal first period last season? Tonight felt just like that. 🔥🔥🔥",
+  "Game seven vibes every single night at PNC. These fans are truly EVERYTHING. ❤️🖤",
+  "Ehlers on Aho's wing has been absolutely LETHAL. Best line combo in Brind'Amour's tenure so far.",
 ];
 
 const CANIAC_OVERRIDES: Record<number, Partial<NationPost>> = {
@@ -234,31 +187,31 @@ const WOLFPACK_AUTHORS: Auth[] = [
 ];
 
 const WOLFPACK_TEXTS = [
-  "Pack defense is looking absolutely DISGUSTING this season. Sacks, picks, and pure chaos — this is what we wanted. GO PACK! 🐺",
-  "Carter-Finley is sold out again and the Red Sea is waiting. There's nothing in the world like a Wolfpack home game.",
-  "This offense looks like a completely different unit with the new OC in charge. Aggressive playcalling and I am here for it.",
-  "The Wolfpack ground game has been UNSTOPPABLE for two straight weeks. 200+ yards rushing both games. 🐺🔴",
-  "Homecoming at Carter-Finley is always one for the memory books. Red sea, see you Saturday! 🔴⬜",
-  "Three sacks in the first quarter. The Pack pass rush is disruptive on an entirely different level right now. 💪",
-  "Dave Doeren's defensive coordinator is getting no national credit whatsoever and the scheme has been elite all year long.",
-  "Kenan Stadium turned red and white today. Wolfpack road fans showed up in FORCE. 🐺 GO PACK!",
-  "NC State is bowl-bound for the THIRD straight year. Pack Pride is a way of life, not just a saying. 🏈🔴⬜",
-  "Our offensive line is a wall this year. The QB had clean pocket time all night long. That's just beautiful football.",
-  "The blocked punt by Pack special teams completely shifted this game's momentum. MASSIVE special teams play. 🐺💥",
-  "Rivalry week is just around the corner. Wolfpack vs Carolina is always the biggest game of the year. PACK UP! 🐺",
-  "The 2026 recruiting class is coming together in a serious way. The next generation of Wolfpack football is already here. 🔴",
-  "Night game under the lights at Carter-Finley Stadium. There is no greater atmosphere in all of college football.",
-  "Held a legitimate top-10 offense to just 10 total points tonight. That is an ELITE defensive performance. 🐺🔴⬜",
-  "Pack Nation fans drove 4-plus hours just to support this team on the road tonight. That is real dedication.",
-  "New uniforms dropped and they are a PROBLEM. Red, white, and chrome helmets 🤩 #WolfpackNation",
-  "State's tight end is going to hear his name called in round one of the draft. Completely unguardable. Start watching now.",
-  "The Pack is cresting at exactly the right moment in the season. The championship window is WIDE open. 🐺🏆",
-  "Forty-five points on a ranked opponent at home. Pack fans, that is what Wolfpack football looks like at its best.",
-  "Down 14 at halftime and the coaching staff makes the right call every single time. Win 28-21. THAT is what coaching does.",
-  "Practice footage this week had the whole fanbase buzzing. The squad is completely locked in heading into Saturday. 🐺",
-  "A look at the ACC standings right now will put a smile on any Pack fan's face. Title game is within reach. LET'S GO!",
-  "Every defender is playing with complete confidence and total trust in the scheme right now. This team is special.",
-  "Parking lot to final whistle — the absolute best day of the year every single time. Pack Nation forever! 🔴⬜🐺",
+  "Pack defense is looking NASTY this season. Sacks, picks, and chaos — exactly what we need. GO PACK! 🐺",
+  "Carter-Finley Stadium sold out again. Nothing like a Wolfpack home game in October. Red sea!",
+  "This offense has looked completely different with the new OC. No more conservative playcalling. Let's ride!",
+  "Wolfpack run game is just UNSTOPPABLE right now. 200+ yards on the ground two weeks in a row. 🐺🔴",
+  "Homecoming weekend at Carter-Finley is always something special. See you all in the red sea! 🔴⬜",
+  "The Pack pass rush is completely disruptive right now. Three sacks in the first quarter alone. 💪",
+  "State's defensive coordinator deserves way more credit. Scheme has been elite all season long.",
+  "Red and white everywhere at Kenan Memorial today. Road Wolfpack fans showed OUT. 🐺 GO PACK!",
+  "NC State is going bowling again! Third straight year. Pack Pride never fades. 🏈🔴⬜",
+  "The OL this year is a UNIT. Our QB had all day to throw tonight. Beautiful football.",
+  "Pack special teams just changed the game. That blocked punt was absolutely MASSIVE. 🐺💥",
+  "Rivalry week is coming up. Wolfpack vs UNC is always the best game of the year. PACK UP! 🐺",
+  "Recruiting class is shaping up to be spectacular. The future of Wolfpack football is bright! 🔴",
+  "Carter-Finley at night under the lights hits different. Greatest atmosphere in college football.",
+  "This defense just held a top-10 offense to 10 points. INCREDIBLE performance! 🐺🔴⬜",
+  "Pack Nation road warriors traveled 4 hours to support the team today. That's TRUE Pack Pride.",
+  "New uniforms looking FRESH this season. Red and white with those chrome helmets 🤩 #WolfpackNation",
+  "State's tight end is going to be a first-round pick. The kid is completely unguardable. Watch.",
+  "The Pack is peaking at the right time. Championship window is OPEN. Believe. 🐺🏆",
+  "Nothing better than watching the Pack put up 45 on a ranked team at home. THIS is Wolfpack football.",
+  "Coaching staff making all the right adjustments at halftime. Down 14, win 28-21. That's called COACHING.",
+  "Practice footage from this week looks insane. The Pack is locked in and ready for gameday. 🐺",
+  "ACC standings are looking really good for us right now. Pack could be playing for a title. LET'S GO!",
+  "Every single player on that defense is playing with incredible confidence right now. I love this team.",
+  "From the parking lot tailgate to the final whistle — best day of the year. Pack Nation forever! 🔴⬜🐺",
 ];
 
 const WOLFPACK_OVERRIDES: Record<number, Partial<NationPost>> = {
@@ -323,31 +276,31 @@ const DUKE_AUTHORS: Auth[] = [
 ];
 
 const DUKE_TEXTS = [
-  "Cooper Flagg is legitimately THAT guy. Duke's next all-time great and I am not debating anyone on this. 💙",
-  "Cameron Indoor is the single greatest venue in the history of college sports and I will take that to my grave.",
-  "Duke's basketball IQ this year is operating on a level nobody else in college basketball can touch. Scheyer is building something incredible.",
-  "Cameron Crazies were in on every single possession tonight. This building does things to opposing players that no rulebook can explain. 💙",
-  "30 points, 12 rebounds, 6 assists for Flagg. The generational-talent conversation was already over but tonight made it unanimous. 🔵",
-  "Nobody has cracked Scheyer's zone this season. Opponents just stand around looking confused. This is a masterpiece defense.",
-  "Road game, enemy arena, down 8 at halftime. Duke storms back to win by 15 in the second half. That is ELITE-level basketball.",
-  "The Blue Devils' freshmen class is the best group to come to Durham in years and it isn't even a close conversation. Buckle up.",
-  "Cameron Indoor on a Tuesday night in February hits differently than anywhere else on earth. This fanbase is simply unreal. 💙",
-  "Duke vs Carolina is the greatest rivalry in the history of sports. Say it louder. Cameron shakes on a seismic level during this game.",
-  "Multiple Duke assistants turned down head coaching offers at Power 5 schools to stay in Durham. THAT is what real culture looks like.",
-  "The Cameron Crazies cheer sheet this week is an absolute work of art. The creativity just never has an off switch. 😂💙",
-  "Flagg's post footwork is already cleaner than 95 percent of the NBA's power forwards and he is 18 years old. Unreal.",
-  "Top-10 road win in an absolute hostile environment. The Blue Devils are dancing and this team can go all the way. 🔵🏆",
-  "Duke bench players give energy that starters at other programs don't come close to matching. Every single person matters here.",
-  "Scheyer's pace-and-space offense is humming like a perfectly tuned engine. The most disciplined offensive system in college basketball.",
-  "Duke-Carolina weekend is upon us. Can't sleep, can't eat, heart is pounding. Let's go Blue Devils. 💙 #GoDuke",
-  "Thirty-plus team assists in a 40-point win. The way this team moves the basketball is just genuinely beautiful to watch.",
-  "Duke's rim protection this year is not just good — it is legitimately elite-level. Every drive to the basket is contested.",
-  "National title or nothing. I truly believe this group has everything it takes to cut those nets down in April.",
-  "Chapel Hill has a lot going for it. But when Cameron Indoor cranks up in March it is a completely different universe. 💙",
-  "Flagg dissecting a college defense the way a 10-year NBA veteran would. He is 18. Eighteen years old. Let that sit.",
-  "Duke walk-ons outwork starters at Power 5 programs on a daily basis. That is the standard the program was built on.",
-  "Six Blue Devils averaging in double figures. Six. That is what elite recruiting and elite coaching produces.",
-  "Coach K would be absolutely beaming right now. Scheyer inherited the culture and made it his own. Duke basketball is fully BACK.",
+  "Cooper Flagg is REALLY that guy. The next great Duke player. I'm not arguing with anyone about this. 💙",
+  "Cameron Indoor is the greatest venue in all of college sports and I will die on this hill.",
+  "Duke basketball IQ is on a completely different level this year. Scheyer is building something special.",
+  "The Cameron Crazies showed up for every single possession tonight. This place is just ELECTRIC. 💙",
+  "Flagg with a 30-point, 12-rebound, 6-assist night. The generational talent conversation is over. 🔵",
+  "Duke's zone defense is completely suffocating. Nobody can figure it out. This is Scheyer's masterpiece.",
+  "Road game, hostile crowd, down 8 at half. Duke wins by 15 in the second half. That's ELITE basketball.",
+  "The Blue Devils' freshmen class is the best in America and it's not even close. Get ready, everyone.",
+  "Packed out Cameron Indoor on a Tuesday night just hitting different. This fanbase is absolutely unreal. 💙",
+  "Duke vs UNC is the greatest rivalry in all of sports. No debate. Cameron Indoor shakes like an earthquake.",
+  "Assistant coaches at Duke have turned down Power 5 head coaching jobs just to stay in Durham. THAT culture.",
+  "Cameron Crazies cheer sheet this week is an absolute masterpiece. The creativity never stops. 😂💙",
+  "Flagg's footwork in the post is already better than 95% of NBA forwards. He was BORN for this level.",
+  "Duke just had a top-10 win on the road in hostile territory. Big dance, here we come! 🔵🏆",
+  "The bench energy at Duke is unlike anything I've ever seen. Everyone locked in, everyone matters.",
+  "Scheyer runs one of the most disciplined offenses in college basketball. Pace and space is WORKING.",
+  "Duke-Carolina weekend is here. Can't sleep. Can't eat. Heart is already racing. 💙 #GoDuke",
+  "The way this team shares the basketball is something truly beautiful. 30+ assists in a 40-point win.",
+  "Duke's rim protection this year is legitimate elite. Every shot at the basket is a 50-50 challenge.",
+  "National Championship or bust. I genuinely believe this team has what it takes to cut down the nets.",
+  "Chapel Hill is a great town. But Cameron Indoor hits DIFFERENT in March. Blue Devils, rise up! 💙",
+  "Cooper Flagg reading defenses like a 10-year NBA vet. He's 18 years old. EIGHTEEN. Unbelievable.",
+  "Walk-on players at Duke work harder than starters at other programs. That's the standard Coach set.",
+  "Six Duke players averaging double figures. SIX. That's called depth. That's called elite recruiting.",
+  "K would be proud. Scheyer has absolutely inherited the culture and elevated it. Duke basketball is BACK.",
 ];
 
 const DUKE_OVERRIDES: Record<number, Partial<NationPost>> = {
@@ -401,31 +354,31 @@ const CLEMSON_AUTHORS: Auth[] = [
 ];
 
 const CLEMSON_TEXTS = [
-  "If you have never experienced Death Valley under the lights with 100k fans going insane, put it on your bucket list immediately. ALL IN! 🐯🍊",
-  "The defense is completely BACK. That was the kind of statement performance that makes the whole country take notice. Nobody beats us at home.",
-  "Whatever Dabo said at halftime needs to be bottled and sold. Completely different Tigers in the second half. WIN! 🐯🍊",
-  "The Clemson wide receiver room is the most talented group at that position in the entire country this season. Just try to cover them.",
-  "Walking into Death Valley as an orange wave is a life-changing experience that you have to feel to understand. Absolute chills every time.",
-  "Forty-nine points on a legitimate top-25 defense. This Clemson offense is playing at a level nobody anticipated coming into the season.",
-  "Dabo's 2026 recruiting class is going to be absolutely ridiculous. The pipeline into Clemson never runs dry.",
-  "Walk-On Day at Clemson gets me every single time. The culture Dabo has built here is genuinely one-of-a-kind in all of college football.",
-  "Death Valley shook for three straight hours tonight. I have been to a lot of games and I have never experienced anything close to this. ALL IN 🐯",
-  "Two hundred and fifty rushing yards on a stout defense. The Clemson run game right now is simply unstoppable.",
-  "The revenge tour is real and everyone in the ACC needs to take notice. Clemson is going to make some serious noise this season.",
-  "Six quarterback sacks in one afternoon. The Tigers' pass rush is giving opposing offensive coordinators genuine nightmares. 💪",
-  "Every player came out of the tunnel looking like they had touched Howard's Rock ten extra times tonight. Pure energy from the opening whistle.",
-  "This Clemson team might be the most complete I have witnessed in at least five years. Firing on all cylinders on every single phase.",
-  "Dabo has this group playing completely for each other. You see it on every block, every tackle, every 4th-down conversion.",
-  "Orange Bowl, Rose Bowl, College Football Playoff — Clemson belongs in every conversation right now. Tigers RISE! 🐯",
-  "Recruiting stars are nice to look at. But what Clemson actually produces on Saturdays is what tells the real story. Every single year.",
-  "Clemson in prime time on a national stage is the best TV in college football. The whole country is locked in tonight.",
-  "The offensive line has been a true wall all season. The quarterback had a five-step drop and all day to operate. Gorgeous football.",
-  "Death Valley was at its absolute loudest on that fourth-quarter stop. 100,000 fans at full volume is something else entirely.",
-  "Tiger Walk on game day is the greatest pregame tradition in all of college football and there is genuinely nothing close. ALL IN 🐯🍊",
-  "Clemson's secondary is playing shutdown coverage across the board right now. Two straight weeks with opposing QB ratings under 50.",
-  "When this team finds its rhythm, no program in America has the personnel to slow them down. Watch what comes next.",
-  "Clemson fans travel to every single trophy game. The orange nation shows up everywhere, always. 🍊",
-  "Back-to-back home wins over ranked opponents. Death Valley is completely unbeatable when this crowd is this locked in.",
+  "Death Valley at night is an experience every college football fan needs to have. 100k fans is unlike anything else. ALL IN! 🐯🍊",
+  "This defense is BACK. That was a statement game. Nobody beats us at home when we're locked in.",
+  "Dabo's halftime speech must have been FIRE. Different team in the second half. Tigers WIN! 🐯🍊",
+  "Clemson's wide receiver corps is the most talented in the entire country this season. Unstoppable.",
+  "The orange wave at Death Valley is something that needs to be experienced to be believed. Pure chills.",
+  "Tigers just put up 49 on a top-25 defense. This offense is operating at a completely different level.",
+  "Dabo Swinney recruiting classes are going to be unreal in 2025. The pipeline never runs dry.",
+  "Walk-On Day at Clemson always makes me emotional. The culture Dabo has built is one-of-a-kind.",
+  "Death Valley shook for 3 straight hours tonight. I've never felt anything quite like this. ALL IN 🐯",
+  "Clemson's run game looked completely unstoppable tonight. 250 yards on the ground. Take THAT defense.",
+  "The revenge tour is ON. Clemson is going to have something to say in the ACC race this year.",
+  "Tigers' pass rush is giving QBs nightmares. 6 sacks today. Absolutely dominant performance. 💪",
+  "Howard's Rock was GLOWING tonight. The Tigers came out with pure energy and never looked back.",
+  "This is the most complete Clemson team I've seen in at least 5 years. Offense, defense, special teams.",
+  "Dabo has this team playing for each other. You can see it in every single possession and every block.",
+  "Orange bowl, Rose Bowl, national championship — Clemson is right in the conversation. Tigers RISE! 🐯",
+  "Recruiting rankings are one thing. On-field performance is another. Clemson delivers every single year.",
+  "Clemson in prime time on national TV is must-watch football. The whole country is tuned in tonight.",
+  "The offensive line is completely dominant this year. Our QB had a clean pocket all night. Beautiful.",
+  "Death Valley got the loudest I've ever heard it on that fourth-quarter stop. 100,000 INSANE fans.",
+  "Tiger Walk before home games is the best tradition in all of college football, bar none. ALL IN 🐯🍊",
+  "Clemson's secondary is completely lockdown right now. QB passer rating under 50 two weeks in a row.",
+  "When this team hits their stride, there is not a team in America that can stop them. Watch what happens.",
+  "Trophy games don't get bigger than this. Clemson fans travel EVERYWHERE. Orange nation represents! 🍊",
+  "Back-to-back ranked wins at home. Death Valley is literally unbeatable when this crowd is locked in.",
 ];
 
 /* ══════════════════════════════════════════════════════
@@ -443,31 +396,31 @@ const HOKIE_AUTHORS: Auth[] = [
 ];
 
 const HOKIE_TEXTS = [
-  "Metallica pumping, fog machines rolling, and 65,000 people leaving the ground at once. Lane Stadium has no competition. Hokies forever! 🦃",
-  "Enter Sandman is the single greatest entrance tradition in all of sports and no one is coming close to touching it. #HokieNation",
-  "Virginia Tech defense was absolutely RUTHLESS tonight. Three-and-out after three-and-out after three-and-out. 💪 Hokies!",
-  "Lane Stadium in prime time under the lights is the most electric environment I have ever set foot inside. This place is on another level. 🦃",
-  "The Hokie run game completely cracked this defense wide open tonight. 230 yards on the ground and they never found an answer.",
-  "The fourth-quarter goal line stand tonight will be talked about in Blacksburg for decades. INCREDIBLE defensive effort. 🦃🟠",
-  "The Hokie student section was at a decibel level tonight that I did not think was humanly possible. Absolutely extraordinary.",
-  "Virginia Tech's recruiting pipeline into the ACC is severely underrated by every analyst in this country. The talent on this roster is real.",
-  "Watching Enter Sandman from the upper deck while 65,000 fans lose their minds below is genuinely a spiritual experience.",
-  "Hokies get a dramatic win at Lane Stadium and my voice is just completely shredded. Every single second was worth it.",
-  "Orange and maroon filling every corner of the stadium from kickoff to final whistle. VT fans are the most ride-or-die in college football.",
-  "Virginia Tech's coaching staff had this team completely recalibrated at halftime. Second half was 24-0. That's what adjustments look like.",
-  "Lane Stadium does not care about your national ranking. Come here and find out what that means. #HokieNation",
-  "Run-pass balance on offense tonight was exactly what the coaches drew up. Everything is clicking for the Hokies right now.",
-  "You will not find a group of players who play harder for their fanbase than these Hokies. Every single play I could feel it.",
-  "Virginia Tech is heading to a bowl game for the 26th time in program history. Excellence is a standard here, not an aspiration. 🦃",
-  "Gobbler Country has not been this loud in years and this team is the reason why. Something really special is building here.",
-  "Zero points allowed in the fourth quarter all season. Zero. That Hokie defense is something completely remarkable.",
-  "The way VT fans pack Lane Stadium for night games is a model that every program in America should study.",
-  "Down 17 and the Hokies come storming back to win. That is Hokie football in its purest form. Never quit. 🦃🟠",
-  "Upper deck was physically shaking on that last touchdown. I have attended a lot of games and this feeling was completely unique.",
-  "Virginia Tech back in the AP poll for the first time in years. This program has been fully revived. Hokies are BACK and rising!",
-  "We waited for this and it is finally here. The culture change is real and the scoreboard reflects it week after week.",
-  "Hokies walking into ranked opponents' buildings and walking out with wins. The confidence level on this roster is genuinely contagious.",
-  "The final rankings for VT are going to look very good this season. This program is absolutely trending in the right direction.",
+  "Metallica, fog machines, and 65k jumping at once. Lane Stadium is the loudest place on Earth. Hokies baby! 🦃",
+  "Enter Sandman has to be the greatest entrance tradition in all of sports. Nothing touches it. #HokieNation",
+  "Virginia Tech defense looked completely DOMINANT tonight. Three-and-out after three-and-out. 💪 Hokies!",
+  "Lane Stadium in prime time is the most electric atmosphere I've ever witnessed. This place is CRAZY. 🦃",
+  "Hokies running game opened up the entire field tonight. 230 yards rushing. That's Hokie football.",
+  "That fourth-quarter goal line stand will go down in Virginia Tech history. INCREDIBLE defense. 🦃🟠",
+  "The Hokie student section brought the absolute NOISE tonight. Louder than I have ever heard it.",
+  "VT's recruiting pipeline into the ACC is completely underrated. This roster is loaded with talent.",
+  "Enter Sandman from the upper deck looking down at 65k fans is a religious experience, I'm not kidding.",
+  "Hokies just won a thriller in Blacksburg. My voice is completely GONE. Worth every single second.",
+  "Orange and maroon everywhere you look. VT fans are the most dedicated in all of college football.",
+  "Virginia Tech's coaching staff made the right adjustments at halftime. Won the second half 24-0.",
+  "Lane Stadium doesn't care about rankings. Ranked teams come here and leave with losses. #HokieNation",
+  "This offense is completely clicking right now. The balance between run and pass is just beautiful.",
+  "Nobody plays for their fanbase harder than these Hokies. You can feel it on every play. Proud of them.",
+  "VT is going bowling for the 26th time in program history. Commitment to excellence never wavers. 🦃",
+  "Gobbler Country has never been this loud in recent memory. This team is special. Trust the process.",
+  "Hokie defense has given up exactly ZERO points in the fourth quarter this season. Unbelievable stat.",
+  "The way VT fans pack the stadium for night games is something other fanbases need to study and learn.",
+  "Comeback win from 17 down. THAT is what Hokie football is about. Never quit, never give up. 🦃🟠",
+  "Lane Stadium upper deck shaking on that last touchdown. I've never felt anything like it. Amazing.",
+  "Virginia Tech in the AP poll for the first time in years! The program is BACK and healthy. Hokies rise!",
+  "This is what we waited for. The culture shift is real and the results are showing on the scoreboard.",
+  "Hokies travel to ranked opponents and just don't lose. The confidence on this roster is CONTAGIOUS.",
+  "End of season rankings looking amazing for VT. The program is heading in the absolute right direction.",
 ];
 
 /* ══════════════════════════════════════════════════════
@@ -485,31 +438,31 @@ const TARHEEL_AUTHORS: Auth[] = [
 ];
 
 const TARHEEL_TEXTS = [
-  "When Carolina is playing like this the Smith Center feels genuinely magical. This team is built differently from anything we've had in years. Let's go Heels! 💙",
-  "Carolina Blue isn't just a color on a jersey. It is a complete way of life and a lifelong identity. #GoHeels 💙",
-  "What Hubert Davis has constructed in Chapel Hill is something truly special. The entire culture of this program has been elevated.",
-  "The Dean Dome was absolutely ROCKING tonight from opening tip to final horn. Carolina fans came ready to party. 💙 #TarHeelNation",
-  "UNC's offense is just completely free-flowing right now. Every player on the court knows exactly where to be and when. It's beautiful.",
-  "Rival fans walked into the Dean Dome thinking they had a chance. That was the last optimistic thought they had. Bless their hearts. 💙 #GoHeels",
-  "Chapel Hill in March is quite simply the best place in the entire world to be a sports fan. Tournament season is HERE. 💙 #TarHeelNation",
-  "Carolina's zone defense completely smothered them in the second half. Not a single clean look. Heels win in a blowout.",
-  "Eight guys on this Tar Heel roster can legitimately start for almost any other program in America. The depth is unreal.",
-  "Hubert Davis is recruiting at an elite level every single cycle. The next generation of Tar Heels is already on campus. 💙",
-  "Fourteen of 22 from three-point range tonight. The Carolina offense was running like a machine. Just genuinely beautiful basketball. 💙",
-  "The Carolina-Duke rivalry is the single greatest matchup in all of sports and anyone who hasn't witnessed it in person hasn't lived.",
-  "Dean Smith would look at this group and be completely overjoyed. They play the game with class and compete with everything they have. 💙",
-  "There is no way to properly describe the Smith Center atmosphere on a rivalry night to someone who hasn't experienced it. Just go.",
-  "The Tar Heels are hitting their absolute peak at the exact right moment in the calendar. This team is tournament-ready.",
-  "Carolina Blue has been spotted in 14 different states this week alone. The Tar Heel fanbase goes everywhere. No exceptions.",
-  "The heart and passion this team plays with every night bleeds right through the television screen. I feel it from the couch.",
-  "87 percent from the free-throw line all season. That is championship-caliber execution in the most critical moments.",
-  "Chapel Hill is objectively the greatest college town in America and I am absolutely not taking any questions on that topic. 💙 #GoHeels",
-  "Eight straight wins and every one of them has been at peak Carolina basketball. This is what the program is built for.",
-  "Tar Heels are a top-5 program nationally right now. Back where they belong. Blue Heaven is officially open. 💙",
-  "The ball movement this season has been surgical-level precision. Most genuinely unselfish team I have watched in years. Elite.",
-  "A pre-game walk through Chapel Hill before a big home game at the Dean Dome is as close to heaven as it gets. 💙",
-  "A legitimate ranked opponent tonight and Carolina made them look completely ordinary. This team is playing at a different level.",
-  "Final Four or we riot. We have the talent, the coaching, and the culture. Every ingredient is in place. BELIEVE. 💙 #GoHeels",
+  "The Smith Center when Carolina is rolling is pure magic. This team is built different this year. Let's go Heels! 💙",
+  "Carolina Blue is not just a color — it's a way of life. #GoHeels 💙",
+  "Hubert Davis has built something truly special in Chapel Hill. The culture is completely transformed.",
+  "The Dean Dome is ROCKING tonight. Carolina fans showed up and showed OUT. 💙 #TarHeelNation",
+  "UNC's offense is just flowing right now. Every single player knows where to be and when. Beautiful game.",
+  "Rival fans really thought they'd come into the Dean Dome and win. Bless their hearts. 💙 #GoHeels",
+  "Chapel Hill in March is the greatest place on the planet. Tournament time, baby! 💙 #TarHeelNation",
+  "Carolina's defense locked them up in the second half. Nothing was getting through that zone. Heels win!",
+  "The Heels' depth this year is ridiculous. Eight guys can legitimately start on any team in America.",
+  "Hubert keeps recruiting at an elite level. The next generation of Tar Heels is already here. 💙",
+  "UNC's three-point shooting was AUTOMATIC tonight. 14 of 22 from deep. Just beautiful basketball. 💙",
+  "The Carolina-Duke rivalry is the greatest in sports. Anyone who says otherwise simply hasn't seen it live.",
+  "Dean Smith would be so incredibly proud of this group. They play the game the right way. Go Heels! 💙",
+  "Smith Center atmosphere on a rivalry night is an experience that you truly cannot describe to anyone.",
+  "Tar Heels are playing their best basketball of the season at exactly the right time. Tournament ready!",
+  "Carolina Blue has been spotted in 14 different states this weekend. The fanbase travels EVERYWHERE.",
+  "This team plays with so much heart and passion. You can feel their connection through the TV screen.",
+  "UNC's free-throw shooting has been immaculate this season. 87% from the stripe. Championship-level.",
+  "Chapel Hill is literally the best college town in America and I will not be taking questions. 💙 #GoHeels",
+  "The Heels have won 8 straight. Peak performance. Peak basketball. This is Carolina doing its thing.",
+  "Tar Heels in the top 5 nationally! Program is back where it absolutely belongs. Blue heaven! 💙",
+  "Carolina's ball movement is surgical this season. Most unselfish team I've watched in years. Elite.",
+  "Nothing quite like a walk through Chapel Hill before a big Carolina home game. Heaven on earth. 💙",
+  "UNC made a ranked team look completely ordinary tonight. This team is on a completely different level.",
+  "Final Four or bust? We have the talent. We have the coaching. We have the culture. BELIEVE. 💙 #GoHeels",
 ];
 
 /* ══════════════════════════════════════════════════════
@@ -527,31 +480,31 @@ const WARRIOR_AUTHORS: Auth[] = [
 ];
 
 const WARRIOR_TEXTS = [
-  "Steph Curry is the most entertaining player in the history of professional basketball. The man plays with zero conscience from three and I love every second. 🏀💛",
-  "Chase Center atmosphere last night was at a different tier entirely. Strength in Numbers is not a slogan, it is a statement of fact. Dubs up!",
-  "Jimmy Butler has given this team exactly what it was missing. His competitive intensity raises the standard for everyone around him every single day.",
-  "Steph just went for 47 on 12 made threes. I genuinely do not believe any player in history has changed the sport more than this man. 💛💙🏀",
-  "The Warriors' motion offense remains the most gorgeous and complex basketball being played anywhere in the NBA right now.",
-  "Dub Nation showed up to TD Garden in full force last night. 5,000 Warriors fans in enemy territory making the building feel like Chase Center. 💙💛",
-  "Steve Kerr's timeout sequencing in the fourth quarter tonight was an absolute masterclass in fourth-quarter game management.",
-  "Strength in Numbers is a living philosophy in this locker room. Every player who sees the floor makes a real contribution.",
-  "Chase Center was physically SHAKING after that Steph buzzer-beater. Eighteen thousand people losing their absolute minds at once. 💙💛",
-  "Warriors defense held a genuine top-5 offense to 89 points. The scheme Kerr runs is on an elite level night after night. Dub Nation!",
-  "Steph Curry's pregame warmup brings 18,000 fans into a breathless silence. That is the kind of respect you earn over a career like his.",
-  "The Warriors have trotted out 12 different starting lineups this year and keep winning. You cannot teach that kind of roster depth.",
-  "Draymond Green's IQ and leadership has fundamentally altered the way every player around him operates. Most underrated every single year.",
-  "Steph and Jimmy Butler in the fourth quarter is completely unguardable. Every defensive scheme eventually falls apart against that combination.",
-  "Watching the Warriors methodically close out fourth quarters is genuinely therapeutic. This team knows exactly how to finish games.",
-  "Best food, best vibe, best team. Chase Center wins the NBA on every single dimension. This is Dub Nation HQ.",
-  "Twelve wins in games decided by five or fewer points. The Warriors in clutch time are a completely different team. ELITE closing unit.",
-  "The Splash Brothers reunion nobody thought was possible but everyone secretly needed. This combination is absolutely magical to watch.",
-  "Been a Warriors fan since the Run TMC days. This current era might legitimately be the most exciting basketball I have ever watched.",
-  "Curry improving his ball handling in traffic at 36 years old is a genuine medical marvel. WHAT IS HAPPENING WITH THIS MAN.",
-  "No team in the entire NBA plays with more energy for their home crowd than the Golden State Warriors at Chase Center. That is just a fact.",
-  "The locker room footage after last night's win hit the team's social media and these guys genuinely love being around each other. Special.",
-  "Dub Nation is boarding flights to every road arena this year. Golden State fans have absolutely no off switch. 💙💛",
-  "Twenty-eight passes before the wide-open three drops in. That is not an accident or a fluke. That is years of repetition and practice.",
-  "Championship is the only acceptable outcome. This roster was assembled for one reason. Strength in Numbers. Believe it. 💙💛🏆",
+  "Steph Curry is genuinely the most fun player in NBA history to watch. That man has zero conscience from deep. 🏀💛",
+  "Chase Center atmosphere last night was on another level. Strength in Numbers forever. Dubs up!",
+  "Jimmy Butler has been exactly what this team needed. His competitive fire elevates everyone around him.",
+  "Curry just dropped 47 points on 12 threes. I'm not sure anyone has ever changed the game more. 💛💙🏀",
+  "The Warriors' motion offense is still the most beautiful basketball being played in the NBA today.",
+  "Dub Nation road warriors showed out in Boston last night. 5,000 Warriors fans in TD Garden. 💙💛",
+  "Steve Kerr's timeout management in the fourth quarter was absolutely masterclass coaching tonight.",
+  "Strength in Numbers isn't just a slogan — it's a philosophy. Every rotation player contributes.",
+  "Chase Center was SHAKING on that last Steph buzzer-beater. I've never heard anything louder. 💙💛",
+  "Warriors defense held a top-5 offense to 89 points. The scheme is completely elite. Dub Nation!",
+  "Curry's warmup routine at Chase Center brings 18,000 fans to complete and total silence. Pure respect.",
+  "The Warriors have won games with 12 different starting lineups this year. That's called depth.",
+  "Draymond's leadership and IQ have changed how everyone around him plays. Underrated every single year.",
+  "Jimmy + Steph in the fourth quarter is literally unguardable. Every defense breaks down eventually.",
+  "Dub Nation watching the Warriors close out games late is the most stress-relieving thing in existence.",
+  "Chase Center has the best food in the NBA, the best atmosphere in the NBA, and the best team. Winning!",
+  "Warriors are 12-3 in games decided by 5 or fewer points. This team knows how to close. ELITE.",
+  "The splash brothers reunion nobody asked for but everyone needed. This combination is genuinely special.",
+  "I've been a Warriors fan since Run TMC. This current era might be the most exciting basketball I've seen.",
+  "Curry's handles in traffic are getting better every single year. At 36 years old. WHAT IS HAPPENING.",
+  "No team in the NBA plays harder for their home crowd than the Warriors do at Chase Center. Fact.",
+  "Warriors locker room energy after last night's win was captured on the team's IG. These guys LOVE each other.",
+  "Dub Nation is traveling to every road game this year. Golden State fans are EVERYWHERE. 💙💛",
+  "The offense moved the ball 28 times before the open three. That's not luck. That's what practice does.",
+  "Championship or nothing. This roster is built for a title run. Strength in Numbers. Believe. 💙💛🏆",
 ];
 
 /* ══════════════════════════════════════════════════════
@@ -569,31 +522,31 @@ const LAKER_AUTHORS: Auth[] = [
 ];
 
 const LAKER_TEXTS = [
-  "LeBron James is doing things at 39 years old that make no physiological sense to any doctor or trainer on the planet. Greatest athlete alive, period. Laker Nation 💜💛",
-  "Luka plus LeBron chemistry has developed faster and better than even the most optimistic projection anyone made. Just wow.",
-  "Crypto.com Arena was absolutely ELECTRIC tonight. Wall-to-wall purple and gold and the building was vibrating. Laker Nation is fully alive.",
-  "35 points, 10 rebounds, 10 assists from LeBron at 39 years old. Nobody in the history of this sport has done what this man is currently doing.",
-  "Anthony Davis as the rim anchor has completely transformed the identity of this defense. The anchor is BACK and locked in. 💜💛",
-  "Laker Nation took over Madison Square Garden last night. Purple and gold in every section of the building. We travel everywhere.",
-  "LeBron, Luka, and AD sharing the floor together is simply not a fair situation for any opposing defense in this league.",
-  "JJ Redick's offensive system meshes perfectly with the personnel he inherited. Every adjustment this coaching staff has made has worked.",
-  "Crypto.com Arena has the most electric regular-season atmosphere in the NBA and that is simply not an argument worth having.",
-  "Twenty-six and eight and eight per game with 39-year-old legs. The GOAT conversation reached its final conclusion a long time ago.",
-  "Lakers bench contributors have been the most underappreciated storyline of this season. Eight guys making meaningful plays every single night.",
-  "From Los Angeles to London, from Lagos to Tokyo — the global Laker Nation fanbase is the largest and most passionate in all of sports. 💜💛",
-  "Anthony Davis just altered six shots and personally shut down their entire interior game. When he is locked in like this nobody beats us.",
-  "LeBron's court vision at year 23 is somehow still operating at the absolute peak of what is humanly possible. Truly remarkable.",
-  "Purple and gold will be visible in every single playoff arena in America this postseason. Laker Nation does not stay home.",
-  "Luka's handle when a defender is right in his chest is just disgustingly unfair basketball. There is no legal way to guard this man.",
-  "Ten straight wins for the Lakers. Championship-level DNA takes over in the second half of the season. HERE WE GO. 🏆",
-  "JJ Redick has made LeBron an even more efficient facilitator and decision-maker. The offensive system is brilliant.",
-  "The depth is verified. The talent is undeniable. The chemistry is real. The championship window for Laker Nation is completely OPEN.",
-  "LeBron pacing the team in every major statistical category at 39 years old is a fact that defies every scientific explanation.",
-  "MSG booing LeBron the way they do is just audible fear from people who know what is about to happen to them. 💜💛",
-  "Crypto.com Arena in the playoffs with this crowd is going to be at a completely different level. Home court will matter.",
-  "Laker Nation online never sleeps. We celebrate, we break down film, we grind 24 hours a day. Purple and gold never stops.",
-  "LeBron said publicly that he wants to win one more championship with Luka. That single quote should terrify every front office in the NBA.",
-  "Seventeen banners in the rafters and the eighteenth one is being loaded up. Laker Nation believes. Purple and gold forever. 💜💛🏆",
+  "LeBron James is still doing things at age 39 that make no physical sense. Greatest athlete alive. Laker Nation 💜💛",
+  "Luka + LeBron chemistry is something I genuinely did not expect to be this good this quickly. WOW.",
+  "Crypto.com Arena was ELECTRIC tonight. Purple and gold everywhere you look. Laker Nation is ALIVE.",
+  "LeBron just had a 35/10/10 triple-double at 39 years old. Nobody in history has done what he's doing.",
+  "AD's interior presence has completely transformed this team's defense. The anchor is BACK. 💜💛",
+  "Laker Nation traveled to Madison Square Garden in full force last night. Purple and gold everywhere.",
+  "LeBron, Luka, and AD on the same team is genuinely unfair. The rest of the league has no answer for this.",
+  "JJ Redick's offensive system is working perfectly with this roster. These adjustments have been brilliant.",
+  "Crypto.com Arena has the best atmosphere in the entire NBA. Saying anything else is just incorrect.",
+  "LeBron is averaging 26-8-8 with 39-year-old legs. The GOAT conversation is settled once and for all.",
+  "Lakers bench depth this year has been the real unsung hero. Eight guys contributing every single night.",
+  "Laker Nation from LA to London, Lagos to Tokyo — the global fanbase is completely unmatched. 💜💛",
+  "AD protecting the rim like it's personal tonight. 6 blocks and just completely changed the game.",
+  "LeBron's court vision at this stage of his career is still somehow at the absolute peak of his powers.",
+  "Purple and gold will be flying in every single arena in America this playoff season. Laker Nation travels.",
+  "Luka's handle under pressure is just disgustingly unfair. How is any defender supposed to stop this guy.",
+  "The Lakers are on a 10-game win streak. Championship DNA kicks in late in the season. HERE WE GO. 🏆",
+  "JJ Redick has turned LeBron into an even more efficient passer. The offensive system is just brilliant.",
+  "Laker Nation has waited for this. The depth is real. The talent is real. The championship window is OPEN.",
+  "LeBron leading the team in every statistical category at 39 is something that makes no sense to anyone.",
+  "The Garden booing LeBron is their way of saying they're scared. And they absolutely should be. 💜💛",
+  "Crypto.com Arena is going to be insane in the playoffs. Home court matters when the crowd is THIS loud.",
+  "Lakers Twitter never sleeps. We celebrate, we analyze, we grind. Purple and gold around the clock.",
+  "LeBron told reporters he wants to win one more with Luka. That quote alone should terrify every team.",
+  "17 banners. The next one is coming. Laker Nation believes. Purple and gold forever. 💜💛🏆",
 ];
 
 /* ══════════════════════════════════════════════════════
@@ -611,31 +564,31 @@ const CALGARY_AUTHORS: Auth[] = [
 ];
 
 const CALGARY_TEXTS = [
-  "The Flames power play tonight was a work of complete art. Every unit clicking, every opportunity converting. C of Red! 🔴🔥",
-  "Saddledome on a Flames victory night is an atmosphere that rivals any building in the NHL. The C of Red burns brightest. 🔴🔥",
-  "Calgary's defensive structure this season has been remarkably consistent. Nobody is getting clean looks, period.",
-  "Nineteen thousand red jerseys packed into the Dome tonight. The C of Red in full effect is something words genuinely struggle to capture.",
-  "Flames fourth-line energy sets the tone for the entire team from the very first shift. Love the identity this group has built.",
-  "Huberdeau is getting back to the player we signed. The chemistry with his new linemates is building into something real.",
-  "The goaltending situation in Calgary has completely stabilized. This team can absolutely make a serious run at a playoff spot.",
-  "The Saddledome during a Calgary playoff push is a different kind of loud. Pure magic from the opening faceoff. 🔴🔥",
-  "Zero goals against on 12 straight penalty kill opportunities since the trade deadline. The PK unit is on an elite level.",
-  "C of Red travels. Spotted Flames fans in eight different cities on this road trip. Best travelling fanbase in the entire NHL.",
-  "Calgary depth scoring completely stepped up through the injury stretch. This team has real layers of contributors.",
-  "Nazem Kadri's compete level is absolutely contagious. Every player around him elevates because of his presence.",
-  "Flames are sitting just two points out of a wild card spot in the Western Conference. This race is completely real. BELIEVE.",
-  "Calgary's young defensive core is developing ahead of schedule. The future of this blue line is genuinely exciting.",
-  "The Saddledome gets loud in a way that is unique to this market. I will not be accepting counter-arguments on this.",
-  "Flames ownership has fully committed to building a legitimate contender. The pieces are assembling themselves nicely.",
-  "C of Red faithful made a six-hour drive to Edmonton just to cheer on their team. That is what real dedication looks like. 🔴🔥",
-  "The new arena coming to Calgary is going to completely transform this franchise. The C of Red is on the rise.",
-  "Flames are playing 200-foot hockey in every single zone right now. Every backcheck, every blocked shot, every board battle.",
-  "Calgary's special teams have made a total 180 since the coaching adjustment was made mid-season. The difference is dramatic.",
-  "That OT winner had the Saddledome at a volume I've never personally experienced from 19,000 people in one room. 🔴",
-  "Flames fans who make the drive from Saskatchewan for postseason games — you are the heartbeat of this fanbase. Thank you.",
-  "C of Red fills the home building and then shows up in every road arena on the schedule. This group should be so proud.",
-  "Eight weeks remaining in the regular season and the Flames are alive in the race. Let's GOOO Calgary! 🔴🔥",
-  "When this Flames team is fully clicking they are one of the most thrilling teams to watch in the entire NHL. Trust the process.",
+  "The Flames power play looked absolutely FILTHY tonight. That unit is clicking on all cylinders. C of Red! 🔴🔥",
+  "Saddledome atmosphere on a Flames win is completely electric. C of Red burns the brightest. 🔴🔥",
+  "Flames' defensive structure this season has been completely elite. Nobody is getting clean looks.",
+  "C of Red in full effect tonight at the Dome. 19,000 red jerseys is just something you can't describe.",
+  "Flames fourth-line energy is contagious right now. Sets the tone every single night. Love this team.",
+  "Jonathan Huberdeau is finding his game again. The chemistry with the new linemates is developing perfectly.",
+  "Calgary's goaltending situation has stabilized beautifully. This team can go on a serious run right now.",
+  "The Saddledome rocks like no other building in the NHL when Calgary is in a playoff race. Pure magic.",
+  "Flames penalty kill unit has been absolutely ELITE since the trade deadline. Zero goals against in 12 tries.",
+  "C of Red travels. Spotted Flames fans in 8 different cities this road trip. Best fans in the NHL period.",
+  "Calgary depth scoring has completely saved this team during the injury stretch. Everyone stepped up.",
+  "Nazem Kadri is elevating every single player around him. His compete level is absolutely infectious.",
+  "The Flames are right in the thick of the Western playoff race. Two points out of a wild card spot. BELIEVE.",
+  "Calgary's young defensemen are developing faster than anyone expected. The future is genuinely bright.",
+  "Saddledome gets louder than any other building in the league. I will not be taking questions on this.",
+  "Flames ownership has committed to building a contender. The pieces are starting to come together perfectly.",
+  "C of Red faithful drove 6 hours to Edmonton to show support. That is the definition of dedication. 🔴🔥",
+  "New Scotiabank Arena in the future is going to be INCREDIBLE for this franchise. Calgary is on the rise.",
+  "Flames are playing 200-foot hockey right now. Backchecking, blocking shots, winning board battles.",
+  "Calgary's special teams have turned completely around since the coaching adjustment. Big difference.",
+  "The Dome was rocking on that OT winner. I've never heard 19,000 people make that much pure noise. 🔴",
+  "Flames fans who drive from Saskatchewan for playoff games deserve a special shoutout. You're amazing.",
+  "C of Red is in the building AND in the road arena. Calgary fans show up everywhere. Proud of this group.",
+  "Two months left in the regular season. Flames are alive. The race is real. Let's GOOO Calgary! 🔴🔥",
+  "When this team clicks, they are legitimately one of the most exciting teams in the entire NHL. Believe.",
 ];
 
 /* ══════════════════════════════════════════════════════
