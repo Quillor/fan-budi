@@ -21,6 +21,20 @@ Stack: React 18 + TypeScript + Express + Vite + Tailwind CSS v3 + shadcn/ui.
 | `/search` | Search |
 | `/notifications` | Notifications |
 | `/settings` | Settings |
+| `/admin` | AdminDashboard (root with KPI cards) |
+| `/admin/moderation` | Content Moderation queue |
+| `/admin/post-analytics` | Post Analytics |
+| `/admin/users` | User Management |
+| `/admin/nations` | Nation Admin |
+| `/admin/leaderboards` | Leaderboard Management |
+| `/admin/games` | Games Schedule |
+| `/admin/live-games` | Live Game Monitor |
+| `/admin/app-analytics` | App Analytics |
+| `/admin/errors` | Error Monitor |
+| `/admin/feature-flags` | Feature Flags |
+| `/admin/notifications` | Notification Manager |
+| `/admin/onboarding` | Onboarding Funnel |
+| `/admin/monetization` | Business Monetization |
 
 ### Layout
 - **Mobile** (`< lg`): AppHeaderSection (fixed top) + scrollable feed + MobileNavigationSection (fixed bottom, 5 items)

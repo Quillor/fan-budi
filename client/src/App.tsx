@@ -44,6 +44,20 @@ const Notifications = lazy(() => import("@/pages/Notifications").then(m => ({ de
 const Search       = lazy(() => import("@/pages/Search").then(m => ({ default: m.Search })));
 const NotFound     = lazy(() => import("@/pages/not-found"));
 const PreviewSeed  = lazy(() => import("@/pages/PreviewSeed").then(m => ({ default: m.PreviewSeed })));
+const AdminDashboard     = lazy(() => import("@/pages/admin/AdminDashboard").then(m => ({ default: m.AdminDashboard })));
+const ContentModeration  = lazy(() => import("@/pages/admin/ContentModeration").then(m => ({ default: m.ContentModeration })));
+const PostAnalytics      = lazy(() => import("@/pages/admin/PostAnalytics").then(m => ({ default: m.PostAnalytics })));
+const UserManagement     = lazy(() => import("@/pages/admin/UserManagement").then(m => ({ default: m.UserManagement })));
+const NationAdmin        = lazy(() => import("@/pages/admin/NationAdmin").then(m => ({ default: m.NationAdmin })));
+const LeaderboardMgmt    = lazy(() => import("@/pages/admin/LeaderboardManagement").then(m => ({ default: m.LeaderboardManagement })));
+const GamesSchedule      = lazy(() => import("@/pages/admin/GamesSchedule").then(m => ({ default: m.GamesSchedule })));
+const LiveGameMonitor    = lazy(() => import("@/pages/admin/LiveGameMonitor").then(m => ({ default: m.LiveGameMonitor })));
+const AppAnalyticsPage   = lazy(() => import("@/pages/admin/AppAnalytics").then(m => ({ default: m.AppAnalytics })));
+const ErrorMonitor       = lazy(() => import("@/pages/admin/ErrorMonitor").then(m => ({ default: m.ErrorMonitor })));
+const FeatureFlagsPage   = lazy(() => import("@/pages/admin/FeatureFlags").then(m => ({ default: m.FeatureFlags })));
+const NotificationMgr    = lazy(() => import("@/pages/admin/NotificationManager").then(m => ({ default: m.NotificationManager })));
+const OnboardingFunnel   = lazy(() => import("@/pages/admin/OnboardingFunnel").then(m => ({ default: m.OnboardingFunnel })));
+const MonetizationPage   = lazy(() => import("@/pages/admin/Monetization").then(m => ({ default: m.Monetization })));
 
 function PageLoader() {
   return (
@@ -73,6 +87,20 @@ function Router() {
         <Route path="/search" component={Search} />
         {/* DEV-ONLY: temporary seed content review page — remove before production */}
         <Route path="/preview-seed" component={PreviewSeed} />
+        <Route path="/admin" component={AdminDashboard} />
+        <Route path="/admin/moderation" component={ContentModeration} />
+        <Route path="/admin/post-analytics" component={PostAnalytics} />
+        <Route path="/admin/users" component={UserManagement} />
+        <Route path="/admin/nations" component={NationAdmin} />
+        <Route path="/admin/leaderboards" component={LeaderboardMgmt} />
+        <Route path="/admin/games" component={GamesSchedule} />
+        <Route path="/admin/live-games" component={LiveGameMonitor} />
+        <Route path="/admin/app-analytics" component={AppAnalyticsPage} />
+        <Route path="/admin/errors" component={ErrorMonitor} />
+        <Route path="/admin/feature-flags" component={FeatureFlagsPage} />
+        <Route path="/admin/notifications" component={NotificationMgr} />
+        <Route path="/admin/onboarding" component={OnboardingFunnel} />
+        <Route path="/admin/monetization" component={MonetizationPage} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

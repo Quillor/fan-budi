@@ -1,0 +1,316 @@
+export interface KpiCard {
+  id: string;
+  title: string;
+  value: string;
+  change: string;
+  changeType: "up" | "down" | "neutral";
+  icon: string;
+  route: string;
+  color: string;
+}
+
+export interface ModerationItem {
+  id: string;
+  type: "post" | "comment" | "media";
+  author: string;
+  avatar: string;
+  content: string;
+  reportCount: number;
+  reason: string;
+  nation: string;
+  timestamp: string;
+  status: "pending" | "approved" | "rejected";
+}
+
+export interface PostAnalytic {
+  id: string;
+  title: string;
+  author: string;
+  nation: string;
+  views: number;
+  likes: number;
+  comments: number;
+  shares: number;
+  engagementRate: number;
+  timestamp: string;
+}
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  username: string;
+  avatar: string;
+  email: string;
+  nations: string[];
+  joinDate: string;
+  lastActive: string;
+  status: "active" | "suspended" | "banned";
+  postsCount: number;
+  reportsCount: number;
+}
+
+export interface NationStat {
+  id: string;
+  name: string;
+  logo: string;
+  members: number;
+  memberChange: number;
+  activePct: number;
+  postsToday: number;
+  engagementScore: number;
+  topContributor: string;
+  league: string;
+}
+
+export interface ScheduledGame {
+  id: string;
+  homeTeam: string;
+  awayTeam: string;
+  league: string;
+  date: string;
+  time: string;
+  venue: string;
+  status: "scheduled" | "live" | "final" | "postponed";
+  homeScore?: number;
+  awayScore?: number;
+  broadcast: string;
+}
+
+export interface LiveGameStat {
+  id: string;
+  matchup: string;
+  league: string;
+  activeFans: number;
+  postsPerMin: number;
+  peakViewers: number;
+  sentiment: number;
+  status: "pre-game" | "live" | "halftime" | "final";
+  elapsed: string;
+}
+
+export interface AppMetric {
+  label: string;
+  value: string;
+  change: string;
+  changeType: "up" | "down" | "neutral";
+  sparkline: number[];
+}
+
+export interface ErrorEntry {
+  id: string;
+  message: string;
+  count: number;
+  lastSeen: string;
+  severity: "critical" | "warning" | "info";
+  source: string;
+  status: "open" | "resolved" | "ignored";
+}
+
+export interface FeatureFlag {
+  id: string;
+  name: string;
+  description: string;
+  enabled: boolean;
+  scope: "global" | "nation" | "beta";
+  nations?: string[];
+  updatedAt: string;
+}
+
+export interface ScheduledNotification {
+  id: string;
+  title: string;
+  body: string;
+  target: "all" | "nation" | "segment";
+  targetValue?: string;
+  scheduledFor: string;
+  status: "draft" | "scheduled" | "sent" | "failed";
+  deliveredCount?: number;
+  openRate?: number;
+}
+
+export interface FunnelStep {
+  name: string;
+  users: number;
+  dropoff: number;
+}
+
+export interface RevenueMetric {
+  label: string;
+  value: string;
+  change: string;
+  changeType: "up" | "down" | "neutral";
+}
+
+export interface RevenueStream {
+  name: string;
+  amount: number;
+  pct: number;
+  color: string;
+}
+
+export const adminKpiCards: KpiCard[] = [
+  { id: "moderation", title: "Moderation Queue", value: "23", change: "+5 today", changeType: "up", icon: "fa-solid fa-shield-halved", route: "/admin/moderation", color: "#EF4444" },
+  { id: "post-analytics", title: "Post Analytics", value: "12.4K", change: "+18% engagement", changeType: "up", icon: "fa-solid fa-chart-line", route: "/admin/post-analytics", color: "#3B82F6" },
+  { id: "users", title: "User Management", value: "84.2K", change: "+1.2K this week", changeType: "up", icon: "fa-solid fa-users", route: "/admin/users", color: "#8B5CF6" },
+  { id: "nations", title: "Nation Admin", value: "9", change: "3 high activity", changeType: "neutral", icon: "fa-solid fa-flag", route: "/admin/nations", color: "#F59E0B" },
+  { id: "leaderboards", title: "Leaderboards", value: "9", change: "Season 3 active", changeType: "neutral", icon: "fa-solid fa-trophy", route: "/admin/leaderboards", color: "#10B981" },
+  { id: "games", title: "Games Schedule", value: "47", change: "12 this week", changeType: "neutral", icon: "fa-solid fa-calendar", route: "/admin/games", color: "#06B6D4" },
+  { id: "live-games", title: "Live Monitor", value: "3", change: "2.1K active fans", changeType: "up", icon: "fa-solid fa-tower-broadcast", route: "/admin/live-games", color: "#EC4899" },
+  { id: "app-analytics", title: "App Analytics", value: "28.1K", change: "DAU +12%", changeType: "up", icon: "fa-solid fa-chart-pie", route: "/admin/app-analytics", color: "#6366F1" },
+  { id: "errors", title: "Error Monitor", value: "7", change: "2 critical", changeType: "down", icon: "fa-solid fa-triangle-exclamation", route: "/admin/errors", color: "#F97316" },
+  { id: "feature-flags", title: "Feature Flags", value: "14", change: "3 in beta", changeType: "neutral", icon: "fa-solid fa-toggle-on", route: "/admin/feature-flags", color: "#14B8A6" },
+  { id: "notifications", title: "Notifications", value: "5", change: "2 scheduled", changeType: "neutral", icon: "fa-solid fa-bell", route: "/admin/notifications", color: "#A855F7" },
+  { id: "onboarding", title: "Onboarding Funnel", value: "67%", change: "+3% completion", changeType: "up", icon: "fa-solid fa-user-plus", route: "/admin/onboarding", color: "#0EA5E9" },
+  { id: "monetization", title: "Monetization", value: "$42.8K", change: "+22% MRR", changeType: "up", icon: "fa-solid fa-dollar-sign", route: "/admin/monetization", color: "#22C55E" },
+];
+
+export const moderationItems: ModerationItem[] = [
+  { id: "mod-1", type: "post", author: "ToxicFan99", avatar: "https://i.pravatar.cc/150?u=toxic1", content: "Inappropriate language targeting opposing fans after last night's game...", reportCount: 12, reason: "Hate speech", nation: "Caniac Nation", timestamp: "2 hours ago", status: "pending" },
+  { id: "mod-2", type: "comment", author: "SpamBot_342", avatar: "https://i.pravatar.cc/150?u=spam1", content: "Check out this amazing deal on sports gear! Click here for 90% off...", reportCount: 8, reason: "Spam", nation: "Laker Nation", timestamp: "3 hours ago", status: "pending" },
+  { id: "mod-3", type: "media", author: "AnonymousFan", avatar: "https://i.pravatar.cc/150?u=anon1", content: "Uploaded image flagged for potential copyrighted broadcast footage", reportCount: 5, reason: "Copyright", nation: "Duke Basketball", timestamp: "5 hours ago", status: "pending" },
+  { id: "mod-4", type: "post", author: "AngryHokie", avatar: "https://i.pravatar.cc/150?u=hokie1", content: "Personal attack against another user in game thread...", reportCount: 7, reason: "Harassment", nation: "Hokie Nation", timestamp: "6 hours ago", status: "pending" },
+  { id: "mod-5", type: "comment", author: "FakeNews_Guy", avatar: "https://i.pravatar.cc/150?u=fake1", content: "Spreading unverified trade rumors as confirmed facts...", reportCount: 4, reason: "Misinformation", nation: "Warrior Nation", timestamp: "8 hours ago", status: "pending" },
+  { id: "mod-6", type: "post", author: "TrollMaster", avatar: "https://i.pravatar.cc/150?u=troll1", content: "Repeated baiting and inflammatory posts in game thread", reportCount: 15, reason: "Trolling", nation: "Wolfpack Football", timestamp: "1 hour ago", status: "pending" },
+  { id: "mod-7", type: "media", author: "SneakyPoster", avatar: "https://i.pravatar.cc/150?u=sneak1", content: "Graphic/violent image posted in family-friendly nation feed", reportCount: 20, reason: "Graphic content", nation: "Tarheel Nation", timestamp: "30 min ago", status: "pending" },
+];
+
+export const postAnalytics: PostAnalytic[] = [
+  { id: "pa-1", title: "Svechnikov's OT Winner!", author: "Brandon Hayes", nation: "Caniac Nation", views: 45200, likes: 3200, comments: 890, shares: 1200, engagementRate: 11.7, timestamp: "2 hours ago" },
+  { id: "pa-2", title: "Steph's 3-Point Record", author: "DeAndre Brooks", nation: "Warrior Nation", views: 38700, likes: 2800, comments: 650, shares: 980, engagementRate: 11.4, timestamp: "4 hours ago" },
+  { id: "pa-3", title: "Game Day Thread: Duke vs UNC", author: "Nicole Chen", nation: "Duke Basketball", views: 32100, likes: 2100, comments: 1540, shares: 430, engagementRate: 12.7, timestamp: "6 hours ago" },
+  { id: "pa-4", title: "Pack vs Clemson Recap", author: "Travis Sullivan", nation: "Wolfpack Football", views: 28400, likes: 1900, comments: 720, shares: 350, engagementRate: 10.5, timestamp: "8 hours ago" },
+  { id: "pa-5", title: "LeBron's Legacy Game", author: "Miguel Vargas", nation: "Laker Nation", views: 52300, likes: 4100, comments: 2100, shares: 1800, engagementRate: 15.3, timestamp: "1 day ago" },
+  { id: "pa-6", title: "Flames Rally from 3 Down", author: "Brooke Larson", nation: "Calgary Flames", views: 18200, likes: 1200, comments: 380, shares: 290, engagementRate: 10.3, timestamp: "1 day ago" },
+  { id: "pa-7", title: "Clemson's Championship Run", author: "Andre Washington", nation: "Clemson Nation", views: 24600, likes: 1700, comments: 590, shares: 410, engagementRate: 11.0, timestamp: "2 days ago" },
+  { id: "pa-8", title: "Hokies Stun #5 Seed", author: "Diego Ramirez", nation: "Hokie Nation", views: 21300, likes: 1500, comments: 480, shares: 320, engagementRate: 10.8, timestamp: "2 days ago" },
+];
+
+export const adminUsers: AdminUser[] = [
+  { id: "brandon-hayes", name: "Brandon Hayes", username: "@brandonh", avatar: "https://i.pravatar.cc/150?u=brandon", email: "brandon@email.com", nations: ["Caniac Nation", "Wolfpack Football"], joinDate: "Jan 2024", lastActive: "2 min ago", status: "active", postsCount: 342, reportsCount: 0 },
+  { id: "sofia-rodriguez", name: "Sofia Rodriguez", username: "@sofiarodriguez", avatar: "https://i.pravatar.cc/150?u=sofia", email: "sofia@email.com", nations: ["Caniac Nation", "Duke Basketball", "Tarheel Nation"], joinDate: "Mar 2024", lastActive: "15 min ago", status: "active", postsCount: 287, reportsCount: 1 },
+  { id: "deandre-brooks", name: "DeAndre Brooks", username: "@deandreb", avatar: "https://i.pravatar.cc/150?u=deandre", email: "deandre@email.com", nations: ["Warrior Nation", "Laker Nation"], joinDate: "Feb 2024", lastActive: "1 hour ago", status: "active", postsCount: 198, reportsCount: 0 },
+  { id: "toxic-fan-99", name: "ToxicFan99", username: "@toxicfan99", avatar: "https://i.pravatar.cc/150?u=toxic1", email: "toxic@email.com", nations: ["Caniac Nation"], joinDate: "Dec 2024", lastActive: "3 hours ago", status: "suspended", postsCount: 45, reportsCount: 12 },
+  { id: "spam-bot", name: "SpamBot_342", username: "@spambot342", avatar: "https://i.pravatar.cc/150?u=spam1", email: "spam@email.com", nations: ["Laker Nation"], joinDate: "Jan 2025", lastActive: "5 hours ago", status: "banned", postsCount: 230, reportsCount: 28 },
+  { id: "nicole-chen", name: "Nicole Chen", username: "@nicolechen", avatar: "https://i.pravatar.cc/150?u=nicole", email: "nicole@email.com", nations: ["Duke Basketball", "Tarheel Nation"], joinDate: "Apr 2024", lastActive: "30 min ago", status: "active", postsCount: 156, reportsCount: 0 },
+  { id: "travis-sullivan", name: "Travis Sullivan", username: "@traviss", avatar: "https://i.pravatar.cc/150?u=travis", email: "travis@email.com", nations: ["Wolfpack Football", "Clemson Nation"], joinDate: "May 2024", lastActive: "45 min ago", status: "active", postsCount: 421, reportsCount: 2 },
+  { id: "miguel-vargas", name: "Miguel Vargas", username: "@miguelv", avatar: "https://i.pravatar.cc/150?u=miguel", email: "miguel@email.com", nations: ["Laker Nation"], joinDate: "Jun 2024", lastActive: "2 hours ago", status: "active", postsCount: 89, reportsCount: 0 },
+];
+
+export const nationStats: NationStat[] = [
+  { id: "caniac-nation", name: "Caniac Nation", logo: "/figmaAssets/logo-caniac-nation.png", members: 12400, memberChange: 340, activePct: 68, postsToday: 234, engagementScore: 87, topContributor: "Brandon Hayes", league: "NHL" },
+  { id: "wolfpack-football-nation", name: "Wolfpack Football", logo: "/figmaAssets/logo-wolfpack-football.png", members: 9800, memberChange: 210, activePct: 72, postsToday: 189, engagementScore: 91, topContributor: "Travis Sullivan", league: "ACC" },
+  { id: "duke-basketball-nation", name: "Duke Basketball", logo: "/figmaAssets/logo-duke-basketball.png", members: 15200, memberChange: 520, activePct: 74, postsToday: 312, engagementScore: 94, topContributor: "Nicole Chen", league: "ACC" },
+  { id: "clemson-nation", name: "Clemson Nation", logo: "/figmaAssets/logo-clemson.png", members: 8700, memberChange: 180, activePct: 61, postsToday: 145, engagementScore: 78, topContributor: "Andre Washington", league: "ACC" },
+  { id: "hokie-nation", name: "Hokie Nation", logo: "/figmaAssets/logo-hokie.png", members: 7300, memberChange: 120, activePct: 58, postsToday: 98, engagementScore: 72, topContributor: "Diego Ramirez", league: "ACC" },
+  { id: "tarheel-nation", name: "Tarheel Nation", logo: "/figmaAssets/logo-tarheel.png", members: 14100, memberChange: 430, activePct: 70, postsToday: 276, engagementScore: 89, topContributor: "Sarah Edwards", league: "ACC" },
+  { id: "warrior-nation", name: "Warrior Nation", logo: "/figmaAssets/logo-kentucky.png", members: 18900, memberChange: 680, activePct: 76, postsToday: 398, engagementScore: 95, topContributor: "DeAndre Brooks", league: "NBA" },
+  { id: "laker-nation", name: "Laker Nation", logo: "/figmaAssets/logo-wake-forest.png", members: 22300, memberChange: 890, activePct: 79, postsToday: 456, engagementScore: 96, topContributor: "Miguel Vargas", league: "NBA" },
+  { id: "calgary-flames", name: "Calgary Flames", logo: "/figmaAssets/logo-georgia-tech.png", members: 6200, memberChange: 95, activePct: 55, postsToday: 67, engagementScore: 65, topContributor: "Brooke Larson", league: "NHL" },
+];
+
+export const scheduledGames: ScheduledGame[] = [
+  { id: "g-1", homeTeam: "Carolina Hurricanes", awayTeam: "Tampa Bay Lightning", league: "NHL", date: "Mar 21", time: "7:00 PM", venue: "PNC Arena", status: "scheduled", broadcast: "ESPN+" },
+  { id: "g-2", homeTeam: "Golden State Warriors", awayTeam: "LA Lakers", league: "NBA", date: "Mar 21", time: "10:00 PM", venue: "Chase Center", status: "live", homeScore: 87, awayScore: 82, broadcast: "TNT" },
+  { id: "g-3", homeTeam: "Duke", awayTeam: "UNC", league: "ACC", date: "Mar 22", time: "6:00 PM", venue: "Cameron Indoor", status: "scheduled", broadcast: "ESPN" },
+  { id: "g-4", homeTeam: "Calgary Flames", awayTeam: "Edmonton Oilers", league: "NHL", date: "Mar 22", time: "9:00 PM", venue: "Scotiabank Saddledome", status: "scheduled", broadcast: "Sportsnet" },
+  { id: "g-5", homeTeam: "NC State", awayTeam: "Clemson", league: "ACC", date: "Mar 23", time: "3:30 PM", venue: "Carter-Finley Stadium", status: "scheduled", broadcast: "ACC Network" },
+  { id: "g-6", homeTeam: "Virginia Tech", awayTeam: "Wake Forest", league: "ACC", date: "Mar 23", time: "7:00 PM", venue: "Lane Stadium", status: "postponed", broadcast: "ACCN" },
+  { id: "g-7", homeTeam: "LA Lakers", awayTeam: "Phoenix Suns", league: "NBA", date: "Mar 24", time: "9:30 PM", venue: "Crypto.com Arena", status: "scheduled", broadcast: "NBA TV" },
+];
+
+export const liveGameStats: LiveGameStat[] = [
+  { id: "lg-1", matchup: "Warriors vs Lakers", league: "NBA", activeFans: 1240, postsPerMin: 18.5, peakViewers: 3200, sentiment: 78, status: "live", elapsed: "Q3 4:22" },
+  { id: "lg-2", matchup: "Hurricanes vs Lightning", league: "NHL", activeFans: 680, postsPerMin: 12.3, peakViewers: 1800, sentiment: 85, status: "pre-game", elapsed: "Starts in 45m" },
+  { id: "lg-3", matchup: "Duke vs UNC", league: "ACC", activeFans: 890, postsPerMin: 22.1, peakViewers: 2400, sentiment: 62, status: "halftime", elapsed: "Halftime" },
+];
+
+export const appMetrics: AppMetric[] = [
+  { label: "Daily Active Users", value: "28.1K", change: "+12%", changeType: "up", sparkline: [18, 20, 19, 22, 24, 23, 26, 28] },
+  { label: "Monthly Active Users", value: "142K", change: "+8%", changeType: "up", sparkline: [110, 115, 120, 125, 130, 135, 138, 142] },
+  { label: "Avg. Session Duration", value: "8m 42s", change: "+1m 12s", changeType: "up", sparkline: [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.7] },
+  { label: "Posts Created", value: "4,823", change: "+340 today", changeType: "up", sparkline: [3200, 3500, 3800, 4100, 4300, 4500, 4600, 4823] },
+  { label: "Retention (D7)", value: "43%", change: "+2%", changeType: "up", sparkline: [35, 36, 38, 39, 40, 41, 42, 43] },
+  { label: "Push Opt-In", value: "61%", change: "-1%", changeType: "down", sparkline: [65, 64, 63, 63, 62, 62, 61, 61] },
+  { label: "Crash-Free Rate", value: "99.7%", change: "+0.1%", changeType: "up", sparkline: [99.2, 99.3, 99.4, 99.5, 99.5, 99.6, 99.6, 99.7] },
+  { label: "API Latency (p95)", value: "142ms", change: "-18ms", changeType: "up", sparkline: [180, 175, 168, 160, 155, 150, 145, 142] },
+];
+
+export const errorEntries: ErrorEntry[] = [
+  { id: "err-1", message: "TypeError: Cannot read property 'avatar' of undefined", count: 342, lastSeen: "5 min ago", severity: "critical", source: "PostCard.tsx:89", status: "open" },
+  { id: "err-2", message: "NetworkError: Failed to fetch /api/feed", count: 128, lastSeen: "12 min ago", severity: "critical", source: "feedStore.ts:45", status: "open" },
+  { id: "err-3", message: "Image CDN timeout: media.d3.nhle.com", count: 89, lastSeen: "1 hour ago", severity: "warning", source: "PostImage.tsx:23", status: "open" },
+  { id: "err-4", message: "WebSocket disconnected: chat service", count: 45, lastSeen: "2 hours ago", severity: "warning", source: "ChatService.ts:112", status: "open" },
+  { id: "err-5", message: "Video playback failed: HLS stream error", count: 23, lastSeen: "3 hours ago", severity: "warning", source: "VideoPlayer.tsx:67", status: "resolved" },
+  { id: "err-6", message: "localStorage quota exceeded", count: 12, lastSeen: "6 hours ago", severity: "info", source: "cacheManager.ts:34", status: "ignored" },
+  { id: "err-7", message: "Unhandled promise rejection in notification service", count: 8, lastSeen: "1 day ago", severity: "info", source: "NotificationService.ts:89", status: "resolved" },
+];
+
+export const featureFlags: FeatureFlag[] = [
+  { id: "ff-1", name: "Live Game Chat", description: "Real-time chat during live games", enabled: true, scope: "global", updatedAt: "2 days ago" },
+  { id: "ff-2", name: "Video Stories", description: "Short-form video stories on profiles", enabled: false, scope: "beta", nations: ["Caniac Nation", "Warrior Nation"], updatedAt: "1 week ago" },
+  { id: "ff-3", name: "AI Content Moderation", description: "Automated content flagging using ML", enabled: true, scope: "global", updatedAt: "3 days ago" },
+  { id: "ff-4", name: "Dark Mode V2", description: "Enhanced dark mode with OLED black option", enabled: false, scope: "beta", nations: ["Laker Nation"], updatedAt: "5 days ago" },
+  { id: "ff-5", name: "Nation Polls", description: "In-feed polls for nation communities", enabled: true, scope: "nation", nations: ["Duke Basketball", "Tarheel Nation", "Wolfpack Football"], updatedAt: "1 day ago" },
+  { id: "ff-6", name: "Premium Badges", description: "Purchasable custom profile badges", enabled: false, scope: "global", updatedAt: "2 weeks ago" },
+  { id: "ff-7", name: "Push Notifications V2", description: "Rich push notifications with media", enabled: true, scope: "global", updatedAt: "4 days ago" },
+  { id: "ff-8", name: "Player Stats Integration", description: "Real-time player stats in posts", enabled: false, scope: "beta", nations: ["Caniac Nation", "Calgary Flames"], updatedAt: "1 week ago" },
+  { id: "ff-9", name: "Social Login", description: "Login with Google/Apple/X accounts", enabled: true, scope: "global", updatedAt: "3 weeks ago" },
+  { id: "ff-10", name: "Game Predictions", description: "Score prediction contests per game", enabled: true, scope: "nation", nations: ["Warrior Nation", "Laker Nation", "Caniac Nation", "Calgary Flames"], updatedAt: "6 days ago" },
+  { id: "ff-11", name: "Emoji Reactions", description: "Extended emoji reaction set on posts", enabled: false, scope: "beta", nations: ["Duke Basketball"], updatedAt: "2 days ago" },
+  { id: "ff-12", name: "Auto-Highlight Clips", description: "AI-generated highlight clips from game feeds", enabled: false, scope: "beta", nations: ["Wolfpack Football"], updatedAt: "1 week ago" },
+  { id: "ff-13", name: "Cross-Nation Threads", description: "Rivalry threads between nations", enabled: true, scope: "global", updatedAt: "5 days ago" },
+  { id: "ff-14", name: "Ad-Free Premium", description: "Premium tier removes all advertisements", enabled: true, scope: "global", updatedAt: "1 month ago" },
+];
+
+export const scheduledNotifications: ScheduledNotification[] = [
+  { id: "notif-1", title: "Game Day! Warriors vs Lakers", body: "The Bay Bridge rivalry continues tonight at 10 PM ET. Join the live thread!", target: "nation", targetValue: "Warrior Nation", scheduledFor: "Mar 21, 6:00 PM", status: "scheduled", deliveredCount: 0, openRate: 0 },
+  { id: "notif-2", title: "Duke vs UNC - Rivalry Week", body: "The biggest rivalry in college basketball is BACK. Get your predictions in!", target: "nation", targetValue: "Duke Basketball", scheduledFor: "Mar 22, 12:00 PM", status: "scheduled", deliveredCount: 0, openRate: 0 },
+  { id: "notif-3", title: "New Feature: Nation Polls!", body: "Vote on game predictions and hot takes in your nation feed.", target: "all", scheduledFor: "Mar 20, 9:00 AM", status: "sent", deliveredCount: 68400, openRate: 34.2 },
+  { id: "notif-4", title: "Welcome to FanBudi!", body: "Complete your profile to earn 500 bonus points in your first nation.", target: "segment", targetValue: "New Users (7d)", scheduledFor: "Daily 10:00 AM", status: "sent", deliveredCount: 1240, openRate: 52.1 },
+  { id: "notif-5", title: "Season Leaderboard Reset", body: "Season 3 starts Monday! All points reset — time to climb the ranks.", target: "all", scheduledFor: "Mar 25, 8:00 AM", status: "draft", deliveredCount: 0, openRate: 0 },
+];
+
+export const onboardingFunnel: FunnelStep[] = [
+  { name: "App Download", users: 24800, dropoff: 0 },
+  { name: "Account Created", users: 18600, dropoff: 25 },
+  { name: "Profile Setup", users: 14200, dropoff: 24 },
+  { name: "First Nation Joined", users: 11800, dropoff: 17 },
+  { name: "First Post/Comment", users: 8900, dropoff: 25 },
+  { name: "Day 7 Return", users: 6200, dropoff: 30 },
+];
+
+export const revenueMetrics: RevenueMetric[] = [
+  { label: "Monthly Recurring Revenue", value: "$42,800", change: "+22%", changeType: "up" },
+  { label: "Annual Run Rate", value: "$513,600", change: "+22%", changeType: "up" },
+  { label: "Average Revenue Per User", value: "$0.51", change: "+8%", changeType: "up" },
+  { label: "Paying Users", value: "3,420", change: "+18%", changeType: "up" },
+  { label: "Conversion Rate", value: "4.1%", change: "+0.3%", changeType: "up" },
+  { label: "Churn Rate", value: "5.2%", change: "-0.8%", changeType: "up" },
+  { label: "Lifetime Value", value: "$28.40", change: "+12%", changeType: "up" },
+  { label: "Customer Acq. Cost", value: "$3.20", change: "-15%", changeType: "up" },
+];
+
+export const revenueStreams: RevenueStream[] = [
+  { name: "Premium Subscriptions", amount: 18200, pct: 42.5, color: "#6366F1" },
+  { name: "In-App Ads", amount: 12400, pct: 29.0, color: "#3B82F6" },
+  { name: "Badge & Cosmetics", amount: 5800, pct: 13.5, color: "#10B981" },
+  { name: "Sponsored Content", amount: 4200, pct: 9.8, color: "#F59E0B" },
+  { name: "Affiliate/Merch", amount: 2200, pct: 5.2, color: "#EC4899" },
+];
+
+export const ADMIN_NAV_ITEMS = [
+  { label: "Dashboard", route: "/admin", icon: "fa-solid fa-gauge-high" },
+  { label: "Content Moderation", route: "/admin/moderation", icon: "fa-solid fa-shield-halved" },
+  { label: "Post Analytics", route: "/admin/post-analytics", icon: "fa-solid fa-chart-line" },
+  { label: "User Management", route: "/admin/users", icon: "fa-solid fa-users" },
+  { label: "Nation Admin", route: "/admin/nations", icon: "fa-solid fa-flag" },
+  { label: "Leaderboard Mgmt", route: "/admin/leaderboards", icon: "fa-solid fa-trophy" },
+  { label: "Games Schedule", route: "/admin/games", icon: "fa-solid fa-calendar" },
+  { label: "Live Game Monitor", route: "/admin/live-games", icon: "fa-solid fa-tower-broadcast" },
+  { label: "App Analytics", route: "/admin/app-analytics", icon: "fa-solid fa-chart-pie" },
+  { label: "Error Monitor", route: "/admin/errors", icon: "fa-solid fa-triangle-exclamation" },
+  { label: "Feature Flags", route: "/admin/feature-flags", icon: "fa-solid fa-toggle-on" },
+  { label: "Notifications", route: "/admin/notifications", icon: "fa-solid fa-bell" },
+  { label: "Onboarding Funnel", route: "/admin/onboarding", icon: "fa-solid fa-user-plus" },
+  { label: "Monetization", route: "/admin/monetization", icon: "fa-solid fa-dollar-sign" },
+];
