@@ -419,7 +419,7 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
           <div className="w-px h-5 bg-neutral-200 dark:bg-neutral-700 flex-shrink-0 mx-1" />
 
           <button
-            onClick={() => navigate("/profile/alex-carter")}
+            onClick={() => navigate("/profile/brandon-hayes")}
             className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex-shrink-0 overflow-hidden"
             aria-label={t("profile")}
             data-testid="button-profile"

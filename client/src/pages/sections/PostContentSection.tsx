@@ -23,11 +23,11 @@ export const PostContentSection = (): JSX.Element => {
               {/* Avatar */}
               <Avatar className="w-8 h-8 shrink-0">
                 <AvatarImage
-                  src="/figmaAssets/image-5.png"
-                  alt="Hannah Brooks avatar"
+                  src="/figmaAssets/fan-nicole-chen.png"
+                  alt="Nicole Chen avatar"
                   className="object-cover"
                 />
-                <AvatarFallback className="text-xs">HB</AvatarFallback>
+                <AvatarFallback className="text-xs">NC</AvatarFallback>
               </Avatar>
 
               {/* Name + timestamp + group */}
@@ -35,7 +35,7 @@ export const PostContentSection = (): JSX.Element => {
                 {/* Name row */}
                 <div className="flex items-center justify-between self-stretch w-full">
                   <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] whitespace-nowrap">
-                    Hannah Brooks
+                    Nicole Chen
                   </span>
                   <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] [font-style:var(--paragraph-mini-regular-font-style)] whitespace-nowrap">
                     12hrs

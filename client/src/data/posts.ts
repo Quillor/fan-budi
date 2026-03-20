@@ -47,8 +47,8 @@ export const posts: Post[] = [
     commentsList: [
       {
         id: "c1",
-        avatar: "/figmaAssets/image-33.png",
-        name: "Aiden Garcia",
+        avatar: "/figmaAssets/fan-carlos-mendez.png",
+        name: "Carlos Mendez",
         time: "45min",
         community: "Caniacs Nation",
         badge: "MVP",
@@ -57,8 +57,8 @@ export const posts: Post[] = [
       },
       {
         id: "c2",
-        avatar: "/figmaAssets/image-14.png",
-        name: "Liam Johnson",
+        avatar: "/figmaAssets/fan-mike-patterson.png",
+        name: "Mike Patterson",
         time: "38min",
         community: "Caniacs Nation",
         badge: "Top Fan",
@@ -67,8 +67,8 @@ export const posts: Post[] = [
       },
       {
         id: "c3",
-        avatar: "/figmaAssets/image-15.png",
-        name: "Ava Anderson",
+        avatar: "/figmaAssets/fan-jasmine-carter.png",
+        name: "Jasmine Carter",
         time: "22min",
         community: "Caniacs Nation",
         badge: "Top Fan",
@@ -77,8 +77,8 @@ export const posts: Post[] = [
       },
       {
         id: "c4",
-        avatar: "/figmaAssets/image-27.png",
-        name: "Isaiah Johnson",
+        avatar: "/figmaAssets/fan-terrence-mitchell.png",
+        name: "Terrence Mitchell",
         time: "10min",
         community: "Caniacs Nation",
         text: "Iginla still has that fire in his commentary. Love it.",
@@ -102,8 +102,8 @@ export const posts: Post[] = [
     commentsList: [
       {
         id: "c1",
-        avatar: "/figmaAssets/image-15.png",
-        name: "Ava Anderson",
+        avatar: "/figmaAssets/fan-jasmine-carter.png",
+        name: "Jasmine Carter",
         time: "50min",
         community: "Caniacs Nation",
         badge: "Top Fan",
@@ -112,8 +112,8 @@ export const posts: Post[] = [
       },
       {
         id: "c2",
-        avatar: "/figmaAssets/image-33.png",
-        name: "Aiden Garcia",
+        avatar: "/figmaAssets/fan-carlos-mendez.png",
+        name: "Carlos Mendez",
         time: "42min",
         community: "Caniacs Nation",
         badge: "MVP",
@@ -122,8 +122,8 @@ export const posts: Post[] = [
       },
       {
         id: "c3",
-        avatar: "/figmaAssets/image-14.png",
-        name: "Liam Johnson",
+        avatar: "/figmaAssets/fan-mike-patterson.png",
+        name: "Mike Patterson",
         time: "30min",
         community: "Caniacs Nation",
         badge: "Top Fan",
@@ -132,8 +132,8 @@ export const posts: Post[] = [
       },
       {
         id: "c4",
-        avatar: "/figmaAssets/image-27.png",
-        name: "Isaiah Johnson",
+        avatar: "/figmaAssets/fan-terrence-mitchell.png",
+        name: "Terrence Mitchell",
         time: "15min",
         community: "Caniacs Nation",
         text: "Love seeing players connect with fans like this. #ChasingTheCup",
@@ -142,10 +142,10 @@ export const posts: Post[] = [
     ],
   },
   {
-    id: "emma-roberts-sleigh",
+    id: "marcus-thompson-sleigh",
     community: "Caniacs Nation",
-    avatar: "/figmaAssets/image-3.png",
-    name: "Emma Roberts",
+    avatar: "/figmaAssets/fan-marcus-thompson.png",
+    name: "Marcus Thompson",
     time: "5hrs",
     text: "NOT TODAY SATAN. Canes beat the Devils 4-1 on EASTER SUNDAY in Game 1 of the playoffs. The social media team knew EXACTLY what they were doing with that caption. PNC was absolutely ROCKING 🔴🏒 #LetsGoCanes #NotTodaySatan",
     image: "https://media.d3.nhle.com/image/private/t_ratio16_9-size30/f_auto/prd/ad0o8bqesmgaiukzodpw.jpg",
@@ -155,8 +155,8 @@ export const posts: Post[] = [
     commentsList: [
       {
         id: "c1",
-        avatar: "/figmaAssets/image-33.png",
-        name: "Aiden Garcia",
+        avatar: "/figmaAssets/fan-carlos-mendez.png",
+        name: "Carlos Mendez",
         time: "4hrs",
         community: "Caniacs Nation",
         badge: "MVP",
@@ -165,8 +165,8 @@ export const posts: Post[] = [
       },
       {
         id: "c2",
-        avatar: "/figmaAssets/image-15.png",
-        name: "Ava Anderson",
+        avatar: "/figmaAssets/fan-jasmine-carter.png",
+        name: "Jasmine Carter",
         time: "3hrs",
         community: "Caniacs Nation",
         badge: "Top Fan",
@@ -175,8 +175,8 @@ export const posts: Post[] = [
       },
       {
         id: "c3",
-        avatar: "/figmaAssets/image-14.png",
-        name: "Liam Johnson",
+        avatar: "/figmaAssets/fan-mike-patterson.png",
+        name: "Mike Patterson",
         time: "2hrs",
         community: "Caniacs Nation",
         badge: "Top Fan",
@@ -185,8 +185,8 @@ export const posts: Post[] = [
       },
       {
         id: "c4",
-        avatar: "/figmaAssets/image-27.png",
-        name: "Isaiah Johnson",
+        avatar: "/figmaAssets/fan-terrence-mitchell.png",
+        name: "Terrence Mitchell",
         time: "1hr",
         community: "Caniacs Nation",
         text: "Pure vibes. Let's GOOOO! 🏒",
@@ -197,8 +197,8 @@ export const posts: Post[] = [
   {
     id: "curry-49-warriors",
     community: "Warriors Nation",
-    avatar: "/figmaAssets/image-7.png",
-    name: "Isabella Davis",
+    avatar: "/figmaAssets/fan-sofia-rodriguez.png",
+    name: "Sofia Rodriguez",
     time: "9hrs",
     text: "STEPH CURRY JUST DROPPED 49 ON THE SPURS. Nine threes. Game-winning free throws with 6.4 seconds left. 95 points in TWO GAMES this week. He is NOT human. The Chef is COOKING 🍳🔥 #DubNation #NBAcup",
     image: "https://cdn.nba.com/manage/2025/11/Full_Game_Highlights_NBA_Cup_2025_GSW_SAS_RECAP-1.jpg",
@@ -208,8 +208,8 @@ export const posts: Post[] = [
     commentsList: [
       {
         id: "c1",
-        avatar: "/figmaAssets/image-33.png",
-        name: "Aiden Garcia",
+        avatar: "/figmaAssets/fan-carlos-mendez.png",
+        name: "Carlos Mendez",
         time: "8hrs",
         community: "Warriors Nation",
         badge: "MVP",
@@ -218,8 +218,8 @@ export const posts: Post[] = [
       },
       {
         id: "c2",
-        avatar: "/figmaAssets/image-14.png",
-        name: "Liam Johnson",
+        avatar: "/figmaAssets/fan-mike-patterson.png",
+        name: "Mike Patterson",
         time: "7hrs",
         community: "Warriors Nation",
         badge: "Top Fan",
@@ -228,8 +228,8 @@ export const posts: Post[] = [
       },
       {
         id: "c3",
-        avatar: "/figmaAssets/image-15.png",
-        name: "Ava Anderson",
+        avatar: "/figmaAssets/fan-jasmine-carter.png",
+        name: "Jasmine Carter",
         time: "6hrs",
         community: "Warriors Nation",
         badge: "Top Fan",
@@ -238,8 +238,8 @@ export const posts: Post[] = [
       },
       {
         id: "c4",
-        avatar: "/figmaAssets/image-27.png",
-        name: "Isaiah Johnson",
+        avatar: "/figmaAssets/fan-terrence-mitchell.png",
+        name: "Terrence Mitchell",
         time: "4hrs",
         community: "Warriors Nation",
         text: "480k likes on his Instagram post in 3 HOURS. The world knows. 🐐",
@@ -250,8 +250,8 @@ export const posts: Post[] = [
   {
     id: "unc-sdsu-blowout",
     community: "Tar Heel Nation",
-    avatar: "/figmaAssets/image-22.png",
-    name: "Ryan Walker",
+    avatar: "/figmaAssets/fan-darnell-williams.png",
+    name: "Darnell Williams",
     time: "2hrs",
     text: "Everyone: 'How did UNC even get in the tournament?' UNC: drops 95 on San Diego State and leads by 40 at one point. The Tar Heels just silenced EVERYONE. Seth Trimble went OFF. Don't EVER count Carolina out 🐏💙 #GoHeels #MarchMadness",
     image: "https://images2.minutemediacdn.com/image/upload/c_crop,x_590,y_37,w_1845,h_1037/c_fill,w_720,ar_16:9,f_auto,q_auto,g_auto/images/ImagnImages/mmsport/all_tar_heels/01k670ka60exwwx0xbk0.jpg",
@@ -261,8 +261,8 @@ export const posts: Post[] = [
     commentsList: [
       {
         id: "c1",
-        avatar: "/figmaAssets/image-33.png",
-        name: "Aiden Garcia",
+        avatar: "/figmaAssets/fan-carlos-mendez.png",
+        name: "Carlos Mendez",
         time: "1hr",
         community: "Tar Heel Nation",
         badge: "MVP",
@@ -271,8 +271,8 @@ export const posts: Post[] = [
       },
       {
         id: "c2",
-        avatar: "/figmaAssets/image-15.png",
-        name: "Ava Anderson",
+        avatar: "/figmaAssets/fan-jasmine-carter.png",
+        name: "Jasmine Carter",
         time: "58min",
         community: "Tar Heel Nation",
         badge: "Top Fan",
@@ -281,8 +281,8 @@ export const posts: Post[] = [
       },
       {
         id: "c3",
-        avatar: "/figmaAssets/image-14.png",
-        name: "Liam Johnson",
+        avatar: "/figmaAssets/fan-mike-patterson.png",
+        name: "Mike Patterson",
         time: "40min",
         community: "Tar Heel Nation",
         badge: "Top Fan",
@@ -291,8 +291,8 @@ export const posts: Post[] = [
       },
       {
         id: "c4",
-        avatar: "/figmaAssets/image-27.png",
-        name: "Isaiah Johnson",
+        avatar: "/figmaAssets/fan-terrence-mitchell.png",
+        name: "Terrence Mitchell",
         time: "20min",
         community: "Tar Heel Nation",
         text: "47-23 at HALFTIME. This wasn't a game, it was a statement.",
@@ -303,8 +303,8 @@ export const posts: Post[] = [
   {
     id: "clemson-mascot-meme",
     community: "Clemson Nation",
-    avatar: "/figmaAssets/image-25.png",
-    name: "Samuel Parker",
+    avatar: "/figmaAssets/fan-kevin-obrien.png",
+    name: "Kevin O'Brien",
     time: "3hrs",
     text: "The Clemson Tiger mascot sitting there shaking his head while we're getting blown out by 12-seed McNeese is the most relatable thing I've ever seen. This is now the official mascot of pain. 69-67 final but it wasn't even that close 😭🐯 #Clemson #MarchMadness",
     image: "https://images2.minutemediacdn.com/image/upload/c_fill,w_720,ar_16:9,f_auto,q_auto,g_auto/shape/cover/sport/matt-83a0058849d43e082ce7f97c807b249e.jpeg",
@@ -314,8 +314,8 @@ export const posts: Post[] = [
     commentsList: [
       {
         id: "c1",
-        avatar: "/figmaAssets/image-33.png",
-        name: "Aiden Garcia",
+        avatar: "/figmaAssets/fan-carlos-mendez.png",
+        name: "Carlos Mendez",
         time: "2hrs",
         community: "Clemson Nation",
         badge: "MVP",
@@ -324,8 +324,8 @@ export const posts: Post[] = [
       },
       {
         id: "c2",
-        avatar: "/figmaAssets/image-14.png",
-        name: "Liam Johnson",
+        avatar: "/figmaAssets/fan-mike-patterson.png",
+        name: "Mike Patterson",
         time: "1hr",
         community: "Clemson Nation",
         badge: "Top Fan",
@@ -334,8 +334,8 @@ export const posts: Post[] = [
       },
       {
         id: "c3",
-        avatar: "/figmaAssets/image-15.png",
-        name: "Ava Anderson",
+        avatar: "/figmaAssets/fan-jasmine-carter.png",
+        name: "Jasmine Carter",
         time: "45min",
         community: "Clemson Nation",
         badge: "Top Fan",
@@ -344,8 +344,8 @@ export const posts: Post[] = [
       },
       {
         id: "c4",
-        avatar: "/figmaAssets/image-27.png",
-        name: "Isaiah Johnson",
+        avatar: "/figmaAssets/fan-terrence-mitchell.png",
+        name: "Terrence Mitchell",
         time: "15min",
         community: "Clemson Nation",
         text: "12-seed McNeese. Let that sink in. The Tiger mascot and I are on the same page.",
@@ -354,10 +354,10 @@ export const posts: Post[] = [
     ],
   },
   {
-    id: "isaiah-johnson-duke",
+    id: "terrence-mitchell-duke",
     community: "Duke Nation",
-    avatar: "/figmaAssets/image-27.png",
-    name: "Isaiah Johnson",
+    avatar: "/figmaAssets/fan-terrence-mitchell.png",
+    name: "Terrence Mitchell",
     time: "11hrs",
     text: "COOPER FLAGG JUST POSTERIZED A 7-FOOTER. Stole the pass, went coast to coast, and threw down a one-handed tomahawk on Pitt's Guillermo Diaz Graham. Cameron Indoor absolutely LOST IT. This kid is the real deal and Duke is going ALL THE WAY 💙🏀 #GoDuke #CooperFlagg",
     image: "https://www.ncaa.com/_flysystem/public-s3/styles/original/public-s3/images/2025/01/07/cooper-flagg-duke-dunk.jpg?itok=7BFW1BAC",
@@ -367,8 +367,8 @@ export const posts: Post[] = [
     commentsList: [
       {
         id: "c1",
-        avatar: "/figmaAssets/image-33.png",
-        name: "Aiden Garcia",
+        avatar: "/figmaAssets/fan-carlos-mendez.png",
+        name: "Carlos Mendez",
         time: "10hrs",
         community: "Duke Nation",
         text: "DUKE NATION RISE UP! 🔵 Let's do this!",
@@ -376,8 +376,8 @@ export const posts: Post[] = [
       },
       {
         id: "c2",
-        avatar: "/figmaAssets/image-15.png",
-        name: "Ava Anderson",
+        avatar: "/figmaAssets/fan-jasmine-carter.png",
+        name: "Jasmine Carter",
         time: "8hrs",
         community: "Duke Nation",
         text: "Blue Devils all day every day. Making noise right here! 📣",
@@ -385,8 +385,8 @@ export const posts: Post[] = [
       },
       {
         id: "c3",
-        avatar: "/figmaAssets/image-14.png",
-        name: "Liam Johnson",
+        avatar: "/figmaAssets/fan-mike-patterson.png",
+        name: "Mike Patterson",
         time: "6hrs",
         community: "Duke Nation",
         text: "Isaiah speaking facts. Duke is BUILT DIFFERENT this season.",
@@ -394,8 +394,8 @@ export const posts: Post[] = [
       },
       {
         id: "c4",
-        avatar: "/figmaAssets/image-25.png",
-        name: "Samuel Parker",
+        avatar: "/figmaAssets/fan-kevin-obrien.png",
+        name: "Kevin O'Brien",
         time: "4hrs",
         community: "Duke Nation",
         text: "The energy in Cameron Indoor is on another level. Let's GOOO!",
@@ -419,8 +419,8 @@ export const posts: Post[] = [
     commentsList: [
       {
         id: "c1",
-        avatar: "/figmaAssets/image-15.png",
-        name: "Ava Anderson",
+        avatar: "/figmaAssets/fan-jasmine-carter.png",
+        name: "Jasmine Carter",
         time: "55min",
         community: "Caniacs Nation",
         badge: "Top Fan",
@@ -429,8 +429,8 @@ export const posts: Post[] = [
       },
       {
         id: "c2",
-        avatar: "/figmaAssets/image-33.png",
-        name: "Aiden Garcia",
+        avatar: "/figmaAssets/fan-carlos-mendez.png",
+        name: "Carlos Mendez",
         time: "48min",
         community: "Caniacs Nation",
         badge: "MVP",
@@ -439,8 +439,8 @@ export const posts: Post[] = [
       },
       {
         id: "c3",
-        avatar: "/figmaAssets/image-14.png",
-        name: "Liam Johnson",
+        avatar: "/figmaAssets/fan-mike-patterson.png",
+        name: "Mike Patterson",
         time: "35min",
         community: "Caniacs Nation",
         badge: "Top Fan",
@@ -449,8 +449,8 @@ export const posts: Post[] = [
       },
       {
         id: "c4",
-        avatar: "/figmaAssets/image-22.png",
-        name: "Ryan Walker",
+        avatar: "/figmaAssets/fan-darnell-williams.png",
+        name: "Darnell Williams",
         time: "12min",
         community: "Caniacs Nation",
         text: "We love you Jarvis! Keep doing what you do. #LetsGoCanes",
@@ -461,8 +461,8 @@ export const posts: Post[] = [
   {
     id: "lebron-second-decision",
     community: "Lakers Nation",
-    avatar: "/figmaAssets/image-33.png",
-    name: "Aiden Garcia",
+    avatar: "/figmaAssets/fan-carlos-mendez.png",
+    name: "Carlos Mendez",
     badge: "MVP",
     time: "14hrs",
     text: "LeBron really posted 'The Second Decision' wearing the SAME outfit from 2010 and had the entire internet thinking he was retiring. Turns out it was a Hennessy ad. This man is the greatest troll in NBA history AND the greatest player. Year 23 and still breaking the internet 👑💜💛 #LakeShow #LeBron",
@@ -473,8 +473,8 @@ export const posts: Post[] = [
     commentsList: [
       {
         id: "c1",
-        avatar: "/figmaAssets/image-15.png",
-        name: "Ava Anderson",
+        avatar: "/figmaAssets/fan-jasmine-carter.png",
+        name: "Jasmine Carter",
         time: "13hrs",
         community: "Lakers Nation",
         badge: "Top Fan",
@@ -483,8 +483,8 @@ export const posts: Post[] = [
       },
       {
         id: "c2",
-        avatar: "/figmaAssets/image-14.png",
-        name: "Liam Johnson",
+        avatar: "/figmaAssets/fan-mike-patterson.png",
+        name: "Mike Patterson",
         time: "12hrs",
         community: "Lakers Nation",
         badge: "Top Fan",
@@ -493,8 +493,8 @@ export const posts: Post[] = [
       },
       {
         id: "c3",
-        avatar: "/figmaAssets/image-27.png",
-        name: "Isaiah Johnson",
+        avatar: "/figmaAssets/fan-terrence-mitchell.png",
+        name: "Terrence Mitchell",
         time: "10hrs",
         community: "Lakers Nation",
         text: "The same outfit, the same chair setup, the same camera angle. This man really planned this for MONTHS.",
@@ -502,8 +502,8 @@ export const posts: Post[] = [
       },
       {
         id: "c4",
-        avatar: "/figmaAssets/image-22.png",
-        name: "Ryan Walker",
+        avatar: "/figmaAssets/fan-darnell-williams.png",
+        name: "Darnell Williams",
         time: "8hrs",
         community: "Lakers Nation",
         text: "Year 23 and he's still the most talked about player in the league. King James forever 👑",
@@ -524,9 +524,9 @@ export const posts: Post[] = [
     comments: "312",
     shares: "189",
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-7.png", name: "Isabella Davis", time: "1hr", community: "Caniacs Nation", badge: "Top Fan", text: "Every single second of this gave me chills. PNC was absolutely ROCKING this season 🔴🏒", likes: 892 },
-      { id: "c2", avatar: "/figmaAssets/image-3.png", name: "Ryan Walker", time: "1hr", community: "Caniacs Nation", text: "The highlight reel never gets old. This team is built different. LGC!! 🔴", likes: 612 },
-      { id: "c3", avatar: "/figmaAssets/image-5.png", name: "Samuel Parker", time: "45m", community: "Caniacs Nation", badge: "MVP", text: "Season sizzle reels always hit different. Re-living every one of those moments 🥹🔴", likes: 435 },
+      { id: "c1", avatar: "/figmaAssets/fan-sofia-rodriguez.png", name: "Sofia Rodriguez", time: "1hr", community: "Caniacs Nation", badge: "Top Fan", text: "Every single second of this gave me chills. PNC was absolutely ROCKING this season 🔴🏒", likes: 892 },
+      { id: "c2", avatar: "/figmaAssets/fan-darnell-williams.png", name: "Darnell Williams", time: "1hr", community: "Caniacs Nation", text: "The highlight reel never gets old. This team is built different. LGC!! 🔴", likes: 612 },
+      { id: "c3", avatar: "/figmaAssets/fan-kevin-obrien.png", name: "Kevin O'Brien", time: "45m", community: "Caniacs Nation", badge: "MVP", text: "Season sizzle reels always hit different. Re-living every one of those moments 🥹🔴", likes: 435 },
     ],
   },
   {
@@ -542,9 +542,9 @@ export const posts: Post[] = [
     comments: "445",
     shares: "267",
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-7.png", name: "Ashley Brooks", time: "25m", community: "Duke Basketball Nation", badge: "Top Fan", text: "This interview hits different. The way he talks about Duke means everything 💙", likes: 1123 },
-      { id: "c2", avatar: "/figmaAssets/image-27.png", name: "Isaiah Johnson", time: "20m", community: "Duke Basketball Nation", text: "Watched this 3 times already. Cooper Flagg is going to be a legend in Durham 💙🏀", likes: 789 },
-      { id: "c3", avatar: "/figmaAssets/image-3.png", name: "Tyler James", time: "15m", community: "Duke Basketball Nation", text: "Cameron Indoor + Cooper Flagg = the future of college basketball. Full stop. 💙", likes: 567 },
+      { id: "c1", avatar: "/figmaAssets/fan-nicole-chen.png", name: "Nicole Chen", time: "25m", community: "Duke Basketball Nation", badge: "Top Fan", text: "This interview hits different. The way he talks about Duke means everything 💙", likes: 1123 },
+      { id: "c2", avatar: "/figmaAssets/fan-terrence-mitchell.png", name: "Terrence Mitchell", time: "20m", community: "Duke Basketball Nation", text: "Watched this 3 times already. Cooper Flagg is going to be a legend in Durham 💙🏀", likes: 789 },
+      { id: "c3", avatar: "/figmaAssets/fan-jason-whitfield.png", name: "Jason Whitfield", time: "15m", community: "Duke Basketball Nation", text: "Cameron Indoor + Cooper Flagg = the future of college basketball. Full stop. 💙", likes: 567 },
     ],
   },
   {
@@ -560,8 +560,8 @@ export const posts: Post[] = [
     comments: "312",
     shares: "198",
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-14.png", name: "Liam Johnson", time: "1hr", community: "Duke Basketball Nation", badge: "Top Fan", text: "The authenticity in this interview is unreal. These guys love Duke with everything they have 💙", likes: 734 },
-      { id: "c2", avatar: "/figmaAssets/image-7.png", name: "Ashley Brooks", time: "1hr", community: "Duke Basketball Nation", text: "Can't wait for Part 2! The way he describes playing in Cameron gave me goosebumps 💙🏀", likes: 521 },
+      { id: "c1", avatar: "/figmaAssets/fan-mike-patterson.png", name: "Mike Patterson", time: "1hr", community: "Duke Basketball Nation", badge: "Top Fan", text: "The authenticity in this interview is unreal. These guys love Duke with everything they have 💙", likes: 734 },
+      { id: "c2", avatar: "/figmaAssets/fan-nicole-chen.png", name: "Nicole Chen", time: "1hr", community: "Duke Basketball Nation", text: "Can't wait for Part 2! The way he describes playing in Cameron gave me goosebumps 💙🏀", likes: 521 },
     ],
   },
   {
@@ -577,9 +577,9 @@ export const posts: Post[] = [
     comments: "271",
     shares: "163",
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-3.png", name: "Jake Morrison", time: "50m", community: "Wolfpack Football Nation", badge: "Top Fan", text: "I was IN the stadium for this and the noise was unreal. Carter-Finley at its finest 🐺🔴", likes: 923 },
-      { id: "c2", avatar: "/figmaAssets/image-5.png", name: "Megan Clark", time: "40m", community: "Wolfpack Football Nation", text: "The Red Sea absolutely ERUPTED on this play. Pack football is so special 🐺🔴⬜", likes: 634 },
-      { id: "c3", avatar: "/figmaAssets/image-22.png", name: "Ryan Walker", time: "30m", community: "Wolfpack Football Nation", text: "You can literally feel the electricity through the screen. GO PACK!!! 🐺", likes: 412 },
+      { id: "c1", avatar: "/figmaAssets/fan-travis-sullivan.png", name: "Travis Sullivan", time: "50m", community: "Wolfpack Football Nation", badge: "Top Fan", text: "I was IN the stadium for this and the noise was unreal. Carter-Finley at its finest 🐺🔴", likes: 923 },
+      { id: "c2", avatar: "/figmaAssets/fan-raj-patel.png", name: "Raj Patel", time: "40m", community: "Wolfpack Football Nation", text: "The Red Sea absolutely ERUPTED on this play. Pack football is so special 🐺🔴⬜", likes: 634 },
+      { id: "c3", avatar: "/figmaAssets/fan-darnell-williams.png", name: "Darnell Williams", time: "30m", community: "Wolfpack Football Nation", text: "You can literally feel the electricity through the screen. GO PACK!!! 🐺", likes: 412 },
     ],
   },
   {
@@ -595,8 +595,8 @@ export const posts: Post[] = [
     comments: "198",
     shares: "124",
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-5.png", name: "Megan Clark", time: "2hrs", community: "Wolfpack Football Nation", badge: "Top Fan", text: "Every single clip on here is burned into my memory. What a season 🐺🔴⬜", likes: 712 },
-      { id: "c2", avatar: "/figmaAssets/image-3.png", name: "Jake Morrison", time: "2hrs", community: "Wolfpack Football Nation", text: "The Pack is operating at a different level right now. Rest of the ACC is on notice 🐺", likes: 489 },
+      { id: "c1", avatar: "/figmaAssets/fan-raj-patel.png", name: "Raj Patel", time: "2hrs", community: "Wolfpack Football Nation", badge: "Top Fan", text: "Every single clip on here is burned into my memory. What a season 🐺🔴⬜", likes: 712 },
+      { id: "c2", avatar: "/figmaAssets/fan-travis-sullivan.png", name: "Travis Sullivan", time: "2hrs", community: "Wolfpack Football Nation", text: "The Pack is operating at a different level right now. Rest of the ACC is on notice 🐺", likes: 489 },
     ],
   },
 
@@ -616,8 +616,8 @@ export const posts: Post[] = [
     shares: "572",
     tags: ["jarvis", "seth jarvis", "ankle", "ankle injury", "injury"],
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-33.png", name: "Aiden Garcia", time: "45m", community: "Caniacs Nation", badge: "MVP", text: "Nooooo not Jarvis 😭 Praying it's not serious. This team needs him.", likes: 412 },
-      { id: "c2", avatar: "/figmaAssets/image-14.png", name: "Liam Johnson", time: "30m", community: "Caniacs Nation", badge: "Top Fan", text: "Come on hockey gods, please let it be minor. #LetsGoCanes", likes: 287 },
+      { id: "c1", avatar: "/figmaAssets/fan-carlos-mendez.png", name: "Carlos Mendez", time: "45m", community: "Caniacs Nation", badge: "MVP", text: "Nooooo not Jarvis 😭 Praying it's not serious. This team needs him.", likes: 412 },
+      { id: "c2", avatar: "/figmaAssets/fan-mike-patterson.png", name: "Mike Patterson", time: "30m", community: "Caniacs Nation", badge: "Top Fan", text: "Come on hockey gods, please let it be minor. #LetsGoCanes", likes: 287 },
     ],
   },
   {
@@ -633,15 +633,15 @@ export const posts: Post[] = [
     shares: "572",
     tags: ["jarvis", "seth jarvis", "ankle", "ankle injury", "injury"],
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-15.png", name: "Ava Anderson", time: "50m", community: "Caniacs Nation", badge: "Top Fan", text: "'Day-to-day' is the best news we could have gotten. Let's go Canes! 🔴", likes: 523 },
-      { id: "c2", avatar: "/figmaAssets/image-5.png", name: "Hannah Brooks", time: "35m", community: "Caniacs Nation", text: "Praying he heals up fast. The locker room needs that energy.", likes: 198 },
+      { id: "c1", avatar: "/figmaAssets/fan-jasmine-carter.png", name: "Jasmine Carter", time: "50m", community: "Caniacs Nation", badge: "Top Fan", text: "'Day-to-day' is the best news we could have gotten. Let's go Canes! 🔴", likes: 523 },
+      { id: "c2", avatar: "/figmaAssets/fan-nicole-chen.png", name: "Nicole Chen", time: "35m", community: "Caniacs Nation", text: "Praying he heals up fast. The locker room needs that energy.", likes: 198 },
     ],
   },
   {
-    id: "jarvis-injury-aiden",
+    id: "jarvis-injury-carlos",
     community: "Caniacs Nation",
-    avatar: "/figmaAssets/image-33.png",
-    name: "Aiden Garcia",
+    avatar: "/figmaAssets/fan-carlos-mendez.png",
+    name: "Carlos Mendez",
     badge: "MVP",
     time: "14hrs",
     text: "Seth Jarvis' ankle died for this season and we will not forget its sacrifice. In all seriousness though — get well soon #7. PNC Arena is a different building with you in it. #LetsGoCanes #SethJarvis",
@@ -651,14 +651,14 @@ export const posts: Post[] = [
     shares: "572",
     tags: ["jarvis", "seth jarvis", "ankle", "ankle injury", "injury"],
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-14.png", name: "Liam Johnson", time: "13hrs", community: "Caniacs Nation", badge: "Top Fan", text: "The ankle sacrifice post we needed 😂 But seriously heal up King.", likes: 634 },
+      { id: "c1", avatar: "/figmaAssets/fan-mike-patterson.png", name: "Mike Patterson", time: "13hrs", community: "Caniacs Nation", badge: "Top Fan", text: "The ankle sacrifice post we needed 😂 But seriously heal up King.", likes: 634 },
     ],
   },
   {
-    id: "jarvis-injury-liam",
+    id: "jarvis-injury-mike",
     community: "Caniacs Nation",
-    avatar: "/figmaAssets/image-14.png",
-    name: "Liam Johnson",
+    avatar: "/figmaAssets/fan-mike-patterson.png",
+    name: "Mike Patterson",
     badge: "Top Fan",
     time: "4hrs",
     text: "Jarvis on one ankle is still outworking half the league. Can you imagine what he does when he's 100%? The future is BRIGHT in Raleigh. #LetsGoCanes #SethJarvis #CaniacNation",
@@ -668,14 +668,14 @@ export const posts: Post[] = [
     shares: "572",
     tags: ["jarvis", "seth jarvis", "ankle", "ankle injury", "injury"],
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-15.png", name: "Ava Anderson", time: "3hrs", community: "Caniacs Nation", badge: "Top Fan", text: "No lies detected. The kid plays hurt better than most play healthy.", likes: 445 },
+      { id: "c1", avatar: "/figmaAssets/fan-jasmine-carter.png", name: "Jasmine Carter", time: "3hrs", community: "Caniacs Nation", badge: "Top Fan", text: "No lies detected. The kid plays hurt better than most play healthy.", likes: 445 },
     ],
   },
   {
-    id: "jarvis-injury-ava",
+    id: "jarvis-injury-jasmine",
     community: "Caniacs Nation",
-    avatar: "/figmaAssets/image-15.png",
-    name: "Ava Anderson",
+    avatar: "/figmaAssets/fan-jasmine-carter.png",
+    name: "Jasmine Carter",
     badge: "Top Fan",
     time: "8hrs",
     text: "Ya'll have 2 ankles and yet can't compare to a man with only one. Seth Jarvis is built different and Caniacs Nation knows it. Rest up #7 💪🔴 #LetsGoCanes #SethJarvis",
@@ -685,7 +685,7 @@ export const posts: Post[] = [
     shares: "572",
     tags: ["jarvis", "seth jarvis", "ankle", "ankle injury", "injury"],
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-33.png", name: "Aiden Garcia", time: "7hrs", community: "Caniacs Nation", badge: "MVP", text: "Lmaooo but the truth was spoken today. Love this team so much.", likes: 712 },
+      { id: "c1", avatar: "/figmaAssets/fan-carlos-mendez.png", name: "Carlos Mendez", time: "7hrs", community: "Caniacs Nation", badge: "MVP", text: "Lmaooo but the truth was spoken today. Love this team so much.", likes: 712 },
     ],
   },
 
@@ -703,8 +703,8 @@ export const posts: Post[] = [
     shares: "572",
     tags: ["interview", "seth jarvis", "canes", "jarvis"],
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-33.png", name: "Aiden Garcia", time: "45m", community: "Caniacs Nation", badge: "MVP", text: "He's so composed for his age. This kid is going to be a star for a LONG time in Raleigh.", likes: 534 },
-      { id: "c2", avatar: "/figmaAssets/image-14.png", name: "Liam Johnson", time: "30m", community: "Caniacs Nation", badge: "Top Fan", text: "Every interview makes me more of a fan. Genuine, hard-working, team-first. 🔴", likes: 312 },
+      { id: "c1", avatar: "/figmaAssets/fan-carlos-mendez.png", name: "Carlos Mendez", time: "45m", community: "Caniacs Nation", badge: "MVP", text: "He's so composed for his age. This kid is going to be a star for a LONG time in Raleigh.", likes: 534 },
+      { id: "c2", avatar: "/figmaAssets/fan-mike-patterson.png", name: "Mike Patterson", time: "30m", community: "Caniacs Nation", badge: "Top Fan", text: "Every interview makes me more of a fan. Genuine, hard-working, team-first. 🔴", likes: 312 },
     ],
   },
   {
@@ -722,7 +722,7 @@ export const posts: Post[] = [
     shares: "572",
     tags: ["interview", "behind the storm", "canes", "hurricanes"],
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-15.png", name: "Ava Anderson", time: "55m", community: "Caniacs Nation", badge: "Top Fan", text: "Behind the Storm content is ALWAYS elite. More of this please! 🔴🏒", likes: 678 },
+      { id: "c1", avatar: "/figmaAssets/fan-jasmine-carter.png", name: "Jasmine Carter", time: "55m", community: "Caniacs Nation", badge: "Top Fan", text: "Behind the Storm content is ALWAYS elite. More of this please! 🔴🏒", likes: 678 },
     ],
   },
   {
@@ -738,7 +738,7 @@ export const posts: Post[] = [
     shares: "572",
     tags: ["interview", "off ice", "canes", "hurricanes"],
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-33.png", name: "Aiden Garcia", time: "45m", community: "Caniacs Nation", badge: "MVP", text: "Love seeing the human side of these guys. This is what FanBudi does best.", likes: 421 },
+      { id: "c1", avatar: "/figmaAssets/fan-carlos-mendez.png", name: "Carlos Mendez", time: "45m", community: "Caniacs Nation", badge: "MVP", text: "Love seeing the human side of these guys. This is what FanBudi does best.", likes: 421 },
     ],
   },
   {
@@ -756,7 +756,7 @@ export const posts: Post[] = [
     shares: "572",
     tags: ["interview", "ehlers", "nikolaj ehlers", "canes", "hurricanes"],
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-14.png", name: "Liam Johnson", time: "50m", community: "Caniacs Nation", badge: "Top Fan", text: "Ehlers is such a joy to watch AND listen to. What a pickup. 🔴", likes: 589 },
+      { id: "c1", avatar: "/figmaAssets/fan-mike-patterson.png", name: "Mike Patterson", time: "50m", community: "Caniacs Nation", badge: "Top Fan", text: "Ehlers is such a joy to watch AND listen to. What a pickup. 🔴", likes: 589 },
     ],
   },
   {
@@ -772,7 +772,7 @@ export const posts: Post[] = [
     shares: "572",
     tags: ["interview", "k'andre miller", "miller", "canes"],
     commentsList: [
-      { id: "c1", avatar: "/figmaAssets/image-15.png", name: "Ava Anderson", time: "45m", community: "Caniacs Nation", badge: "Top Fan", text: "Miller saying we're the best fanbase literally made my week 🔴😭", likes: 823 },
+      { id: "c1", avatar: "/figmaAssets/fan-jasmine-carter.png", name: "Jasmine Carter", time: "45m", community: "Caniacs Nation", badge: "Top Fan", text: "Miller saying we're the best fanbase literally made my week 🔴😭", likes: 823 },
     ],
   },
 ];

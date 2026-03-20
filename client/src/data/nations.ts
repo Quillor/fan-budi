@@ -120,14 +120,14 @@ const LAKER_IMGS = [
    CANIAC NATION
 ══════════════════════════════════════════════════════ */
 const CANIAC_AUTHORS: Auth[] = [
-  { id: "isabella-davis", name: "Isabella Davis", avatar: "/figmaAssets/image-7.png" },
-  { id: "ryan-walker",    name: "Ryan Walker",    avatar: "/figmaAssets/image-22.png" },
-  { id: "samuel-parker",  name: "Samuel Parker",  avatar: "/figmaAssets/image-25.png" },
-  { id: "aiden-garcia",   name: "Aiden Garcia",   avatar: "/figmaAssets/image-33.png" },
-  { id: "liam-johnson",   name: "Liam Johnson",   avatar: "/figmaAssets/image-14.png" },
-  { id: "alex-carter",    name: "Alex Carter",    avatar: "/figmaAssets/image-24.png" },
-  { id: "emma-roberts",   name: "Emma Roberts",   avatar: "/figmaAssets/image-3.png" },
-  { id: "jaccob-slavin",  name: "Jaccob Slavin",  avatar: "/figmaAssets/image-4.png" },
+  { id: "sofia-rodriguez", name: "Sofia Rodriguez",  avatar: "/figmaAssets/fan-sofia-rodriguez.png" },
+  { id: "darnell-williams",    name: "Darnell Williams", avatar: "/figmaAssets/fan-darnell-williams.png" },
+  { id: "kevin-obrien",  name: "Kevin O'Brien",    avatar: "/figmaAssets/fan-kevin-obrien.png" },
+  { id: "carlos-mendez",   name: "Carlos Mendez",    avatar: "/figmaAssets/fan-carlos-mendez.png" },
+  { id: "mike-patterson",   name: "Mike Patterson",   avatar: "/figmaAssets/fan-mike-patterson.png" },
+  { id: "brandon-hayes",    name: "Brandon Hayes",    avatar: "/figmaAssets/fan-brandon-hayes.png" },
+  { id: "marcus-thompson",   name: "Marcus Thompson",  avatar: "/figmaAssets/fan-marcus-thompson.png" },
+  { id: "jaccob-slavin",  name: "Jaccob Slavin",    avatar: "/figmaAssets/image-4.png" },
 ];
 
 const CANIAC_TEXTS = [
@@ -176,14 +176,14 @@ const CANIAC_OVERRIDES: Record<number, Partial<NationPost>> = {
    WOLFPACK FOOTBALL NATION
 ══════════════════════════════════════════════════════ */
 const WOLFPACK_AUTHORS: Auth[] = [
-  { id: "jake-morrison",  name: "Jake Morrison",  avatar: "/figmaAssets/image-30.png" },
-  { id: "alex-carter",    name: "Alex Carter",    avatar: "/figmaAssets/image-24.png" },
-  { id: "megan-clark",    name: "Megan Clark",    avatar: "/figmaAssets/image-31.png" },
-  { id: "ryan-walker",    name: "Ryan Walker",    avatar: "/figmaAssets/image-22.png" },
-  { id: "samuel-parker",  name: "Samuel Parker",  avatar: "/figmaAssets/image-25.png" },
-  { id: "liam-johnson",   name: "Liam Johnson",   avatar: "/figmaAssets/image-14.png" },
-  { id: "aiden-garcia",   name: "Aiden Garcia",   avatar: "/figmaAssets/image-33.png" },
-  { id: "derek-hill",     name: "Derek Hill",     avatar: "/figmaAssets/image-15.png" },
+  { id: "travis-sullivan",  name: "Travis Sullivan",   avatar: "/figmaAssets/fan-travis-sullivan.png" },
+  { id: "brandon-hayes",    name: "Brandon Hayes",     avatar: "/figmaAssets/fan-brandon-hayes.png" },
+  { id: "raj-patel",    name: "Raj Patel",         avatar: "/figmaAssets/fan-raj-patel.png" },
+  { id: "darnell-williams",    name: "Darnell Williams",  avatar: "/figmaAssets/fan-darnell-williams.png" },
+  { id: "kevin-obrien",  name: "Kevin O'Brien",     avatar: "/figmaAssets/fan-kevin-obrien.png" },
+  { id: "mike-patterson",   name: "Mike Patterson",    avatar: "/figmaAssets/fan-mike-patterson.png" },
+  { id: "carlos-mendez",   name: "Carlos Mendez",     avatar: "/figmaAssets/fan-carlos-mendez.png" },
+  { id: "andre-washington",     name: "Andre Washington",  avatar: "/figmaAssets/fan-andre-washington.png" },
 ];
 
 const WOLFPACK_TEXTS = [
@@ -265,14 +265,14 @@ const WOLFPACK_OVERRIDES: Record<number, Partial<NationPost>> = {
    DUKE BASKETBALL NATION
 ══════════════════════════════════════════════════════ */
 const DUKE_AUTHORS: Auth[] = [
-  { id: "ashley-brooks",  name: "Ashley Brooks",  avatar: "/figmaAssets/image-12.png" },
-  { id: "tyler-james",    name: "Tyler James",    avatar: "/figmaAssets/image-9.png" },
-  { id: "isabella-davis", name: "Isabella Davis", avatar: "/figmaAssets/image-7.png" },
-  { id: "liam-johnson",   name: "Liam Johnson",   avatar: "/figmaAssets/image-14.png" },
-  { id: "aiden-garcia",   name: "Aiden Garcia",   avatar: "/figmaAssets/image-33.png" },
-  { id: "samuel-parker",  name: "Samuel Parker",  avatar: "/figmaAssets/image-25.png" },
-  { id: "megan-clark",    name: "Megan Clark",    avatar: "/figmaAssets/image-31.png" },
-  { id: "emma-roberts",   name: "Emma Roberts",   avatar: "/figmaAssets/image-3.png" },
+  { id: "nicole-chen",  name: "Nicole Chen",       avatar: "/figmaAssets/fan-nicole-chen.png" },
+  { id: "jason-whitfield",    name: "Jason Whitfield",   avatar: "/figmaAssets/fan-jason-whitfield.png" },
+  { id: "sofia-rodriguez", name: "Sofia Rodriguez",   avatar: "/figmaAssets/fan-sofia-rodriguez.png" },
+  { id: "mike-patterson",   name: "Mike Patterson",    avatar: "/figmaAssets/fan-mike-patterson.png" },
+  { id: "carlos-mendez",   name: "Carlos Mendez",     avatar: "/figmaAssets/fan-carlos-mendez.png" },
+  { id: "kevin-obrien",  name: "Kevin O'Brien",     avatar: "/figmaAssets/fan-kevin-obrien.png" },
+  { id: "raj-patel",    name: "Raj Patel",         avatar: "/figmaAssets/fan-raj-patel.png" },
+  { id: "marcus-thompson",   name: "Marcus Thompson",   avatar: "/figmaAssets/fan-marcus-thompson.png" },
 ];
 
 const DUKE_TEXTS = [
@@ -343,14 +343,14 @@ const DUKE_OVERRIDES: Record<number, Partial<NationPost>> = {
    CLEMSON NATION
 ══════════════════════════════════════════════════════ */
 const CLEMSON_AUTHORS: Auth[] = [
-  { id: "derek-hill",    name: "Derek Hill",    avatar: "/figmaAssets/image-15.png" },
-  { id: "brittany-ford", name: "Brittany Ford", avatar: "/figmaAssets/image-16.png" },
-  { id: "aiden-garcia",  name: "Aiden Garcia",  avatar: "/figmaAssets/image-33.png" },
-  { id: "jake-morrison", name: "Jake Morrison", avatar: "/figmaAssets/image-30.png" },
-  { id: "liam-johnson",  name: "Liam Johnson",  avatar: "/figmaAssets/image-14.png" },
-  { id: "megan-clark",   name: "Megan Clark",   avatar: "/figmaAssets/image-31.png" },
-  { id: "samuel-parker", name: "Samuel Parker", avatar: "/figmaAssets/image-25.png" },
-  { id: "ryan-walker",   name: "Ryan Walker",   avatar: "/figmaAssets/image-22.png" },
+  { id: "andre-washington",    name: "Andre Washington",  avatar: "/figmaAssets/fan-andre-washington.png" },
+  { id: "maria-santos", name: "Maria Santos",      avatar: "/figmaAssets/fan-maria-santos.png" },
+  { id: "carlos-mendez",  name: "Carlos Mendez",     avatar: "/figmaAssets/fan-carlos-mendez.png" },
+  { id: "travis-sullivan", name: "Travis Sullivan",   avatar: "/figmaAssets/fan-travis-sullivan.png" },
+  { id: "mike-patterson",  name: "Mike Patterson",    avatar: "/figmaAssets/fan-mike-patterson.png" },
+  { id: "raj-patel",   name: "Raj Patel",         avatar: "/figmaAssets/fan-raj-patel.png" },
+  { id: "kevin-obrien", name: "Kevin O'Brien",     avatar: "/figmaAssets/fan-kevin-obrien.png" },
+  { id: "darnell-williams",   name: "Darnell Williams",  avatar: "/figmaAssets/fan-darnell-williams.png" },
 ];
 
 const CLEMSON_TEXTS = [
@@ -385,14 +385,14 @@ const CLEMSON_TEXTS = [
    HOKIE NATION
 ══════════════════════════════════════════════════════ */
 const HOKIE_AUTHORS: Auth[] = [
-  { id: "chris-stone",   name: "Chris Stone",   avatar: "/figmaAssets/image-17.png" },
-  { id: "samuel-parker", name: "Samuel Parker", avatar: "/figmaAssets/image-25.png" },
-  { id: "derek-hill",    name: "Derek Hill",    avatar: "/figmaAssets/image-15.png" },
-  { id: "aiden-garcia",  name: "Aiden Garcia",  avatar: "/figmaAssets/image-33.png" },
-  { id: "liam-johnson",  name: "Liam Johnson",  avatar: "/figmaAssets/image-14.png" },
-  { id: "brittany-ford", name: "Brittany Ford", avatar: "/figmaAssets/image-16.png" },
-  { id: "jake-morrison", name: "Jake Morrison", avatar: "/figmaAssets/image-30.png" },
-  { id: "megan-clark",   name: "Megan Clark",   avatar: "/figmaAssets/image-31.png" },
+  { id: "diego-ramirez",   name: "Diego Ramirez",     avatar: "/figmaAssets/fan-diego-ramirez.png" },
+  { id: "kevin-obrien", name: "Kevin O'Brien",     avatar: "/figmaAssets/fan-kevin-obrien.png" },
+  { id: "andre-washington",    name: "Andre Washington",  avatar: "/figmaAssets/fan-andre-washington.png" },
+  { id: "carlos-mendez",  name: "Carlos Mendez",     avatar: "/figmaAssets/fan-carlos-mendez.png" },
+  { id: "mike-patterson",  name: "Mike Patterson",    avatar: "/figmaAssets/fan-mike-patterson.png" },
+  { id: "maria-santos", name: "Maria Santos",      avatar: "/figmaAssets/fan-maria-santos.png" },
+  { id: "travis-sullivan", name: "Travis Sullivan",   avatar: "/figmaAssets/fan-travis-sullivan.png" },
+  { id: "raj-patel",   name: "Raj Patel",         avatar: "/figmaAssets/fan-raj-patel.png" },
 ];
 
 const HOKIE_TEXTS = [
@@ -427,14 +427,14 @@ const HOKIE_TEXTS = [
    TARHEEL NATION
 ══════════════════════════════════════════════════════ */
 const TARHEEL_AUTHORS: Auth[] = [
-  { id: "laura-simmons",  name: "Laura Simmons",  avatar: "/figmaAssets/image-32.png" },
-  { id: "emma-roberts",   name: "Emma Roberts",   avatar: "/figmaAssets/image-3.png" },
-  { id: "ashley-brooks",  name: "Ashley Brooks",  avatar: "/figmaAssets/image-12.png" },
-  { id: "isabella-davis", name: "Isabella Davis", avatar: "/figmaAssets/image-7.png" },
-  { id: "tyler-james",    name: "Tyler James",    avatar: "/figmaAssets/image-9.png" },
-  { id: "samuel-parker",  name: "Samuel Parker",  avatar: "/figmaAssets/image-25.png" },
-  { id: "aiden-garcia",   name: "Aiden Garcia",   avatar: "/figmaAssets/image-33.png" },
-  { id: "megan-clark",    name: "Megan Clark",    avatar: "/figmaAssets/image-31.png" },
+  { id: "sarah-edwards",  name: "Sarah Edwards",    avatar: "/figmaAssets/fan-sarah-edwards.png" },
+  { id: "marcus-thompson",   name: "Marcus Thompson",  avatar: "/figmaAssets/fan-marcus-thompson.png" },
+  { id: "nicole-chen",  name: "Nicole Chen",      avatar: "/figmaAssets/fan-nicole-chen.png" },
+  { id: "sofia-rodriguez", name: "Sofia Rodriguez",  avatar: "/figmaAssets/fan-sofia-rodriguez.png" },
+  { id: "jason-whitfield",    name: "Jason Whitfield",  avatar: "/figmaAssets/fan-jason-whitfield.png" },
+  { id: "kevin-obrien",  name: "Kevin O'Brien",    avatar: "/figmaAssets/fan-kevin-obrien.png" },
+  { id: "carlos-mendez",   name: "Carlos Mendez",    avatar: "/figmaAssets/fan-carlos-mendez.png" },
+  { id: "raj-patel",    name: "Raj Patel",        avatar: "/figmaAssets/fan-raj-patel.png" },
 ];
 
 const TARHEEL_TEXTS = [
@@ -469,14 +469,14 @@ const TARHEEL_TEXTS = [
    WARRIOR NATION
 ══════════════════════════════════════════════════════ */
 const WARRIOR_AUTHORS: Auth[] = [
-  { id: "marcus-lee",    name: "Marcus Lee",    avatar: "/figmaAssets/image-29.png" },
-  { id: "jordan-kim",    name: "Jordan Kim",    avatar: "/figmaAssets/image-19.png" },
-  { id: "ryan-walker",   name: "Ryan Walker",   avatar: "/figmaAssets/image-22.png" },
-  { id: "aiden-garcia",  name: "Aiden Garcia",  avatar: "/figmaAssets/image-33.png" },
-  { id: "liam-johnson",  name: "Liam Johnson",  avatar: "/figmaAssets/image-14.png" },
-  { id: "samuel-parker", name: "Samuel Parker", avatar: "/figmaAssets/image-25.png" },
-  { id: "jake-morrison", name: "Jake Morrison", avatar: "/figmaAssets/image-30.png" },
-  { id: "tyler-james",   name: "Tyler James",   avatar: "/figmaAssets/image-9.png" },
+  { id: "deandre-brooks",    name: "DeAndre Brooks",    avatar: "/figmaAssets/fan-deandre-brooks.png" },
+  { id: "ryan-kowalski",    name: "Ryan Kowalski",     avatar: "/figmaAssets/fan-ryan-kowalski.png" },
+  { id: "darnell-williams",   name: "Darnell Williams",  avatar: "/figmaAssets/fan-darnell-williams.png" },
+  { id: "carlos-mendez",  name: "Carlos Mendez",     avatar: "/figmaAssets/fan-carlos-mendez.png" },
+  { id: "mike-patterson",  name: "Mike Patterson",    avatar: "/figmaAssets/fan-mike-patterson.png" },
+  { id: "kevin-obrien", name: "Kevin O'Brien",     avatar: "/figmaAssets/fan-kevin-obrien.png" },
+  { id: "travis-sullivan", name: "Travis Sullivan",   avatar: "/figmaAssets/fan-travis-sullivan.png" },
+  { id: "jason-whitfield",   name: "Jason Whitfield",   avatar: "/figmaAssets/fan-jason-whitfield.png" },
 ];
 
 const WARRIOR_TEXTS = [
@@ -511,14 +511,14 @@ const WARRIOR_TEXTS = [
    LAKER NATION
 ══════════════════════════════════════════════════════ */
 const LAKER_AUTHORS: Auth[] = [
-  { id: "dana-torres",   name: "Dana Torres",   avatar: "/figmaAssets/image-20.png" },
-  { id: "marcus-lee",    name: "Marcus Lee",    avatar: "/figmaAssets/image-29.png" },
-  { id: "jordan-kim",    name: "Jordan Kim",    avatar: "/figmaAssets/image-19.png" },
-  { id: "aiden-garcia",  name: "Aiden Garcia",  avatar: "/figmaAssets/image-33.png" },
-  { id: "liam-johnson",  name: "Liam Johnson",  avatar: "/figmaAssets/image-14.png" },
-  { id: "samuel-parker", name: "Samuel Parker", avatar: "/figmaAssets/image-25.png" },
-  { id: "megan-clark",   name: "Megan Clark",   avatar: "/figmaAssets/image-31.png" },
-  { id: "tyler-james",   name: "Tyler James",   avatar: "/figmaAssets/image-9.png" },
+  { id: "miguel-vargas",   name: "Miguel Vargas",     avatar: "/figmaAssets/fan-miguel-vargas.png" },
+  { id: "deandre-brooks",    name: "DeAndre Brooks",    avatar: "/figmaAssets/fan-deandre-brooks.png" },
+  { id: "ryan-kowalski",    name: "Ryan Kowalski",     avatar: "/figmaAssets/fan-ryan-kowalski.png" },
+  { id: "carlos-mendez",  name: "Carlos Mendez",     avatar: "/figmaAssets/fan-carlos-mendez.png" },
+  { id: "mike-patterson",  name: "Mike Patterson",    avatar: "/figmaAssets/fan-mike-patterson.png" },
+  { id: "kevin-obrien", name: "Kevin O'Brien",     avatar: "/figmaAssets/fan-kevin-obrien.png" },
+  { id: "raj-patel",   name: "Raj Patel",         avatar: "/figmaAssets/fan-raj-patel.png" },
+  { id: "jason-whitfield",   name: "Jason Whitfield",   avatar: "/figmaAssets/fan-jason-whitfield.png" },
 ];
 
 const LAKER_TEXTS = [
@@ -553,14 +553,14 @@ const LAKER_TEXTS = [
    CALGARY FLAMES
 ══════════════════════════════════════════════════════ */
 const CALGARY_AUTHORS: Auth[] = [
-  { id: "tyler-bauer",   name: "Tyler Bauer",   avatar: "/figmaAssets/image-21.png" },
-  { id: "jaccob-slavin", name: "Jaccob Slavin", avatar: "/figmaAssets/image-4.png" },
-  { id: "samuel-parker", name: "Samuel Parker", avatar: "/figmaAssets/image-25.png" },
-  { id: "liam-johnson",  name: "Liam Johnson",  avatar: "/figmaAssets/image-14.png" },
-  { id: "aiden-garcia",  name: "Aiden Garcia",  avatar: "/figmaAssets/image-33.png" },
-  { id: "megan-clark",   name: "Megan Clark",   avatar: "/figmaAssets/image-31.png" },
-  { id: "ryan-walker",   name: "Ryan Walker",   avatar: "/figmaAssets/image-22.png" },
-  { id: "derek-hill",    name: "Derek Hill",    avatar: "/figmaAssets/image-15.png" },
+  { id: "brooke-larson",   name: "Brooke Larson",      avatar: "/figmaAssets/fan-brooke-larson.png" },
+  { id: "jaccob-slavin", name: "Jaccob Slavin",     avatar: "/figmaAssets/image-4.png" },
+  { id: "kevin-obrien", name: "Kevin O'Brien",     avatar: "/figmaAssets/fan-kevin-obrien.png" },
+  { id: "mike-patterson",  name: "Mike Patterson",    avatar: "/figmaAssets/fan-mike-patterson.png" },
+  { id: "carlos-mendez",  name: "Carlos Mendez",     avatar: "/figmaAssets/fan-carlos-mendez.png" },
+  { id: "raj-patel",   name: "Raj Patel",         avatar: "/figmaAssets/fan-raj-patel.png" },
+  { id: "darnell-williams",   name: "Darnell Williams",  avatar: "/figmaAssets/fan-darnell-williams.png" },
+  { id: "andre-washington",    name: "Andre Washington",  avatar: "/figmaAssets/fan-andre-washington.png" },
 ];
 
 const CALGARY_TEXTS = [

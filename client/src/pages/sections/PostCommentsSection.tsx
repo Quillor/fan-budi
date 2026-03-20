@@ -14,17 +14,17 @@ export const PostCommentsSection = (): JSX.Element => {
       <Card className="flex flex-col items-start self-stretch w-full bg-white dark:bg-neutral-950 border-0 border-b border-neutral-200 dark:border-neutral-800 shadow-shadow-sm rounded-none">
         <CardContent className="flex flex-col items-start self-stretch w-full p-0">
           <div className="flex items-center gap-2 px-4 py-2 self-stretch w-full">
-            <ProfileLink profileId="aiden-garcia">
+            <ProfileLink profileId="carlos-mendez">
               <div
                 className="w-8 h-8 rounded-full bg-cover bg-center flex-shrink-0"
-                style={{ backgroundImage: "url(/figmaAssets/image-33.png)" }}
+                style={{ backgroundImage: "url(/figmaAssets/fan-carlos-mendez.png)" }}
               />
             </ProfileLink>
             <div className="flex flex-col items-start justify-center gap-1 flex-1">
               <div className="flex items-center justify-between self-stretch w-full">
-                <ProfileLink profileId="aiden-garcia">
+                <ProfileLink profileId="carlos-mendez">
                   <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] [font-style:var(--paragraph-small-bold-font-style)] whitespace-nowrap">
-                    Aiden Garcia
+                    Carlos Mendez
                   </span>
                 </ProfileLink>
                 <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] [font-style:var(--paragraph-mini-regular-font-style)] whitespace-nowrap">

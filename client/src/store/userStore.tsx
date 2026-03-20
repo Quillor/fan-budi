@@ -13,9 +13,9 @@ interface UserContextValue {
 }
 
 export const DEFAULT_USER: UserProfile = {
-  name: "Alex Carter",
-  username: "@alexcarter",
-  avatar: "/figmaAssets/image-24.png",
+  name: "Brandon Hayes",
+  username: "@brandonhayes",
+  avatar: "/figmaAssets/fan-brandon-hayes.png",
   bio: "Die-hard sports fan. Canes, Pack, and Duke all day. PNC Arena regular. 🏒🏈🏀",
 };
 

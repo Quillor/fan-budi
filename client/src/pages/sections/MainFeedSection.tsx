@@ -15,18 +15,18 @@ export const MainFeedSection = (): JSX.Element => {
         <div className="self-stretch w-full flex flex-col items-start relative flex-[0_0_auto]">
           <div className="flex flex-col items-start relative self-stretch w-full flex-[0_0_auto]">
             <div className="flex items-center gap-2 px-4 py-0 relative self-stretch w-full flex-[0_0_auto]">
-              <ProfileLink profileId="isabella-davis">
+              <ProfileLink profileId="sofia-rodriguez">
                 <Avatar className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
-                  <AvatarImage src="/figmaAssets/image-7.png" alt="Isabella Davis" className="object-cover" />
-                  <AvatarFallback className="text-xs">ID</AvatarFallback>
+                  <AvatarImage src="/figmaAssets/fan-sofia-rodriguez.png" alt="Sofia Rodriguez" className="object-cover" />
+                  <AvatarFallback className="text-xs">SR</AvatarFallback>
                 </Avatar>
               </ProfileLink>
               <div className="flex flex-col items-start justify-center gap-1 relative flex-1 grow">
                 <div className="items-center justify-between flex relative self-stretch w-full flex-[0_0_auto]">
-                  <ProfileLink profileId="isabella-davis">
+                  <ProfileLink profileId="sofia-rodriguez">
                     <div className="inline-flex items-center justify-center relative flex-[0_0_auto]">
                       <span className="mt-[-1.00px] relative w-fit font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
-                        Isabella Davis
+                        Sofia Rodriguez
                       </span>
                     </div>
                   </ProfileLink>

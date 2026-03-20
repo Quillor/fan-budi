@@ -45,7 +45,7 @@ export const notifications: Notification[] = [
     verified: true,
     text: "Andrei Svechnikov commented: \"Let's gooo!! 🔥 Raleigh is the best\" on your post.",
     time: "1h",
-    link: "/post/emma-roberts-sleigh",
+    link: "/post/marcus-thompson-sleigh",
     read: false,
   },
   {
@@ -62,10 +62,10 @@ export const notifications: Notification[] = [
   {
     id: "n5",
     type: "like",
-    avatar: "/figmaAssets/image-3.png",
-    name: "Emma Roberts",
+    avatar: "/figmaAssets/fan-marcus-thompson.png",
+    name: "Marcus Thompson",
     verified: false,
-    text: "Emma Roberts and 23 others liked your post.",
+    text: "Marcus Thompson and 23 others liked your post.",
     time: "3h",
     link: "/post/jaccob-slavin-suggested",
     read: true,
@@ -95,12 +95,12 @@ export const notifications: Notification[] = [
   {
     id: "n8",
     type: "nation",
-    avatar: "/figmaAssets/image-7.png",
-    name: "Isabella Davis",
+    avatar: "/figmaAssets/fan-sofia-rodriguez.png",
+    name: "Sofia Rodriguez",
     verified: false,
-    text: "Isabella Davis replied to your comment in Caniacs Nation.",
+    text: "Sofia Rodriguez replied to your comment in Caniacs Nation.",
     time: "8h",
-    link: "/post/isabella-davis-cheaters",
+    link: "/post/curry-49-warriors",
     read: true,
   },
   {
@@ -111,7 +111,7 @@ export const notifications: Notification[] = [
     verified: false,
     text: "Your post got 100 likes! Your Caniacs Nation content is trending 🔥",
     time: "12h",
-    link: "/post/emma-roberts-sleigh",
+    link: "/post/marcus-thompson-sleigh",
     read: true,
   },
 ];

@@ -15,17 +15,17 @@ export const PostWrapperSection = (): JSX.Element => {
         <header className="self-stretch w-full flex flex-col items-start">
           <div className="flex flex-col items-start self-stretch w-full">
             <div className="flex items-center gap-2 px-4 py-0 self-stretch w-full">
-              <ProfileLink profileId="emma-roberts">
+              <ProfileLink profileId="marcus-thompson">
                 <Avatar className="w-8 h-8 shrink-0">
-                  <AvatarImage src="/figmaAssets/image-3.png" alt="Emma Roberts avatar" className="object-cover" />
-                  <AvatarFallback className="text-xs">ER</AvatarFallback>
+                  <AvatarImage src="/figmaAssets/fan-marcus-thompson.png" alt="Marcus Thompson avatar" className="object-cover" />
+                  <AvatarFallback className="text-xs">MT</AvatarFallback>
                 </Avatar>
               </ProfileLink>
               <div className="flex flex-col items-start justify-center gap-1 flex-1">
                 <div className="flex items-center justify-between self-stretch w-full">
-                  <ProfileLink profileId="emma-roberts">
+                  <ProfileLink profileId="marcus-thompson">
                     <span className="font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)]">
-                      Emma Roberts
+                      Marcus Thompson
                     </span>
                   </ProfileLink>
                   <span className="font-paragraph-mini-regular font-[number:var(--paragraph-mini-regular-font-weight)] text-neutral-900 dark:text-neutral-400 text-[length:var(--paragraph-mini-regular-font-size)] tracking-[var(--paragraph-mini-regular-letter-spacing)] leading-[var(--paragraph-mini-regular-line-height)] whitespace-nowrap [font-style:var(--paragraph-mini-regular-font-style)]">

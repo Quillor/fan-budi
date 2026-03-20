@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { getRosterByNationId, getPositionGroup, Player } from "@/data/roster";
 
-const FALLBACK = "/figmaAssets/image-3.png";
+const FALLBACK = "/figmaAssets/fan-marcus-thompson.png";
 
 const POSITION_COLORS: Record<string, { bg: string; text: string }> = {
   G:  { bg: "#fef3c7", text: "#92400e" },

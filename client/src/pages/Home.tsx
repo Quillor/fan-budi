@@ -99,14 +99,14 @@ function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
 
       <FeedPostCard postId="fanbudi-live-game"         onCardClick={oc("fanbudi-live-game")} />
       <FeedPostCard postId="jaccob-slavin-suggested"   onCardClick={oc("jaccob-slavin-suggested")} />
-      <FeedPostCard postId="emma-roberts-sleigh"        onCardClick={oc("emma-roberts-sleigh")} />
+      <FeedPostCard postId="marcus-thompson-sleigh"        onCardClick={oc("marcus-thompson-sleigh")} />
 
       <TrendingTopicsSection />
 
       <FeedPostCard postId="curry-49-warriors"           onCardClick={oc("curry-49-warriors")} />
       <FeedPostCard postId="unc-sdsu-blowout"            onCardClick={oc("unc-sdsu-blowout")} />
       <FeedPostCard postId="clemson-mascot-meme"         onCardClick={oc("clemson-mascot-meme")} />
-      <FeedPostCard postId="isaiah-johnson-duke"        onCardClick={oc("isaiah-johnson-duke")} />
+      <FeedPostCard postId="terrence-mitchell-duke"        onCardClick={oc("terrence-mitchell-duke")} />
       <FeedPostCard postId="seth-jarvis-thanks"         onCardClick={oc("seth-jarvis-thanks")} />
       <FeedPostCard postId="lebron-second-decision"      onCardClick={oc("lebron-second-decision")} />
       <FeedPostCard postId="caniacs-sizzle-reel"        onCardClick={oc("caniacs-sizzle-reel")} />

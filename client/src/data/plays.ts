@@ -39,10 +39,10 @@ export interface PlayClip {
 const CANES_AVATAR = "/figmaAssets/logo-caniac-nation.png";
 const DUKE_AVATAR = "/figmaAssets/logo-duke-basketball.png";
 const WOLFPACK_AVATAR = "/figmaAssets/logo-wolfpack-football.png";
-const U1 = "/figmaAssets/image-7.png";
-const U2 = "/figmaAssets/image-3.png";
-const U3 = "/figmaAssets/image-5.png";
-const U4 = "/figmaAssets/image-33.png";
+const U1 = "/figmaAssets/fan-sofia-rodriguez.png";
+const U2 = "/figmaAssets/fan-marcus-thompson.png";
+const U3 = "/figmaAssets/fan-jasmine-carter.png";
+const U4 = "/figmaAssets/fan-carlos-mendez.png";
 
 const creator = {
   avatar: CANES_AVATAR,

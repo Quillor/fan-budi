@@ -188,11 +188,11 @@ function SubPage({
 
 /* ─── Fake member list for "Manage Fans" ─── */
 const MOCK_FANS = [
-  { id: "1", name: "Isabella Davis",  avatar: "/figmaAssets/image-7.png",  role: "Moderator" },
-  { id: "2", name: "Ryan Walker",     avatar: "/figmaAssets/image-3.png",  role: "Member" },
-  { id: "3", name: "Samuel Parker",   avatar: "/figmaAssets/image-6.png",  role: "Member" },
-  { id: "4", name: "Emma Roberts",    avatar: "/figmaAssets/image-5.png",  role: "Member" },
-  { id: "5", name: "Alex Carter",     avatar: "/figmaAssets/image-33.png", role: "Member" },
+  { id: "1", name: "Sofia Rodriguez",  avatar: "/figmaAssets/fan-sofia-rodriguez.png",  role: "Moderator" },
+  { id: "2", name: "Darnell Williams", avatar: "/figmaAssets/fan-darnell-williams.png",  role: "Member" },
+  { id: "3", name: "Kevin O'Brien",   avatar: "/figmaAssets/fan-kevin-obrien.png",  role: "Member" },
+  { id: "4", name: "Marcus Thompson", avatar: "/figmaAssets/fan-marcus-thompson.png",  role: "Member" },
+  { id: "5", name: "Brandon Hayes",   avatar: "/figmaAssets/fan-brandon-hayes.png", role: "Member" },
 ];
 
 const ROLES = ["Member", "Moderator", "Admin"];

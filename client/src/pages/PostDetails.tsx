@@ -110,11 +110,11 @@ export const PostDetails = (): JSX.Element => {
     if (!np) return undefined;
     const seed = params.id.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
     const commenters = [
-      { avatar: "/figmaAssets/image-33.png", name: "Aiden Garcia",   community: np.nationName },
-      { avatar: "/figmaAssets/image-7.png",  name: "Isabella Davis", community: np.nationName },
-      { avatar: "/figmaAssets/image-14.png", name: "Liam Johnson",   community: np.nationName },
-      { avatar: "/figmaAssets/image-25.png", name: "Samuel Parker",  community: np.nationName },
-      { avatar: "/figmaAssets/image-3.png",  name: "Emma Roberts",   community: np.nationName },
+      { avatar: "/figmaAssets/fan-carlos-mendez.png",    name: "Carlos Mendez",    community: np.nationName },
+      { avatar: "/figmaAssets/fan-sofia-rodriguez.png",  name: "Sofia Rodriguez",  community: np.nationName },
+      { avatar: "/figmaAssets/fan-mike-patterson.png",   name: "Mike Patterson",   community: np.nationName },
+      { avatar: "/figmaAssets/fan-kevin-obrien.png",     name: "Kevin O'Brien",    community: np.nationName },
+      { avatar: "/figmaAssets/fan-marcus-thompson.png",  name: "Marcus Thompson",  community: np.nationName },
     ];
     const ctexts = [
       "Absolutely love this! 🔥 This is why I'm part of this community.",
@@ -384,7 +384,7 @@ export const PostDetails = (): JSX.Element => {
         <div className="lg:hidden">
           <div onClick={() => setMobileComposerOpen(true)} className="flex items-center gap-2 cursor-text">
             <Avatar className="w-8 h-8 shrink-0">
-              <AvatarImage src="/figmaAssets/image-3.png" alt="You" className="object-cover" />
+              <AvatarImage src="/figmaAssets/fan-brandon-hayes.png" alt="You" className="object-cover" />
               <AvatarFallback className="text-xs">ME</AvatarFallback>
             </Avatar>
             <div className="flex flex-1 items-center bg-neutral-100 dark:bg-neutral-800 rounded-full px-4 py-2.5">

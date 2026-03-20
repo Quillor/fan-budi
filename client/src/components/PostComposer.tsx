@@ -10,12 +10,12 @@ const JOINED_NATION_IDS = ["caniac-nation", "wolfpack-football-nation", "duke-ba
 const joinedNations = nations.filter((n) => JOINED_NATION_IDS.includes(n.id));
 
 const MOCK_USERS = [
-  { id: "u1", name: "Aiden Garcia", avatar: "/figmaAssets/image-33.png" },
-  { id: "u2", name: "Isabella Davis", avatar: "/figmaAssets/image-7.png" },
-  { id: "u3", name: "Liam Johnson", avatar: "/figmaAssets/image-14.png" },
-  { id: "u4", name: "Ryan Walker", avatar: "/figmaAssets/image-22.png" },
-  { id: "u5", name: "Emma Roberts", avatar: "/figmaAssets/image-3.png" },
-  { id: "u6", name: "Samuel Parker", avatar: "/figmaAssets/image-25.png" },
+  { id: "u1", name: "Carlos Mendez", avatar: "/figmaAssets/fan-carlos-mendez.png" },
+  { id: "u2", name: "Sofia Rodriguez", avatar: "/figmaAssets/fan-sofia-rodriguez.png" },
+  { id: "u3", name: "Mike Patterson", avatar: "/figmaAssets/fan-mike-patterson.png" },
+  { id: "u4", name: "Darnell Williams", avatar: "/figmaAssets/fan-darnell-williams.png" },
+  { id: "u5", name: "Marcus Thompson", avatar: "/figmaAssets/fan-marcus-thompson.png" },
+  { id: "u6", name: "Kevin O'Brien", avatar: "/figmaAssets/fan-kevin-obrien.png" },
 ];
 
 const CITY_SUGGESTIONS = [
