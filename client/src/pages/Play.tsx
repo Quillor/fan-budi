@@ -140,18 +140,6 @@ function ClipCard({
   const [following, setFollowing] = useState(clip.creator.following);
   const [paused, setPaused] = useState(false);
   const [showMegaBurst, setShowMegaBurst] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  /* Auto-play/pause based on active slide + user tap */
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (isActive && !paused) {
-      v.play().catch(() => {});
-    } else {
-      v.pause();
-    }
-  }, [isActive, paused]);
 
   const toggleLike = () => {
     const wasLiked = liked;
@@ -166,26 +154,13 @@ function ClipCard({
   return (
     <div className="relative w-full h-full flex-shrink-0 overflow-hidden bg-black select-none">
 
-      {/* Background: real video or fallback thumbnail */}
-      {clip.video ? (
-        <video
-          ref={videoRef}
-          src={clip.video}
-          className="absolute inset-0 w-full h-full object-cover"
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={clip.thumbnail}
-        />
-      ) : (
-        <img
-          src={clip.thumbnail}
-          alt={clip.caption}
-          className="absolute inset-0 w-full h-full object-cover"
-          draggable={false}
-        />
-      )}
+      {/* Background image / video thumbnail */}
+      <img
+        src={clip.thumbnail}
+        alt={clip.caption}
+        className={`absolute inset-0 w-full h-full object-cover transition-transform duration-300 ${paused ? "scale-100" : "scale-100"}`}
+        draggable={false}
+      />
 
       {/* Gradient overlays */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
@@ -287,49 +262,17 @@ function ClipCard({
   );
 }
 
-/* Repeat clips N times so there's always room to scroll in both directions */
-const LOOP_COPIES = 20;
-const LOOP_CLIPS = Array.from({ length: LOOP_COPIES }, () => playClips).flat();
-const LOOP_START = Math.floor(LOOP_COPIES / 2) * playClips.length; /* start in the middle */
-
 function PlayFeed({ heightClass }: { heightClass: string }) {
-  const [activeIdx, setActiveIdx] = useState(LOOP_START);
+  const [activeIdx, setActiveIdx] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
-  const jumpingRef = useRef(false);
-
-  /* Scroll to the starting position (middle of the buffer) on mount */
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    /* Use scrollTop directly — avoids animation on initial position */
-    el.scrollTop = LOOP_START * el.clientHeight;
-  }, []);
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-
     const handleScroll = () => {
-      if (jumpingRef.current) return;
       const idx = Math.round(el.scrollTop / el.clientHeight);
       setActiveIdx(idx);
-
-      /* When within 3 clips of the end, silently jump back to same clip in earlier copy */
-      const nearEnd = idx >= LOOP_CLIPS.length - playClips.length * 3;
-      const nearStart = idx < playClips.length * 3;
-
-      if (nearEnd || nearStart) {
-        jumpingRef.current = true;
-        /* Map current index back to the middle buffer section */
-        const clipPos = idx % playClips.length;
-        const targetIdx = LOOP_START + clipPos;
-        el.scrollTop = targetIdx * el.clientHeight;
-        setActiveIdx(targetIdx);
-        /* Small delay to let the browser settle before re-enabling scroll tracking */
-        setTimeout(() => { jumpingRef.current = false; }, 50);
-      }
     };
-
     el.addEventListener("scroll", handleScroll, { passive: true });
     return () => el.removeEventListener("scroll", handleScroll);
   }, []);
@@ -340,9 +283,9 @@ function PlayFeed({ heightClass }: { heightClass: string }) {
       className={`w-full ${heightClass} overflow-y-scroll snap-y snap-mandatory scrollbar-hide`}
       style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
     >
-      {LOOP_CLIPS.map((clip, idx) => (
+      {playClips.map((clip, idx) => (
         <div
-          key={`${clip.id}-${idx}`}
+          key={clip.id}
           className="w-full h-full snap-start snap-always flex-shrink-0"
           style={{ height: "100%" }}
         >
