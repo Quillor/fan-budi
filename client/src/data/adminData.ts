@@ -348,6 +348,13 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { label: "Business Advertisers", route: "/admin/business-advertisers", icon: "fa-solid fa-building" },
     ],
   },
+  {
+    label: "User System Pages",
+    items: [
+      { label: "Login / Sign Up", route: "/login", icon: "fa-solid fa-right-to-bracket" },
+      { label: "Onboarding Flow", route: "/onboarding", icon: "fa-solid fa-shoe-prints" },
+    ],
+  },
 ];
 
 export const ADMIN_NAV_ITEMS = ADMIN_NAV_GROUPS.flatMap((g) => g.items);
