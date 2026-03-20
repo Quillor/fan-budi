@@ -56,6 +56,7 @@ export const SponsoredContentSection = (): JSX.Element => {
           <Button
             variant="outline"
             className="rounded-full flex min-h-9 h-auto items-center justify-center gap-2 px-4 py-[7.5px] flex-1 bg-[#ffffff1a] dark:bg-neutral-800/40 border border-solid border-neutral-300 dark:border-neutral-700 shadow-shadow-sm font-paragraph-small-bold font-[number:var(--paragraph-small-bold-font-weight)] text-neutral-950 dark:text-white text-[length:var(--paragraph-small-bold-font-size)] text-center tracking-[var(--paragraph-small-bold-letter-spacing)] leading-[var(--paragraph-small-bold-line-height)] whitespace-nowrap [font-style:var(--paragraph-small-bold-font-style)] hover:bg-neutral-50 dark:hover:bg-neutral-700"
+            onClick={() => window.open("https://www.invisalign.com/find-a-doctor", "_blank", "noopener,noreferrer")}
           >
             Get your best smile
           </Button>
