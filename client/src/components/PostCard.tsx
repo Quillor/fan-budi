@@ -14,7 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { ProfileLink } from "@/components/ProfileLink";
 import { useLanguage } from "@/store/languageStore";
 
-import { registerVideoPlay, unregisterVideo } from "@/lib/videoRegistry";
+import { registerVideoPlay, unregisterVideo, isCurrentVideo } from "@/lib/videoRegistry";
 
 /* ─── FeedVideoPlayer ───────────────────────────────────────────
    Auto-plays when ≥50% visible. Single mute/unmute button.
@@ -61,7 +61,7 @@ function FeedVideoPlayer({ src }: { src: string }) {
     const video = videoRef.current;
     if (!video) return;
     const onPause = () => {
-      if (_currentVideo !== video) setPlaying(false);
+      if (!isCurrentVideo(video)) setPlaying(false);
     };
     const onPlay = () => setPlaying(true);
     video.addEventListener("pause", onPause);
