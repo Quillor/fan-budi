@@ -4,13 +4,11 @@ import {
   ChevronLeftIcon,
   UsersIcon,
   CircleIcon,
-  TrophyIcon,
-  MessageCircleIcon,
   SendIcon,
   SlidersHorizontalIcon,
 } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getNationById } from "@/data/nations";
+import { PostCard } from "@/components/PostCard";
 import { NationGamesTab } from "@/components/NationGamesTab";
 import { NationRosterTab } from "@/components/NationRosterTab";
 import { NationLeaderboard } from "@/components/NationLeaderboard";
@@ -184,67 +182,24 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
 
       {/* ── Tab content ── */}
       {activeTab === 0 && (
-        <div className="flex flex-col divide-y divide-neutral-100 dark:divide-neutral-800">
+        <div className="flex flex-col">
           {nation.posts.map((post) => (
-            <div key={post.id} className="flex flex-col px-4 py-3 gap-2 cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors">
-              {/* Post header */}
-              <div className="flex items-center gap-2">
-                <Avatar className="w-8 h-8 flex-shrink-0">
-                  <AvatarImage src={post.avatar} alt={post.name} className="object-cover" />
-                  <AvatarFallback className="text-xs">{post.name.slice(0, 2).toUpperCase()}</AvatarFallback>
-                </Avatar>
-                <div className="flex flex-col flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-neutral-950 dark:text-white truncate">{post.name}</span>
-                    <span className="text-xs text-neutral-500 flex-shrink-0 ml-2">{post.time}</span>
-                  </div>
-                  <span className="text-xs text-neutral-500">{nation.name}</span>
-                </div>
-              </div>
-
-              {/* Post text */}
-              <p className="text-sm text-neutral-900 dark:text-neutral-100 leading-relaxed">{post.text}</p>
-
-              {/* Post image */}
-              {post.image && (
-                <div
-                  className="h-[280px] w-full rounded-lg bg-cover bg-center"
-                  style={{ backgroundImage: `url(${post.image})` }}
-                />
-              )}
-
-              {/* Post video */}
-              {post.video && !post.image && (
-                <div className="w-full bg-black rounded-lg overflow-hidden" style={{ maxHeight: "360px" }}>
-                  <video
-                    src={post.video}
-                    className="w-full"
-                    style={{ maxHeight: "360px", objectFit: "contain", display: "block" }}
-                    muted
-                    playsInline
-                    controls
-                    preload="metadata"
-                    onClick={(e) => e.stopPropagation()}
-                  />
-                </div>
-              )}
-
-              {/* Action bar */}
-              <div className="flex items-center gap-4">
-                <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">
-                  <TrophyIcon className="w-4 h-4" strokeWidth={1.5} />
-                  <span className="text-xs">{post.likes.toLocaleString()}</span>
-                </button>
-                <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">
-                  <MessageCircleIcon className="w-4 h-4" strokeWidth={1.5} />
-                  <span className="text-xs">{post.comments}</span>
-                </button>
-                <button className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">
-                  <SendIcon className="w-4 h-4" strokeWidth={1.5} />
-                  <span className="text-xs">{post.shares}</span>
-                </button>
-              </div>
-            </div>
+            <PostCard
+              key={post.id}
+              postId={post.id}
+              avatarSrc={post.avatar}
+              avatarAlt={post.name}
+              avatarFallback={post.name.slice(0, 2).toUpperCase()}
+              name={post.name}
+              community={nation.name}
+              timestamp={post.time}
+              body={post.text}
+              imageSrc={post.image}
+              videoSrc={post.video}
+              likesCount={post.likes.toLocaleString()}
+              commentsCount={String(post.comments)}
+              sharesCount={String(post.shares)}
+            />
           ))}
         </div>
       )}
