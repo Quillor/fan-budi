@@ -272,9 +272,11 @@ function ExpandableCaption({ text }: { text: string }) {
 }
 
 /* ─── Clip card ─── */
-function ClipCard({ clip, isActive, isMuted, onToggleMute }: {
+function ClipCard({ clip, isActive, isNearActive, isMuted, onToggleMute }: {
   clip: PlayClip;
   isActive: boolean;
+  /** True if within ±2 slots — only then is the src attached */
+  isNearActive: boolean;
   isMuted: boolean;
   onToggleMute: (e: React.MouseEvent) => void;
 }) {
@@ -332,14 +334,16 @@ function ClipCard({ clip, isActive, isMuted, onToggleMute }: {
   return (
     <div className="relative w-full h-full flex-shrink-0 overflow-hidden bg-black select-none">
 
-      {/* Video */}
+      {/* Video — src only attached when within ±2 of the active slot to avoid
+          the browser bulk-loading hundreds of video files simultaneously */}
       <video
         ref={videoRef}
-        src={clip.video}
+        src={isNearActive ? clip.video : undefined}
         className="absolute inset-0 w-full h-full object-cover"
         loop
         muted
         playsInline
+        preload="none"
         draggable={false}
       />
 
@@ -450,11 +454,9 @@ function PlayFeed({ heightClass }: { heightClass: string }) {
   const [isMuted, setIsMuted] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  /* Shuffle once on mount, then repeat 20× for infinite feel */
-  const clips = useMemo(() => {
-    const shuffled = [...playClips].sort(() => Math.random() - 0.5);
-    return Array.from({ length: 20 }, () => shuffled).flat();
-  }, []);
+  /* Shuffle once on mount — start with one pass, append more on demand */
+  const baseClips = useMemo(() => [...playClips].sort(() => Math.random() - 0.5), []);
+  const [clips, setClips] = useState<PlayClip[]>(() => baseClips);
 
   const onToggleMute = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
@@ -467,10 +469,17 @@ function PlayFeed({ heightClass }: { heightClass: string }) {
     const handleScroll = () => {
       const idx = Math.round(el.scrollTop / el.clientHeight);
       setActiveIdx(idx);
+      /* Append another shuffled pass when user is within 4 clips of the end */
+      setClips((prev) => {
+        if (idx >= prev.length - 4) {
+          return [...prev, ...baseClips.slice().sort(() => Math.random() - 0.5)];
+        }
+        return prev;
+      });
     };
     el.addEventListener("scroll", handleScroll, { passive: true });
     return () => el.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [baseClips]);
 
   return (
     <div ref={containerRef}
@@ -478,7 +487,13 @@ function PlayFeed({ heightClass }: { heightClass: string }) {
       style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
       {clips.map((clip, idx) => (
         <div key={`${clip.id}-${idx}`} className="w-full h-full snap-start snap-always flex-shrink-0" style={{ height: "100%" }}>
-          <ClipCard clip={clip} isActive={activeIdx === idx} isMuted={isMuted} onToggleMute={onToggleMute} />
+          <ClipCard
+            clip={clip}
+            isActive={activeIdx === idx}
+            isNearActive={Math.abs(idx - activeIdx) <= 2}
+            isMuted={isMuted}
+            onToggleMute={onToggleMute}
+          />
         </div>
       ))}
     </div>
