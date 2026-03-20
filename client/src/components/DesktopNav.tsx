@@ -170,6 +170,7 @@ function NavItem({
       onClick={onClick}
       role="button"
       aria-label={label}
+      data-testid={`nav-item-${label.toLowerCase()}`}
     >
       <i className={`${icon} text-[16px] ${active ? "text-red-600" : "text-neutral-600 dark:text-neutral-400"}`} />
       <span className={`text-[7px] font-semibold leading-none mt-0.5 whitespace-nowrap ${active ? "text-red-600" : "text-neutral-500 dark:text-neutral-500"}`}>
@@ -178,6 +179,88 @@ function NavItem({
       {notification && (
         <span className="absolute top-2.5 right-1.5 w-1.5 h-1.5 rounded-full bg-red-600 pointer-events-none" />
       )}
+    </div>
+  );
+}
+
+/* ── Compact search icon + overlay expansion ── */
+function CompactSearch({ t }: { t: (k: string) => string }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [showDropdown, setShowDropdown] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const openSearch = () => {
+    setOpen(true);
+    setShowDropdown(true);
+    setTimeout(() => inputRef.current?.focus(), 50);
+  };
+
+  const closeSearch = () => {
+    setOpen(false);
+    setShowDropdown(false);
+    setQuery("");
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeSearch(); };
+    const handleClick = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) closeSearch();
+    };
+    document.addEventListener("keydown", handleKey);
+    document.addEventListener("mousedown", handleClick);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("mousedown", handleClick);
+    };
+  }, [open]);
+
+  if (!open) {
+    return (
+      <button
+        onClick={openSearch}
+        className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex-shrink-0"
+        aria-label={t("search_fn")}
+        data-testid="button-search-compact"
+      >
+        <i className="fa-solid fa-magnifying-glass text-[15px] text-neutral-600 dark:text-neutral-400" />
+      </button>
+    );
+  }
+
+  return (
+    <div
+      ref={containerRef}
+      className="absolute left-0 right-0 top-0 bottom-0 z-[120] flex items-center px-4 bg-white dark:bg-neutral-950"
+    >
+      <div className="relative flex-1 flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-50 dark:bg-neutral-900 border border-red-300 dark:border-red-700">
+        <i className="fa-solid fa-magnifying-glass text-[12px] text-neutral-400 flex-shrink-0" />
+        <input
+          ref={inputRef}
+          type="text"
+          placeholder={t("search_fn")}
+          value={query}
+          onChange={(e) => { setQuery(e.target.value); setShowDropdown(true); }}
+          className="flex-1 bg-transparent text-xs text-neutral-950 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 outline-none min-w-0"
+          data-testid="input-search-compact"
+        />
+        <button
+          onClick={closeSearch}
+          className="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300 flex-shrink-0 w-6 h-6 flex items-center justify-center"
+          aria-label="Close search"
+          data-testid="button-search-close"
+        >
+          <i className="fa-solid fa-xmark text-[12px]" />
+        </button>
+        {showDropdown && (
+          <SearchDropdown
+            query={query}
+            onClose={closeSearch}
+          />
+        )}
+      </div>
     </div>
   );
 }
@@ -212,6 +295,13 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
     return () => document.removeEventListener("mousedown", handler);
   }, [showSearch]);
 
+  useEffect(() => {
+    if (!showSearch) return;
+    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") { setShowSearch(false); setSearchQuery(""); } };
+    document.addEventListener("keydown", handler);
+    return () => document.removeEventListener("keydown", handler);
+  }, [showSearch]);
+
   const isActive = (href: string) => {
     if (href === "/") return location === "/" || location.startsWith("/post/") || location.startsWith("/profile/");
     return location.startsWith(href);
@@ -229,14 +319,14 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
       <div className="w-full max-w-[1440px] h-full flex items-center px-4 gap-3 min-w-0">
 
         {/* LEFT — Logo */}
-        <div className="w-[356px] flex-shrink-0 flex items-center">
-          <button onClick={() => navigate("/")} className="focus:outline-none flex-shrink-0" aria-label="Go to home">
+        <div className="w-[200px] nav-wide:w-[356px] flex-shrink-0 flex items-center">
+          <button onClick={() => navigate("/")} className="focus:outline-none flex-shrink-0" aria-label="Go to home" data-testid="button-logo-home">
             <img className="h-6 w-auto" alt="FanBudi logo" src="/figmaAssets/fanbudi-logo-onwhite-1.svg" />
           </button>
         </div>
 
         {/* CENTER — Nav items + search */}
-        <div className="flex-1 flex items-center gap-1 min-w-0 h-full">
+        <div className="relative flex-1 flex items-center gap-1 min-w-0 h-full">
           {centerNavItems.map((item) => (
             <NavItem
               key={item.label}
@@ -247,8 +337,10 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
               onClick={() => navigate(item.href)}
             />
           ))}
-          <div ref={searchRef} className="relative flex-1 min-w-0 ml-2">
-            <div className={`flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-50 dark:bg-neutral-900 border transition-colors ${showSearch ? "border-red-300 dark:border-red-700 bg-white dark:bg-neutral-800" : "border-neutral-200 dark:border-neutral-700"}`}>
+
+          {/* Inline search — shown at nav-wide (1200px+) */}
+          <div ref={searchRef} className="relative flex-1 min-w-0 ml-2 hidden nav-wide:flex items-center">
+            <div className={`w-full flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-50 dark:bg-neutral-900 border transition-colors ${showSearch ? "border-red-300 dark:border-red-700 bg-white dark:bg-neutral-800" : "border-neutral-200 dark:border-neutral-700"}`}>
               <i className="fa-solid fa-magnifying-glass text-[12px] text-neutral-400 flex-shrink-0" />
               <input
                 type="text"
@@ -257,9 +349,10 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
                 onFocus={() => setShowSearch(true)}
                 onChange={(e) => { setSearchQuery(e.target.value); setShowSearch(true); }}
                 className="flex-1 bg-transparent text-xs text-neutral-950 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 outline-none min-w-0"
+                data-testid="input-search-inline"
               />
               {searchQuery && (
-                <button onClick={() => setSearchQuery("")} className="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300 flex-shrink-0">
+                <button onClick={() => setSearchQuery("")} className="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300 flex-shrink-0" data-testid="button-search-clear">
                   <i className="fa-solid fa-xmark text-[10px]" />
                 </button>
               )}
@@ -271,17 +364,24 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
               />
             )}
           </div>
+
+          {/* Compact search icon — shown below nav-wide (1200px) */}
+          <div className="nav-wide:hidden flex items-center ml-1">
+            <CompactSearch t={t} />
+          </div>
+
           <button
             onClick={onCreateClick}
             className="w-8 h-8 rounded-full bg-red-600 hover:bg-red-700 transition-colors flex items-center justify-center flex-shrink-0 ml-1"
             aria-label={t("create")}
+            data-testid="button-create"
           >
             <i className="fa-solid fa-plus text-white text-[13px]" />
           </button>
         </div>
 
         {/* RIGHT — Notifications, Messages, Profile, Settings */}
-        <div className="w-[356px] flex-shrink-0 flex items-center justify-end gap-1 h-full">
+        <div className="w-[200px] nav-wide:w-[356px] flex-shrink-0 flex items-center justify-end gap-1 h-full">
           <div ref={notifRef} className="relative h-full flex items-center">
             <div
               className={`relative flex-shrink-0 cursor-pointer h-full flex flex-col items-center justify-center px-2 min-w-[40px] ${
@@ -290,6 +390,7 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
               onClick={() => setShowNotif((v) => !v)}
               role="button"
               aria-label={t("alerts")}
+              data-testid="button-notifications"
             >
               <i className={`fa-solid fa-bell text-[16px] ${showNotif || isActive("/notifications") ? "text-red-600" : "text-neutral-600 dark:text-neutral-400"}`} />
               <span className={`text-[7px] font-semibold leading-none mt-0.5 ${showNotif || isActive("/notifications") ? "text-red-600" : "text-neutral-500 dark:text-neutral-500"}`}>
@@ -321,6 +422,7 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
             onClick={() => navigate("/profile/alex-carter")}
             className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex-shrink-0 overflow-hidden"
             aria-label={t("profile")}
+            data-testid="button-profile"
           >
             <img src={user.avatar} alt={user.name} className="w-8 h-8 rounded-full object-cover" />
           </button>
@@ -331,6 +433,7 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
               isActive("/settings") ? "bg-red-50 dark:bg-red-950/30" : ""
             }`}
             aria-label={t("settings")}
+            data-testid="button-settings"
           >
             <i className={`fa-solid fa-gear text-[18px] ${isActive("/settings") ? "text-red-600" : "text-neutral-600 dark:text-neutral-400"}`} />
           </button>
