@@ -1,7 +1,6 @@
-import dukeInterview0Vid from "@assets/Duke-Interview-0-20_1773965824899.mov";
-import wolfpackTDVid from "@assets/Wolfpack-touchdown_1773965885290.mp4";
-import wolfpackGoatVid from "@assets/the_goat_1773965885290.mov";
-import sizzleVid from "@assets/sizzle_1773964953089.mp4";
+import {
+  dukeInterview0Vid, wolfpackTDVid, wolfpackGoatVid, sizzleVid,
+} from "@/lib/videoAssets";
 
 export interface Comment {
   id: string;

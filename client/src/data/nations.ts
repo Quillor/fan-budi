@@ -1,10 +1,7 @@
-import sizzleVid from "@assets/sizzle_1773964953089.mp4";
-import dukeInterview0Vid from "@assets/Duke-Interview-0-20_1773965824899.mov";
-import dukeInterview20Vid from "@assets/Duke-Interview-20-100_1773965824899.mov";
-import wolfpackClipVid from "@assets/Video-0-20_1773965867918.mov";
-import wolfpackSizzleVid from "@assets/sizzle_1773965885290.mov";
-import wolfpackGoatVid from "@assets/the_goat_1773965885290.mov";
-import wolfpackTDVid from "@assets/Wolfpack-touchdown_1773965885290.mp4";
+import {
+  sizzleVid, dukeInterview0Vid, dukeInterview20Vid,
+  wolfpackClipVid, wolfpackSizzleVid, wolfpackGoatVid, wolfpackTDVid,
+} from "@/lib/videoAssets";
 
 export interface NationPost {
   id: string;

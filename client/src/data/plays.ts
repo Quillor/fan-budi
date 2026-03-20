@@ -1,21 +1,10 @@
-import sizzleVid from "@assets/sizzle_1773964953089.mp4";
-import dukeInterview0Vid from "@assets/Duke-Interview-0-20_1773965824899.mov";
-import dukeInterview20Vid from "@assets/Duke-Interview-20-100_1773965824899.mov";
-import wolfpackClipVid from "@assets/Video-0-20_1773965867918.mov";
-import wolfpackSizzleVid from "@assets/sizzle_1773965885290.mov";
-import wolfpackGoatVid from "@assets/the_goat_1773965885290.mov";
-import wolfpackTDVid from "@assets/Wolfpack-touchdown_1773965885290.mp4";
-import btStorm1Vid from "@assets/Behind-the-storm-25-1_1773964953089.mp4";
-import btStorm2Vid from "@assets/Behind-the-storm_1_00-2_1773964953089.mp4";
-import btStorm3Vid from "@assets/Behind-the-storm_1_20-3_1773964953089.mp4";
-import btStorm4Vid from "@assets/Behind-the-storm_1_40-4_1773964953089.mp4";
-import btStorm5Vid from "@assets/Behind-the-storm_2_00-5_1773964953089.mp4";
-import stankoven1Vid from "@assets/Logan_Stankoven_-_1_1773964953089.mp4";
-import stankoven2Vid from "@assets/Logan_Stankoven_-_2_1773964953089.mp4";
-import ehlersVid from "@assets/Nikolaj_Ehlers_talks_his_start_with_the_Hurricanes,_life_in_Ca_1773964953089.mp4";
-import musicVid from "@assets/taste_in_music_1773964953089.mp4";
-import marthaVid from "@assets/Martha_-_1_1773964953089.mp4";
-import jarvisVid from "@assets/Exit_Interview__Seth_Jarvis-trimmed_1773964953089.mp4";
+import {
+  sizzleVid, dukeInterview0Vid, dukeInterview20Vid,
+  wolfpackClipVid, wolfpackSizzleVid, wolfpackGoatVid, wolfpackTDVid,
+  btStorm1Vid, btStorm2Vid, btStorm3Vid, btStorm4Vid, btStorm5Vid,
+  stankoven1Vid, stankoven2Vid, ehlersVid,
+  musicVid, marthaVid, jarvisVid,
+} from "@/lib/videoAssets";
 
 export interface PlayComment {
   id: string;
