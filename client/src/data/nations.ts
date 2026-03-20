@@ -65,55 +65,92 @@ function genPosts(
 
 /* ── Team-specific real news image pools ── */
 
-// Carolina Hurricanes — NHL CDN (March 2026)
 const CANIAC_IMGS = [
-  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/dotkhskak5gy65qwcisv.jpg",   // OT win vs Penguins, March 18 2026
-  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/qv8iy680alamizkf4dfz.png",    // Preview at Toronto, March 20 2026
-  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/v1767046825/prd/juufhf5ldc5qsbiugc1d.jpg", // Kochetkov injury
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/dotkhskak5gy65qwcisv.jpg",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/qv8iy680alamizkf4dfz.png",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/v1767046825/prd/juufhf5ldc5qsbiugc1d.jpg",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size30/f_auto/prd/ehdgkjuefofghf9nwdo3.jpg",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size30/f_auto/prd/euwskixtwjtc3iyasqjx.jpg",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size30/f_auto/prd/tmirlrsdkyehsgsv72n5.jpg",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size30/f_auto/prd/jfbaoaayc5tuvujctd21.jpg",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size30/f_auto/prd/gieqjlnsnm6p5tkp0grd.jpg",
 ];
 
-// Calgary Flames — NHL CDN (March 2026)
 const CALGARY_IMGS = [
-  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/tzrndwrhmhy4mtqn7mah.png",    // Shootout win vs Blues, March 19 2026
-  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/hpqt9adgrm3bk7eaey3o.png",   // Preview vs Panthers, March 20 2026
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/tzrndwrhmhy4mtqn7mah.png",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/hpqt9adgrm3bk7eaey3o.png",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/ycaadt05vyy2fpuvow85.jpg",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/v1773583324/prd/jfgeor8er5lwpfyymfam.jpg",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/uq4zmxsn5t7vauqvak9n.jpg",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/zholx2ka9ubyzrqmkpsd.jpg",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/qprjwxbmbuk95celul6f.jpg",
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/j8jnnp8vxlebsleh1dqa.jpg",
 ];
 
-// Duke Basketball — AP photo via WUNC (March 2026 NCAA Tournament)
 const DUKE_IMGS = [
-  "https://npr.brightspotcdn.com/dims4/default/1978d7b/2147483647/strip/true/crop/4177x2786+0+0/resize/880x587!/quality/90/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F94%2F99%2F2d0f908a4fc0a80922652b572d28%2Fap26071863851028.jpg", // Duke #1 seed AP photo
+  "https://npr.brightspotcdn.com/dims4/default/1978d7b/2147483647/strip/true/crop/4177x2786+0+0/resize/880x587!/quality/90/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F94%2F99%2F2d0f908a4fc0a80922652b572d28%2Fap26071863851028.jpg",
+  "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgoduke.com%2Fimages%2F2025%2F1%2F10%2F2024-25_MBB_vs_Pitt_-_Flagg_dunk1_16x9.jpg&height=300&type=webp",
+  "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgoduke.com%2Fimages%2F2024%2F12%2F9%2F2024_Duke_MBB_Louisville_Game_12-08-158.jpg&height=300&type=webp",
+  "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgoduke.com%2Fimages%2F2024%2F12%2F6%2F20241122_ams_bx4_0442_16x9.jpg&height=300&type=webp",
+  "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgoduke.com%2Fimages%2F2024%2F11%2F4%2F041A0311_16x9web.jpg&height=300&type=webp",
+  "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgoduke.com%2Fimages%2F2026%2F3%2F19%2F041A9735_1hR8l.jpeg&height=340&type=webp",
+  "https://a.espncdn.com/combiner/i?img=/photo/2024/0330/r1311720_608x342_16-9.jpg&w=220",
 ];
 
-// UNC Tar Heels — ABC11/WTVD (March 19 2026 NCAA game vs VCU)
 const TARHEEL_IMGS = [
-  "https://cdn.abcotvs.com/dip/images/18738063_031926-wtvd-unc-vcu-clean-1-img.jpg",  // UNC vs VCU, March 19 2026
+  "https://cdn.abcotvs.com/dip/images/18738063_031926-wtvd-unc-vcu-clean-1-img.jpg",
+  "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Func.sidearmsports.com%2Fimages%2F2026%2F1%2F24%2FWilson-C_atVirginia_MaggieHobson_2G5A5368a_9Ntpy.jpg&height=340&type=webp",
+  "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Func.sidearmsports.com%2Fimages%2F2026%2F2%2F7%2FWilson_Caleb.du.34.jpg&height=340&type=webp",
+  "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Func.sidearmsports.com%2Fimages%2F2026%2F2%2F21%2FVeesaar-H_atSyracuse_MaggieHobsonPhoto_2G5A4806a_rXOql.jpg&height=340&type=webp",
+  "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Func.sidearmsports.com%2Fimages%2F2026%2F3%2F18%2F20260318_NorthCarolina_Pregame.jpg&height=340&type=webp",
 ];
 
-// NC State Wolfpack Football — GoPack CloudFront (Nov 29 2025 rivalry win vs UNC)
 const WOLFPACK_IMGS = [
-  "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/gopack.com/images/2025/11/30/MWJ_0275.jpg", // Pack beats UNC 42-19
+  "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/gopack.com/images/2025/11/30/MWJ_0275.jpg",
+  "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fd1qkubt1nbt8w1.cloudfront.net%2Fimages%2F2026%2F3%2F12%2FDSC09435A.jpg&width=1044&height=587&type=webp",
+  "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fd1qkubt1nbt8w1.cloudfront.net%2Fimages%2F2025%2F12%2F16%2FEntrancegreat1CAMP_Anta_.jpg&width=720&height=405&type=webp",
+  "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopack.com%2Fimages%2F2025%2F12%2F3%2Fncsu-eaf02f18-543c-4068-aa5f-55355706955b.jpg&width=540&height=304&type=webp",
+  "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fd1qkubt1nbt8w1.cloudfront.net%2Fimages%2F2026%2F2%2F18%2FATH_PostGrad_ACC_Scholarship_01.jpg&width=720&height=405&type=webp",
+  "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fd1qkubt1nbt8w1.cloudfront.net%2Fimages%2F2026%2F3%2F4%2FFootballThemeDays_Sidearm.png&width=720&height=405&type=webp",
 ];
 
-// Clemson Tigers Football — Official site (Dec 27 2025 Pinstripe Bowl vs Penn State)
 const CLEMSON_IMGS = [
-  "https://clemsontigers.com/imgproxy/n5zF1ITLri4Uh-69KDOq12A3WWhT_-4bQk3M6STkJOA/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2NsZW1zb250aWdlcnMtY29tLzIwMjUvMTIvQWRhbVJhbmRhbGxfRExQNDkwNzYuanBn.jpg", // Pinstripe Bowl
+  "https://clemsontigers.com/imgproxy/n5zF1ITLri4Uh-69KDOq12A3WWhT_-4bQk3M6STkJOA/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2NsZW1zb250aWdlcnMtY29tLzIwMjUvMTIvQWRhbVJhbmRhbGxfRExQNDkwNzYuanBn.jpg",
+  "https://clemsontigers.com/imgproxy/-3Of0x42hikZWsFznw4c24td92Rd4U7aENDk4vVrDEU/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2NsZW1zb250aWdlcnMtY29tLzIwMjUvMTEvRGVmZW5zZV9ETFAyNDA2OS5qcGc.jpg",
+  "https://clemsontigers.com/imgproxy/4y_5sGaV__RCWytr4PKf9Yv5ct50wulUa8SXSeDLnoE/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2NsZW1zb250aWdlcnMtY29tLzIwMjUvMTEvRmllbGRfTUpLXzA3OTk3LXNjYWxlZC5qcGc.jpg",
+  "https://clemsontigers.com/imgproxy/speFs0PenXzB792KOUuPJgnJsHh-IRnUzMXtnPGnyj8/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2NsZW1zb250aWdlcnMtY29tLzIwMjUvMTEvTWVtb3JpYWxTdGFkaXVtX01KS18wODAyNy1zY2FsZWQuanBn.jpg",
+  "https://clemsontigers.com/imgproxy/KHe-WzduyisLOlRPFJ-f8wFByvL0qZ_yhBTtsKUAq5c/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2NsZW1zb250aWdlcnMtY29tLzIwMjUvMTEvTWVtb3JpYWxTdGFkaXVtX01KS18wODAxNC1zY2FsZWQuanBn.jpg",
+  "https://clemsontigers.com/imgproxy/jRkkSoy-vsn8qO6ezdCZ0JyoRzHKbWwYIW-yGllkp-k/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2NsZW1zb250aWdlcnMtY29tLzIwMjUvMTEvRmxhZ3NfTUpLXzA4MDY3LXNjYWxlZC5qcGc.jpg",
 ];
 
-// Virginia Tech Hokies Football — hokiesports.com (James Franklin hired Nov 2025)
 const HOKIE_IMGS = [
-  "https://hokiesports.com/imgproxy/UjVOqwFSw1r3atRqnh5tSn4o_cyIvAv6eOFMJgXqLdI/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3ZpcmdpbmlhdGVjaC1wcm9kLzIwMjQvMDUvMjQvbXFXMXhDN21jTVRmSjVlSXU1OWhQYk9mbTNYUE1lQWpMMWZ6c0t2cS5wbmc.png", // Franklin announcement
+  "https://hokiesports.com/imgproxy/UjVOqwFSw1r3atRqnh5tSn4o_cyIvAv6eOFMJgXqLdI/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3ZpcmdpbmlhdGVjaC1wcm9kLzIwMjQvMDUvMjQvbXFXMXhDN21jTVRmSjVlSXU1OWhQYk9mbTNYUE1lQWpMMWZ6c0t2cS5wbmc.png",
+  "https://hokiesports.com/imgproxy/q_K9Llx-0hXhEI9ic-ON-kSXWAhR2WIL_wtM713I6qQ/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3ZpcmdpbmlhdGVjaC1wcm9kLzIwMjYvMDMvMTcvWUZ6WThmTGxVVktpOFBLNHVpSWpIM2pyOHVJVXFwMVFHUlMzM2VQOS5qcGc.jpg",
+  "https://hokiesports.com/imgproxy/WpzcKiTVckcia1Q2R3nP9exbkH7nlazA4ft-WuljgzQ/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3ZpcmdpbmlhdGVjaC1wcm9kLzIwMjYvMDIvMjYvZ3FucllJVWJaWWNCQ2szZWM0SXNHY1ZXMElUenhuNFBlS3hsaEZQVS5qcGc.jpg",
+  "https://hokiesports.com/imgproxy/QOvA5xNm1D4rIyt8PZ3gLR0pO_J26sFgtE1Sv9Cr-3E/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3ZpcmdpbmlhdGVjaC1wcm9kLzIwMjUvMTIvMDMvbEowVEhKU2o2YU1kbE96dkZna0RiV2xuaWNseUdMRTNxRzk5QzRiWC5qcGc.jpg",
+  "https://hokiesports.com/imgproxy/XBHleLPmhc19TPhdfs6r8YWGbsHMhuyp0NOP8bfZy54/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3ZpcmdpbmlhdGVjaC1wcm9kLzIwMjUvMTAvMjcvMlNwZ2NuM2UwTGNubEN0WE5JdkxITkg2andQNHFuUkJaYXRRM1pBUC5qcGc.jpg",
+  "https://hokiesports.com/imgproxy/SZeIsMqJsSZAWB_33pYpYQUYIHY0WF43lpOjFoXE-2Y/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3ZpcmdpbmlhdGVjaC1wcm9kLzIwMjUvMTAvMjQvWW15VTFXcktFWjkzZGI5RFBabmF2NmYwZjh2amZETXZPZDlQTVVPZS5qcGc.jpg",
 ];
 
-// Golden State Warriors — NBA CDN (March 2026)
 const WARRIOR_IMGS = [
-  "https://cdn.nba.com/teams/uploads/sites/1610612744/2026/03/feat-image-recap-20260318.png",            // Game recap March 18 2026
-  "https://cdn.nba.com/teams/uploads/sites/1610612744/2026/01/feat-image-all-star-starter-20260119.png", // Curry All-Star starter
-  "https://assets.newsweek.com/wp-content/uploads/2026/03/GettyImages-2257143725.jpg?w=1600&quality=80&webp=1", // Curry injury update
+  "https://cdn.nba.com/teams/uploads/sites/1610612744/2026/03/feat-image-recap-20260318.png",
+  "https://cdn.nba.com/teams/uploads/sites/1610612744/2026/01/feat-image-all-star-starter-20260119.png",
+  "https://assets.newsweek.com/wp-content/uploads/2026/03/GettyImages-2257143725.jpg?w=1600&quality=80&webp=1",
+  "https://cdn.nba.com/teams/uploads/sites/1610612744/2025/09/GettyImages-2237910000.jpg?im=Resize=(1920",
+  "https://cdn.nba.com/teams/uploads/sites/1610612744/2025/09/GettyImages-2237909648.jpg?im=Resize=(1920",
+  "https://cdn.nba.com/teams/uploads/sites/1610612744/2025/09/GettyImages-2237909860.jpg?im=Resize=(1920",
+  "https://cdn.nba.com/teams/uploads/sites/1610612744/2025/09/GettyImages-2237909734.jpg?im=Resize=(1920",
+  "https://cdn.nba.com/teams/uploads/sites/1610612744/2025/09/GettyImages-2237909966.jpg?im=Resize=(1920",
 ];
 
-// LA Lakers — NBA CDN (March 2026, Luka Doncic)
 const LAKER_IMGS = [
-  "https://cdn.nba.com/teams/uploads/sites/1610612747/2026/03/GettyImages-2262903717.jpg",              // Luka game action
-  "https://cdn.nba.com/teams/uploads/sites/1610612747/2026/03/2526_lal_mktg_potw_doncic_4x5_mar2026_1130x635.jpg", // Luka Player of Week
+  "https://cdn.nba.com/teams/uploads/sites/1610612747/2026/03/GettyImages-2262903717.jpg",
+  "https://cdn.nba.com/teams/uploads/sites/1610612747/2026/03/2526_lal_mktg_potw_doncic_4x5_mar2026_1130x635.jpg",
+  "https://cdn.nba.com/teams/uploads/sites/1610612747/2024/11/GettyImages-2252297254.jpg?im=Resize=(1920",
+  "https://cdn.nba.com/teams/uploads/sites/1610612747/2024/11/GettyImages-2252803934.jpg?im=Resize=(1920",
+  "https://cdn.nba.com/teams/uploads/sites/1610612747/2025/02/GettyImages-2259283312.jpg?im=Resize=(1920",
+  "https://cdn.nba.com/teams/uploads/sites/1610612747/2024/11/GettyImages-2259803021.jpg?im=Resize=(1920",
+  "https://cdn.nba.com/teams/uploads/sites/1610612747/2024/11/GettyImages-2246849951.jpg?im=AspectCrop=(3,4",
 ];
 
 /* ══════════════════════════════════════════════════════
