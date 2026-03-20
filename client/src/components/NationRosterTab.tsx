@@ -3,36 +3,10 @@ import { getRosterByNationId, getPositionGroup, Player } from "@/data/roster";
 
 const FALLBACK = "/figmaAssets/fan-marcus-thompson.png";
 
-const POSITION_COLORS: Record<string, { bg: string; text: string }> = {
-  G:  { bg: "#fef3c7", text: "#92400e" },
-  PG: { bg: "#dbeafe", text: "#1e40af" },
-  SG: { bg: "#dbeafe", text: "#1e40af" },
-  SF: { bg: "#d1fae5", text: "#065f46" },
-  PF: { bg: "#d1fae5", text: "#065f46" },
-  C:  { bg: "#ede9fe", text: "#5b21b6" },
-  QB: { bg: "#fee2e2", text: "#991b1b" },
-  RB: { bg: "#fce7f3", text: "#9d174d" },
-  WR: { bg: "#dbeafe", text: "#1e40af" },
-  TE: { bg: "#d1fae5", text: "#065f46" },
-  OL: { bg: "#f3f4f6", text: "#374151" },
-  DE: { bg: "#fef3c7", text: "#92400e" },
-  DT: { bg: "#fef3c7", text: "#92400e" },
-  LB: { bg: "#ede9fe", text: "#5b21b6" },
-  CB: { bg: "#d1fae5", text: "#065f46" },
-  S:  { bg: "#d1fae5", text: "#065f46" },
-  D:  { bg: "#ede9fe", text: "#5b21b6" },
-};
-
-function positionColor(pos: string) {
-  const base = pos.split("/")[0].trim().toUpperCase();
-  return POSITION_COLORS[base] ?? { bg: "#f3f4f6", text: "#374151" };
-}
 
 /* ─── Single player card ─── */
 function PlayerCard({ player, primaryColor }: { player: Player; primaryColor: string }) {
   const [imgError, setImgError] = useState(false);
-  const { bg, text } = positionColor(player.position);
-
   return (
     <div className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 last:border-0 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors">
       {/* Avatar */}
@@ -62,8 +36,7 @@ function PlayerCard({ player, primaryColor }: { player: Player; primaryColor: st
         </div>
         {/* Position badge */}
         <span
-          className="self-start text-[10px] font-bold px-1.5 py-0.5 rounded-md leading-none"
-          style={{ backgroundColor: bg, color: text }}
+          className="self-start text-[10px] font-bold px-1.5 py-0.5 rounded-md leading-none bg-neutral-100 text-neutral-600 dark:bg-neutral-700 dark:text-neutral-300"
         >
           {player.position}
         </span>
@@ -98,7 +71,6 @@ function PlayerCard({ player, primaryColor }: { player: Player; primaryColor: st
 /* ─── Desktop grid card ─── */
 function PlayerGridCard({ player, primaryColor }: { player: Player; primaryColor: string }) {
   const [imgError, setImgError] = useState(false);
-  const { bg, text } = positionColor(player.position);
 
   return (
     <div className="flex flex-col items-center bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-2xl overflow-hidden hover:shadow-md transition-shadow cursor-default">
@@ -130,8 +102,7 @@ function PlayerGridCard({ player, primaryColor }: { player: Player; primaryColor
         <div className="flex flex-col items-center gap-1">
           <span className="text-[14px] font-black text-neutral-900 dark:text-white text-center leading-tight">{player.name}</span>
           <span
-            className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-            style={{ backgroundColor: bg, color: text }}
+            className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600 dark:bg-neutral-700 dark:text-neutral-300"
           >
             {player.position}
           </span>

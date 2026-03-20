@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useLocation } from "wouter";
 import { MobileNavigationSection } from "@/pages/sections/MobileNavigationSection";
 import { DesktopNav } from "@/components/DesktopNav";
@@ -6,6 +6,8 @@ import { NationsSidebar } from "@/components/NationsSidebar";
 import { GamesSidebar } from "@/components/GamesSidebar";
 import { PostCard } from "@/components/PostCard";
 import { searchPosts } from "@/data/posts";
+import { nations } from "@/data/nations";
+import { getAllGames } from "@/data/games";
 import { useLanguage } from "@/store/languageStore";
 
 const NBA = (id: string) => `https://cdn.nba.com/headshots/nba/latest/1040x760/${id}.png`;
@@ -41,14 +43,35 @@ const trending = [
   { tag: "#NHLPlayoffs",  posts: "22.1K posts" },
 ];
 
-function SearchContent() {
+type FilterType = "All" | "Posts" | "Videos" | "People" | "Nations" | "Games";
+const FILTER_OPTIONS: FilterType[] = ["All", "Posts", "Videos", "People", "Nations", "Games"];
+
+function SearchContent({ hideInput = false }: { hideInput?: boolean }) {
   const [, navigate] = useLocation();
   const { t } = useLanguage();
-  /* Pre-fill from ?q= URL param when arriving from "See all posts about this" */
   const [query, setQuery] = useState<string>(() => {
     try { return new URLSearchParams(window.location.search).get("q") ?? ""; } catch { return ""; }
   });
   const [recentList, setRecentList] = useState(recentSearches);
+  const [activeFilter, setActiveFilter] = useState<FilterType>("All");
+
+  useEffect(() => {
+    const handleUrlChange = () => {
+      try {
+        const q = new URLSearchParams(window.location.search).get("q") ?? "";
+        setQuery(q);
+      } catch {}
+    };
+    window.addEventListener("popstate", handleUrlChange);
+    return () => window.removeEventListener("popstate", handleUrlChange);
+  }, []);
+
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get("q") ?? "";
+      if (q !== query) setQuery(q);
+    } catch {}
+  });
 
   const removeRecent = (id: string) => setRecentList((prev) => prev.filter((r) => r.id !== id));
 
@@ -58,108 +81,250 @@ function SearchContent() {
 
   const matchedPosts = useMemo(() => searchPosts(query), [query]);
 
-  /* Show results panel whenever there's a query */
+  const videoPosts = useMemo(() => matchedPosts.filter((p) => !!p.video), [matchedPosts]);
+
+  const matchedNations = useMemo(() => {
+    if (!query.trim()) return [];
+    const q = query.toLowerCase();
+    return nations.filter((n) =>
+      n.name.toLowerCase().includes(q) ||
+      n.shortName.toLowerCase().includes(q) ||
+      n.league.toLowerCase().includes(q)
+    ).slice(0, 8);
+  }, [query]);
+
+  const matchedGames = useMemo(() => {
+    if (!query.trim()) return [];
+    const q = query.toLowerCase();
+    return getAllGames().filter((g) =>
+      g.homeTeam.name.toLowerCase().includes(q) ||
+      g.awayTeam.name.toLowerCase().includes(q) ||
+      g.homeTeam.abbreviation.toLowerCase().includes(q) ||
+      g.awayTeam.abbreviation.toLowerCase().includes(q) ||
+      g.league.toLowerCase().includes(q)
+    ).slice(0, 8);
+  }, [query]);
+
   const filtered = filteredPeople;
+
+  const showPosts = activeFilter === "All" || activeFilter === "Posts";
+  const showVideos = activeFilter === "All" || activeFilter === "Videos";
+  const showPeople = activeFilter === "All" || activeFilter === "People";
+  const showNations = activeFilter === "All" || activeFilter === "Nations";
+  const showGames = activeFilter === "All" || activeFilter === "Games";
+
+  const hasAnyResults =
+    (showPosts && matchedPosts.length > 0) ||
+    (showVideos && videoPosts.length > 0) ||
+    (showPeople && filtered && filtered.length > 0) ||
+    (showNations && matchedNations.length > 0) ||
+    (showGames && matchedGames.length > 0);
 
   return (
     <div className="flex flex-col h-full overflow-y-auto">
-      {/* Search input */}
-      <div className="flex-shrink-0 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 bg-white dark:bg-neutral-950">
-        <div className="flex items-center gap-2 px-3 h-10 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700">
-          <i className="fa-solid fa-magnifying-glass text-[13px] text-neutral-400" />
-          <input
-            type="text"
-            autoFocus
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("search_placeholder")}
-            className="flex-1 bg-transparent text-[14px] text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 outline-none"
-          />
-          {query.length > 0 && (
-            <button onClick={() => setQuery("")} className="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300">
-              <i className="fa-solid fa-xmark text-[12px]" />
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Results when query is active */}
-      {query.length > 0 && (
-        <div className="flex flex-col bg-white dark:bg-neutral-950">
-
-          {/* ── Matched posts ── */}
-          {matchedPosts.length > 0 && (
-            <>
-              <div className="px-4 pt-3 pb-1">
-                <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
-                  style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
-                  Posts
-                </span>
-              </div>
-              {matchedPosts.map((post) => (
-                <PostCard
-                  key={post.id}
-                  postId={post.id}
-                  avatarSrc={post.avatar}
-                  avatarAlt={post.name}
-                  avatarFallback={post.name.slice(0, 2).toUpperCase()}
-                  name={post.name}
-                  verified={post.verified}
-                  community={post.community}
-                  timestamp={post.time}
-                  body={post.text}
-                  imageSrc={post.image}
-                  videoSrc={post.video}
-                  likesCount={post.likes}
-                  commentsCount={post.comments}
-                  sharesCount={post.shares}
-                />
-              ))}
-            </>
-          )}
-
-          {/* ── People results ── */}
-          {filtered && filtered.length > 0 && (
-            <>
-              <div className="px-4 pt-3 pb-1">
-                <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
-                  style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
-                  People
-                </span>
-              </div>
-              {filtered.map((p) => (
-                <div
-                  key={p.id}
-                  onClick={() => p.href !== "#" && navigate(p.href)}
-                  role="button"
-                  className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
-                >
-                  <img src={p.avatar} alt={p.name} className="w-10 h-10 rounded-full object-cover bg-neutral-100 dark:bg-neutral-800 flex-shrink-0"
-                    onError={(e) => { (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${p.id}`; }} />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1">
-                      <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{p.name}</span>
-                      {p.verified && <i className="fa-solid fa-circle-check text-[11px] text-red-600" />}
-                    </div>
-                    <p className="text-[12px] text-neutral-400 dark:text-neutral-500 truncate">{p.subtitle}</p>
-                  </div>
-                  <i className="fa-solid fa-chevron-right text-[11px] text-neutral-300 dark:text-neutral-600" />
-                </div>
-              ))}
-            </>
-          )}
-
-          {/* ── Empty state ── */}
-          {matchedPosts.length === 0 && (!filtered || filtered.length === 0) && (
-            <p className="text-[14px] text-neutral-400 px-4 py-8 text-center">No results for &ldquo;{query}&rdquo;</p>
-          )}
+      {!hideInput && (
+        <div className="flex-shrink-0 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+          <div className="flex items-center gap-2 px-3 h-10 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700">
+            <i className="fa-solid fa-magnifying-glass text-[13px] text-neutral-400" />
+            <input
+              type="text"
+              autoFocus
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t("search_placeholder")}
+              className="flex-1 bg-transparent text-[14px] text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 outline-none"
+            />
+            {query.length > 0 && (
+              <button onClick={() => setQuery("")} className="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300">
+                <i className="fa-solid fa-xmark text-[12px]" />
+              </button>
+            )}
+          </div>
         </div>
       )}
 
-      {/* Default state */}
-      {!filtered && (
+      {query.length > 0 && (
+        <>
+          <div className="flex-shrink-0 px-4 py-2 border-b border-neutral-100 dark:border-neutral-800 bg-white dark:bg-neutral-950 overflow-x-auto">
+            <div className="flex items-center gap-1.5">
+              {FILTER_OPTIONS.map((f) => (
+                <button
+                  key={f}
+                  onClick={() => setActiveFilter(f)}
+                  data-testid={`filter-${f.toLowerCase()}`}
+                  className={`flex-shrink-0 text-[12px] font-bold px-3 py-1.5 rounded-full transition-colors ${
+                    activeFilter === f
+                      ? "bg-red-600 text-white"
+                      : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
+                  }`}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col bg-white dark:bg-neutral-950">
+            {showPosts && matchedPosts.length > 0 && (
+              <>
+                <div className="px-4 pt-3 pb-1">
+                  <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
+                    style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
+                    Posts
+                  </span>
+                </div>
+                {matchedPosts.map((post) => (
+                  <PostCard
+                    key={post.id}
+                    postId={post.id}
+                    avatarSrc={post.avatar}
+                    avatarAlt={post.name}
+                    avatarFallback={post.name.slice(0, 2).toUpperCase()}
+                    name={post.name}
+                    verified={post.verified}
+                    community={post.community}
+                    timestamp={post.time}
+                    body={post.text}
+                    imageSrc={post.image}
+                    aspectRatio={post.aspectRatio}
+                    videoSrc={post.video}
+                    likesCount={post.likes}
+                    commentsCount={post.comments}
+                    sharesCount={post.shares}
+                  />
+                ))}
+              </>
+            )}
+
+            {showVideos && activeFilter === "Videos" && videoPosts.length > 0 && (
+              <>
+                <div className="px-4 pt-3 pb-1">
+                  <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
+                    style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
+                    Videos
+                  </span>
+                </div>
+                {videoPosts.map((post) => (
+                  <PostCard
+                    key={post.id}
+                    postId={post.id}
+                    avatarSrc={post.avatar}
+                    avatarAlt={post.name}
+                    avatarFallback={post.name.slice(0, 2).toUpperCase()}
+                    name={post.name}
+                    verified={post.verified}
+                    community={post.community}
+                    timestamp={post.time}
+                    body={post.text}
+                    videoSrc={post.video}
+                    likesCount={post.likes}
+                    commentsCount={post.comments}
+                    sharesCount={post.shares}
+                  />
+                ))}
+              </>
+            )}
+
+            {showPeople && filtered && filtered.length > 0 && (
+              <>
+                <div className="px-4 pt-3 pb-1">
+                  <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
+                    style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
+                    People
+                  </span>
+                </div>
+                {filtered.map((p) => (
+                  <div
+                    key={p.id}
+                    onClick={() => p.href !== "#" && navigate(p.href)}
+                    role="button"
+                    className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
+                  >
+                    <img src={p.avatar} alt={p.name} className="w-10 h-10 rounded-full object-cover bg-neutral-100 dark:bg-neutral-800 flex-shrink-0"
+                      onError={(e) => { (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${p.id}`; }} />
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-1">
+                        <span className="text-[14px] font-semibold text-neutral-900 dark:text-white">{p.name}</span>
+                        {p.verified && <i className="fa-solid fa-circle-check text-[11px] text-red-600" />}
+                      </div>
+                      <p className="text-[12px] text-neutral-400 dark:text-neutral-500 truncate">{p.subtitle}</p>
+                    </div>
+                    <i className="fa-solid fa-chevron-right text-[11px] text-neutral-300 dark:text-neutral-600" />
+                  </div>
+                ))}
+              </>
+            )}
+
+            {showNations && matchedNations.length > 0 && (
+              <>
+                <div className="px-4 pt-3 pb-1">
+                  <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
+                    style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
+                    Nations
+                  </span>
+                </div>
+                {matchedNations.map((n) => (
+                  <div
+                    key={n.id}
+                    onClick={() => navigate(`/nation/${n.id}`)}
+                    role="button"
+                    className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
+                  >
+                    <div className="w-10 h-10 rounded-full overflow-hidden bg-neutral-100 dark:bg-neutral-800 flex-shrink-0">
+                      <img src={n.logo} alt={n.name} className="w-full h-full object-cover"
+                        onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <span className="text-[14px] font-semibold text-neutral-900 dark:text-white block">{n.name}</span>
+                      <p className="text-[12px] text-neutral-400 dark:text-neutral-500">{n.league} · {n.fans} Fans</p>
+                    </div>
+                    <i className="fa-solid fa-chevron-right text-[11px] text-neutral-300 dark:text-neutral-600" />
+                  </div>
+                ))}
+              </>
+            )}
+
+            {showGames && matchedGames.length > 0 && (
+              <>
+                <div className="px-4 pt-3 pb-1">
+                  <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
+                    style={{ fontFamily: "'Sofia Sans Extra Condensed', sans-serif", fontSize: "16px" }}>
+                    Games
+                  </span>
+                </div>
+                {matchedGames.map((g) => (
+                  <div
+                    key={g.id}
+                    onClick={() => navigate(`/games/${g.id}`)}
+                    role="button"
+                    className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
+                  >
+                    <div className="flex -space-x-1 flex-shrink-0">
+                      <img src={g.homeTeam.logo} alt="" className="w-8 h-8 rounded-full border border-white dark:border-neutral-700 object-contain bg-neutral-100 dark:bg-neutral-700" />
+                      <img src={g.awayTeam.logo} alt="" className="w-8 h-8 rounded-full border border-white dark:border-neutral-700 object-contain bg-neutral-100 dark:bg-neutral-700" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <span className="text-[14px] font-semibold text-neutral-900 dark:text-white block">
+                        {g.homeTeam.abbreviation} vs {g.awayTeam.abbreviation}
+                      </span>
+                      <p className="text-[12px] text-neutral-400 dark:text-neutral-500">{g.statusDetail} · {g.league}</p>
+                    </div>
+                    {g.status === "LIVE" && <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />}
+                    <i className="fa-solid fa-chevron-right text-[11px] text-neutral-300 dark:text-neutral-600" />
+                  </div>
+                ))}
+              </>
+            )}
+
+            {!hasAnyResults && (
+              <p className="text-[14px] text-neutral-400 px-4 py-8 text-center">No results for &ldquo;{query}&rdquo;</p>
+            )}
+          </div>
+        </>
+      )}
+
+      {!filtered && query.length === 0 && (
         <div className="bg-white dark:bg-neutral-950">
-          {/* Recent searches */}
           {recentList.length > 0 && (
             <div className="flex flex-col">
               <div className="flex items-center justify-between px-4 py-2">
@@ -193,7 +358,6 @@ function SearchContent() {
             </div>
           )}
 
-          {/* Suggested people — outer is div to avoid nested button issue */}
           <div className="flex flex-col mt-2">
             <div className="px-4 py-2">
               <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
@@ -231,7 +395,6 @@ function SearchContent() {
             ))}
           </div>
 
-          {/* Suggested nations */}
           <div className="flex flex-col mt-2">
             <div className="px-4 py-2">
               <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
@@ -268,7 +431,6 @@ function SearchContent() {
             ))}
           </div>
 
-          {/* Trending */}
           <div className="flex flex-col mt-2 mb-4">
             <div className="px-4 py-2">
               <span className="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider"
@@ -302,7 +464,7 @@ export function Search(): JSX.Element {
 
   return (
     <>
-      {/* ─── MOBILE ─── */}
+      {/* MOBILE */}
       <div className="flex lg:hidden flex-col w-full min-h-screen bg-white dark:bg-neutral-950 pb-[56px]">
         <div className="sticky top-0 z-40 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between px-4 h-12">
           <button onClick={() => window.history.back()}
@@ -320,7 +482,7 @@ export function Search(): JSX.Element {
         </div>
       </div>
 
-      {/* ─── DESKTOP ─── */}
+      {/* DESKTOP */}
       <div className="hidden lg:flex flex-col w-full min-h-screen bg-white dark:bg-neutral-950">
         <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-neutral-950">
           <DesktopNav />
@@ -340,7 +502,7 @@ export function Search(): JSX.Element {
                 <div className="w-8" />
               </div>
               <div className="max-w-[696px] mx-auto">
-                <SearchContent />
+                <SearchContent hideInput />
               </div>
             </div>
             <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200 dark:border-neutral-800">

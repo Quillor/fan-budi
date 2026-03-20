@@ -5,6 +5,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { getPostById } from "@/data/posts";
+import { clampAspectRatio } from "@/components/PostCard";
 import { InlineComposer } from "@/components/PostComposer";
 import type { ComposerParentPost } from "@/components/PostComposer";
 import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
@@ -194,9 +195,13 @@ export function PostModal({ postId, onClose }: PostModalProps) {
                   <p className="flex-1 text-[14px] text-neutral-900 dark:text-neutral-100 leading-relaxed">{post.text}</p>
                 </div>
                 {post.image && (
-                  <div className="w-full relative" style={{ paddingBottom: "75%" }}>
-                    <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${post.image})` }} />
-                  </div>
+                  <div
+                    className="w-full bg-cover bg-center"
+                    style={{
+                      backgroundImage: `url(${post.image})`,
+                      aspectRatio: clampAspectRatio(post.aspectRatio),
+                    }}
+                  />
                 )}
                 {post.poll && (
                   <PostModalPollOptions

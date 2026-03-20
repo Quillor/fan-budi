@@ -328,7 +328,7 @@ export const NationDetail = (): JSX.Element => {
 
             {/* Center — Nation detail (fills remaining space) */}
             <div className="flex-1 min-w-0 overflow-y-auto bg-white dark:bg-neutral-950">
-              <div className="flex flex-col w-full max-w-[860px] mx-auto">
+              <div className="flex flex-col w-full">
                 <NationContent nationId={params.id} rosterLayout="grid" />
               </div>
             </div>

@@ -1,5 +1,6 @@
 import { MessageCircleIcon, SendIcon, TrophyIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { clampAspectRatio } from "@/components/PostCard";
 
 const actionButtons = [
   { icon: TrophyIcon, count: "1.2k" },
@@ -49,8 +50,11 @@ export const PostImageSection = (): JSX.Element => {
           </div>
         </div>
         <div
-          className="h-[375px] self-stretch w-full"
-          style={{ background: "url(..//figmaAssets/-imageurl-20.png) 50% 50% / cover" }}
+          className="self-stretch w-full bg-cover bg-center"
+          style={{
+            backgroundImage: "url(..//figmaAssets/-imageurl-20.png)",
+            aspectRatio: clampAspectRatio(1.5),
+          }}
           role="img"
           aria-label="Post image"
         />

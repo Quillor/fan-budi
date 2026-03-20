@@ -79,7 +79,7 @@ function TeamHalf({ side, featured }: { side: TeamSide; featured?: boolean }) {
           src={side.avatar}
           alt=""
           className="absolute inset-0 w-full h-full object-cover pointer-events-none z-[1]"
-          style={{ objectPosition: "top center" }}
+          style={{ objectPosition: "center 20%" }}
           onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
         />
       )}
@@ -95,11 +95,9 @@ function TeamHalf({ side, featured }: { side: TeamSide; featured?: boolean }) {
 
       {/* Dark gradient at bottom for text readability */}
       <div
-        className="absolute bottom-0 z-[3] pointer-events-none"
+        className="absolute bottom-0 left-0 right-0 z-[3] pointer-events-none"
         style={{
-          left: isLeft ? "auto" : 0,
-          right: isLeft ? 0 : "auto",
-          width: "75%",
+          width: "100%",
           height: "71px",
           background:
             "linear-gradient(169deg, rgba(0,0,0,0) 22%, rgba(0,0,0,0.85) 84%)",

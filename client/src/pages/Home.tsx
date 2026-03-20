@@ -112,6 +112,7 @@ function FeedPostCard({
       badges={badges}
       body={post.text}
       imageSrc={post.image}
+      aspectRatio={post.aspectRatio}
       videoSrc={post.video}
       likesCount={post.likes}
       commentsCount={post.comments}

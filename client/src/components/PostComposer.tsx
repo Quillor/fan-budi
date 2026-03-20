@@ -463,7 +463,32 @@ function ComposerBody({
     if (!openPanel) textareaRef.current?.focus();
   }, [openPanel]);
 
-  const togglePanel = (panel: PanelKey) => setOpenPanel((prev) => (prev === panel ? null : panel));
+  const [panelSnapshot, setPanelSnapshot] = useState<{
+    nations: string[]; tags: string[]; location: string; gameId: string; gameName: string;
+  } | null>(null);
+
+  const togglePanel = (panel: PanelKey) => setOpenPanel((prev) => {
+    if (prev === panel) return null;
+    setPanelSnapshot({ nations: [...selectedNations], tags: [...tags], location, gameId, gameName });
+    return panel;
+  });
+
+  const confirmPanel = () => {
+    setPanelSnapshot(null);
+    setOpenPanel(null);
+  };
+
+  const cancelPanel = () => {
+    if (panelSnapshot) {
+      setSelectedNations(panelSnapshot.nations);
+      setTags(panelSnapshot.tags);
+      setLocation(panelSnapshot.location);
+      setGameId(panelSnapshot.gameId);
+      setGameName(panelSnapshot.gameName);
+      setPanelSnapshot(null);
+    }
+    setOpenPanel(null);
+  };
 
   const toggleNation = (id: string) => {
     setSelectedNations((prev) => {
@@ -535,16 +560,18 @@ function ComposerBody({
 
   return (
     <div className="flex flex-col w-full min-h-0 flex-1 overflow-hidden">
-      {/* Header — always visible; X closes panel if open, else closes composer */}
+      {/* Header — X only shows when no metadata panel is open */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 flex-shrink-0">
         <span className="text-[15px] font-bold text-neutral-900 dark:text-white">
           {openPanel ? PANEL_LABELS[openPanel] : title}
         </span>
-        <button type="button"
-          onClick={openPanel ? () => setOpenPanel(null) : onClose}
-          className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
-          <XIcon className="w-5 h-5 text-neutral-600 dark:text-neutral-400" />
-        </button>
+        {!openPanel && (
+          <button type="button"
+            onClick={onClose}
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+            <XIcon className="w-5 h-5 text-neutral-600 dark:text-neutral-400" />
+          </button>
+        )}
       </div>
 
       {/* Body — switches between composer view and panel view */}
@@ -566,13 +593,34 @@ function ComposerBody({
               <LocationPanel location={location} onChange={setLocation} />
             )}
             {openPanel === "game" && (
-              <GamePickerPanel selectedId={gameId} onSelect={(id, name) => { setGameId(id); setGameName(name); setOpenPanel(null); }} />
+              <GamePickerPanel selectedId={gameId} onSelect={(id, name) => { setGameId(id); setGameName(name); }} />
             )}
             {openPanel === "media" && (
               <MediaPicker media={media} onSet={(url, type) => { setMedia({ url, type }); setOpenPanel(null); }} onRemove={() => setMedia(null)} />
             )}
             {openPanel === "poll" && (
               <PollOptionsPanel options={pollOptions} onChange={setPollOptions} />
+            )}
+
+            {(openPanel === "nations" || openPanel === "tag" || openPanel === "location" || openPanel === "game") && (
+              <div className="flex items-center gap-2 pt-3 mt-auto">
+                <button
+                  type="button"
+                  onClick={cancelPanel}
+                  data-testid="button-panel-cancel"
+                  className="flex-1 px-4 py-2 text-[13px] font-bold text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 rounded-full hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={confirmPanel}
+                  data-testid="button-panel-add"
+                  className="flex-1 px-4 py-2 text-[13px] font-bold text-white bg-red-600 rounded-full hover:bg-red-700 transition-colors"
+                >
+                  Add
+                </button>
+              </div>
             )}
           </>
         ) : (

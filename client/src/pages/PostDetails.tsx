@@ -12,6 +12,7 @@ import type { ComposerParentPost } from "@/components/PostComposer";
 import { PostComposer } from "@/components/PostComposer";
 import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
 import type { Comment, Post } from "@/data/posts";
+import { clampAspectRatio } from "@/components/PostCard";
 import type { PollOptionData } from "@/components/PollCard";
 
 function DetailPollOptions({
@@ -328,12 +329,13 @@ export const PostDetails = (): JSX.Element => {
           </div>
 
           {post.image && (
-            <div className="w-full relative" style={{ paddingBottom: "100%" }}>
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: `url(${post.image})` }}
-              />
-            </div>
+            <div
+              className="w-full bg-cover bg-center"
+              style={{
+                backgroundImage: `url(${post.image})`,
+                aspectRatio: clampAspectRatio(post.aspectRatio),
+              }}
+            />
           )}
           {post.poll && (
             <DetailPollOptions

@@ -16,6 +16,11 @@ import { useLanguage } from "@/store/languageStore";
 
 import { registerVideoPlay, unregisterVideo, isCurrentVideo } from "@/lib/videoRegistry";
 
+export function clampAspectRatio(ratio?: number): number {
+  const r = ratio ?? 1.5;
+  return Math.min(2.33, Math.max(0.5625, r));
+}
+
 /* ─── FeedVideoPlayer ───────────────────────────────────────────
    Auto-plays when ≥50% visible. Single mute/unmute button.
    Tap the video to toggle pause.
@@ -164,6 +169,7 @@ export interface PostCardProps {
   body?: string;
   imageSrc?: string;
   imageAlt?: string;
+  aspectRatio?: number;
   videoSrc?: string;
 
   postId?: string;
@@ -278,6 +284,7 @@ export function PostCard({
   body,
   imageSrc,
   imageAlt,
+  aspectRatio,
   videoSrc,
   postId,
   likesCount,
@@ -436,8 +443,11 @@ export function PostCard({
       {/* ── Image ── */}
       {imageSrc && (
         <div
-          className="h-[375px] w-full bg-cover bg-center"
-          style={{ backgroundImage: imageSrc.startsWith("url(") ? imageSrc : `url(${imageSrc})` }}
+          className="w-full bg-cover bg-center"
+          style={{
+            backgroundImage: imageSrc.startsWith("url(") ? imageSrc : `url(${imageSrc})`,
+            aspectRatio: clampAspectRatio(aspectRatio),
+          }}
           role="img"
           aria-label={imageAlt ?? name}
         />
