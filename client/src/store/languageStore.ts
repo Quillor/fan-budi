@@ -283,7 +283,7 @@ export function useLanguage() {
 
 export function makeT(lang: Language) {
   return (key: TranslationKey): string =>
-    (translations[lang] as Record<string, string>)[key] ?? translations.en[key as string] ?? key;
+    (translations[lang] as Record<string, string>)[key] ?? (translations.en as Record<string, string>)[key] ?? key;
 }
 
 export { translations };

@@ -184,7 +184,7 @@ function NavItem({
 }
 
 /* ── Compact search icon + overlay expansion ── */
-function CompactSearch({ t }: { t: (k: string) => string }) {
+function CompactSearch({ t }: { t: (k: any) => string }) {
   const [, navigate] = useLocation();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");

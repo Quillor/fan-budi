@@ -56,7 +56,7 @@ export function addComment(postId: string, comment: NewPost) {
 
 export function subscribeToFeed(listener: Listener) {
   listeners.add(listener);
-  return () => listeners.delete(listener);
+  return () => { listeners.delete(listener); };
 }
 
 export function getPostsForNation(nationId: string): NewPost[] {
