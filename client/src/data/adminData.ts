@@ -310,6 +310,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     label: "Overview",
     items: [
       { label: "Dashboard", route: "/admin", icon: "fa-solid fa-gauge-high" },
+      { label: "Seed Preview", route: "/preview-seed", icon: "fa-solid fa-seedling" },
     ],
   },
   {
