@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { AppHeaderSection } from "./sections/AppHeaderSection";
-import { FeedTitleSection } from "./sections/FeedTitleSection";
 import { MobileNavigationSection } from "./sections/MobileNavigationSection";
 import { PostContentSection } from "./sections/PostContentSection";
 import { PostImageSection } from "./sections/PostImageSection";
@@ -80,7 +79,6 @@ function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
 
   return (
     <>
-      <FeedTitleSection />
 
       <FeedPostCard postId="fanbudi-live-game"         onCardClick={oc("fanbudi-live-game")} />
       <FeedPostCard postId="jaccob-slavin-suggested"   onCardClick={oc("jaccob-slavin-suggested")} />
