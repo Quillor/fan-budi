@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/store/ThemeProvider";
 import { LanguageProvider } from "@/store/LanguageProvider";
+import { UserProvider } from "@/store/userStore";
 
 const Home         = lazy(() => import("@/pages/Home").then(m => ({ default: m.Home })));
 const Play         = lazy(() => import("@/pages/Play").then(m => ({ default: m.Play })));
@@ -57,12 +58,14 @@ function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
+        <UserProvider>
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
             <Toaster />
             <Router />
           </TooltipProvider>
         </QueryClientProvider>
+        </UserProvider>
       </LanguageProvider>
     </ThemeProvider>
   );

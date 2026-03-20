@@ -302,7 +302,7 @@ function ClipCard({ clip, isActive, isNearActive, isMuted, onToggleMute }: {
   /** True if within ±2 slots — only then is the src attached */
   isNearActive: boolean;
   isMuted: boolean;
-  onToggleMute: (e: React.MouseEvent) => void;
+  onToggleMute: () => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [liked, setLiked] = useState(false);
@@ -422,23 +422,15 @@ function ClipCard({ clip, isActive, isNearActive, isMuted, onToggleMute }: {
           onClick={handleShare}
         />
 
-        {/* Mute / Unmute */}
-        <div className="flex flex-col items-center gap-1">
-          <button
-            data-testid="button-mute-toggle"
-            onClick={onToggleMute}
-            className="w-11 h-11 rounded-full bg-black/40 backdrop-blur flex items-center justify-center border border-white/20 hover:bg-black/60 transition-colors cursor-pointer"
-            aria-label={isMuted ? "Unmute" : "Mute"}
-          >
-            {isMuted
-              ? <VolumeXIcon className="w-5 h-5 text-white drop-shadow" strokeWidth={1.8} />
-              : <Volume2Icon className="w-5 h-5 text-white drop-shadow" strokeWidth={1.8} />
-            }
-          </button>
-          <span className="text-white/70 text-[9px] font-medium">
-            {isMuted ? "Unmute" : "Mute"}
-          </span>
-        </div>
+        {/* Mute / Unmute — same ActionButton style as share/comment */}
+        <ActionButton
+          icon={isMuted
+            ? <VolumeXIcon className="w-6 h-6 text-white" strokeWidth={1.8} />
+            : <Volume2Icon className="w-6 h-6 text-white" strokeWidth={1.8} />
+          }
+          label={isMuted ? "Unmute" : "Mute"}
+          onClick={onToggleMute}
+        />
 
         {/* Nation avatar — navigates to nation page */}
         <div className="flex flex-col items-center gap-1">
@@ -482,8 +474,7 @@ function PlayFeed({ heightClass }: { heightClass: string }) {
   const baseClips = useMemo(() => [...playClips].sort(() => Math.random() - 0.5), []);
   const [clips, setClips] = useState<PlayClip[]>(() => baseClips);
 
-  const onToggleMute = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
+  const onToggleMute = useCallback(() => {
     setIsMuted((prev) => !prev);
   }, []);
 

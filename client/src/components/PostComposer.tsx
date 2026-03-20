@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getAllGames } from "@/data/games";
 import { nations } from "@/data/nations";
 import { addPost, addComment, NewPost } from "@/store/feedStore";
+import { useUser } from "@/store/userStore";
 
 const JOINED_NATION_IDS = ["caniac-nation", "wolfpack-football-nation", "duke-basketball-nation"];
 const joinedNations = nations.filter((n) => JOINED_NATION_IDS.includes(n.id));
@@ -12,9 +13,9 @@ const MOCK_USERS = [
   { id: "u1", name: "Aiden Garcia", avatar: "/figmaAssets/image-33.png" },
   { id: "u2", name: "Isabella Davis", avatar: "/figmaAssets/image-7.png" },
   { id: "u3", name: "Liam Johnson", avatar: "/figmaAssets/image-14.png" },
-  { id: "u4", name: "Ryan Walker", avatar: "/figmaAssets/image-3.png" },
-  { id: "u5", name: "Emma Roberts", avatar: "/figmaAssets/image-5.png" },
-  { id: "u6", name: "Samuel Parker", avatar: "/figmaAssets/image-6.png" },
+  { id: "u4", name: "Ryan Walker", avatar: "/figmaAssets/image-22.png" },
+  { id: "u5", name: "Emma Roberts", avatar: "/figmaAssets/image-3.png" },
+  { id: "u6", name: "Samuel Parker", avatar: "/figmaAssets/image-25.png" },
 ];
 
 const CITY_SUGGESTIONS = [
@@ -50,7 +51,6 @@ interface PostComposerProps {
   inline?: boolean;
 }
 
-const ME_AVATAR = "/figmaAssets/image-3.png";
 
 type PanelKey = "nations" | "tag" | "location" | "game" | "media";
 
@@ -363,6 +363,7 @@ function ComposerBody({
   parentComment?: ComposerParentComment;
   onClose: () => void;
 }) {
+  const { user } = useUser();
   const [text, setText] = useState("");
   const [selectedNations, setSelectedNations] = useState<string[]>([]);
   const [tags, setTags] = useState<string[]>([]);
@@ -404,7 +405,7 @@ function ComposerBody({
       location: location || undefined, tags,
       parentPostId: parentPost?.id,
       parentCommentId: parentComment?.id,
-      avatar: ME_AVATAR, name: "You", time: "Just now",
+      avatar: user.avatar, name: user.name, time: "Just now",
       community: selectedNations.length
         ? (nations.find((n) => n.id === selectedNations[0])?.name ?? "Fan Budi")
         : "Fan Budi",
@@ -502,11 +503,11 @@ function ComposerBody({
 
             <div className="flex items-center gap-2.5">
               <Avatar className="w-9 h-9 flex-shrink-0">
-                <AvatarImage src={ME_AVATAR} alt="You" className="object-cover" />
-                <AvatarFallback className="text-xs">ME</AvatarFallback>
+                <AvatarImage src={user.avatar} alt={user.name} className="object-cover" />
+                <AvatarFallback className="text-xs">{user.name.slice(0,2).toUpperCase()}</AvatarFallback>
               </Avatar>
               <div>
-                <p className="text-[14px] font-bold text-neutral-900 dark:text-white">You</p>
+                <p className="text-[14px] font-bold text-neutral-900 dark:text-white">{user.name}</p>
                 {selectedNations.length > 0 && (
                   <p className="text-[11px] text-neutral-400">
                     Posting to {selectedNations.map((id) => nations.find((n) => n.id === id)?.name).filter(Boolean).join(", ")}
@@ -664,6 +665,7 @@ export function InlineComposer({
   parentPost?: ComposerParentPost;
   parentComment?: ComposerParentComment;
 }) {
+  const { user } = useUser();
   const [expanded, setExpanded] = useState(false);
   const [text, setText] = useState("");
   const [tags, setTags] = useState<string[]>([]);
@@ -695,7 +697,7 @@ export function InlineComposer({
       game: gameId || undefined, gameName: gameName || undefined,
       location: location || undefined, tags,
       parentPostId: parentPost?.id,
-      avatar: ME_AVATAR, name: "You", time: "Just now",
+      avatar: user.avatar, name: user.name, time: "Just now",
       community: parentPost?.community ?? "Fan Budi",
       likes: 0, comments: 0, shares: 0, commentsList: [],
     };
@@ -715,8 +717,8 @@ export function InlineComposer({
   return (
     <div className="flex items-start gap-2.5 w-full">
       <Avatar className="w-8 h-8 flex-shrink-0 mt-0.5">
-        <AvatarImage src={ME_AVATAR} alt="You" className="object-cover" />
-        <AvatarFallback className="text-xs">ME</AvatarFallback>
+        <AvatarImage src={user.avatar} alt={user.name} className="object-cover" />
+        <AvatarFallback className="text-xs">{user.name.slice(0,2).toUpperCase()}</AvatarFallback>
       </Avatar>
 
       <div className="flex-1 flex flex-col gap-2">

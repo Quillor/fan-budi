@@ -3,9 +3,13 @@ import { conversations, type Conversation } from "@/data/messagesData";
 interface MessagesListProps {
   activeId?: string;
   onSelect: (conv: Conversation) => void;
+  onNewMessage?: () => void;
+  extraConversations?: Conversation[];
 }
 
-export function MessagesList({ activeId, onSelect }: MessagesListProps) {
+export function MessagesList({ activeId, onSelect, onNewMessage, extraConversations = [] }: MessagesListProps) {
+  const allConvs = [...extraConversations, ...conversations];
+
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
@@ -13,7 +17,11 @@ export function MessagesList({ activeId, onSelect }: MessagesListProps) {
         <span className="text-[13px] font-bold text-neutral-950 dark:text-white uppercase tracking-widest">
           Messages
         </span>
-        <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+        <button
+          data-testid="button-new-message-list"
+          onClick={onNewMessage}
+          className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+        >
           <i className="fa-solid fa-pen-to-square text-[14px] text-neutral-500 dark:text-neutral-400" />
         </button>
       </div>
@@ -32,11 +40,12 @@ export function MessagesList({ activeId, onSelect }: MessagesListProps) {
 
       {/* Conversation list */}
       <div className="flex-1 overflow-y-auto">
-        {conversations.map((conv) => {
+        {allConvs.map((conv) => {
           const isActive = activeId === conv.id;
           return (
             <button
               key={conv.id}
+              data-testid={`button-conversation-list-${conv.id}`}
               onClick={() => onSelect(conv)}
               className={`w-full flex items-center gap-3 px-4 h-[72px] flex-shrink-0 text-left transition-colors border-b border-neutral-50 dark:border-neutral-800 ${
                 isActive ? "bg-red-50 dark:bg-red-950/30 border-l-[3px] border-l-red-600" : "hover:bg-neutral-50 dark:hover:bg-neutral-800/50"
@@ -60,7 +69,6 @@ export function MessagesList({ activeId, onSelect }: MessagesListProps) {
               {/* Text */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-1">
-                  {/* Name + verified */}
                   <div className="flex items-center gap-1 min-w-0">
                     <span className={`text-[13px] leading-tight truncate ${conv.unread ? "font-bold text-neutral-950 dark:text-white" : "font-medium text-neutral-800 dark:text-neutral-300"}`}>
                       {conv.name}

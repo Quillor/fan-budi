@@ -2,16 +2,17 @@ import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import { notifications } from "@/data/notificationsData";
 import { useLanguage } from "@/store/languageStore";
+import { useUser } from "@/store/userStore";
 
 /* ── Search dropdown data ── */
 const searchRecent = [
   { label: "Caniacs Nation", icon: "fa-solid fa-flag", href: "/nation/caniac-nation" },
-  { label: "LeBron James", icon: "fa-solid fa-user", href: "#" },
+  { label: "LeBron James", icon: "fa-solid fa-user", href: "/search?q=LeBron+James" },
   { label: "#LetsGoCanes", icon: "fa-solid fa-hashtag", href: "/" },
 ];
 const searchSuggested = [
-  { name: "Sebastian Aho", sub: "Caniacs Nation · 1.2M", avatar: "https://assets.nhle.com/mugs/nhl/20242025/CAR/8478427.png", href: "#" },
-  { name: "Stephen Curry", sub: "Warrior Nation · 3.8M", avatar: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png", href: "#" },
+  { name: "Sebastian Aho", sub: "Caniacs Nation · 1.2M", avatar: "https://assets.nhle.com/mugs/nhl/20242025/CAR/8478427.png", href: "/search?q=Sebastian+Aho" },
+  { name: "Stephen Curry", sub: "Warrior Nation · 3.8M", avatar: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png", href: "/search?q=Stephen+Curry" },
 ];
 const searchTrending = [
   { tag: "#LetsGoCanes", posts: "14.2K posts" },
@@ -184,6 +185,7 @@ function NavItem({
 export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {}) {
   const [location, navigate] = useLocation();
   const { t } = useLanguage();
+  const { user } = useUser();
   const [showNotif, setShowNotif] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -316,11 +318,11 @@ export function DesktopNav({ onCreateClick }: { onCreateClick?: () => void } = {
           <div className="w-px h-5 bg-neutral-200 dark:bg-neutral-700 flex-shrink-0 mx-1" />
 
           <button
-            onClick={() => navigate("/profile/fanbudi-media")}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex-shrink-0"
+            onClick={() => navigate("/profile/alex-carter")}
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex-shrink-0 overflow-hidden"
             aria-label={t("profile")}
           >
-            <i className="fa-solid fa-circle-user text-[20px] text-neutral-600 dark:text-neutral-400" />
+            <img src={user.avatar} alt={user.name} className="w-8 h-8 rounded-full object-cover" />
           </button>
 
           <button

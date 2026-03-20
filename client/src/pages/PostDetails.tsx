@@ -6,10 +6,12 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { getPostById } from "@/data/posts";
+import { getNationPostById } from "@/data/nations";
 import { InlineComposer } from "@/components/PostComposer";
 import type { ComposerParentPost } from "@/components/PostComposer";
 import { PostComposer } from "@/components/PostComposer";
 import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
+import type { Comment, Post } from "@/data/posts";
 
 /* ─── Subtle burst particles (same as in PostCard) ─────────── */
 function TrophyBurstEffect() {
@@ -100,7 +102,46 @@ export const PostDetails = (): JSX.Element => {
     );
   }, [params.id]);
 
-  const post = getPostById(params.id);
+  const rawPost = getPostById(params.id);
+
+  /* ── Nation post fallback ── */
+  const post: Post | undefined = rawPost ?? (() => {
+    const np = getNationPostById(params.id);
+    if (!np) return undefined;
+    const seed = params.id.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+    const commenters = [
+      { avatar: "/figmaAssets/image-33.png", name: "Aiden Garcia",   community: np.nationName },
+      { avatar: "/figmaAssets/image-7.png",  name: "Isabella Davis", community: np.nationName },
+      { avatar: "/figmaAssets/image-14.png", name: "Liam Johnson",   community: np.nationName },
+      { avatar: "/figmaAssets/image-25.png", name: "Samuel Parker",  community: np.nationName },
+      { avatar: "/figmaAssets/image-3.png",  name: "Emma Roberts",   community: np.nationName },
+    ];
+    const ctexts = [
+      "Absolutely love this! 🔥 This is why I'm part of this community.",
+      "FACTS. Couldn't agree more with this one. 💯",
+      "This team is something truly special. Best fans in sports, no debate. ❤️",
+      "Needed to be said! The energy in this group is unmatched. 🙌",
+      "This is the content I come here for every day. Keep it up! 🏆",
+      "100% right. Every single word. This community hits different.",
+    ];
+    const commentsList: Comment[] = Array.from({ length: 4 }, (_, i): Comment => ({
+      id: `${params.id}-sc-${i + 1}`,
+      avatar: commenters[(seed + i) % commenters.length].avatar,
+      name: commenters[(seed + i) % commenters.length].name,
+      time: ["1hr","2hrs","3hrs","5hrs"][i],
+      community: commenters[(seed + i) % commenters.length].community,
+      text: ctexts[(seed + i * 3) % ctexts.length],
+      likes: 5 + ((seed + i * 7) % 200),
+    }));
+    const fmtNum = (n: number) => n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
+    return {
+      id: np.id, avatar: np.avatar, name: np.name, time: np.time,
+      community: np.nationName, verified: false, badge: undefined,
+      text: np.text, image: np.image,
+      likes: fmtNum(np.likes), comments: String(np.comments), shares: fmtNum(np.shares),
+      commentsList,
+    } satisfies Post;
+  })();
 
   const parentPost: ComposerParentPost | undefined = post
     ? { id: post.id, author: post.name, avatar: post.avatar, community: post.community, text: post.text }

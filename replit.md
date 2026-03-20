@@ -158,6 +158,37 @@ Translation keys are type-checked — the TypeScript type `TranslationKey` is au
 
 ---
 
+## User Store
+- `client/src/store/userStore.tsx` — React Context + localStorage persistence
+- Default user: Alex Carter (image-24.png)
+- Hook: `const { user, updateUser } = useUser()`
+- Persisted under `fb-user` in localStorage
+- `UserProvider` wraps the whole app in `App.tsx`
+- Used in: `PostComposer`, `InlineComposer`, `DesktopNav` profile icon, `Settings` edit-profile panel
+
+---
+
+## Data Files
+
+### profiles.ts
+- Contains all user profiles (40+)
+- All leaderboard users have profiles: alex-carter, marcus-lee, jake-morrison, megan-clark, laura-simmons, ashley-brooks, tyler-james, derek-hill, brittany-ford, chris-stone, jordan-kim, dana-torres, tyler-bauer
+- New export: `getAllProfiles()` returns all profiles
+
+### nations.ts
+- 50 posts per nation (generated via `genPosts()` factory)
+- Every 3rd post has a sport-relevant image
+- Posts use `authorId` field for future profile linking
+- `NationPost.id` format: `${nationId}-post-${n}` (1-based)
+- Video override posts preserved (Caniac sizzle reel, Wolfpack clips, Duke interviews)
+- New export: `getNationPostById(id)` — finds any nation post by ID (used by PostDetails fallback)
+
+### leaderboard.ts
+- All broken avatar references fixed (image-6→25, image-8→31, image-11→30, image-13→29, image-18→32)
+- User avatars reconciled with profiles.ts
+
+---
+
 ## Design Spec
 - Brand red: `#dc2626` (red-600)
 - Heading font: Sofia Sans Extra Condensed

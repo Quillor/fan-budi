@@ -5,6 +5,7 @@ import {
 
 export interface NationPost {
   id: string;
+  authorId?: string;
   avatar: string;
   name: string;
   time: string;
@@ -30,6 +31,565 @@ export interface NationData {
   posts: NationPost[];
 }
 
+/* ── Post generation helpers ── */
+type Auth = { id: string; name: string; avatar: string };
+const TIMES = ["1hr","2hrs","3hrs","5hrs","6hrs","8hrs","10hrs","12hrs","1d","2d","3d","4d","5d"];
+
+function genPosts(
+  nationId: string,
+  authors: Auth[],
+  texts: string[],
+  images: string[],
+  overrides: Record<number, Partial<NationPost>> = {}
+): NationPost[] {
+  let imgIdx = 0;
+  return Array.from({ length: 50 }, (_, i): NationPost => {
+    const n = i + 1;
+    const author = authors[i % authors.length];
+    const isImagePost = n % 3 === 0;
+    const base: NationPost = {
+      id: `${nationId}-post-${n}`,
+      authorId: author.id,
+      avatar: author.avatar,
+      name: author.name,
+      time: TIMES[i % TIMES.length],
+      text: texts[i % texts.length],
+      image: isImagePost ? images[imgIdx++ % images.length] : undefined,
+      likes: 200 + ((n * 113 + 47) % 5000),
+      comments: 10 + ((n * 31 + 11) % 280),
+      shares: 5 + ((n * 17 + 7) % 140),
+    };
+    return overrides[n] ? { ...base, ...overrides[n] } : base;
+  });
+}
+
+/* ── Sport-specific image pools ── */
+const HOCKEY_IMGS = [
+  "/figmaAssets/-imageurl.png",
+  "/figmaAssets/-imageurl-3.png",
+  "/figmaAssets/-imageurl-5.png",
+  "/figmaAssets/-imageurl-7.png",
+  "/figmaAssets/-imageurl-9.png",
+  "/figmaAssets/-imageurl-11.png",
+  "/figmaAssets/-imageurl-13.png",
+  "/figmaAssets/-imageurl-14.png",
+  "/figmaAssets/-imageurl-15.png",
+  "/figmaAssets/-imageurl-21.png",
+  "/figmaAssets/-imageurl-23.png",
+  "/figmaAssets/image-3-1.png",
+  "/figmaAssets/live-game-template.png",
+];
+
+const BBALL_IMGS = [
+  "/figmaAssets/-imageurl-11.png",
+  "/figmaAssets/-imageurl-12.png",
+  "/figmaAssets/-imageurl-13.png",
+  "/figmaAssets/-imageurl-14.png",
+  "/figmaAssets/-imageurl.png",
+  "/figmaAssets/-imageurl-3.png",
+  "/figmaAssets/-imageurl-5.png",
+  "/figmaAssets/-imageurl-7.png",
+  "/figmaAssets/-imageurl-9.png",
+  "/figmaAssets/-imageurl-19.png",
+  "/figmaAssets/-imageurl-20.png",
+  "/figmaAssets/-imageurl-22.png",
+  "/figmaAssets/-imageurl-23.png",
+];
+
+const FOOTBALL_IMGS = [
+  "/figmaAssets/live-game-template.png",
+  "/figmaAssets/-imageurl.png",
+  "/figmaAssets/-imageurl-3.png",
+  "/figmaAssets/-imageurl-5.png",
+  "/figmaAssets/-imageurl-7.png",
+  "/figmaAssets/-imageurl-9.png",
+  "/figmaAssets/-imageurl-16.png",
+  "/figmaAssets/-imageurl-17.png",
+  "/figmaAssets/-imageurl-18.png",
+  "/figmaAssets/-imageurl-21.png",
+  "/figmaAssets/-imageurl-23.png",
+  "/figmaAssets/-imageurl-1.png",
+  "/figmaAssets/-imageurl-4.png",
+];
+
+/* ══════════════════════════════════════════════════════
+   CANIAC NATION
+══════════════════════════════════════════════════════ */
+const CANIAC_AUTHORS: Auth[] = [
+  { id: "isabella-davis", name: "Isabella Davis", avatar: "/figmaAssets/image-7.png" },
+  { id: "ryan-walker",    name: "Ryan Walker",    avatar: "/figmaAssets/image-22.png" },
+  { id: "samuel-parker",  name: "Samuel Parker",  avatar: "/figmaAssets/image-25.png" },
+  { id: "aiden-garcia",   name: "Aiden Garcia",   avatar: "/figmaAssets/image-33.png" },
+  { id: "liam-johnson",   name: "Liam Johnson",   avatar: "/figmaAssets/image-14.png" },
+  { id: "alex-carter",    name: "Alex Carter",    avatar: "/figmaAssets/image-24.png" },
+  { id: "emma-roberts",   name: "Emma Roberts",   avatar: "/figmaAssets/image-3.png" },
+  { id: "jaccob-slavin",  name: "Jaccob Slavin",  avatar: "/figmaAssets/image-4.png" },
+];
+
+const CANIAC_TEXTS = [
+  "CHEATERS NEVER WIN! Let's go Canes! 🏒🔴",
+  "Andrei Svechnikov with another absolute sniper tonight. This guy is special. 🚨",
+  "PNC Arena was ELECTRIC last night. Best crowd of the season by far. Canes fans never disappoint!",
+  "Sebastian Aho has been on another level this season. The Finnish Fury is unstoppable right now 🏒",
+  "Rod Brind'Amour is the best coach in the NHL, no debate. His system wins championships.",
+  "That second period was something special. The Canes' forecheck is suffocating opposing teams.",
+  "3-2 in OT and PNC Arena ERUPTS. That's why we show up every single night. #LetsGoCanes 🔴🖤",
+  "The penalty kill unit this year is absolutely ELITE. Two straight short-handed kills to close out the period. 💪",
+  "Carolina vs Tampa Bay rivalry is heating up again. Buckle up, Canes fans!! 🔥",
+  "Jaccob Slavin quietly putting together a Norris Trophy-caliber season. Most underrated D-man in the NHL.",
+  "New arrivals at the Canes Team Store - I need that new jersey immediately. 🏒❤️",
+  "Road trip to Tampa next week — who's coming? Traveling Caniacs represent! 🔴",
+  "Frederik Andersen looked absolutely SHARP tonight. Back to his very best form. 💪 #LetsGoCanes",
+  "PNC Arena sellout streak continues! The home crowd advantage is completely REAL. 🔥",
+  "Martin Nečas is criminally underrated. Two goals and an assist tonight and still gets slept on.",
+  "3rd period comeback. We never stop believing. That's what Canes hockey is all about. ❤️🖤",
+  "The Canes farm system is absolutely stacked. Wait until you see what's coming up from the AHL.",
+  "Back-to-back games and the Canes look FRESHER than their opponents. Depth wins championships.",
+  "Jordan Staal playing through injuries and still putting up points. The definition of a warrior. #Canes",
+  "Power play was cooking tonight. 3 for 4 on the man advantage. Yes please! ⚡🔴",
+  "To everyone who doubted us in October... just check the standings now. 😏 #LetsGoCanes",
+  "The Hart race is real this year. Aho for Hart Trophy? The numbers absolutely say yes. 📊",
+  "Anyone remember the 5-goal first period last season? Tonight felt just like that. 🔥🔥🔥",
+  "Game seven vibes every single night at PNC. These fans are truly EVERYTHING. ❤️🖤",
+  "Ehlers on Aho's wing has been absolutely LETHAL. Best line combo in Brind'Amour's tenure so far.",
+];
+
+const CANIAC_OVERRIDES: Record<number, Partial<NationPost>> = {
+  4: {
+    authorId: undefined,
+    avatar: "/figmaAssets/logo-caniac-nation.png",
+    name: "Caniac Nation",
+    text: "The 2024-25 Caniacs season sizzle reel is here 🔴🏒⚡ Every big hit, every sick goal, every moment that sent PNC Arena into chaos. Watch it on repeat. #LetsGoCanes",
+    video: sizzleVid,
+    image: undefined,
+    likes: 5200,
+    comments: 312,
+    shares: 189,
+  },
+};
+
+/* ══════════════════════════════════════════════════════
+   WOLFPACK FOOTBALL NATION
+══════════════════════════════════════════════════════ */
+const WOLFPACK_AUTHORS: Auth[] = [
+  { id: "jake-morrison",  name: "Jake Morrison",  avatar: "/figmaAssets/image-30.png" },
+  { id: "alex-carter",    name: "Alex Carter",    avatar: "/figmaAssets/image-24.png" },
+  { id: "megan-clark",    name: "Megan Clark",    avatar: "/figmaAssets/image-31.png" },
+  { id: "ryan-walker",    name: "Ryan Walker",    avatar: "/figmaAssets/image-22.png" },
+  { id: "samuel-parker",  name: "Samuel Parker",  avatar: "/figmaAssets/image-25.png" },
+  { id: "liam-johnson",   name: "Liam Johnson",   avatar: "/figmaAssets/image-14.png" },
+  { id: "aiden-garcia",   name: "Aiden Garcia",   avatar: "/figmaAssets/image-33.png" },
+  { id: "derek-hill",     name: "Derek Hill",     avatar: "/figmaAssets/image-15.png" },
+];
+
+const WOLFPACK_TEXTS = [
+  "Pack defense is looking NASTY this season. Sacks, picks, and chaos — exactly what we need. GO PACK! 🐺",
+  "Carter-Finley Stadium sold out again. Nothing like a Wolfpack home game in October. Red sea!",
+  "This offense has looked completely different with the new OC. No more conservative playcalling. Let's ride!",
+  "Wolfpack run game is just UNSTOPPABLE right now. 200+ yards on the ground two weeks in a row. 🐺🔴",
+  "Homecoming weekend at Carter-Finley is always something special. See you all in the red sea! 🔴⬜",
+  "The Pack pass rush is completely disruptive right now. Three sacks in the first quarter alone. 💪",
+  "State's defensive coordinator deserves way more credit. Scheme has been elite all season long.",
+  "Red and white everywhere at Kenan Memorial today. Road Wolfpack fans showed OUT. 🐺 GO PACK!",
+  "NC State is going bowling again! Third straight year. Pack Pride never fades. 🏈🔴⬜",
+  "The OL this year is a UNIT. Our QB had all day to throw tonight. Beautiful football.",
+  "Pack special teams just changed the game. That blocked punt was absolutely MASSIVE. 🐺💥",
+  "Rivalry week is coming up. Wolfpack vs UNC is always the best game of the year. PACK UP! 🐺",
+  "Recruiting class is shaping up to be spectacular. The future of Wolfpack football is bright! 🔴",
+  "Carter-Finley at night under the lights hits different. Greatest atmosphere in college football.",
+  "This defense just held a top-10 offense to 10 points. INCREDIBLE performance! 🐺🔴⬜",
+  "Pack Nation road warriors traveled 4 hours to support the team today. That's TRUE Pack Pride.",
+  "New uniforms looking FRESH this season. Red and white with those chrome helmets 🤩 #WolfpackNation",
+  "State's tight end is going to be a first-round pick. The kid is completely unguardable. Watch.",
+  "The Pack is peaking at the right time. Championship window is OPEN. Believe. 🐺🏆",
+  "Nothing better than watching the Pack put up 45 on a ranked team at home. THIS is Wolfpack football.",
+  "Coaching staff making all the right adjustments at halftime. Down 14, win 28-21. That's called COACHING.",
+  "Practice footage from this week looks insane. The Pack is locked in and ready for gameday. 🐺",
+  "ACC standings are looking really good for us right now. Pack could be playing for a title. LET'S GO!",
+  "Every single player on that defense is playing with incredible confidence right now. I love this team.",
+  "From the parking lot tailgate to the final whistle — best day of the year. Pack Nation forever! 🔴⬜🐺",
+];
+
+const WOLFPACK_OVERRIDES: Record<number, Partial<NationPost>> = {
+  3: {
+    authorId: undefined,
+    avatar: "/figmaAssets/logo-wolfpack-football.png",
+    name: "Wolfpack Football Nation",
+    text: "TOUCHDOWN WOLFPACK!!! 🐺🔴⬜🏈 Carter-Finley erupts as the Pack punches it in! THIS is Wolfpack football at its finest. GO PACK!! #GoPack #NCState",
+    video: wolfpackTDVid,
+    image: undefined,
+    likes: 4800,
+    comments: 271,
+    shares: 163,
+  },
+  4: {
+    authorId: undefined,
+    avatar: "/figmaAssets/logo-wolfpack-football.png",
+    name: "Wolfpack Football Nation",
+    text: "THE GOAT MOMENTS OF THE SEASON are right here 🐺🏈 Every hit, every catch, every play that made Carter-Finley go absolutely INSANE. Save this video. #WolfpackNation #GoPack",
+    video: wolfpackGoatVid,
+    image: undefined,
+    likes: 3600,
+    comments: 198,
+    shares: 124,
+  },
+  5: {
+    authorId: undefined,
+    avatar: "/figmaAssets/logo-wolfpack-football.png",
+    name: "Wolfpack Football Nation",
+    text: "The 2024-25 Wolfpack Football season sizzle reel — every moment that defined this team 🐺⚡🔴 Pack Pride never fades. #GoPack #WolfpackFootball",
+    video: wolfpackSizzleVid,
+    image: undefined,
+    likes: 2900,
+    comments: 156,
+    shares: 98,
+  },
+  6: {
+    authorId: undefined,
+    avatar: "/figmaAssets/logo-wolfpack-football.png",
+    name: "Wolfpack Football Nation",
+    text: "WOLFPACK FOOTBALL IS BACK AND WE ARE NOT PLAYING AROUND 🐺🔴 Carter-Finley is shaking. The Pack is ready. GO PACK!! #GoPack #PackPride",
+    video: wolfpackClipVid,
+    image: undefined,
+    likes: 2100,
+    comments: 118,
+    shares: 76,
+  },
+};
+
+/* ══════════════════════════════════════════════════════
+   DUKE BASKETBALL NATION
+══════════════════════════════════════════════════════ */
+const DUKE_AUTHORS: Auth[] = [
+  { id: "ashley-brooks",  name: "Ashley Brooks",  avatar: "/figmaAssets/image-12.png" },
+  { id: "tyler-james",    name: "Tyler James",    avatar: "/figmaAssets/image-9.png" },
+  { id: "isabella-davis", name: "Isabella Davis", avatar: "/figmaAssets/image-7.png" },
+  { id: "liam-johnson",   name: "Liam Johnson",   avatar: "/figmaAssets/image-14.png" },
+  { id: "aiden-garcia",   name: "Aiden Garcia",   avatar: "/figmaAssets/image-33.png" },
+  { id: "samuel-parker",  name: "Samuel Parker",  avatar: "/figmaAssets/image-25.png" },
+  { id: "megan-clark",    name: "Megan Clark",    avatar: "/figmaAssets/image-31.png" },
+  { id: "emma-roberts",   name: "Emma Roberts",   avatar: "/figmaAssets/image-3.png" },
+];
+
+const DUKE_TEXTS = [
+  "Cooper Flagg is REALLY that guy. The next great Duke player. I'm not arguing with anyone about this. 💙",
+  "Cameron Indoor is the greatest venue in all of college sports and I will die on this hill.",
+  "Duke basketball IQ is on a completely different level this year. Scheyer is building something special.",
+  "The Cameron Crazies showed up for every single possession tonight. This place is just ELECTRIC. 💙",
+  "Flagg with a 30-point, 12-rebound, 6-assist night. The generational talent conversation is over. 🔵",
+  "Duke's zone defense is completely suffocating. Nobody can figure it out. This is Scheyer's masterpiece.",
+  "Road game, hostile crowd, down 8 at half. Duke wins by 15 in the second half. That's ELITE basketball.",
+  "The Blue Devils' freshmen class is the best in America and it's not even close. Get ready, everyone.",
+  "Packed out Cameron Indoor on a Tuesday night just hitting different. This fanbase is absolutely unreal. 💙",
+  "Duke vs UNC is the greatest rivalry in all of sports. No debate. Cameron Indoor shakes like an earthquake.",
+  "Assistant coaches at Duke have turned down Power 5 head coaching jobs just to stay in Durham. THAT culture.",
+  "Cameron Crazies cheer sheet this week is an absolute masterpiece. The creativity never stops. 😂💙",
+  "Flagg's footwork in the post is already better than 95% of NBA forwards. He was BORN for this level.",
+  "Duke just had a top-10 win on the road in hostile territory. Big dance, here we come! 🔵🏆",
+  "The bench energy at Duke is unlike anything I've ever seen. Everyone locked in, everyone matters.",
+  "Scheyer runs one of the most disciplined offenses in college basketball. Pace and space is WORKING.",
+  "Duke-Carolina weekend is here. Can't sleep. Can't eat. Heart is already racing. 💙 #GoDuke",
+  "The way this team shares the basketball is something truly beautiful. 30+ assists in a 40-point win.",
+  "Duke's rim protection this year is legitimate elite. Every shot at the basket is a 50-50 challenge.",
+  "National Championship or bust. I genuinely believe this team has what it takes to cut down the nets.",
+  "Chapel Hill is a great town. But Cameron Indoor hits DIFFERENT in March. Blue Devils, rise up! 💙",
+  "Cooper Flagg reading defenses like a 10-year NBA vet. He's 18 years old. EIGHTEEN. Unbelievable.",
+  "Walk-on players at Duke work harder than starters at other programs. That's the standard Coach set.",
+  "Six Duke players averaging double figures. SIX. That's called depth. That's called elite recruiting.",
+  "K would be proud. Scheyer has absolutely inherited the culture and elevated it. Duke basketball is BACK.",
+];
+
+const DUKE_OVERRIDES: Record<number, Partial<NationPost>> = {
+  3: {
+    authorId: undefined,
+    avatar: "/figmaAssets/logo-duke-basketball.png",
+    name: "Duke Basketball Nation",
+    text: "COOPER FLAGG sits down for a candid conversation 🎙️💙 The future of college basketball is in Durham. Watch the full interview — you will NOT regret it. #GoDuke #CooperFlagg #DukeBlue",
+    video: dukeInterview0Vid,
+    image: undefined,
+    likes: 7800,
+    comments: 445,
+    shares: 267,
+  },
+  4: {
+    authorId: undefined,
+    avatar: "/figmaAssets/logo-duke-basketball.png",
+    name: "Duke Basketball Nation",
+    text: "Part 1 of our exclusive player interview series 🎙️💙 Hear what it truly means to wear Duke Blue and compete in Cameron Indoor. #CameronCrazies #DukeBball #GoDuke",
+    video: dukeInterview0Vid,
+    image: undefined,
+    likes: 5400,
+    comments: 312,
+    shares: 198,
+  },
+  5: {
+    authorId: undefined,
+    avatar: "/figmaAssets/logo-duke-basketball.png",
+    name: "Duke Basketball Nation",
+    text: "The conversation continues 🎙️💙 Our players open up about the rivalry, the legacy, and what Duke basketball means to them. Part 2 of the full interview. #GoDuke #BlueDevilsForever",
+    video: dukeInterview20Vid,
+    image: undefined,
+    likes: 4200,
+    comments: 256,
+    shares: 152,
+  },
+};
+
+/* ══════════════════════════════════════════════════════
+   CLEMSON NATION
+══════════════════════════════════════════════════════ */
+const CLEMSON_AUTHORS: Auth[] = [
+  { id: "derek-hill",    name: "Derek Hill",    avatar: "/figmaAssets/image-15.png" },
+  { id: "brittany-ford", name: "Brittany Ford", avatar: "/figmaAssets/image-16.png" },
+  { id: "aiden-garcia",  name: "Aiden Garcia",  avatar: "/figmaAssets/image-33.png" },
+  { id: "jake-morrison", name: "Jake Morrison", avatar: "/figmaAssets/image-30.png" },
+  { id: "liam-johnson",  name: "Liam Johnson",  avatar: "/figmaAssets/image-14.png" },
+  { id: "megan-clark",   name: "Megan Clark",   avatar: "/figmaAssets/image-31.png" },
+  { id: "samuel-parker", name: "Samuel Parker", avatar: "/figmaAssets/image-25.png" },
+  { id: "ryan-walker",   name: "Ryan Walker",   avatar: "/figmaAssets/image-22.png" },
+];
+
+const CLEMSON_TEXTS = [
+  "Death Valley at night is an experience every college football fan needs to have. 100k fans is unlike anything else. ALL IN! 🐯🍊",
+  "This defense is BACK. That was a statement game. Nobody beats us at home when we're locked in.",
+  "Dabo's halftime speech must have been FIRE. Different team in the second half. Tigers WIN! 🐯🍊",
+  "Clemson's wide receiver corps is the most talented in the entire country this season. Unstoppable.",
+  "The orange wave at Death Valley is something that needs to be experienced to be believed. Pure chills.",
+  "Tigers just put up 49 on a top-25 defense. This offense is operating at a completely different level.",
+  "Dabo Swinney recruiting classes are going to be unreal in 2025. The pipeline never runs dry.",
+  "Walk-On Day at Clemson always makes me emotional. The culture Dabo has built is one-of-a-kind.",
+  "Death Valley shook for 3 straight hours tonight. I've never felt anything quite like this. ALL IN 🐯",
+  "Clemson's run game looked completely unstoppable tonight. 250 yards on the ground. Take THAT defense.",
+  "The revenge tour is ON. Clemson is going to have something to say in the ACC race this year.",
+  "Tigers' pass rush is giving QBs nightmares. 6 sacks today. Absolutely dominant performance. 💪",
+  "Howard's Rock was GLOWING tonight. The Tigers came out with pure energy and never looked back.",
+  "This is the most complete Clemson team I've seen in at least 5 years. Offense, defense, special teams.",
+  "Dabo has this team playing for each other. You can see it in every single possession and every block.",
+  "Orange bowl, Rose Bowl, national championship — Clemson is right in the conversation. Tigers RISE! 🐯",
+  "Recruiting rankings are one thing. On-field performance is another. Clemson delivers every single year.",
+  "Clemson in prime time on national TV is must-watch football. The whole country is tuned in tonight.",
+  "The offensive line is completely dominant this year. Our QB had a clean pocket all night. Beautiful.",
+  "Death Valley got the loudest I've ever heard it on that fourth-quarter stop. 100,000 INSANE fans.",
+  "Tiger Walk before home games is the best tradition in all of college football, bar none. ALL IN 🐯🍊",
+  "Clemson's secondary is completely lockdown right now. QB passer rating under 50 two weeks in a row.",
+  "When this team hits their stride, there is not a team in America that can stop them. Watch what happens.",
+  "Trophy games don't get bigger than this. Clemson fans travel EVERYWHERE. Orange nation represents! 🍊",
+  "Back-to-back ranked wins at home. Death Valley is literally unbeatable when this crowd is locked in.",
+];
+
+/* ══════════════════════════════════════════════════════
+   HOKIE NATION
+══════════════════════════════════════════════════════ */
+const HOKIE_AUTHORS: Auth[] = [
+  { id: "chris-stone",   name: "Chris Stone",   avatar: "/figmaAssets/image-17.png" },
+  { id: "samuel-parker", name: "Samuel Parker", avatar: "/figmaAssets/image-25.png" },
+  { id: "derek-hill",    name: "Derek Hill",    avatar: "/figmaAssets/image-15.png" },
+  { id: "aiden-garcia",  name: "Aiden Garcia",  avatar: "/figmaAssets/image-33.png" },
+  { id: "liam-johnson",  name: "Liam Johnson",  avatar: "/figmaAssets/image-14.png" },
+  { id: "brittany-ford", name: "Brittany Ford", avatar: "/figmaAssets/image-16.png" },
+  { id: "jake-morrison", name: "Jake Morrison", avatar: "/figmaAssets/image-30.png" },
+  { id: "megan-clark",   name: "Megan Clark",   avatar: "/figmaAssets/image-31.png" },
+];
+
+const HOKIE_TEXTS = [
+  "Metallica, fog machines, and 65k jumping at once. Lane Stadium is the loudest place on Earth. Hokies baby! 🦃",
+  "Enter Sandman has to be the greatest entrance tradition in all of sports. Nothing touches it. #HokieNation",
+  "Virginia Tech defense looked completely DOMINANT tonight. Three-and-out after three-and-out. 💪 Hokies!",
+  "Lane Stadium in prime time is the most electric atmosphere I've ever witnessed. This place is CRAZY. 🦃",
+  "Hokies running game opened up the entire field tonight. 230 yards rushing. That's Hokie football.",
+  "That fourth-quarter goal line stand will go down in Virginia Tech history. INCREDIBLE defense. 🦃🟠",
+  "The Hokie student section brought the absolute NOISE tonight. Louder than I have ever heard it.",
+  "VT's recruiting pipeline into the ACC is completely underrated. This roster is loaded with talent.",
+  "Enter Sandman from the upper deck looking down at 65k fans is a religious experience, I'm not kidding.",
+  "Hokies just won a thriller in Blacksburg. My voice is completely GONE. Worth every single second.",
+  "Orange and maroon everywhere you look. VT fans are the most dedicated in all of college football.",
+  "Virginia Tech's coaching staff made the right adjustments at halftime. Won the second half 24-0.",
+  "Lane Stadium doesn't care about rankings. Ranked teams come here and leave with losses. #HokieNation",
+  "This offense is completely clicking right now. The balance between run and pass is just beautiful.",
+  "Nobody plays for their fanbase harder than these Hokies. You can feel it on every play. Proud of them.",
+  "VT is going bowling for the 26th time in program history. Commitment to excellence never wavers. 🦃",
+  "Gobbler Country has never been this loud in recent memory. This team is special. Trust the process.",
+  "Hokie defense has given up exactly ZERO points in the fourth quarter this season. Unbelievable stat.",
+  "The way VT fans pack the stadium for night games is something other fanbases need to study and learn.",
+  "Comeback win from 17 down. THAT is what Hokie football is about. Never quit, never give up. 🦃🟠",
+  "Lane Stadium upper deck shaking on that last touchdown. I've never felt anything like it. Amazing.",
+  "Virginia Tech in the AP poll for the first time in years! The program is BACK and healthy. Hokies rise!",
+  "This is what we waited for. The culture shift is real and the results are showing on the scoreboard.",
+  "Hokies travel to ranked opponents and just don't lose. The confidence on this roster is CONTAGIOUS.",
+  "End of season rankings looking amazing for VT. The program is heading in the absolute right direction.",
+];
+
+/* ══════════════════════════════════════════════════════
+   TARHEEL NATION
+══════════════════════════════════════════════════════ */
+const TARHEEL_AUTHORS: Auth[] = [
+  { id: "laura-simmons",  name: "Laura Simmons",  avatar: "/figmaAssets/image-32.png" },
+  { id: "emma-roberts",   name: "Emma Roberts",   avatar: "/figmaAssets/image-3.png" },
+  { id: "ashley-brooks",  name: "Ashley Brooks",  avatar: "/figmaAssets/image-12.png" },
+  { id: "isabella-davis", name: "Isabella Davis", avatar: "/figmaAssets/image-7.png" },
+  { id: "tyler-james",    name: "Tyler James",    avatar: "/figmaAssets/image-9.png" },
+  { id: "samuel-parker",  name: "Samuel Parker",  avatar: "/figmaAssets/image-25.png" },
+  { id: "aiden-garcia",   name: "Aiden Garcia",   avatar: "/figmaAssets/image-33.png" },
+  { id: "megan-clark",    name: "Megan Clark",    avatar: "/figmaAssets/image-31.png" },
+];
+
+const TARHEEL_TEXTS = [
+  "The Smith Center when Carolina is rolling is pure magic. This team is built different this year. Let's go Heels! 💙",
+  "Carolina Blue is not just a color — it's a way of life. #GoHeels 💙",
+  "Hubert Davis has built something truly special in Chapel Hill. The culture is completely transformed.",
+  "The Dean Dome is ROCKING tonight. Carolina fans showed up and showed OUT. 💙 #TarHeelNation",
+  "UNC's offense is just flowing right now. Every single player knows where to be and when. Beautiful game.",
+  "Rival fans really thought they'd come into the Dean Dome and win. Bless their hearts. 💙 #GoHeels",
+  "Chapel Hill in March is the greatest place on the planet. Tournament time, baby! 💙 #TarHeelNation",
+  "Carolina's defense locked them up in the second half. Nothing was getting through that zone. Heels win!",
+  "The Heels' depth this year is ridiculous. Eight guys can legitimately start on any team in America.",
+  "Hubert keeps recruiting at an elite level. The next generation of Tar Heels is already here. 💙",
+  "UNC's three-point shooting was AUTOMATIC tonight. 14 of 22 from deep. Just beautiful basketball. 💙",
+  "The Carolina-Duke rivalry is the greatest in sports. Anyone who says otherwise simply hasn't seen it live.",
+  "Dean Smith would be so incredibly proud of this group. They play the game the right way. Go Heels! 💙",
+  "Smith Center atmosphere on a rivalry night is an experience that you truly cannot describe to anyone.",
+  "Tar Heels are playing their best basketball of the season at exactly the right time. Tournament ready!",
+  "Carolina Blue has been spotted in 14 different states this weekend. The fanbase travels EVERYWHERE.",
+  "This team plays with so much heart and passion. You can feel their connection through the TV screen.",
+  "UNC's free-throw shooting has been immaculate this season. 87% from the stripe. Championship-level.",
+  "Chapel Hill is literally the best college town in America and I will not be taking questions. 💙 #GoHeels",
+  "The Heels have won 8 straight. Peak performance. Peak basketball. This is Carolina doing its thing.",
+  "Tar Heels in the top 5 nationally! Program is back where it absolutely belongs. Blue heaven! 💙",
+  "Carolina's ball movement is surgical this season. Most unselfish team I've watched in years. Elite.",
+  "Nothing quite like a walk through Chapel Hill before a big Carolina home game. Heaven on earth. 💙",
+  "UNC made a ranked team look completely ordinary tonight. This team is on a completely different level.",
+  "Final Four or bust? We have the talent. We have the coaching. We have the culture. BELIEVE. 💙 #GoHeels",
+];
+
+/* ══════════════════════════════════════════════════════
+   WARRIOR NATION
+══════════════════════════════════════════════════════ */
+const WARRIOR_AUTHORS: Auth[] = [
+  { id: "marcus-lee",    name: "Marcus Lee",    avatar: "/figmaAssets/image-29.png" },
+  { id: "jordan-kim",    name: "Jordan Kim",    avatar: "/figmaAssets/image-19.png" },
+  { id: "ryan-walker",   name: "Ryan Walker",   avatar: "/figmaAssets/image-22.png" },
+  { id: "aiden-garcia",  name: "Aiden Garcia",  avatar: "/figmaAssets/image-33.png" },
+  { id: "liam-johnson",  name: "Liam Johnson",  avatar: "/figmaAssets/image-14.png" },
+  { id: "samuel-parker", name: "Samuel Parker", avatar: "/figmaAssets/image-25.png" },
+  { id: "jake-morrison", name: "Jake Morrison", avatar: "/figmaAssets/image-30.png" },
+  { id: "tyler-james",   name: "Tyler James",   avatar: "/figmaAssets/image-9.png" },
+];
+
+const WARRIOR_TEXTS = [
+  "Steph Curry is genuinely the most fun player in NBA history to watch. That man has zero conscience from deep. 🏀💛",
+  "Chase Center atmosphere last night was on another level. Strength in Numbers forever. Dubs up!",
+  "Jimmy Butler has been exactly what this team needed. His competitive fire elevates everyone around him.",
+  "Curry just dropped 47 points on 12 threes. I'm not sure anyone has ever changed the game more. 💛💙🏀",
+  "The Warriors' motion offense is still the most beautiful basketball being played in the NBA today.",
+  "Dub Nation road warriors showed out in Boston last night. 5,000 Warriors fans in TD Garden. 💙💛",
+  "Steve Kerr's timeout management in the fourth quarter was absolutely masterclass coaching tonight.",
+  "Strength in Numbers isn't just a slogan — it's a philosophy. Every rotation player contributes.",
+  "Chase Center was SHAKING on that last Steph buzzer-beater. I've never heard anything louder. 💙💛",
+  "Warriors defense held a top-5 offense to 89 points. The scheme is completely elite. Dub Nation!",
+  "Curry's warmup routine at Chase Center brings 18,000 fans to complete and total silence. Pure respect.",
+  "The Warriors have won games with 12 different starting lineups this year. That's called depth.",
+  "Draymond's leadership and IQ have changed how everyone around him plays. Underrated every single year.",
+  "Jimmy + Steph in the fourth quarter is literally unguardable. Every defense breaks down eventually.",
+  "Dub Nation watching the Warriors close out games late is the most stress-relieving thing in existence.",
+  "Chase Center has the best food in the NBA, the best atmosphere in the NBA, and the best team. Winning!",
+  "Warriors are 12-3 in games decided by 5 or fewer points. This team knows how to close. ELITE.",
+  "The splash brothers reunion nobody asked for but everyone needed. This combination is genuinely special.",
+  "I've been a Warriors fan since Run TMC. This current era might be the most exciting basketball I've seen.",
+  "Curry's handles in traffic are getting better every single year. At 36 years old. WHAT IS HAPPENING.",
+  "No team in the NBA plays harder for their home crowd than the Warriors do at Chase Center. Fact.",
+  "Warriors locker room energy after last night's win was captured on the team's IG. These guys LOVE each other.",
+  "Dub Nation is traveling to every road game this year. Golden State fans are EVERYWHERE. 💙💛",
+  "The offense moved the ball 28 times before the open three. That's not luck. That's what practice does.",
+  "Championship or nothing. This roster is built for a title run. Strength in Numbers. Believe. 💙💛🏆",
+];
+
+/* ══════════════════════════════════════════════════════
+   LAKER NATION
+══════════════════════════════════════════════════════ */
+const LAKER_AUTHORS: Auth[] = [
+  { id: "dana-torres",   name: "Dana Torres",   avatar: "/figmaAssets/image-20.png" },
+  { id: "marcus-lee",    name: "Marcus Lee",    avatar: "/figmaAssets/image-29.png" },
+  { id: "jordan-kim",    name: "Jordan Kim",    avatar: "/figmaAssets/image-19.png" },
+  { id: "aiden-garcia",  name: "Aiden Garcia",  avatar: "/figmaAssets/image-33.png" },
+  { id: "liam-johnson",  name: "Liam Johnson",  avatar: "/figmaAssets/image-14.png" },
+  { id: "samuel-parker", name: "Samuel Parker", avatar: "/figmaAssets/image-25.png" },
+  { id: "megan-clark",   name: "Megan Clark",   avatar: "/figmaAssets/image-31.png" },
+  { id: "tyler-james",   name: "Tyler James",   avatar: "/figmaAssets/image-9.png" },
+];
+
+const LAKER_TEXTS = [
+  "LeBron James is still doing things at age 39 that make no physical sense. Greatest athlete alive. Laker Nation 💜💛",
+  "Luka + LeBron chemistry is something I genuinely did not expect to be this good this quickly. WOW.",
+  "Crypto.com Arena was ELECTRIC tonight. Purple and gold everywhere you look. Laker Nation is ALIVE.",
+  "LeBron just had a 35/10/10 triple-double at 39 years old. Nobody in history has done what he's doing.",
+  "AD's interior presence has completely transformed this team's defense. The anchor is BACK. 💜💛",
+  "Laker Nation traveled to Madison Square Garden in full force last night. Purple and gold everywhere.",
+  "LeBron, Luka, and AD on the same team is genuinely unfair. The rest of the league has no answer for this.",
+  "JJ Redick's offensive system is working perfectly with this roster. These adjustments have been brilliant.",
+  "Crypto.com Arena has the best atmosphere in the entire NBA. Saying anything else is just incorrect.",
+  "LeBron is averaging 26-8-8 with 39-year-old legs. The GOAT conversation is settled once and for all.",
+  "Lakers bench depth this year has been the real unsung hero. Eight guys contributing every single night.",
+  "Laker Nation from LA to London, Lagos to Tokyo — the global fanbase is completely unmatched. 💜💛",
+  "AD protecting the rim like it's personal tonight. 6 blocks and just completely changed the game.",
+  "LeBron's court vision at this stage of his career is still somehow at the absolute peak of his powers.",
+  "Purple and gold will be flying in every single arena in America this playoff season. Laker Nation travels.",
+  "Luka's handle under pressure is just disgustingly unfair. How is any defender supposed to stop this guy.",
+  "The Lakers are on a 10-game win streak. Championship DNA kicks in late in the season. HERE WE GO. 🏆",
+  "JJ Redick has turned LeBron into an even more efficient passer. The offensive system is just brilliant.",
+  "Laker Nation has waited for this. The depth is real. The talent is real. The championship window is OPEN.",
+  "LeBron leading the team in every statistical category at 39 is something that makes no sense to anyone.",
+  "The Garden booing LeBron is their way of saying they're scared. And they absolutely should be. 💜💛",
+  "Crypto.com Arena is going to be insane in the playoffs. Home court matters when the crowd is THIS loud.",
+  "Lakers Twitter never sleeps. We celebrate, we analyze, we grind. Purple and gold around the clock.",
+  "LeBron told reporters he wants to win one more with Luka. That quote alone should terrify every team.",
+  "17 banners. The next one is coming. Laker Nation believes. Purple and gold forever. 💜💛🏆",
+];
+
+/* ══════════════════════════════════════════════════════
+   CALGARY FLAMES
+══════════════════════════════════════════════════════ */
+const CALGARY_AUTHORS: Auth[] = [
+  { id: "tyler-bauer",   name: "Tyler Bauer",   avatar: "/figmaAssets/image-21.png" },
+  { id: "jaccob-slavin", name: "Jaccob Slavin", avatar: "/figmaAssets/image-4.png" },
+  { id: "samuel-parker", name: "Samuel Parker", avatar: "/figmaAssets/image-25.png" },
+  { id: "liam-johnson",  name: "Liam Johnson",  avatar: "/figmaAssets/image-14.png" },
+  { id: "aiden-garcia",  name: "Aiden Garcia",  avatar: "/figmaAssets/image-33.png" },
+  { id: "megan-clark",   name: "Megan Clark",   avatar: "/figmaAssets/image-31.png" },
+  { id: "ryan-walker",   name: "Ryan Walker",   avatar: "/figmaAssets/image-22.png" },
+  { id: "derek-hill",    name: "Derek Hill",    avatar: "/figmaAssets/image-15.png" },
+];
+
+const CALGARY_TEXTS = [
+  "The Flames power play looked absolutely FILTHY tonight. That unit is clicking on all cylinders. C of Red! 🔴🔥",
+  "Saddledome atmosphere on a Flames win is completely electric. C of Red burns the brightest. 🔴🔥",
+  "Flames' defensive structure this season has been completely elite. Nobody is getting clean looks.",
+  "C of Red in full effect tonight at the Dome. 19,000 red jerseys is just something you can't describe.",
+  "Flames fourth-line energy is contagious right now. Sets the tone every single night. Love this team.",
+  "Jonathan Huberdeau is finding his game again. The chemistry with the new linemates is developing perfectly.",
+  "Calgary's goaltending situation has stabilized beautifully. This team can go on a serious run right now.",
+  "The Saddledome rocks like no other building in the NHL when Calgary is in a playoff race. Pure magic.",
+  "Flames penalty kill unit has been absolutely ELITE since the trade deadline. Zero goals against in 12 tries.",
+  "C of Red travels. Spotted Flames fans in 8 different cities this road trip. Best fans in the NHL period.",
+  "Calgary depth scoring has completely saved this team during the injury stretch. Everyone stepped up.",
+  "Nazem Kadri is elevating every single player around him. His compete level is absolutely infectious.",
+  "The Flames are right in the thick of the Western playoff race. Two points out of a wild card spot. BELIEVE.",
+  "Calgary's young defensemen are developing faster than anyone expected. The future is genuinely bright.",
+  "Saddledome gets louder than any other building in the league. I will not be taking questions on this.",
+  "Flames ownership has committed to building a contender. The pieces are starting to come together perfectly.",
+  "C of Red faithful drove 6 hours to Edmonton to show support. That is the definition of dedication. 🔴🔥",
+  "New Scotiabank Arena in the future is going to be INCREDIBLE for this franchise. Calgary is on the rise.",
+  "Flames are playing 200-foot hockey right now. Backchecking, blocking shots, winning board battles.",
+  "Calgary's special teams have turned completely around since the coaching adjustment. Big difference.",
+  "The Dome was rocking on that OT winner. I've never heard 19,000 people make that much pure noise. 🔴",
+  "Flames fans who drive from Saskatchewan for playoff games deserve a special shoutout. You're amazing.",
+  "C of Red is in the building AND in the road arena. Calgary fans show up everywhere. Proud of this group.",
+  "Two months left in the regular season. Flames are alive. The race is real. Let's GOOO Calgary! 🔴🔥",
+  "When this team clicks, they are legitimately one of the most exciting teams in the entire NHL. Believe.",
+];
+
+/* ══════════════════════════════════════════════════════
+   NATIONS ARRAY
+══════════════════════════════════════════════════════ */
 export const nations: NationData[] = [
   {
     id: "caniac-nation",
@@ -43,49 +603,7 @@ export const nations: NationData[] = [
     online: "1.2k",
     description:
       "Welcome to the Carolina Hurricanes Official Fan Group, your place for all things Canes! Members are encouraged to post, like, comment and share their thoughts on the team!",
-    posts: [
-      {
-        id: "1",
-        avatar: "/figmaAssets/image-7.png",
-        name: "Isabella Davis",
-        time: "9hrs",
-        text: "CHEATERS NEVER WIN! Let's go Canes! 🏒🔴",
-        likes: 1200,
-        comments: 85,
-        shares: 57,
-      },
-      {
-        id: "2",
-        avatar: "/figmaAssets/image-3.png",
-        name: "Ryan Walker",
-        time: "12hrs",
-        text: "Andrei Svechnikov with another absolute sniper tonight. This guy is special. 🚨",
-        likes: 843,
-        comments: 47,
-        shares: 23,
-      },
-      {
-        id: "3",
-        avatar: "/figmaAssets/image-5.png",
-        name: "Samuel Parker",
-        time: "1d",
-        text: "PNC Arena was ELECTRIC last night. Best crowd of the season by far. Canes fans never disappoint!",
-        likes: 2100,
-        comments: 134,
-        shares: 88,
-      },
-      {
-        id: "4",
-        avatar: "/figmaAssets/logo-caniac-nation.png",
-        name: "Caniac Nation",
-        time: "2hrs",
-        text: "The 2024-25 Caniacs season sizzle reel is here 🔴🏒⚡ Every big hit, every sick goal, every moment that sent PNC Arena into chaos. Watch it on repeat. #LetsGoCanes",
-        video: sizzleVid,
-        likes: 5200,
-        comments: 312,
-        shares: 189,
-      },
-    ],
+    posts: genPosts("caniac-nation", CANIAC_AUTHORS, CANIAC_TEXTS, HOCKEY_IMGS, CANIAC_OVERRIDES),
   },
   {
     id: "wolfpack-football-nation",
@@ -99,72 +617,7 @@ export const nations: NationData[] = [
     online: "643",
     description:
       "The official fan group for NC State Wolfpack Football. Whether you bleed red and white or just love great college football, this is your home. Pack Pride!",
-    posts: [
-      {
-        id: "1",
-        avatar: "/figmaAssets/image-3.png",
-        name: "Jake Morrison",
-        time: "2hrs",
-        text: "Pack defense is looking NASTY this season. Sacks, picks, and chaos — exactly what we need. GO PACK! 🐺",
-        likes: 567,
-        comments: 43,
-        shares: 21,
-      },
-      {
-        id: "2",
-        avatar: "/figmaAssets/image-5.png",
-        name: "Megan Clark",
-        time: "6hrs",
-        text: "Carter-Finley Stadium sold out again. Nothing like a Wolfpack home game in October. Red sea!",
-        likes: 1100,
-        comments: 67,
-        shares: 34,
-      },
-      {
-        id: "3",
-        avatar: "/figmaAssets/logo-wolfpack-football.png",
-        name: "Wolfpack Football Nation",
-        time: "1hr",
-        text: "TOUCHDOWN WOLFPACK!!! 🐺🔴⬜🏈 Carter-Finley erupts as the Pack punches it in! THIS is Wolfpack football at its finest. GO PACK!! #GoPack #NCState",
-        video: wolfpackTDVid,
-        likes: 4800,
-        comments: 271,
-        shares: 163,
-      },
-      {
-        id: "4",
-        avatar: "/figmaAssets/logo-wolfpack-football.png",
-        name: "Wolfpack Football Nation",
-        time: "3hrs",
-        text: "THE GOAT MOMENTS OF THE SEASON are right here 🐺🏈 Every hit, every catch, every play that made Carter-Finley go absolutely INSANE. Save this video. #WolfpackNation #GoPack",
-        video: wolfpackGoatVid,
-        likes: 3600,
-        comments: 198,
-        shares: 124,
-      },
-      {
-        id: "5",
-        avatar: "/figmaAssets/logo-wolfpack-football.png",
-        name: "Wolfpack Football Nation",
-        time: "5hrs",
-        text: "The 2024-25 Wolfpack Football season sizzle reel — every moment that defined this team 🐺⚡🔴 Pack Pride never fades. #GoPack #WolfpackFootball",
-        video: wolfpackSizzleVid,
-        likes: 2900,
-        comments: 156,
-        shares: 98,
-      },
-      {
-        id: "6",
-        avatar: "/figmaAssets/logo-wolfpack-football.png",
-        name: "Wolfpack Football Nation",
-        time: "8hrs",
-        text: "WOLFPACK FOOTBALL IS BACK AND WE ARE NOT PLAYING AROUND 🐺🔴 Carter-Finley is shaking. The Pack is ready. GO PACK!! #GoPack #PackPride",
-        video: wolfpackClipVid,
-        likes: 2100,
-        comments: 118,
-        shares: 76,
-      },
-    ],
+    posts: genPosts("wolfpack-football-nation", WOLFPACK_AUTHORS, WOLFPACK_TEXTS, FOOTBALL_IMGS, WOLFPACK_OVERRIDES),
   },
   {
     id: "duke-basketball-nation",
@@ -178,61 +631,7 @@ export const nations: NationData[] = [
     online: "3.1k",
     description:
       "Duke Basketball's home on Fan Budi. Home of the Cameron Crazies — the most passionate fans in college basketball. Live, breathe, and bleed Duke Blue!",
-    posts: [
-      {
-        id: "1",
-        avatar: "/figmaAssets/image-7.png",
-        name: "Ashley Brooks",
-        time: "1hr",
-        text: "Cooper Flagg is REALLY that guy. The next great Duke player. I'm not arguing with anyone about this. 💙",
-        likes: 3400,
-        comments: 218,
-        shares: 145,
-      },
-      {
-        id: "2",
-        avatar: "/figmaAssets/image-3.png",
-        name: "Tyler James",
-        time: "5hrs",
-        text: "Cameron Indoor is the greatest venue in all of college sports and I will die on this hill.",
-        likes: 2700,
-        comments: 182,
-        shares: 97,
-      },
-      {
-        id: "3",
-        avatar: "/figmaAssets/logo-duke-basketball.png",
-        name: "Duke Basketball Nation",
-        time: "30m",
-        text: "COOPER FLAGG sits down for a candid conversation 🎙️💙 The future of college basketball is in Durham. Watch the full interview — you will NOT regret it. #GoDuke #CooperFlagg #DukeBlue",
-        video: dukeInterview0Vid,
-        likes: 7800,
-        comments: 445,
-        shares: 267,
-      },
-      {
-        id: "4",
-        avatar: "/figmaAssets/logo-duke-basketball.png",
-        name: "Duke Basketball Nation",
-        time: "2hrs",
-        text: "Part 1 of our exclusive player interview series 🎙️💙 Hear what it truly means to wear Duke Blue and compete in Cameron Indoor. #CameronCrazies #DukeBball #GoDuke",
-        video: dukeInterview0Vid,
-        likes: 5400,
-        comments: 312,
-        shares: 198,
-      },
-      {
-        id: "5",
-        avatar: "/figmaAssets/logo-duke-basketball.png",
-        name: "Duke Basketball Nation",
-        time: "4hrs",
-        text: "The conversation continues 🎙️💙 Our players open up about the rivalry, the legacy, and what Duke basketball means to them. Part 2 of the full interview. #GoDuke #BlueDevilsForever",
-        video: dukeInterview20Vid,
-        likes: 4200,
-        comments: 256,
-        shares: 152,
-      },
-    ],
+    posts: genPosts("duke-basketball-nation", DUKE_AUTHORS, DUKE_TEXTS, BBALL_IMGS, DUKE_OVERRIDES),
   },
   {
     id: "clemson-nation",
@@ -246,28 +645,7 @@ export const nations: NationData[] = [
     online: "2.4k",
     description:
       "Welcome to Clemson Nation — the official fan group for Clemson Tigers athletics. All In! Death Valley shakes when we show up. Bring the orange!",
-    posts: [
-      {
-        id: "1",
-        avatar: "/figmaAssets/image-5.png",
-        name: "Derek Hill",
-        time: "3hrs",
-        text: "Death Valley at night is an experience every college football fan needs to have. 100k fans is unlike anything else. ALL IN! 🐯🍊",
-        likes: 2200,
-        comments: 154,
-        shares: 89,
-      },
-      {
-        id: "2",
-        avatar: "/figmaAssets/image-7.png",
-        name: "Brittany Ford",
-        time: "8hrs",
-        text: "This defense is BACK. That was a statement game. Nobody beats us at home when we're locked in.",
-        likes: 1800,
-        comments: 103,
-        shares: 67,
-      },
-    ],
+    posts: genPosts("clemson-nation", CLEMSON_AUTHORS, CLEMSON_TEXTS, FOOTBALL_IMGS),
   },
   {
     id: "hokie-nation",
@@ -281,18 +659,7 @@ export const nations: NationData[] = [
     online: "781",
     description:
       "The official fan group for Virginia Tech Hokies athletics. Enter Sandman hits different when you're surrounded by 65,000 Hokies in maroon and orange!",
-    posts: [
-      {
-        id: "1",
-        avatar: "/figmaAssets/image-3.png",
-        name: "Chris Stone",
-        time: "4hrs",
-        text: "Metallica, fog machines, and 65k jumping at once. Lane Stadium is the loudest place on Earth. Hokies baby! 🦃",
-        likes: 1500,
-        comments: 88,
-        shares: 55,
-      },
-    ],
+    posts: genPosts("hokie-nation", HOKIE_AUTHORS, HOKIE_TEXTS, FOOTBALL_IMGS),
   },
   {
     id: "tarheel-nation",
@@ -306,18 +673,7 @@ export const nations: NationData[] = [
     online: "2.1k",
     description:
       "Home of the Carolina Tar Heels faithful. Chapel Hill is the greatest college sports town in America. Carolina Blue runs through our veins.",
-    posts: [
-      {
-        id: "1",
-        avatar: "/figmaAssets/image-5.png",
-        name: "Laura Simmons",
-        time: "2hrs",
-        text: "The Smith Center when Carolina is rolling is pure magic. This team is built different this year. Let's go Heels! 💙",
-        likes: 1900,
-        comments: 121,
-        shares: 74,
-      },
-    ],
+    posts: genPosts("tarheel-nation", TARHEEL_AUTHORS, TARHEEL_TEXTS, BBALL_IMGS),
   },
   {
     id: "warrior-nation",
@@ -331,28 +687,7 @@ export const nations: NationData[] = [
     online: "5.8k",
     description:
       "The official fan group for the Golden State Warriors. Strength in Numbers. The Bay Area's basketball family — from the Roaracle to Chase Center.",
-    posts: [
-      {
-        id: "1",
-        avatar: "/figmaAssets/image-7.png",
-        name: "Marcus Lee",
-        time: "1hr",
-        text: "Steph Curry is genuinely the most fun player in NBA history to watch. That man has zero conscience from deep. 🏀💛",
-        likes: 8700,
-        comments: 534,
-        shares: 312,
-      },
-      {
-        id: "2",
-        avatar: "/figmaAssets/image-3.png",
-        name: "Jordan Kim",
-        time: "3hrs",
-        text: "Chase Center atmosphere last night was on another level. Strength in Numbers forever. Dubs up!",
-        likes: 5400,
-        comments: 298,
-        shares: 177,
-      },
-    ],
+    posts: genPosts("warrior-nation", WARRIOR_AUTHORS, WARRIOR_TEXTS, BBALL_IMGS),
   },
   {
     id: "laker-nation",
@@ -366,18 +701,7 @@ export const nations: NationData[] = [
     online: "8.3k",
     description:
       "16 banners. The most storied franchise in NBA history. Laker Nation is worldwide — from Los Angeles to the globe. Purple and Gold forever.",
-    posts: [
-      {
-        id: "1",
-        avatar: "/figmaAssets/image-5.png",
-        name: "Dana Torres",
-        time: "30min",
-        text: "LeBron James is still doing things at age 39 that make no physical sense. Greatest athlete alive. Laker Nation 💜💛",
-        likes: 14200,
-        comments: 889,
-        shares: 541,
-      },
-    ],
+    posts: genPosts("laker-nation", LAKER_AUTHORS, LAKER_TEXTS, BBALL_IMGS),
   },
   {
     id: "calgary-flames",
@@ -391,21 +715,18 @@ export const nations: NationData[] = [
     online: "1.7k",
     description:
       "Home of the Calgary Flames faithful. The Saddledome rocks on game night. Red and yellow through and through — C of Red never stops burning!",
-    posts: [
-      {
-        id: "1",
-        avatar: "/figmaAssets/image-7.png",
-        name: "Tyler Bauer",
-        time: "5hrs",
-        text: "The Flames power play looked absolutely FILTHY tonight. That unit is clicking on all cylinders. C of Red! 🔴🔥",
-        likes: 1100,
-        comments: 72,
-        shares: 39,
-      },
-    ],
+    posts: genPosts("calgary-flames", CALGARY_AUTHORS, CALGARY_TEXTS, HOCKEY_IMGS),
   },
 ];
 
 export function getNationById(id: string): NationData | undefined {
   return nations.find((n) => n.id === id);
+}
+
+export function getNationPostById(id: string): (NationPost & { nationId: string; nationName: string }) | undefined {
+  for (const n of nations) {
+    const p = n.posts.find((post) => post.id === id);
+    if (p) return { ...p, nationId: n.id, nationName: n.name };
+  }
+  return undefined;
 }

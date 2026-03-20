@@ -16,25 +16,25 @@ export interface NationLeaderboard {
   entries: LeaderboardEntry[];
 }
 
-/* ── shared user pool ── */
+/* ── shared user pool (avatars reconciled with profiles.ts) ── */
 const USERS: Record<string, { name: string; avatar: string }> = {
-  "alex-carter":    { name: "Alex Carter",    avatar: "/figmaAssets/image-33.png" },
+  "alex-carter":    { name: "Alex Carter",    avatar: "/figmaAssets/image-24.png" },
   "isabella-davis": { name: "Isabella Davis",  avatar: "/figmaAssets/image-7.png" },
-  "emma-roberts":   { name: "Emma Roberts",    avatar: "/figmaAssets/image-5.png" },
-  "ryan-walker":    { name: "Ryan Walker",     avatar: "/figmaAssets/image-3.png" },
+  "emma-roberts":   { name: "Emma Roberts",    avatar: "/figmaAssets/image-3.png" },
+  "ryan-walker":    { name: "Ryan Walker",     avatar: "/figmaAssets/image-22.png" },
   "jaccob-slavin":  { name: "Jaccob Slavin",   avatar: "/figmaAssets/image-4.png" },
-  "samuel-parker":  { name: "Samuel Parker",   avatar: "/figmaAssets/image-6.png" },
+  "samuel-parker":  { name: "Samuel Parker",   avatar: "/figmaAssets/image-25.png" },
   "liam-johnson":   { name: "Liam Johnson",    avatar: "/figmaAssets/image-14.png" },
-  "aiden-garcia":   { name: "Aiden Garcia",    avatar: "/figmaAssets/image-10.png" },
-  "marcus-lee":     { name: "Marcus Lee",      avatar: "/figmaAssets/image-13.png" },
-  "jake-morrison":  { name: "Jake Morrison",   avatar: "/figmaAssets/image-11.png" },
+  "aiden-garcia":   { name: "Aiden Garcia",    avatar: "/figmaAssets/image-33.png" },
+  "marcus-lee":     { name: "Marcus Lee",      avatar: "/figmaAssets/image-29.png" },
+  "jake-morrison":  { name: "Jake Morrison",   avatar: "/figmaAssets/image-30.png" },
   "ashley-brooks":  { name: "Ashley Brooks",   avatar: "/figmaAssets/image-12.png" },
   "tyler-james":    { name: "Tyler James",     avatar: "/figmaAssets/image-9.png" },
-  "megan-clark":    { name: "Megan Clark",     avatar: "/figmaAssets/image-8.png" },
+  "megan-clark":    { name: "Megan Clark",     avatar: "/figmaAssets/image-31.png" },
   "derek-hill":     { name: "Derek Hill",      avatar: "/figmaAssets/image-15.png" },
   "brittany-ford":  { name: "Brittany Ford",   avatar: "/figmaAssets/image-16.png" },
   "chris-stone":    { name: "Chris Stone",     avatar: "/figmaAssets/image-17.png" },
-  "laura-simmons":  { name: "Laura Simmons",   avatar: "/figmaAssets/image-18.png" },
+  "laura-simmons":  { name: "Laura Simmons",   avatar: "/figmaAssets/image-32.png" },
   "jordan-kim":     { name: "Jordan Kim",      avatar: "/figmaAssets/image-19.png" },
   "dana-torres":    { name: "Dana Torres",     avatar: "/figmaAssets/image-20.png" },
   "tyler-bauer":    { name: "Tyler Bauer",     avatar: "/figmaAssets/image-21.png" },

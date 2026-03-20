@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useLocation } from "wouter";
 import { DesktopNav } from "@/components/DesktopNav";
 import { MobileNavigationSection } from "@/pages/sections/MobileNavigationSection";
 import { useTheme, type ThemeMode } from "@/store/themeStore";
 import { useLanguage } from "@/store/languageStore";
+import { useUser } from "@/store/userStore";
 
 /* ── Toggle switch component ── */
 function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void }) {
@@ -125,6 +126,93 @@ function AppearancePanel() {
   );
 }
 
+/* ── Edit profile panel (functional) ── */
+function EditProfilePanel() {
+  const { user, updateUser } = useUser();
+  const { t } = useLanguage();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const isEs = t("language") === "Idioma";
+
+  const [localUser, setLocalUser] = useState({
+    name: user.name,
+    username: user.username,
+    bio: user.bio,
+    avatar: user.avatar,
+  });
+  const [saved, setSaved] = useState(false);
+
+  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      setLocalUser((prev) => ({ ...prev, avatar: ev.target?.result as string }));
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleSave = () => {
+    updateUser(localUser);
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2000);
+  };
+
+  const fields = [
+    { key: "name",     label: isEs ? "Nombre"    : "Display Name", placeholder: isEs ? "Tu nombre" : "Your name" },
+    { key: "username", label: isEs ? "Usuario"   : "Username",     placeholder: "@username" },
+    { key: "bio",      label: isEs ? "Biografía" : "Bio",          placeholder: isEs ? "Cuéntale al mundo sobre ti..." : "Tell the world about yourself..." },
+  ] as const;
+
+  return (
+    <div className="flex flex-col gap-6 p-6 max-w-[560px] mx-auto w-full">
+      <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("edit_profile")}</h2>
+
+      <div className="flex flex-col items-center gap-3">
+        <div className="relative cursor-pointer" onClick={() => fileRef.current?.click()}>
+          <img src={localUser.avatar} alt="avatar" className="w-20 h-20 rounded-full object-cover" />
+          <span className="absolute bottom-0 right-0 w-7 h-7 bg-red-600 rounded-full flex items-center justify-center shadow">
+            <i className="fa-solid fa-camera text-white text-[10px]" />
+          </span>
+        </div>
+        <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleAvatarChange} />
+        <button
+          onClick={() => fileRef.current?.click()}
+          className="text-[13px] text-red-600 font-medium hover:text-red-700 transition-colors"
+        >
+          {isEs ? "Cambiar Foto" : "Change Photo"}
+        </button>
+      </div>
+
+      {fields.map(({ key, label, placeholder }) => (
+        <div key={key} className="flex flex-col gap-1.5">
+          <label className="text-[12px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+            {label}
+          </label>
+          <input
+            type="text"
+            value={localUser[key]}
+            placeholder={placeholder}
+            onChange={(e) => setLocalUser((prev) => ({ ...prev, [key]: e.target.value }))}
+            className="w-full border border-neutral-200 dark:border-neutral-700 rounded-xl px-3 py-2.5 text-[14px] text-neutral-900 dark:text-white bg-white dark:bg-neutral-900 focus:outline-none focus:border-red-400 transition-colors"
+          />
+        </div>
+      ))}
+
+      <button
+        onClick={handleSave}
+        data-testid="button-save-profile"
+        className={`w-full h-10 font-semibold rounded-full text-[14px] transition-colors ${
+          saved
+            ? "bg-green-600 text-white"
+            : "bg-red-600 hover:bg-red-700 text-white"
+        }`}
+      >
+        {saved ? (isEs ? "¡Guardado!" : "Saved!") : t("save")}
+      </button>
+    </div>
+  );
+}
+
 /* ── Detail panel router ── */
 function DetailPanel({
   activeKey,
@@ -149,38 +237,7 @@ function DetailPanel({
   }
 
   const panels: Record<string, JSX.Element> = {
-    "edit-profile": (
-      <div className="flex flex-col gap-6 p-6 max-w-[560px] mx-auto w-full">
-        <h2 className="text-[18px] font-bold text-neutral-950 dark:text-white">{t("edit_profile")}</h2>
-        <div className="flex flex-col items-center gap-3">
-          <div className="relative">
-            <img src="/figmaAssets/image.png" alt="avatar" className="w-20 h-20 rounded-full object-cover" />
-            <button className="absolute bottom-0 right-0 w-7 h-7 bg-red-600 rounded-full flex items-center justify-center">
-              <i className="fa-solid fa-camera text-white text-[10px]" />
-            </button>
-          </div>
-          <button className="text-[13px] text-red-600 font-medium">{t("language") === "Idioma" ? "Cambiar Foto" : "Change Photo"}</button>
-        </div>
-        {[
-          { label: t("language") === "Idioma" ? "Nombre" : "Display Name", placeholder: "Your name", value: "Fan Budi User" },
-          { label: t("language") === "Idioma" ? "Usuario" : "Username", placeholder: "@username", value: "@fanbudi_user" },
-          { label: t("language") === "Idioma" ? "Biografía" : "Bio", placeholder: t("language") === "Idioma" ? "Cuéntale al mundo sobre ti..." : "Tell the world about yourself..." },
-        ].map(({ label, placeholder, value }) => (
-          <div key={label} className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">{label}</label>
-            <input
-              type="text"
-              defaultValue={value}
-              placeholder={placeholder}
-              className="w-full border border-neutral-200 dark:border-neutral-700 rounded-xl px-3 py-2.5 text-[14px] text-neutral-900 dark:text-white bg-white dark:bg-neutral-900 focus:outline-none focus:border-red-400 transition-colors"
-            />
-          </div>
-        ))}
-        <button className="w-full h-10 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-full text-[14px] transition-colors">
-          {t("save")}
-        </button>
-      </div>
-    ),
+    "edit-profile": <EditProfilePanel />,
 
     "email-password": (
       <div className="flex flex-col gap-6 p-6 max-w-[560px] mx-auto w-full">
