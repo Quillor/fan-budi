@@ -36,13 +36,32 @@ export interface PlayClip {
   initialComments: PlayComment[];
 }
 
-const CANES_AVATAR = "/figmaAssets/logo-caniac-nation.png";
-const DUKE_AVATAR = "/figmaAssets/logo-duke-basketball.png";
+const CANES_AVATAR    = "/figmaAssets/logo-caniac-nation.png";
+const DUKE_AVATAR     = "/figmaAssets/logo-duke-basketball.png";
 const WOLFPACK_AVATAR = "/figmaAssets/logo-wolfpack-football.png";
-const U1 = "/figmaAssets/fan-sofia-rodriguez.png";
-const U2 = "/figmaAssets/fan-marcus-thompson.png";
-const U3 = "/figmaAssets/fan-jasmine-carter.png";
-const U4 = "/figmaAssets/fan-carlos-mendez.png";
+const CLEMSON_LOGO    = "/figmaAssets/logo-clemson.png";
+const HOKIE_LOGO      = "/figmaAssets/logo-hokie.png";
+const TARHEEL_LOGO    = "/figmaAssets/logo-tarheel.png";
+const FLAMES_LOGO     = "/figmaAssets/game-logo-flames.png";
+const WARRIORS_LOGO   = "https://cdn.nba.com/logos/nba/1610612744/primary/L/logo.svg";
+const LAKERS_LOGO     = "https://cdn.nba.com/logos/nba/1610612747/primary/L/logo.svg";
+
+const U1  = "/figmaAssets/fan-sofia-rodriguez.png";
+const U2  = "/figmaAssets/fan-marcus-thompson.png";
+const U3  = "/figmaAssets/fan-jasmine-carter.png";
+const U4  = "/figmaAssets/fan-carlos-mendez.png";
+const UF1 = "/figmaAssets/fan-brooke-larson.png";
+const UF2 = "/figmaAssets/fan-sarah-edwards.png";
+const UF3 = "/figmaAssets/fan-andre-washington.png";
+const UF4 = "/figmaAssets/fan-maria-santos.png";
+const UF5 = "/figmaAssets/fan-diego-ramirez.png";
+const UF6 = "/figmaAssets/fan-deandre-brooks.png";
+const UF7 = "/figmaAssets/fan-ryan-kowalski.png";
+const UF8 = "/figmaAssets/fan-miguel-vargas.png";
+const UF9 = "/figmaAssets/fan-travis-sullivan.png";
+const UF10 = "/figmaAssets/fan-raj-patel.png";
+const UF11 = "/figmaAssets/fan-nicole-chen.png";
+const UF12 = "/figmaAssets/fan-jason-whitfield.png";
 
 const creator = {
   avatar: CANES_AVATAR,
@@ -62,6 +81,48 @@ const wolfpackCreator = {
   avatar: WOLFPACK_AVATAR,
   name: "Wolfpack Football Nation",
   handle: "@wolfpack_nation",
+  following: false,
+};
+
+const flamesCreator = {
+  avatar: FLAMES_LOGO,
+  name: "Calgary Flames Nation",
+  handle: "@flames_nation",
+  following: false,
+};
+
+const tarheelCreator = {
+  avatar: TARHEEL_LOGO,
+  name: "Tarheel Nation",
+  handle: "@tarheel_nation",
+  following: false,
+};
+
+const clemsonCreator = {
+  avatar: CLEMSON_LOGO,
+  name: "Clemson Nation",
+  handle: "@clemson_nation",
+  following: false,
+};
+
+const hokieCreator = {
+  avatar: HOKIE_LOGO,
+  name: "Hokie Nation",
+  handle: "@hokie_nation",
+  following: false,
+};
+
+const warriorCreator = {
+  avatar: WARRIORS_LOGO,
+  name: "Warrior Nation",
+  handle: "@warrior_nation",
+  following: false,
+};
+
+const lakerCreator = {
+  avatar: LAKERS_LOGO,
+  name: "Laker Nation",
+  handle: "@laker_nation",
   following: false,
 };
 
@@ -442,6 +503,432 @@ export const playClips: PlayClip[] = [
       { id: "c2", author: "PackNation_Forever", avatar: U3, text: "This single video made 3 of my friends who aren't even sports fans say 'I want to go to a Wolfpack game' 😤🐺", time: "9h", likes: 2134, replies: [] },
       { id: "c3", author: "GoPack_NC", avatar: U2, text: "The pure joy on every single face in that end zone. THIS is why we Pack 🐺🔴⬜", time: "7h", likes: 1456, replies: [] },
       { id: "c4", author: "WolfpackDD", avatar: U4, text: "Loudest moment of the season. You can FEEL the electricity through the screen. All hail the Wolfpack 🐺", time: "6h", likes: 1023, replies: [] },
+    ],
+  },
+
+  /* ═══════════════════════════════════════════════════════════════════
+   *  NEW CLIPS — all 9 nations, inspired by TikTok creator examples
+   * ═══════════════════════════════════════════════════════════════════ */
+
+  /* ── CANIAC NATION ── */
+  {
+    id: "play-canes-storm-surge-1",
+    video: stankoven2Vid,
+    creator: { avatar: U2, name: "Marcus Thompson", handle: "@marcust_canes", following: false },
+    nation: "Caniac Nation",
+    nationId: "caniac-nation",
+    nationLogo: CANES_AVATAR,
+    caption: "THE STORM SURGE IS BACK 🌊🔴⚡ PNC Arena just collectively LOST its mind. The Viking Skol chant hits different when you're in section 108 surrounded by 18,000 Caniacs. This is why we do it every single night. #LetsGoCanes #StormSurge #CaniacNation",
+    likes: 327400,
+    comments: 8920,
+    shares: 41200,
+    sport: "NHL",
+    initialComments: [
+      { id: "c1", author: "PNC_Section108", avatar: U3, text: "I was RIGHT THERE when this happened. The whole arena just went zero to one hundred in 0.2 seconds 😭🔴", time: "4h", likes: 3841, replies: [
+        { id: "c1r1", author: "CaniacForever_NC", avatar: U4, text: "Section 108 is always the loudest. You already know 🔴⚡", time: "3h", likes: 1102, replies: [] },
+      ]},
+      { id: "c2", author: "StormSurgeStan", avatar: U1, text: "The NHL needs to hire whoever does PNC Arena's atmosphere because this is UNMATCHED in hockey", time: "3h", likes: 2567, replies: [] },
+      { id: "c3", author: "NewCaniacFan", avatar: U2, text: "Just moved to Raleigh and went to my first game last week. I am NEVER leaving this city. The Storm Surge changed my life 🏒❤️", time: "2h", likes: 1834, replies: [] },
+    ],
+  },
+  {
+    id: "play-canes-storm-surge-2",
+    video: btStorm4Vid,
+    creator: { avatar: U1, name: "Sofia Rodriguez", handle: "@sofia_r_canes", following: false },
+    nation: "Caniac Nation",
+    nationId: "caniac-nation",
+    nationLogo: CANES_AVATAR,
+    caption: "NOT TODAY SATAN ⚡🔴 Easter Sunday Storm Surge and the boys are NOT playing around. This is what Caniac Nation looks like at full volume. Visiting fans had NO idea what hit them 😂 #LetsGoCanes #EasterMiracle #CaniacNation #NHL",
+    likes: 412000,
+    comments: 11300,
+    shares: 58700,
+    sport: "NHL",
+    initialComments: [
+      { id: "c1", author: "EasterCaniac", avatar: U4, text: "EASTER STORM SURGE is elite content that no other fanbase could ever produce 😭🔴⚡", time: "5h", likes: 4312, replies: [
+        { id: "c1r1", avatar: U2, author: "HolidayHurricane", text: "They really said Happy Easter here's a Storm Surge 🤣🔴", time: "4h", likes: 2108, replies: [] },
+      ]},
+      { id: "c2", author: "VisitingFanSurvivor", avatar: U3, text: "I was a Devils fan visiting for this game. I am now a Caniacs fan. I have no choice. The atmosphere won.", time: "4h", likes: 5891, replies: [] },
+      { id: "c3", author: "CaniacNation_Always", avatar: U1, text: "This city has the best fanbase in professional hockey and there is ZERO debate 🏒🔴", time: "3h", likes: 3241, replies: [] },
+    ],
+  },
+
+  /* ── CALGARY FLAMES ── */
+  {
+    id: "play-flames-what-the-flames",
+    video: sizzleVid,
+    creator: { avatar: UF1, name: "Brooke Larson", handle: "@brookelarson_cgy", following: false },
+    nation: "Calgary Flames Nation",
+    nationId: "calgary-flames",
+    nationLogo: FLAMES_LOGO,
+    caption: "What the Flames 😤🔥 512K views and CLIMBING. When this team gets going the Saddledome turns into something else entirely. C of Red in FULL EFFECT tonight. Nobody believed in us — and that's exactly how we like it. #CGY #FlamesNation #NHL",
+    likes: 512000,
+    comments: 9870,
+    shares: 34100,
+    sport: "NHL",
+    initialComments: [
+      { id: "c1", author: "CofRedAlways", avatar: UF1, text: "The Saddledome when this team starts rolling is one of the loudest buildings in the entire NHL. No arguments accepted 🔥", time: "3h", likes: 2891, replies: [] },
+      { id: "c2", author: "FlamesFanatic_AB", avatar: UF6, text: "People keep sleeping on Calgary and they keep proving everyone wrong. What the Flames 😤🔴", time: "2h", likes: 1934, replies: [
+        { id: "c2r1", author: "CGY_Believer", avatar: UF7, text: "Every. Single. Time. The doubters fuel this team 🔥", time: "1h", likes: 876, replies: [] },
+      ]},
+      { id: "c3", author: "HockeyNightCalgary", avatar: UF1, text: "Flames fans never quit. Even down 3 in a series this city shows up. That's Flames DNA right there 🔥❤️", time: "1h", likes: 1456, replies: [] },
+    ],
+  },
+  {
+    id: "play-flames-win-celebration",
+    video: btStorm5Vid,
+    creator: { avatar: UF1, name: "Brooke Larson", handle: "@brookelarson_cgy", following: false },
+    nation: "Calgary Flames Nation",
+    nationId: "calgary-flames",
+    nationLogo: FLAMES_LOGO,
+    caption: "Y'all thought win videos were over didn't you 😭🔴🔥 NOPE. The Flames are cooking and the Saddledome is on FIRE tonight. This team is built for April. Playoff hockey in Calgary is unlike anything else. #CGY #GoFlames #FlamesNation",
+    likes: 389000,
+    comments: 7240,
+    shares: 28900,
+    sport: "NHL",
+    initialComments: [
+      { id: "c1", author: "SaddledomeRocker", avatar: UF3, text: "The acoustics in that building when this team wins are absolutely INSANE. It echoes for days 🔥", time: "6h", likes: 2134, replies: [] },
+      { id: "c2", author: "FlamesFan_Since89", avatar: UF1, text: "Flames fan since 1989 and this era feels special. The talent on this roster mixed with this fanbase energy = dangerous 🔴🔥", time: "5h", likes: 1678, replies: [
+        { id: "c2r1", author: "CGY_NewGen", avatar: UF6, text: "The old school fans + new school energy is exactly what this team needed 🔥", time: "4h", likes: 743, replies: [] },
+      ]},
+      { id: "c3", author: "WildRoseHockey", avatar: UF7, text: "Alberta sports fans are built different. Absolute zero quit in this fanbase 🔴", time: "4h", likes: 1123, replies: [] },
+    ],
+  },
+  {
+    id: "play-flames-hype",
+    video: musicVid,
+    creator: { avatar: UF1, name: "Brooke Larson", handle: "@brookelarson_cgy", following: false },
+    nation: "Calgary Flames Nation",
+    nationId: "calgary-flames",
+    nationLogo: FLAMES_LOGO,
+    caption: "Asked the Flames locker room what they listen to before games 🎵🔥 The answers absolutely sent me. These boys have RANGE. From old school country to drill to Beyoncé — this team contains multitudes 😂 Drop your pregame song in the comments! #CGY #FlamesNation",
+    likes: 218000,
+    comments: 14200,
+    shares: 19800,
+    sport: "NHL",
+    initialComments: [
+      { id: "c1", author: "FlamesLockerRoom", avatar: UF4, text: "The fact that someone on this team said Shania Twain is sending me to ANOTHER DIMENSION 😭😭 iconic 🔴🇨🇦", time: "8h", likes: 5123, replies: [
+        { id: "c1r1", author: "ShaniaTwainCGY", avatar: UF1, text: "Alberta born and bred — Shania is mandatory in any Calgary locker room 🇨🇦🔴", time: "7h", likes: 2341, replies: [] },
+      ]},
+      { id: "c2", author: "PuckDropPlaylist_CGY", avatar: UF6, text: "Drop the Spotify playlist PLEASE. I need this in my life for every single game day 🎵🔥", time: "7h", likes: 3456, replies: [] },
+    ],
+  },
+
+  /* ── UNC TAR HEELS ── */
+  {
+    id: "play-unc-cadeau-gamewinner",
+    video: dukeInterview0Vid,
+    creator: { avatar: UF2, name: "Sarah Edwards", handle: "@sarah_goheels", following: false },
+    nation: "Tarheel Nation",
+    nationId: "tarheel-nation",
+    nationLogo: TARHEEL_LOGO,
+    caption: "ELLIOT CADEAU SENDS NOTRE DAME HOME 💙🏀 And the foul! 4-point play! The Smith Center EXPLODED. I was there for this and I am still not okay. Road win, and-1, bedlam. This is why Carolina Blue runs through your veins forever. #GoHeels #TarHeels #UNC",
+    likes: 486000,
+    comments: 12400,
+    shares: 52300,
+    sport: "CBB",
+    initialComments: [
+      { id: "c1", author: "SmithCenter_Faithful", avatar: UF2, text: "I literally SCREAMED so loud my roommate thought something was wrong. AND THE FOUL 😭💙", time: "4h", likes: 6823, replies: [
+        { id: "c1r1", author: "GoHeels_Always", avatar: UF4, text: "The moment the ref's hand went up I hit the deck. The and-1 broke my brain 💙", time: "3h", likes: 2891, replies: [] },
+      ]},
+      { id: "c2", author: "CadeuuuNation", avatar: UF3, text: "Elliot Cadeau just put Carolina on his back and CARRIED. Future star. Book it. 💙🏀", time: "3h", likes: 4512, replies: [] },
+      { id: "c3", author: "UNCHoopsFan", avatar: UF2, text: "This team has so much heart. Carolina basketball isn't just a program it's a RELIGION 💙", time: "2h", likes: 2134, replies: [] },
+    ],
+  },
+  {
+    id: "play-unc-sdsu-blowout-film",
+    video: btStorm2Vid,
+    creator: { avatar: UF2, name: "Sarah Edwards", handle: "@sarah_goheels", following: false },
+    nation: "Tarheel Nation",
+    nationId: "tarheel-nation",
+    nationLogo: TARHEEL_LOGO,
+    caption: "95-68. Let that marinate. 🏀💙 The Tar Heels did NOT come to play in March Madness — they came to DOMINATE. San Diego State had no answer. No answer whatsoever. This Carolina team is built DIFFERENT. #GoHeels #MarchMadness #UNC #TarHeelNation",
+    likes: 621000,
+    comments: 18900,
+    shares: 74100,
+    sport: "CBB",
+    initialComments: [
+      { id: "c1", author: "MarchMadnessUNC", avatar: UF7, text: "95-68 in March Madness is DOMINANT. Not just a win — a statement. Carolina basketball is on another level 💙", time: "6h", likes: 7234, replies: [] },
+      { id: "c2", author: "TarHeelsDieHard", avatar: UF2, text: "The way they came out and just IMPOSED their will from tip-off. No nerves. All business. 💙🏀", time: "5h", likes: 5891, replies: [
+        { id: "c2r1", author: "GoHeels_NC", avatar: UF4, text: "Dean Smith built something generational here and every team that wears Carolina Blue carries that legacy 💙", time: "4h", likes: 2341, replies: [] },
+      ]},
+      { id: "c3", author: "CollegeHoopsHead", avatar: UF3, text: "That margin of victory in the tournament is RARE. UNC is playing a different game right now 💙🏀", time: "4h", likes: 3456, replies: [] },
+    ],
+  },
+
+  /* ── CLEMSON NATION ── */
+  {
+    id: "play-clemson-death-valley",
+    video: wolfpackSizzleVid,
+    creator: { avatar: UF3, name: "Andre Washington", handle: "@andre_deathvalley", following: false },
+    nation: "Clemson Nation",
+    nationId: "clemson-nation",
+    nationLogo: CLEMSON_LOGO,
+    caption: "DEATH VALLEY AT NIGHT 🐯🍊 100,000 fans under the lights and THIS is the moment. The Hill, Touchdown Jesus, Howard's Rock — there is NOTHING like a Clemson night game in Memorial Stadium. ALL IN forever. #Clemson #DeathValley #ClemsonFootball",
+    likes: 734000,
+    comments: 21300,
+    shares: 89400,
+    sport: "CFB",
+    initialComments: [
+      { id: "c1", author: "DeathValleyLifer", avatar: UF3, text: "I've been to games in 12 different stadiums. Nothing. NOTHING comes close to Clemson at night. Period.", time: "5h", likes: 8912, replies: [
+        { id: "c1r1", author: "ClemsonFaithful_SC", avatar: UF4, text: "The run down the hill alone is a top 5 sports tradition in the entire country. End of discussion.", time: "4h", likes: 3421, replies: [] },
+      ]},
+      { id: "c2", author: "TigerNation_AllIn", avatar: UF6, text: "Howard's Rock before kickoff hits different when 100K orange-clad fans are losing their minds 🐯🍊", time: "4h", likes: 5234, replies: [] },
+      { id: "c3", author: "ACC_StadiumRanker", avatar: UF7, text: "Memorial Stadium at night is simply the greatest venue in college football. The atmosphere cannot be replicated 🍊", time: "3h", likes: 4123, replies: [] },
+    ],
+  },
+  {
+    id: "play-clemson-mascot-reaction",
+    video: wolfpackTDVid,
+    creator: { avatar: UF4, name: "Maria Santos", handle: "@maria_allinclemson", following: false },
+    nation: "Clemson Nation",
+    nationId: "clemson-nation",
+    nationLogo: CLEMSON_LOGO,
+    caption: "The sad Clemson Tiger mascot meme goes VIRAL and honestly??? I feel that 😭🐯 But we bounce back EVERY time. Death Valley still standing. Tigers still breathing. We'll be back and the whole country is going to hear us coming. ALL IN 🍊 #Clemson #AllIn",
+    likes: 289000,
+    comments: 16700,
+    shares: 43200,
+    sport: "CFB",
+    initialComments: [
+      { id: "c1", author: "TigerMemeKing", avatar: UF4, text: "The fact that the mascot looked EXACTLY as sad as I felt is the most relatable thing I've ever seen in sports 😭🐯", time: "7h", likes: 9834, replies: [
+        { id: "c1r1", author: "ClemsonFan_4ever", avatar: UF3, text: "The mascot knew. He KNEW. 😭😭 still not over it", time: "6h", likes: 4521, replies: [] },
+      ]},
+      { id: "c2", author: "AllInAlwaysClemson", avatar: UF6, text: "We hurt. But we're Clemson. We come back EVERY time. Death Valley will roar again soon 🐯🍊", time: "6h", likes: 5678, replies: [] },
+      { id: "c3", author: "DeathValleyRising", avatar: UF7, text: "You know what? The sad Tiger becoming a meme just means more people are watching us. No bad press. 🐯", time: "5h", likes: 2341, replies: [] },
+    ],
+  },
+
+  /* ── HOKIE NATION (Virginia Tech) ── */
+  {
+    id: "play-vt-enter-sandman-acc",
+    video: wolfpackGoatVid,
+    creator: { avatar: UF5, name: "Diego Ramirez", handle: "@diego_gobblergobble", following: false },
+    nation: "Hokie Nation",
+    nationId: "hokie-nation",
+    nationLogo: HOKIE_LOGO,
+    caption: "ENTER SANDMAN 🤘🦃 655K LIKES on TikTok and CLIMBING. The ACC Network posted this and the internet collectively lost its mind. 66,000 people jumping in unison at Lane Stadium is a religious experience. 25 years of this tradition and it NEVER gets old. #HokieNation #EnterSandman #VT",
+    likes: 655000,
+    comments: 14800,
+    shares: 98200,
+    sport: "CFB",
+    initialComments: [
+      { id: "c1", author: "LaneStadiumJumper", avatar: UF5, text: "I've jumped to Enter Sandman literally 47 times and every single one of them gives me full body chills. No exaggeration. 🤘🦃", time: "8h", likes: 11234, replies: [
+        { id: "c1r1", author: "HokieForever_VT", avatar: UF6, text: "The 25th anniversary version of this hit different. Everybody felt it.", time: "7h", likes: 4521, replies: [] },
+      ]},
+      { id: "c2", author: "BlacksburgBound", avatar: UF7, text: "Honestly might be the single greatest atmosphere tradition in all of American sports. I will die on this hill 🤘", time: "7h", likes: 8912, replies: [] },
+      { id: "c3", author: "VisitingFan_Terrified", avatar: UF4, text: "Came as a visiting fan. I had never experienced anything like it. I jumped anyway. Lane Stadium converts people.", time: "6h", likes: 6234, replies: [] },
+      { id: "c4", author: "MetallicaFan_VT", avatar: UF5, text: "Metallica themselves said Lane Stadium's Enter Sandman is one of the best uses of their song ever. LEGEND STATUS.", time: "5h", likes: 4123, replies: [] },
+    ],
+  },
+  {
+    id: "play-vt-enter-sandman-cgd",
+    video: wolfpackClipVid,
+    creator: { avatar: UF5, name: "Diego Ramirez", handle: "@diego_gobblergobble", following: false },
+    nation: "Hokie Nation",
+    nationId: "hokie-nation",
+    nationLogo: HOKIE_LOGO,
+    caption: "College GameDay comes to Blacksburg and the whole world gets to see what we already knew 🤘🦃 Lane Stadium does NOT hold back. The atmosphere at Virginia Tech on a big game Saturday is one of the crown jewels of college football. Hokies NEVER disappoint. #GoHokies #CollegeGameDay #HokieNation",
+    likes: 382000,
+    comments: 9340,
+    shares: 61200,
+    sport: "CFB",
+    initialComments: [
+      { id: "c1", author: "CGD_LaneStadium", avatar: UF3, text: "The look on the College GameDay hosts' faces when Enter Sandman started is PRICELESS. Grown adults shook 🤘🦃", time: "9h", likes: 7823, replies: [] },
+      { id: "c2", author: "HowardStreet_Hokie", avatar: UF5, text: "Blacksburg comes ALIVE on game days. The whole town is one massive tailgate before you even get to the stadium 🦃🍻", time: "8h", likes: 5412, replies: [
+        { id: "c2r1", author: "VTtailgateKing", avatar: UF6, text: "The pregame atmosphere in that town is a cultural experience that every sports fan should have at least once ❤️🟠", time: "7h", likes: 2134, replies: [] },
+      ]},
+      { id: "c3", author: "NationalMediaFinally", avatar: UF7, text: "Every time the national media shows up to VT they're completely caught off guard by how intense this fanbase is. We know 🤘", time: "7h", likes: 3456, replies: [] },
+    ],
+  },
+
+  /* ── WARRIOR NATION ── */
+  {
+    id: "play-warriors-grandma-kitty",
+    video: jarvisVid,
+    creator: { avatar: UF6, name: "DeAndre Brooks", handle: "@deandre_dubnation", following: false },
+    nation: "Warrior Nation",
+    nationId: "warrior-nation",
+    nationLogo: WARRIORS_LOGO,
+    caption: "Grandma Kitty tracking every Steph Curry game in her handwritten notebook is the PUREST thing on the internet 🏀💙💛 86 years old and not missing a single stat. This is what real Dub Nation fandom looks like. @mspanks this changed my life. #DubNation #GrandmaKitty #Curry #Warriors",
+    likes: 1200000,
+    comments: 34100,
+    shares: 218000,
+    sport: "NBA",
+    initialComments: [
+      { id: "c1", author: "GrandmaKittyFan", avatar: UF6, text: "She tracks EVERY game manually in a notebook. Every stat. Every moment. This woman is the GOAT Warriors fan and it's not even close 🥹💙💛", time: "6h", likes: 23412, replies: [
+        { id: "c1r1", author: "DubNation_OG", avatar: UF7, text: "Steph saw this and said she inspired him. Grandma Kitty is officially part of the Warriors family 🏆💙", time: "5h", likes: 11234, replies: [] },
+      ]},
+      { id: "c2", author: "CurryNotebook_Fan", avatar: UF1, text: "I need this notebook published as a book immediately. I will buy 10 copies. 💙💛📓", time: "5h", likes: 15891, replies: [] },
+      { id: "c3", author: "ChaseCenter_Energy", avatar: UF2, text: "This is why Dub Nation is the greatest fanbase in basketball. ALL kinds of fans. All ages. All in. 💙💛", time: "4h", likes: 8234, replies: [] },
+      { id: "c4", author: "86YearsOfHoops", avatar: UF6, text: "She's been alive for 86 years and chose to spend them tracking Steph Curry games. Absolute icon. 👑", time: "3h", likes: 12341, replies: [] },
+    ],
+  },
+  {
+    id: "play-warriors-night-night",
+    video: marthaVid,
+    creator: { avatar: UF7, name: "Ryan Kowalski", handle: "@ryan_dubnation", following: false },
+    nation: "Warrior Nation",
+    nationId: "warrior-nation",
+    nationLogo: WARRIORS_LOGO,
+    caption: "NIGHT NIGHT 🌙💙💛 Steph Curry. Game 7. Houston. 14 fourth-quarter points. The celebration that broke the internet. 'I'm a winner' — three words that sum up a DYNASTY. Nobody. Does. It. Like. Curry. #DubNation #NightNight #Curry #Warriors #Playoffs",
+    likes: 892000,
+    comments: 26700,
+    shares: 143000,
+    sport: "NBA",
+    initialComments: [
+      { id: "c1", author: "NightNight_Bay", avatar: UF7, text: "He waited 14 fourth-quarter points to pull out the Night Night. He KNEW what he was doing. Ice in his veins 💙💛", time: "4h", likes: 18923, replies: [
+        { id: "c1r1", author: "CurryCloseOut", avatar: UF6, text: "The timing of that celebration was calculated. Steph doesn't do anything by accident. Pure class and skill 🏆", time: "3h", likes: 8721, replies: [] },
+      ]},
+      { id: "c2", author: "Game7Legacy_GSW", avatar: UF1, text: "When Steph Curry decides a series is over, the series is OVER. Just accept your fate at that point 😤💙", time: "3h", likes: 12341, replies: [] },
+      { id: "c3", author: "WarriorsWay_Always", avatar: UF2, text: "4 championships. All-time 3-point record. Game 7 heroics. Steph Curry is the most extraordinary basketball player I've ever watched 💙💛", time: "2h", likes: 9834, replies: [] },
+    ],
+  },
+
+  /* ── LAKER NATION ── */
+  {
+    id: "play-lakers-lebron-song",
+    video: ehlersVid,
+    creator: { avatar: UF8, name: "Miguel Vargas", handle: "@miguel_lakeshow", following: false },
+    nation: "Laker Nation",
+    nationId: "laker-nation",
+    nationLogo: LAKERS_LOGO,
+    caption: "6.8 MILLION VIEWS 😭💜💛 @OkaySpade made a 35-second LeBron tribute song with 100 followers and the internet ADOPTED it. 'LeBron LeBron LeBron James' is now permanently in my brain and I am at peace with that. The man surpassed 50,000 career points and the fans delivered 🙏 #LakeShow #LeBron #Lakers",
+    likes: 6800000,
+    comments: 187000,
+    shares: 934000,
+    sport: "NBA",
+    initialComments: [
+      { id: "c1", author: "OkaySpade_Fan", avatar: UF8, text: "He had 100 followers and wrote this song just because he loves LeBron. Started with nothing. Now the whole internet knows his name. This is the power of sports 🥹💜💛", time: "8h", likes: 89234, replies: [
+        { id: "c1r1", author: "LeBronGlazingNation", avatar: UF6, text: "Vincent Jordan is a real one. The song slaps harder every time I hear it. Pure love for the GOAT 👑", time: "7h", likes: 34521, replies: [] },
+      ]},
+      { id: "c2", author: "50K_PointsLater", avatar: UF7, text: "50,000 career points and a fan-made viral song. LeBron James is literally a cultural force of nature 💜💛👑", time: "7h", likes: 67891, replies: [] },
+      { id: "c3", author: "CryptoCom_Faithful", avatar: UF8, text: "Crypto.com Arena was chanting this song live at the next home game after it went viral. The full circle moment 💜🏀", time: "6h", likes: 45123, replies: [] },
+      { id: "c4", author: "LakeShowForever", avatar: UF1, text: "The best sports fans in the world make the best fan content in the world. Laker Nation never misses 💜💛", time: "5h", likes: 31234, replies: [] },
+    ],
+  },
+  {
+    id: "play-lakers-lebron-legacy",
+    video: stankoven1Vid,
+    creator: { avatar: UF8, name: "Miguel Vargas", handle: "@miguel_lakeshow", following: false },
+    nation: "Laker Nation",
+    nationId: "laker-nation",
+    nationLogo: LAKERS_LOGO,
+    caption: "LeBron James. 25 seasons. Still averaging 29 points. Still dropping dimes. Still making clutch plays in the fourth quarter. The 'Second Decision' to stay and keep chasing history was the right call and EVERYONE can see it now 👑💜💛 #LeBron #LakeShow #Lakers #GOAT",
+    likes: 2340000,
+    comments: 78900,
+    shares: 412000,
+    sport: "NBA",
+    initialComments: [
+      { id: "c1", author: "SecondDecision_Fan", avatar: UF8, text: "He chose to stay. He chose LA. He chose to chase history in a Lakers jersey. The greatest second decision in sports 👑💜", time: "9h", likes: 45123, replies: [
+        { id: "c1r1", author: "LakersOrDie_LA", avatar: UF6, text: "And he delivered. Chip in year 1. Records in year 25. The man is UNPRECEDENTED 💜💛🏆", time: "8h", likes: 18934, replies: [] },
+      ]},
+      { id: "c2", author: "KingJamesStats", avatar: UF7, text: "No player in NBA history has maintained this level of production this deep into their career. LeBron James defies biology 😤💜💛", time: "8h", likes: 34512, replies: [] },
+      { id: "c3", author: "CryptoComRoars", avatar: UF8, text: "I was there for his 50K point night and I will NEVER forget that building shaking. Lakers fans showed out 💜💛", time: "7h", likes: 23421, replies: [] },
+    ],
+  },
+
+  /* ── NC STATE WOLFPACK (Ripken the Bat Dog!) ── */
+  {
+    id: "play-ripken-kicking-tee",
+    video: wolfpackClipVid,
+    creator: { avatar: UF9, name: "Travis Sullivan", handle: "@travis_gopack", following: false },
+    nation: "Wolfpack Football Nation",
+    nationId: "wolfpack-football-nation",
+    nationLogo: WOLFPACK_AVATAR,
+    caption: "RIPKEN THE BAT DOG IS THE GOAT 🐕🔴⬜ 269K followers. 8.8 MILLION likes. This black lab retrieves kicking tees at NC State games and the internet is OBSESSED. And honestly? Same. Same. #GoPack #Ripken #NCState #WolfpackNation",
+    likes: 8800000,
+    comments: 234000,
+    shares: 1200000,
+    sport: "CFB",
+    initialComments: [
+      { id: "c1", author: "RipkenFanAccount", avatar: UF9, text: "He sprints out there after every kickoff SO SERIOUSLY. He has a job to do and he TAKES IT SERIOUSLY. This is professionalism. This is passion. 🐕🔴", time: "6h", likes: 124512, replies: [
+        { id: "c1r1", author: "PackFan_Dog_Lover", avatar: UF10, text: "The way he trots back so PROUD after retrieving the tee is the most wholesome thing in all of sports 🥹🐕", time: "5h", likes: 56234, replies: [] },
+      ]},
+      { id: "c2", author: "WolfpackMascot_Alt", avatar: UF9, text: "Carter-Finley has a Lab mix as the unofficial 6th starter and the crowd LOSES IT every time he runs out 😭🔴⬜", time: "5h", likes: 89123, replies: [] },
+      { id: "c3", author: "NCState_Ripken_Army", avatar: UF10, text: "8.8 million likes is more than most NFL teams get on their content. RIPKEN IS A SUPERSTAR 🐕🌟", time: "4h", likes: 67891, replies: [] },
+      { id: "c4", author: "DurhamBullsFan", avatar: UF9, text: "He also retrieves bats for the Durham Bulls. The most versatile athlete in NC sports history 🐕⚾🏈", time: "3h", likes: 45123, replies: [] },
+    ],
+  },
+  {
+    id: "play-ripken-game-day",
+    video: wolfpackGoatVid,
+    creator: { avatar: UF10, name: "Raj Patel", handle: "@raj_gopack", following: false },
+    nation: "Wolfpack Football Nation",
+    nationId: "wolfpack-football-nation",
+    nationLogo: WOLFPACK_AVATAR,
+    caption: "Ripken entering Carter-Finley Stadium on game day 🐕🔴⬜ The crowd reaction to THIS DOG is bigger than most player introductions. He is the heart and soul of Wolfpack football whether the coaches admit it or not. GO PACK GO RIPKEN 🐺🐕 #GoPack #Ripken #NCState",
+    likes: 4200000,
+    comments: 112000,
+    shares: 678000,
+    sport: "CFB",
+    initialComments: [
+      { id: "c1", author: "CarterFinley_Dog", avatar: UF10, text: "The section that's closest to where Ripken comes out starts SCREAMING before he even gets on the field. Pavlovian at this point 🐕🔴", time: "7h", likes: 78912, replies: [] },
+      { id: "c2", author: "RipkenProtectionSquad", avatar: UF9, text: "If anything happens to Ripken the entire state of North Carolina goes into mourning. He is a protected asset. 🐕❤️", time: "6h", likes: 112341, replies: [
+        { id: "c2r1", author: "NCState_Ripken_Media", avatar: UF10, text: "The NC State athletic department knows exactly what they have. Ripken gets his own PR budget at this point 😂🐕", time: "5h", likes: 45678, replies: [] },
+      ]},
+      { id: "c3", author: "WolfpackAndPawPackFan", avatar: UF9, text: "The most universally beloved figure in NC sports is a black lab. And that is PERFECT. 🐕🔴⬜", time: "5h", likes: 56234, replies: [] },
+    ],
+  },
+  {
+    id: "play-ripken-carter-finley",
+    video: wolfpackSizzleVid,
+    creator: { avatar: UF9, name: "Travis Sullivan", handle: "@travis_gopack", following: false },
+    nation: "Wolfpack Football Nation",
+    nationId: "wolfpack-football-nation",
+    nationLogo: WOLFPACK_AVATAR,
+    caption: "Ripken and the Red Sea 🐕🔴⬜ When 57,000 Pack fans and one very good boy are all in it together you just KNOW the vibes are immaculate. Carter-Finley roaring. Wolfpack rolling. Ripken retrieving. This is what Saturday was made for. #GoPack #WolfpackNation #Ripken #NCState",
+    likes: 2800000,
+    comments: 89400,
+    shares: 445000,
+    sport: "CFB",
+    initialComments: [
+      { id: "c1", author: "RedSea_Saturday", avatar: UF10, text: "Carter-Finley full Red Sea + Ripken on the field = the most purely joyful sporting moment you can experience 🔴⬜🐕", time: "8h", likes: 67812, replies: [
+        { id: "c1r1", author: "PackPride_ForLife", avatar: UF9, text: "Tailgate starts at 9am, Ripken comes out at kickoff, Red Sea goes crazy — perfect Saturday every time 🔴🐕", time: "7h", likes: 23451, replies: [] },
+      ]},
+      { id: "c2", author: "GoPack_Always_Rally", avatar: UF3, text: "The coolest part is Ripken doesn't care about any of it. He just wants to get the tee. Pure. Perfect. 🐕🏈", time: "7h", likes: 45123, replies: [] },
+      { id: "c3", author: "NC_BlackLab_Nation", avatar: UF10, text: "Black lab owners across North Carolina have never felt more represented at a sporting event 🐕❤️🔴", time: "6h", likes: 34512, replies: [] },
+    ],
+  },
+
+  /* ── DUKE BASKETBALL (extra) ── */
+  {
+    id: "play-duke-flagg-tournament",
+    video: dukeInterview20Vid,
+    creator: { avatar: UF11, name: "Nicole Chen", handle: "@nicole_dukeblue", following: false },
+    nation: "Duke Basketball Nation",
+    nationId: "duke-basketball-nation",
+    nationLogo: DUKE_AVATAR,
+    caption: "Cooper Flagg in the 2025 NCAA Tournament was DIFFERENT 🏀💙 Elite Eight. Monster performance vs Alabama. The whole basketball world watching. And he just… delivered. Like he'd done it a hundred times. The Duke era of Cooper Flagg is everything. #GoDuke #CooperFlagg #MarchMadness #CameronCrazies",
+    likes: 487000,
+    comments: 13200,
+    shares: 67800,
+    sport: "CBB",
+    initialComments: [
+      { id: "c1", author: "CameronCrazy_NC", avatar: UF11, text: "Watching him in March was like watching Michael Jordan in his prime except he's 18 and it only gets BETTER from here 💙🏀", time: "5h", likes: 12341, replies: [
+        { id: "c1r1", author: "Duke_BlueBlood", avatar: UF12, text: "The composure he shows under pressure is genuinely generational. Duke fans are SO lucky to have witnessed this 💙", time: "4h", likes: 5678, replies: [] },
+      ]},
+      { id: "c2", author: "KVille_Legendary", avatar: UF12, text: "Camped out in K-Ville for two weeks this season and EVERY moment was worth it for what we witnessed 🏕️💙🏀", time: "4h", likes: 8912, replies: [] },
+      { id: "c3", author: "BlueDevilForever", avatar: UF11, text: "He's going to be the #1 pick and every Duke fan will watch him in the NBA knowing we saw the beginning. Special. 💙", time: "3h", likes: 6234, replies: [] },
+    ],
+  },
+  {
+    id: "play-duke-mavericks-song",
+    video: dukeInterview0Vid,
+    creator: { avatar: UF12, name: "Jason Whitfield", handle: "@jason_cameroncrazy", following: false },
+    nation: "Duke Basketball Nation",
+    nationId: "duke-basketball-nation",
+    nationLogo: DUKE_AVATAR,
+    caption: "Man on the Mavericks 🏀💙 @CooperFlaggLover posted this MJ parody and it hit 1 MILLION views overnight. Dallas gets the #1 pick and Duke fans get a banger. Win-win. We watched him grow in Cameron Indoor and we'll watch him win rings in Dallas. Always a Blue Devil. #GoDuke #CooperFlagg #Mavericks #CameronIndoor",
+    likes: 1100000,
+    comments: 28400,
+    shares: 134000,
+    sport: "CBB",
+    initialComments: [
+      { id: "c1", author: "ManOnTheMavericks", avatar: UF12, text: "The parody lyrics are PERFECT. 'Man in the Mirror' to 'Man on the Mavericks' is the most creative thing Duke fans have ever produced and the bar was already high 💙😂", time: "6h", likes: 23412, replies: [
+        { id: "c1r1", author: "MJParody_Approved", avatar: UF11, text: "If Michael Jackson could've seen this he would've nodded. Respectfully 💙🏀", time: "5h", likes: 8921, replies: [] },
+      ]},
+      { id: "c2", author: "CooperFlaggLover_Fan", avatar: UF12, text: "100 followers to 1 million views. This is the power of Cooper Flagg energy. The whole internet caught Duke fever 💙🔵", time: "5h", likes: 15234, replies: [] },
+      { id: "c3", author: "Dallas_DukeConn", avatar: UF11, text: "Dallas just acquired the most exciting young player in basketball. Mavericks Nation and Duke Nation united 💙💙", time: "4h", likes: 9123, replies: [] },
+      { id: "c4", author: "Cameron_Always", avatar: UF12, text: "We'll always claim him. Once a Blue Devil, always a Blue Devil. Go Cooper Go 💙🏀", time: "3h", likes: 7234, replies: [] },
     ],
   },
 ];
