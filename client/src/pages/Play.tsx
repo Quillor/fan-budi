@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Link } from "wouter";
-import { SendIcon, XIcon, CopyIcon, LinkIcon } from "lucide-react";
+import { SendIcon, XIcon, CopyIcon, LinkIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
 import { GamesSidebar } from "@/components/GamesSidebar";
@@ -283,6 +283,16 @@ function ClipCard({ clip, isActive }: { clip: PlayClip; isActive: boolean }) {
   const [showMegaBurst, setShowMegaBurst] = useState(false);
   const [showComments, setShowComments] = useState(false);
   const [showShare, setShowShare] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const toggleMute = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsMuted((prev) => {
+      const next = !prev;
+      if (videoRef.current) videoRef.current.muted = next;
+      return next;
+    });
+  }, []);
 
   /* Control video play/pause based on active state */
   useEffect(() => {
@@ -383,6 +393,24 @@ function ClipCard({ clip, isActive }: { clip: PlayClip; isActive: boolean }) {
           label={formatCount(shareCount)}
           onClick={handleShare}
         />
+
+        {/* Mute / Unmute */}
+        <div className="flex flex-col items-center gap-1">
+          <button
+            data-testid="button-mute-toggle"
+            onClick={toggleMute}
+            className="w-11 h-11 rounded-full bg-black/40 backdrop-blur flex items-center justify-center border border-white/20 hover:bg-black/60 transition-colors cursor-pointer"
+            aria-label={isMuted ? "Unmute" : "Mute"}
+          >
+            {isMuted
+              ? <VolumeXIcon className="w-5 h-5 text-white drop-shadow" strokeWidth={1.8} />
+              : <Volume2Icon className="w-5 h-5 text-white drop-shadow" strokeWidth={1.8} />
+            }
+          </button>
+          <span className="text-white/70 text-[9px] font-medium">
+            {isMuted ? "Unmute" : "Mute"}
+          </span>
+        </div>
 
         {/* Nation avatar — navigates to nation page */}
         <div className="flex flex-col items-center gap-1">
