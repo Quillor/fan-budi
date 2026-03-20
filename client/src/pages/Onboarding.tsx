@@ -534,11 +534,9 @@ export function Onboarding() {
   return (
     <div className="min-h-screen bg-white dark:bg-neutral-950 flex flex-col">
       <header className="flex items-center justify-between px-5 py-3 border-b border-neutral-100 dark:border-neutral-800">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-red-600 flex items-center justify-center">
-            <i className="fa-solid fa-fire text-white text-xs" />
-          </div>
-          <span className="text-base font-bold text-neutral-900 dark:text-white tracking-tight">FanBudi</span>
+        <div className="flex items-center">
+          <img src="/figmaAssets/logo-fanbudi-light.png" alt="FanBudi" className="dark:hidden h-6 object-contain" />
+          <img src="/figmaAssets/logo-fanbudi-dark.png" alt="FanBudi" className="hidden dark:block h-6 object-contain" />
         </div>
         <LanguageToggle />
       </header>

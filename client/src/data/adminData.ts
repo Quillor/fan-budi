@@ -351,8 +351,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   {
     label: "User System Pages",
     items: [
-      { label: "Login / Sign Up", route: "/login", icon: "fa-solid fa-right-to-bracket" },
-      { label: "Onboarding Flow", route: "/onboarding", icon: "fa-solid fa-shoe-prints" },
+      { label: "Account Creation", route: "/admin/account-creation", icon: "fa-solid fa-user-plus" },
     ],
   },
 ];
