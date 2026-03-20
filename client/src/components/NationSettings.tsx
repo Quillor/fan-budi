@@ -7,13 +7,15 @@ import {
   UsersIcon,
   ShieldIcon,
   ChevronRightIcon,
-  ChevronDownIcon,
+  ChevronLeftIcon,
   CheckIcon,
   LinkIcon,
   UserMinusIcon,
 } from "lucide-react";
 import { NationData } from "@/data/nations";
 import { useToast } from "@/hooks/use-toast";
+
+type View = "list" | "prefs" | "notifs" | "edit" | "fans" | "mod";
 
 /* ─── Toggle switch ─── */
 function Toggle({
@@ -76,72 +78,26 @@ function RadioGroup({
   );
 }
 
-/* ─── Settings row ─── */
-function SettingsRow({
-  icon: Icon,
-  label,
-  description,
-  open,
-  onToggle,
-  children,
-  danger,
-}: {
-  icon: React.ElementType;
-  label: string;
-  description?: string;
-  open: boolean;
-  onToggle: () => void;
-  children?: React.ReactNode;
-  danger?: boolean;
-}) {
-  return (
-    <div className="flex flex-col">
-      <button
-        type="button"
-        onClick={onToggle}
-        className="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-lg hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors w-full text-left"
-      >
-        <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-          <Icon
-            className={`w-[18px] h-[18px] ${danger ? "text-red-500" : "text-neutral-500 dark:text-neutral-400"}`}
-            strokeWidth={1.5}
-          />
-        </div>
-        <div className="flex-1 min-w-0">
-          <p className={`text-[14px] font-medium leading-snug ${danger ? "text-red-500" : "text-neutral-900 dark:text-white"}`}>
-            {label}
-          </p>
-          {description && (
-            <p className="text-[11px] text-neutral-400 dark:text-neutral-500 mt-0.5">{description}</p>
-          )}
-        </div>
-        {children &&
-          (open ? (
-            <ChevronDownIcon className="w-4 h-4 text-neutral-400 flex-shrink-0" />
-          ) : (
-            <ChevronRightIcon className="w-4 h-4 text-neutral-400 flex-shrink-0" />
-          ))}
-      </button>
-      {open && children && (
-        <div className="px-3 pb-3 pt-1">{children}</div>
-      )}
-    </div>
-  );
-}
-
 /* ─── Toggle row inside a panel ─── */
 function PanelToggleRow({
   label,
+  description,
   checked,
   onChange,
 }: {
   label: string;
+  description?: string;
   checked: boolean;
   onChange: (v: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between py-2.5 border-b border-neutral-100 dark:border-neutral-800 last:border-0">
-      <span className="text-[13px] text-neutral-700 dark:text-neutral-300">{label}</span>
+    <div className="flex items-center justify-between py-3.5 border-b border-neutral-100 dark:border-neutral-800 last:border-0 gap-4">
+      <div className="flex flex-col gap-0.5 min-w-0">
+        <span className="text-[14px] font-medium text-neutral-900 dark:text-white leading-snug">{label}</span>
+        {description && (
+          <span className="text-[12px] text-neutral-400 dark:text-neutral-500 leading-tight">{description}</span>
+        )}
+      </div>
       <Toggle checked={checked} onChange={onChange} />
     </div>
   );
@@ -150,8 +106,82 @@ function PanelToggleRow({
 /* ─── Section header ─── */
 function SectionLabel({ label }: { label: string }) {
   return (
-    <div className="bg-neutral-100 dark:bg-neutral-800 rounded-xl px-4 py-2 my-1">
-      <p className="text-[12px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">{label}</p>
+    <div className="px-4 pt-5 pb-1.5">
+      <p className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">{label}</p>
+    </div>
+  );
+}
+
+/* ─── Nav row (list view item) ─── */
+function NavRow({
+  icon: Icon,
+  label,
+  description,
+  onClick,
+  danger,
+  rightEl,
+}: {
+  icon: React.ElementType;
+  label: string;
+  description?: string;
+  onClick: () => void;
+  danger?: boolean;
+  rightEl?: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex items-center gap-3 w-full px-4 min-h-[56px] py-3 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors text-left border-b border-neutral-100 dark:border-neutral-800 last:border-0"
+    >
+      <div className="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center flex-shrink-0">
+        <Icon
+          className={`w-4 h-4 ${danger ? "text-red-500" : "text-neutral-500 dark:text-neutral-400"}`}
+          strokeWidth={1.5}
+        />
+      </div>
+      <div className="flex-1 min-w-0">
+        <p className={`text-[14px] font-medium leading-snug ${danger ? "text-red-500" : "text-neutral-900 dark:text-white"}`}>
+          {label}
+        </p>
+        {description && (
+          <p className="text-[12px] text-neutral-400 dark:text-neutral-500 mt-0.5 leading-tight">{description}</p>
+        )}
+      </div>
+      {rightEl ?? <ChevronRightIcon className="w-4 h-4 text-neutral-300 dark:text-neutral-600 flex-shrink-0" />}
+    </button>
+  );
+}
+
+/* ─── Sub-page wrapper ─── */
+function SubPage({
+  title,
+  onBack,
+  children,
+}: {
+  title: string;
+  onBack: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-col h-full">
+      {/* Header */}
+      <div className="flex items-center gap-2 px-3 py-3 border-b border-neutral-100 dark:border-neutral-800 bg-white dark:bg-neutral-950 flex-shrink-0">
+        <button
+          type="button"
+          onClick={onBack}
+          data-testid="button-settings-back"
+          className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex-shrink-0"
+          aria-label="Back"
+        >
+          <ChevronLeftIcon className="w-5 h-5 text-neutral-700 dark:text-neutral-300" />
+        </button>
+        <h2 className="text-[15px] font-semibold text-neutral-900 dark:text-white">{title}</h2>
+      </div>
+      {/* Content */}
+      <div className="flex-1 overflow-y-auto">
+        {children}
+      </div>
     </div>
   );
 }
@@ -170,8 +200,7 @@ const ROLES = ["Member", "Moderator", "Admin"];
 /* ─── Main component ─── */
 export function NationSettings({ nation }: { nation: NationData }) {
   const { toast } = useToast();
-  const [open, setOpen] = useState<string | null>(null);
-  const toggle = (key: string) => setOpen((prev) => (prev === key ? null : key));
+  const [view, setView] = useState<View>("list");
 
   /* Preferences state */
   const [prefs, setPrefs] = useState({
@@ -224,6 +253,7 @@ export function NationSettings({ nation }: { nation: NationData }) {
 
   const handleSaveNation = () => {
     toast({ title: "Nation updated", description: "Your changes have been saved." });
+    setView("list");
   };
 
   const handleRoleChange = (fanId: string, role: string) => {
@@ -236,40 +266,86 @@ export function NationSettings({ nation }: { nation: NationData }) {
     toast({ title: "Fan removed", description: "The fan has been removed from this nation." });
   };
 
-  return (
-    <div className="flex flex-col w-full px-2 py-3 gap-0.5">
+  /* ── List view ── */
+  if (view === "list") {
+    return (
+      <div className="flex flex-col w-full">
+        <SectionLabel label="General" />
+        <div className="border-t border-neutral-100 dark:border-neutral-800">
+          <NavRow
+            icon={Settings2Icon}
+            label="Preferences"
+            description="Feed, autoplay and visibility"
+            onClick={() => setView("prefs")}
+          />
+          <NavRow
+            icon={BellIcon}
+            label="Manage Notifications"
+            description="Control what alerts you receive"
+            onClick={() => setView("notifs")}
+          />
+          <NavRow
+            icon={Share2Icon}
+            label="Invite Fans"
+            description="Copy invite link to clipboard"
+            onClick={handleCopyLink}
+            rightEl={<LinkIcon className="w-4 h-4 text-neutral-300 dark:text-neutral-600 flex-shrink-0" />}
+          />
+        </div>
 
-      {/* ── General section ── */}
-      <SectionLabel label="General" />
+        <SectionLabel label="Admin Settings" />
+        <div className="border-t border-neutral-100 dark:border-neutral-800">
+          <NavRow
+            icon={PencilIcon}
+            label="Edit Nation"
+            description="Name, description and colour"
+            onClick={() => setView("edit")}
+          />
+          <NavRow
+            icon={UsersIcon}
+            label="Manage Fans"
+            description="Roles, moderators and removal"
+            onClick={() => setView("fans")}
+          />
+          <NavRow
+            icon={ShieldIcon}
+            label="Content Moderation"
+            description="Auto-mod, approval and filters"
+            onClick={() => setView("mod")}
+          />
+        </div>
+      </div>
+    );
+  }
 
-      {/* Preferences */}
-      <SettingsRow
-        icon={Settings2Icon}
-        label="Preferences"
-        description="Feed, autoplay and visibility"
-        open={open === "prefs"}
-        onToggle={() => toggle("prefs")}
-      >
-        <div className="bg-neutral-50 dark:bg-neutral-900 rounded-xl p-3 flex flex-col">
+  /* ── Preferences page ── */
+  if (view === "prefs") {
+    return (
+      <SubPage title="Preferences" onBack={() => setView("list")}>
+        <div className="px-4 py-2">
           <PanelToggleRow
             label="Auto-play videos"
+            description="Videos start playing automatically in your feed"
             checked={prefs.autoplay}
             onChange={(v) => setPrefs((p) => ({ ...p, autoplay: v }))}
           />
           <PanelToggleRow
             label="Show live scores on feed"
+            description="Display real-time game scores in your Nation feed"
             checked={prefs.liveScores}
             onChange={(v) => setPrefs((p) => ({ ...p, liveScores: v }))}
           />
           <PanelToggleRow
             label="Language filter"
+            description="Filter posts by your preferred language"
             checked={prefs.langFilter}
             onChange={(v) => setPrefs((p) => ({ ...p, langFilter: v }))}
           />
-          <div className="pt-2.5 flex flex-col gap-2">
-            <span className="text-[12px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
-              Who can see your posts
-            </span>
+          <div className="pt-5 pb-3 flex flex-col gap-3">
+            <div>
+              <p className="text-[14px] font-semibold text-neutral-900 dark:text-white">Who can see your posts</p>
+              <p className="text-[12px] text-neutral-400 dark:text-neutral-500 mt-0.5">Choose who can view posts you make in this Nation</p>
+            </div>
             <RadioGroup
               options={["Everyone", "Members Only", "Admins Only"]}
               value={prefs.visibility}
@@ -278,56 +354,33 @@ export function NationSettings({ nation }: { nation: NationData }) {
             />
           </div>
         </div>
-      </SettingsRow>
+      </SubPage>
+    );
+  }
 
-      {/* Manage notifications */}
-      <SettingsRow
-        icon={BellIcon}
-        label="Manage notifications"
-        description="Control what alerts you receive"
-        open={open === "notifs"}
-        onToggle={() => toggle("notifs")}
-      >
-        <div className="bg-neutral-50 dark:bg-neutral-900 rounded-xl p-3 flex flex-col">
-          <PanelToggleRow label="Game alerts" checked={notifs.gameAlerts} onChange={(v) => setNotifs((n) => ({ ...n, gameAlerts: v }))} />
-          <PanelToggleRow label="New posts in Nation" checked={notifs.newPosts} onChange={(v) => setNotifs((n) => ({ ...n, newPosts: v }))} />
-          <PanelToggleRow label="Comments on my posts" checked={notifs.comments} onChange={(v) => setNotifs((n) => ({ ...n, comments: v }))} />
-          <PanelToggleRow label="Mentions" checked={notifs.mentions} onChange={(v) => setNotifs((n) => ({ ...n, mentions: v }))} />
-          <PanelToggleRow label="Nation announcements" checked={notifs.announcements} onChange={(v) => setNotifs((n) => ({ ...n, announcements: v }))} />
-          <PanelToggleRow label="Weekly digest email" checked={notifs.digest} onChange={(v) => setNotifs((n) => ({ ...n, digest: v }))} />
+  /* ── Notifications page ── */
+  if (view === "notifs") {
+    return (
+      <SubPage title="Manage Notifications" onBack={() => setView("list")}>
+        <div className="px-4 py-2">
+          <PanelToggleRow label="Game alerts" description="Get notified when a game starts or scores" checked={notifs.gameAlerts} onChange={(v) => setNotifs((n) => ({ ...n, gameAlerts: v }))} />
+          <PanelToggleRow label="New posts in Nation" description="Be alerted when new content is posted" checked={notifs.newPosts} onChange={(v) => setNotifs((n) => ({ ...n, newPosts: v }))} />
+          <PanelToggleRow label="Comments on my posts" description="Receive notifications for replies" checked={notifs.comments} onChange={(v) => setNotifs((n) => ({ ...n, comments: v }))} />
+          <PanelToggleRow label="Mentions" description="Get notified when someone tags you" checked={notifs.mentions} onChange={(v) => setNotifs((n) => ({ ...n, mentions: v }))} />
+          <PanelToggleRow label="Nation announcements" description="Important updates from Nation admins" checked={notifs.announcements} onChange={(v) => setNotifs((n) => ({ ...n, announcements: v }))} />
+          <PanelToggleRow label="Weekly digest email" description="A weekly summary sent to your email" checked={notifs.digest} onChange={(v) => setNotifs((n) => ({ ...n, digest: v }))} />
         </div>
-      </SettingsRow>
+      </SubPage>
+    );
+  }
 
-      {/* Invite fans — no expand, just action */}
-      <button
-        type="button"
-        onClick={handleCopyLink}
-        className="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-lg hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors w-full text-left"
-      >
-        <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-          <Share2Icon className="w-[18px] h-[18px] text-neutral-500 dark:text-neutral-400" strokeWidth={1.5} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-[14px] font-medium text-neutral-900 dark:text-white leading-snug">Invite fans</p>
-          <p className="text-[11px] text-neutral-400 dark:text-neutral-500 mt-0.5">Copy invite link to clipboard</p>
-        </div>
-        <LinkIcon className="w-4 h-4 text-neutral-400 flex-shrink-0" />
-      </button>
-
-      {/* ── Admin section ── */}
-      <SectionLabel label="Admin Settings" />
-
-      {/* Edit Nation */}
-      <SettingsRow
-        icon={PencilIcon}
-        label="Edit Nation"
-        description="Name, description and colour"
-        open={open === "edit"}
-        onToggle={() => toggle("edit")}
-      >
-        <div className="bg-neutral-50 dark:bg-neutral-900 rounded-xl p-3 flex flex-col gap-3">
+  /* ── Edit Nation page ── */
+  if (view === "edit") {
+    return (
+      <SubPage title="Edit Nation" onBack={() => setView("list")}>
+        <div className="px-4 py-4 flex flex-col gap-5">
           {/* Name */}
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5">
             <label className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
               Nation Name
             </label>
@@ -335,52 +388,52 @@ export function NationSettings({ nation }: { nation: NationData }) {
               type="text"
               value={editForm.name}
               onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))}
-              className="w-full h-9 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg px-3 text-[13px] text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-500 transition-colors"
+              className="w-full h-10 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl px-3 text-[14px] text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-500 transition-colors"
             />
           </div>
 
           {/* Description */}
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5">
             <label className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
               Description
             </label>
             <textarea
               value={editForm.description}
               onChange={(e) => setEditForm((f) => ({ ...f, description: e.target.value }))}
-              rows={3}
-              className="w-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg px-3 py-2 text-[13px] text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-500 transition-colors resize-none"
+              rows={4}
+              className="w-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl px-3 py-2.5 text-[14px] text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-500 transition-colors resize-none"
             />
           </div>
 
           {/* Primary colour */}
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2.5">
             <label className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
               Primary Colour
             </label>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5">
               {COLOR_SWATCHES.map((c) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => setEditForm((f) => ({ ...f, color: c }))}
-                  className="w-7 h-7 rounded-full border-2 transition-all flex items-center justify-center"
+                  className="w-8 h-8 rounded-full border-2 transition-all flex items-center justify-center"
                   style={{
                     backgroundColor: c,
                     borderColor: editForm.color === c ? "#fff" : "transparent",
                     boxShadow: editForm.color === c ? `0 0 0 2px ${c}` : "none",
                   }}
                 >
-                  {editForm.color === c && <CheckIcon className="w-3 h-3 text-white" strokeWidth={3} />}
+                  {editForm.color === c && <CheckIcon className="w-3.5 h-3.5 text-white" strokeWidth={3} />}
                 </button>
               ))}
             </div>
           </div>
 
           {/* Private toggle */}
-          <div className="flex items-center justify-between py-2 border-t border-neutral-200 dark:border-neutral-700">
+          <div className="flex items-center justify-between py-3 border-t border-b border-neutral-100 dark:border-neutral-800">
             <div>
-              <p className="text-[13px] font-medium text-neutral-700 dark:text-neutral-300">Private Nation</p>
-              <p className="text-[11px] text-neutral-400">New members require approval</p>
+              <p className="text-[14px] font-medium text-neutral-900 dark:text-white">Private Nation</p>
+              <p className="text-[12px] text-neutral-400 dark:text-neutral-500 mt-0.5">New members require approval</p>
             </div>
             <Toggle
               checked={editForm.isPrivate}
@@ -392,43 +445,38 @@ export function NationSettings({ nation }: { nation: NationData }) {
           <button
             type="button"
             onClick={handleSaveNation}
-            className="w-full h-9 rounded-lg text-white text-[13px] font-semibold transition-opacity hover:opacity-90"
+            className="w-full h-11 rounded-xl text-white text-[14px] font-semibold transition-opacity hover:opacity-90 active:opacity-80"
             style={{ backgroundColor: nation.primaryColor }}
           >
             Save Changes
           </button>
         </div>
-      </SettingsRow>
+      </SubPage>
+    );
+  }
 
-      {/* Manage Fans */}
-      <SettingsRow
-        icon={UsersIcon}
-        label="Manage Fans"
-        description="Roles, moderators and removal"
-        open={open === "fans"}
-        onToggle={() => toggle("fans")}
-      >
-        <div className="bg-neutral-50 dark:bg-neutral-900 rounded-xl overflow-hidden">
-          {fans.map((fan, i) => (
-            <div
-              key={fan.id}
-              className={`flex items-center gap-3 px-3 py-2.5 ${i < fans.length - 1 ? "border-b border-neutral-100 dark:border-neutral-800" : ""}`}
-            >
+  /* ── Manage Fans page ── */
+  if (view === "fans") {
+    return (
+      <SubPage title="Manage Fans" onBack={() => setView("list")}>
+        <div className="flex flex-col divide-y divide-neutral-100 dark:divide-neutral-800">
+          {fans.map((fan) => (
+            <div key={fan.id} className="flex items-center gap-3 px-4 py-3">
               <img
                 src={fan.avatar}
                 alt={fan.name}
-                className="w-8 h-8 rounded-full object-cover flex-shrink-0"
+                className="w-10 h-10 rounded-full object-cover flex-shrink-0"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = `https://i.pravatar.cc/150?u=${fan.id}`;
                 }}
               />
-              <span className="flex-1 text-[13px] font-medium text-neutral-900 dark:text-white truncate">
+              <span className="flex-1 text-[14px] font-medium text-neutral-900 dark:text-white truncate">
                 {fan.name}
               </span>
               <select
                 value={fan.role}
                 onChange={(e) => handleRoleChange(fan.id, e.target.value)}
-                className="text-[11px] font-semibold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg px-2 py-1 text-neutral-600 dark:text-neutral-300 focus:outline-none cursor-pointer"
+                className="text-[12px] font-semibold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg px-2 py-1.5 text-neutral-600 dark:text-neutral-300 focus:outline-none cursor-pointer"
               >
                 {ROLES.map((r) => (
                   <option key={r} value={r}>{r}</option>
@@ -437,35 +485,54 @@ export function NationSettings({ nation }: { nation: NationData }) {
               <button
                 type="button"
                 onClick={() => handleRemoveFan(fan.id)}
-                className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-red-50 dark:hover:bg-red-950/30 text-neutral-400 hover:text-red-500 transition-colors flex-shrink-0"
+                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50 dark:hover:bg-red-950/30 text-neutral-400 hover:text-red-500 transition-colors flex-shrink-0"
                 aria-label={`Remove ${fan.name}`}
               >
-                <UserMinusIcon className="w-3.5 h-3.5" />
+                <UserMinusIcon className="w-4 h-4" />
               </button>
             </div>
           ))}
           {fans.length === 0 && (
-            <div className="py-6 text-center text-[13px] text-neutral-400">No fans yet</div>
+            <div className="py-12 text-center text-[14px] text-neutral-400">No fans yet</div>
           )}
         </div>
-      </SettingsRow>
+      </SubPage>
+    );
+  }
 
-      {/* Content Moderation */}
-      <SettingsRow
-        icon={ShieldIcon}
-        label="Content Moderation"
-        description="Auto-mod, approval and filters"
-        open={open === "mod"}
-        onToggle={() => toggle("mod")}
-      >
-        <div className="bg-neutral-50 dark:bg-neutral-900 rounded-xl p-3 flex flex-col">
-          <PanelToggleRow label="Auto-moderate new posts" checked={moderation.autoMod} onChange={(v) => setModeration((m) => ({ ...m, autoMod: v }))} />
-          <PanelToggleRow label="Require approval before publishing" checked={moderation.requireApproval} onChange={(v) => setModeration((m) => ({ ...m, requireApproval: v }))} />
-          <PanelToggleRow label="Profanity filter" checked={moderation.profanityFilter} onChange={(v) => setModeration((m) => ({ ...m, profanityFilter: v }))} />
-          <PanelToggleRow label="Block external links" checked={moderation.blockLinks} onChange={(v) => setModeration((m) => ({ ...m, blockLinks: v }))} />
+  /* ── Content Moderation page ── */
+  if (view === "mod") {
+    return (
+      <SubPage title="Content Moderation" onBack={() => setView("list")}>
+        <div className="px-4 py-2">
+          <PanelToggleRow
+            label="Auto-moderate new posts"
+            description="AI reviews posts before they appear in the feed"
+            checked={moderation.autoMod}
+            onChange={(v) => setModeration((m) => ({ ...m, autoMod: v }))}
+          />
+          <PanelToggleRow
+            label="Require approval before publishing"
+            description="Admin must approve each post manually"
+            checked={moderation.requireApproval}
+            onChange={(v) => setModeration((m) => ({ ...m, requireApproval: v }))}
+          />
+          <PanelToggleRow
+            label="Profanity filter"
+            description="Automatically hide posts containing profanity"
+            checked={moderation.profanityFilter}
+            onChange={(v) => setModeration((m) => ({ ...m, profanityFilter: v }))}
+          />
+          <PanelToggleRow
+            label="Block external links"
+            description="Prevent fans from posting links to other sites"
+            checked={moderation.blockLinks}
+            onChange={(v) => setModeration((m) => ({ ...m, blockLinks: v }))}
+          />
         </div>
-      </SettingsRow>
+      </SubPage>
+    );
+  }
 
-    </div>
-  );
+  return null;
 }
