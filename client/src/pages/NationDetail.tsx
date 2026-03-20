@@ -210,6 +210,7 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
               avatarAlt={post.name}
               avatarFallback={post.name.slice(0, 2).toUpperCase()}
               name={post.name}
+              profileId={post.authorId}
               community={nation.name}
               timestamp={post.time}
               body={post.text}

@@ -24,7 +24,7 @@ import { PostCard } from "@/components/PostCard";
 import { VideoFeedModal, VideoPostItem } from "@/components/VideoFeedModal";
 import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
 import { followStore, subscribeToFollow } from "@/store/followStore";
-import { getProfileById, Profile, ProfilePost } from "@/data/profiles";
+import { getProfileById, getProfileByName, Profile, ProfilePost } from "@/data/profiles";
 import { posts as allPosts } from "@/data/posts";
 import { TrophyIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -68,6 +68,8 @@ function FeedPostCard({
     ? [{ icon: TrophyIcon, label: post.badge, variant: BADGE_VARIANT[post.badge as BadgeKey] ?? "default" as const }]
     : undefined;
 
+  const matchedProfile = getProfileByName(post.name);
+
   return (
     <PostCard
       postId={post.id}
@@ -75,6 +77,7 @@ function FeedPostCard({
       avatarAlt={post.name}
       avatarFallback={post.name.slice(0, 2).toUpperCase()}
       name={post.name}
+      profileId={matchedProfile?.id}
       verified={post.verified}
       community={post.community}
       timestamp={post.time}
@@ -175,6 +178,7 @@ function FollowedPostCard({ post, profile }: { post: ProfilePost; profile: Profi
       avatarAlt={profile.name}
       avatarFallback={profile.name.slice(0, 2).toUpperCase()}
       name={profile.name}
+      profileId={profile.id}
       verified={profile.verified}
       community={post.nationLabel ?? profile.community}
       timestamp={post.time ?? "recently"}
