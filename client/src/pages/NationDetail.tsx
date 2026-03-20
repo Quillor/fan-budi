@@ -163,7 +163,7 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
       </div>
 
       {/* ── Sub-navigation ── */}
-      <div className="sticky top-0 lg:top-[72px] z-20 bg-white dark:bg-neutral-950 border-b border-neutral-100 dark:border-neutral-800 px-3 py-2">
+      <div className="sticky top-0 z-20 bg-white dark:bg-neutral-950 border-b border-neutral-100 dark:border-neutral-800 px-3 py-2">
         <div className="flex items-center bg-neutral-100 dark:bg-neutral-800 rounded-[12px] p-1 w-full overflow-x-auto">
           {NAV_TABS.map((tab, i) => (
             <button
