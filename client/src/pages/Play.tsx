@@ -320,7 +320,7 @@ export function Play() {
         </div>
 
         {/* 3-column layout — centered to 1440px */}
-        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-950 justify-center overflow-hidden">
+        <div className="flex fixed top-[72px] left-0 right-0 bottom-0 bg-neutral-100 dark:bg-neutral-950 justify-center overflow-hidden">
           <div className="flex w-full max-w-[1440px] min-h-0">
 
             {/* Left sidebar (356px) */}
