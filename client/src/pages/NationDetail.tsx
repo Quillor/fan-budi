@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { getNationById } from "@/data/nations";
 import { PostCard } from "@/components/PostCard";
+import { PollCard } from "@/components/PollCard";
 import { VideoFeedModal, VideoPostItem } from "@/components/VideoFeedModal";
 import { NationGamesTab } from "@/components/NationGamesTab";
 import { NationRosterTab } from "@/components/NationRosterTab";
@@ -222,26 +223,49 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
       {/* ── Tab content ── */}
       {activeTab === 0 && (
         <div className="flex flex-col">
-          {nation.posts.map((post) => (
-            <PostCard
-              key={post.id}
-              postId={String(post.id)}
-              avatarSrc={post.avatar}
-              avatarAlt={post.name}
-              avatarFallback={post.name.slice(0, 2).toUpperCase()}
-              name={post.name}
-              profileId={post.authorId}
-              community={nation.name}
-              timestamp={post.time}
-              body={post.text}
-              imageSrc={post.image}
-              videoSrc={post.video}
-              likesCount={post.likes.toLocaleString()}
-              commentsCount={String(post.comments)}
-              sharesCount={String(post.shares)}
-              onCardClick={post.video ? () => setVideoModalId(String(post.id)) : undefined}
-            />
-          ))}
+          {nation.posts.map((post) =>
+            post.poll ? (
+              <PollCard
+                key={post.id}
+                postId={String(post.id)}
+                avatarSrc={post.avatar}
+                avatarAlt={post.name}
+                avatarFallback={post.name.slice(0, 2).toUpperCase()}
+                name={post.name}
+                profileId={post.authorId}
+                community={nation.name}
+                timestamp={post.time}
+                body={post.text}
+                options={post.poll.options}
+                totalVotes={post.poll.totalVotes}
+                userVotedIndex={post.poll.userVotedIndex}
+                closed={post.poll.closed}
+                winnerIndex={post.poll.winnerIndex}
+                likesCount={post.likes.toLocaleString()}
+                commentsCount={String(post.comments)}
+                sharesCount={String(post.shares)}
+              />
+            ) : (
+              <PostCard
+                key={post.id}
+                postId={String(post.id)}
+                avatarSrc={post.avatar}
+                avatarAlt={post.name}
+                avatarFallback={post.name.slice(0, 2).toUpperCase()}
+                name={post.name}
+                profileId={post.authorId}
+                community={nation.name}
+                timestamp={post.time}
+                body={post.text}
+                imageSrc={post.image}
+                videoSrc={post.video}
+                likesCount={post.likes.toLocaleString()}
+                commentsCount={String(post.comments)}
+                sharesCount={String(post.shares)}
+                onCardClick={post.video ? () => setVideoModalId(String(post.id)) : undefined}
+              />
+            ),
+          )}
         </div>
       )}
 

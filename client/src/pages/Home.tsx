@@ -21,6 +21,7 @@ import { GamesSidebar } from "@/components/GamesSidebar";
 import { PostModal } from "@/components/PostModal";
 import { PostComposer } from "@/components/PostComposer";
 import { PostCard } from "@/components/PostCard";
+import { PollCard } from "@/components/PollCard";
 import { VideoFeedModal, VideoPostItem } from "@/components/VideoFeedModal";
 import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
 import { followStore, subscribeToFollow } from "@/store/followStore";
@@ -70,6 +71,33 @@ function FeedPostCard({
 
   const matchedProfile = getProfileByName(post.name);
 
+  if (post.poll) {
+    return (
+      <PollCard
+        postId={post.id}
+        avatarSrc={post.avatar}
+        avatarAlt={post.name}
+        avatarFallback={post.name.slice(0, 2).toUpperCase()}
+        name={post.name}
+        profileId={matchedProfile?.id}
+        verified={post.verified}
+        community={post.community}
+        timestamp={post.time}
+        badges={badges}
+        body={post.text}
+        options={post.poll.options}
+        totalVotes={post.poll.totalVotes}
+        userVotedIndex={post.poll.userVotedIndex}
+        closed={post.poll.closed}
+        winnerIndex={post.poll.winnerIndex}
+        likesCount={post.likes}
+        commentsCount={post.comments}
+        sharesCount={post.shares}
+        onCardClick={onCardClick}
+      />
+    );
+  }
+
   return (
     <PostCard
       postId={post.id}
@@ -106,16 +134,20 @@ function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
 
       <TrendingTopicsSection />
 
+      <FeedPostCard postId="poll-celtics-lakers"          onCardClick={oc("poll-celtics-lakers")} />
+
       <FeedPostCard postId="curry-49-warriors"           onCardClick={oc("curry-49-warriors")} />
       <FeedPostCard postId="unc-sdsu-blowout"            onCardClick={oc("unc-sdsu-blowout")} />
       <FeedPostCard postId="clemson-mascot-meme"         onCardClick={oc("clemson-mascot-meme")} />
       <FeedPostCard postId="terrence-mitchell-duke"        onCardClick={oc("terrence-mitchell-duke")} />
       <FeedPostCard postId="seth-jarvis-thanks"         onCardClick={oc("seth-jarvis-thanks")} />
+      <FeedPostCard postId="poll-mvp-race"               onCardClick={oc("poll-mvp-race")} />
       <FeedPostCard postId="lebron-second-decision"      onCardClick={oc("lebron-second-decision")} />
       <FeedPostCard postId="caniacs-sizzle-reel"        onCardClick={oc("caniacs-sizzle-reel")} />
       <FeedPostCard postId="duke-interview-full"        onCardClick={oc("duke-interview-full")} />
       <FeedPostCard postId="duke-interview-clip1"       onCardClick={oc("duke-interview-clip1")} />
       <FeedPostCard postId="wolfpack-touchdown"         onCardClick={oc("wolfpack-touchdown")} />
+      <FeedPostCard postId="poll-canes-cup"              onCardClick={oc("poll-canes-cup")} />
       <FeedPostCard postId="wolfpack-goat-moments"      onCardClick={oc("wolfpack-goat-moments")} />
 
       <PostContentSection />
@@ -153,6 +185,27 @@ function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
 
 /* ─── User-created post card ──────────────────────────────────── */
 function UserPostCard({ post }: { post: NewPost }) {
+  if (post.poll) {
+    return (
+      <PollCard
+        avatarSrc={post.avatar}
+        avatarAlt={post.name}
+        avatarFallback={post.name.slice(0, 2).toUpperCase()}
+        name={post.name}
+        community={post.nationName ?? post.community}
+        timestamp={post.time}
+        body={post.text}
+        options={post.poll.options}
+        totalVotes={post.poll.totalVotes}
+        userVotedIndex={post.poll.userVotedIndex}
+        closed={post.poll.closed}
+        winnerIndex={post.poll.winnerIndex}
+        likesCount={String(post.likes)}
+        commentsCount={String(post.comments)}
+        sharesCount={String(post.shares)}
+      />
+    );
+  }
   return (
     <PostCard
       avatarSrc={post.avatar}

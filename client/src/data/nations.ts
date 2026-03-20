@@ -1351,7 +1351,7 @@ export const nations: NationData[] = [
     online: "5.8k",
     description:
       "The official fan group for the Golden State Warriors. Strength in Numbers. The Bay Area's basketball family — from the Roaracle to Chase Center.",
-    posts: genPosts("warrior-nation", WARRIOR_AUTHORS, WARRIOR_TEXTS, WARRIOR_IMGS),
+    posts: genPosts("warrior-nation", WARRIOR_AUTHORS, WARRIOR_TEXTS, WARRIOR_IMGS, WARRIOR_POLL_OVERRIDES),
   },
   {
     id: "laker-nation",
@@ -1365,7 +1365,7 @@ export const nations: NationData[] = [
     online: "8.3k",
     description:
       "16 banners. The most storied franchise in NBA history. Laker Nation is worldwide — from Los Angeles to the globe. Purple and Gold forever.",
-    posts: genPosts("laker-nation", LAKER_AUTHORS, LAKER_TEXTS, LAKER_IMGS),
+    posts: genPosts("laker-nation", LAKER_AUTHORS, LAKER_TEXTS, LAKER_IMGS, LAKER_POLL_OVERRIDES),
   },
   {
     id: "calgary-flames",
@@ -1379,7 +1379,7 @@ export const nations: NationData[] = [
     online: "1.7k",
     description:
       "Home of the Calgary Flames faithful. The Saddledome rocks on game night. Red and yellow through and through — C of Red never stops burning!",
-    posts: genPosts("calgary-flames", CALGARY_AUTHORS, CALGARY_TEXTS, CALGARY_IMGS),
+    posts: genPosts("calgary-flames", CALGARY_AUTHORS, CALGARY_TEXTS, CALGARY_IMGS, CALGARY_POLL_OVERRIDES),
   },
 ];
 

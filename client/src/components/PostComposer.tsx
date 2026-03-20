@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { XIcon, ImageIcon, MapPinIcon, TagIcon, TvIcon, XCircleIcon, SendIcon } from "lucide-react";
+import { XIcon, ImageIcon, MapPinIcon, TagIcon, TvIcon, XCircleIcon, SendIcon, BarChart3Icon, PlusIcon, Trash2Icon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getAllGames } from "@/data/games";
 import { nations } from "@/data/nations";
@@ -52,7 +52,7 @@ interface PostComposerProps {
 }
 
 
-type PanelKey = "nations" | "tag" | "location" | "game" | "media";
+type PanelKey = "nations" | "tag" | "location" | "game" | "media" | "poll";
 
 const PANEL_LABELS: Record<PanelKey, string> = {
   nations: "Post to Nation",
@@ -60,18 +60,21 @@ const PANEL_LABELS: Record<PanelKey, string> = {
   location: "Location",
   game: "Tag a Game",
   media: "Photo / Video",
+  poll: "Create Poll",
 };
 
 /* ─── Toolbar ─── */
 function ComposerToolbar({
-  onNation, onTag, onLocation, onGame, onMedia,
-  hasNation, hasTag, hasLocation, hasGame, hasMedia,
+  onNation, onTag, onLocation, onGame, onMedia, onPoll,
+  hasNation, hasTag, hasLocation, hasGame, hasMedia, hasPoll,
+  showPoll = true,
   activePanel,
 }: {
   onNation: () => void; onTag: () => void; onLocation: () => void;
-  onGame: () => void; onMedia: () => void;
+  onGame: () => void; onMedia: () => void; onPoll: () => void;
   hasNation: boolean; hasTag: boolean; hasLocation: boolean;
-  hasGame: boolean; hasMedia: boolean;
+  hasGame: boolean; hasMedia: boolean; hasPoll: boolean;
+  showPoll?: boolean;
   activePanel: PanelKey | null;
 }) {
   const btn = (
@@ -108,6 +111,7 @@ function ComposerToolbar({
       {btn("location", hasLocation, <MapPinIcon className="w-3 h-3" />, "Location", onLocation)}
       {btn("game", hasGame, <TvIcon className="w-3 h-3" />, "Game", onGame)}
       {btn("media", hasMedia, <ImageIcon className="w-3 h-3" />, "Media", onMedia)}
+      {showPoll && btn("poll", hasPoll, <BarChart3Icon className="w-3 h-3" />, "Poll", onPoll)}
     </div>
   );
 }
@@ -354,6 +358,85 @@ function MediaPicker({ media, onSet, onRemove }: { media: { url: string; type: "
   );
 }
 
+/* ─── Poll options panel ─── */
+function PollOptionsPanel({
+  options,
+  onChange,
+}: {
+  options: string[];
+  onChange: (opts: string[]) => void;
+}) {
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+
+  useEffect(() => {
+    if (options.length === 0) {
+      onChange(["", ""]);
+    }
+  }, []);
+
+  const updateOption = (idx: number, val: string) => {
+    const next = [...options];
+    next[idx] = val;
+    onChange(next);
+  };
+
+  const addOption = () => {
+    if (options.length < 4) {
+      const next = [...options, ""];
+      onChange(next);
+      setTimeout(() => inputRefs.current[next.length - 1]?.focus(), 50);
+    }
+  };
+
+  const removeOption = (idx: number) => {
+    if (options.length <= 2) return;
+    onChange(options.filter((_, i) => i !== idx));
+  };
+
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-[12px] text-neutral-500 dark:text-neutral-400">
+        Add 2–4 options for your poll. Fans will vote after you post.
+      </p>
+      {options.map((opt, idx) => (
+        <div key={idx} className="flex items-center gap-2">
+          <input
+            ref={(el) => { inputRefs.current[idx] = el; }}
+            type="text"
+            value={opt}
+            onChange={(e) => updateOption(idx, e.target.value)}
+            placeholder={`Option ${idx + 1}`}
+            maxLength={80}
+            data-testid={`input-poll-option-${idx}`}
+            className="flex-1 px-3 py-2.5 text-[13px] rounded-full border border-neutral-200 dark:border-neutral-700 outline-none focus:border-red-400 bg-white dark:bg-neutral-900 dark:text-white"
+          />
+          {options.length > 2 && (
+            <button
+              type="button"
+              onClick={() => removeOption(idx)}
+              className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-400 hover:text-red-500 transition-colors"
+              data-testid={`button-remove-poll-option-${idx}`}
+            >
+              <Trash2Icon className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      ))}
+      {options.length < 4 && (
+        <button
+          type="button"
+          onClick={addOption}
+          className="flex items-center gap-2 px-3 py-2 text-[13px] font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-full transition-colors"
+          data-testid="button-add-poll-option"
+        >
+          <PlusIcon className="w-4 h-4" />
+          Add option
+        </button>
+      )}
+    </div>
+  );
+}
+
 /* ─── Composer body (shared between mobile sheet and desktop modal) ─── */
 function ComposerBody({
   variant, parentPost, parentComment, onClose,
@@ -371,6 +454,7 @@ function ComposerBody({
   const [gameId, setGameId] = useState("");
   const [gameName, setGameName] = useState("");
   const [media, setMedia] = useState<{ url: string; type: "image" | "video" } | null>(null);
+  const [pollOptions, setPollOptions] = useState<string[]>([]);
   const [openPanel, setOpenPanel] = useState<PanelKey | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -389,9 +473,12 @@ function ComposerBody({
     });
   };
 
+  const hasPoll = pollOptions.filter((o) => o.trim()).length >= 2;
+
   const handleSubmit = () => {
-    if (!text.trim() && !media) return;
+    if (!text.trim() && !media && !hasPoll) return;
     const id = `user-post-${Date.now()}`;
+    const validPollOptions = pollOptions.filter((o) => o.trim());
     const post: NewPost = {
       id, variant,
       text: text.trim(),
@@ -410,6 +497,12 @@ function ComposerBody({
         ? (nations.find((n) => n.id === selectedNations[0])?.name ?? "Fan Budi")
         : "Fan Budi",
       likes: 0, comments: 0, shares: 0, commentsList: [],
+      poll: validPollOptions.length >= 2
+        ? {
+            options: validPollOptions.map((label) => ({ label: label.trim(), votes: 0 })),
+            totalVotes: 0,
+          }
+        : undefined,
     };
     if (variant === "create") addPost(post);
     else if (parentPost) addComment(parentPost.id, post);
@@ -478,6 +571,9 @@ function ComposerBody({
             {openPanel === "media" && (
               <MediaPicker media={media} onSet={(url, type) => { setMedia({ url, type }); setOpenPanel(null); }} onRemove={() => setMedia(null)} />
             )}
+            {openPanel === "poll" && (
+              <PollOptionsPanel options={pollOptions} onChange={setPollOptions} />
+            )}
           </>
         ) : (
           /* ── Normal composer mode ── */
@@ -524,6 +620,20 @@ function ComposerBody({
               rows={4}
               className="w-full resize-none text-[15px] text-neutral-900 dark:text-white placeholder-neutral-400 outline-none bg-transparent leading-relaxed"
             />
+
+            {hasPoll && (
+              <div className="flex flex-col gap-1.5 p-3 bg-neutral-50 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-neutral-500 uppercase tracking-wide">Poll</span>
+                  <button type="button" onClick={() => setPollOptions([])} className="text-[11px] text-red-500 hover:text-red-700 font-medium">Remove</button>
+                </div>
+                {pollOptions.filter((o) => o.trim()).map((opt, i) => (
+                  <div key={i} className="flex items-center gap-2 px-3 py-2 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+                    <span className="text-[13px] text-neutral-700 dark:text-neutral-300">{opt}</span>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {media && (
               <div className="relative rounded-xl overflow-hidden">
@@ -582,17 +692,20 @@ function ComposerBody({
           onLocation={() => togglePanel("location")}
           onGame={() => togglePanel("game")}
           onMedia={() => togglePanel("media")}
+          onPoll={() => togglePanel("poll")}
           hasNation={selectedNations.length > 0}
           hasTag={tags.length > 0}
           hasLocation={!!location}
           hasGame={!!gameId}
           hasMedia={!!media}
+          hasPoll={hasPoll}
+          showPoll={variant === "create"}
           activePanel={openPanel}
         />
         <button
           type="button"
           onClick={handleSubmit}
-          disabled={!text.trim() && !media}
+          disabled={!text.trim() && !media && !hasPoll}
           className="flex-shrink-0 flex items-center gap-1.5 px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-[13px] font-bold rounded-full transition-colors"
         >
           <SendIcon className="w-3.5 h-3.5" />

@@ -9,6 +9,104 @@ import { InlineComposer } from "@/components/PostComposer";
 import type { ComposerParentPost } from "@/components/PostComposer";
 import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
 
+import type { PollOptionData } from "@/components/PollCard";
+
+function PostModalPollOptions({
+  options: initialOptions,
+  totalVotes: initialTotal,
+  userVotedIndex: initialVoted,
+  closed = false,
+  winnerIndex,
+}: {
+  options: PollOptionData[];
+  totalVotes: number;
+  userVotedIndex?: number;
+  closed?: boolean;
+  winnerIndex?: number;
+}) {
+  const [options, setOptions] = useState(initialOptions);
+  const [totalVotes, setTotalVotes] = useState(initialTotal);
+  const [votedIndex, setVotedIndex] = useState<number | undefined>(initialVoted);
+
+  const hasVoted = votedIndex !== undefined;
+  const showResults = hasVoted || closed;
+  const maxVotes = Math.max(...options.map((o) => o.votes));
+
+  const handleVote = (idx: number) => {
+    if (hasVoted || closed) return;
+    const updated = options.map((o, i) => i === idx ? { ...o, votes: o.votes + 1 } : o);
+    setOptions(updated);
+    setTotalVotes((v) => v + 1);
+    setVotedIndex(idx);
+  };
+
+  const handleUndo = () => {
+    if (votedIndex === undefined || closed) return;
+    const updated = options.map((o, i) => i === votedIndex ? { ...o, votes: Math.max(0, o.votes - 1) } : o);
+    setOptions(updated);
+    setTotalVotes((v) => Math.max(0, v - 1));
+    setVotedIndex(undefined);
+  };
+
+  return (
+    <div className="flex flex-col gap-2 px-4 py-2 w-full">
+      {options.map((opt, idx) => {
+        const pct = totalVotes > 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;
+        const isWinner = winnerIndex === idx || (closed && opt.votes === maxVotes && maxVotes > 0);
+        const isVoted = votedIndex === idx;
+
+        return (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => handleVote(idx)}
+            disabled={hasVoted || closed}
+            data-testid={`modal-poll-option-${idx}`}
+            className={[
+              "relative flex items-center justify-between px-4 py-2.5 rounded-full text-[13px] transition-colors overflow-hidden w-full text-left",
+              showResults
+                ? isWinner
+                  ? "border-2 border-red-500 dark:border-red-400 font-bold text-neutral-900 dark:text-white"
+                  : "border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300"
+                : "border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800",
+            ].join(" ")}
+          >
+            {showResults && (
+              <span
+                className={`absolute inset-y-0 left-0 transition-all duration-500 ease-out rounded-full ${
+                  isWinner ? "bg-red-100 dark:bg-red-900/30" : "bg-neutral-100 dark:bg-neutral-800"
+                }`}
+                style={{ width: `${pct}%` }}
+              />
+            )}
+            <span className="relative z-10 flex items-center gap-1.5">
+              {isWinner && closed && <TrophyIcon className="w-3.5 h-3.5 text-red-500" />}
+              {opt.label}
+            </span>
+            {showResults && (
+              <span className="relative z-10 text-[12px] font-semibold">{pct}%</span>
+            )}
+          </button>
+        );
+      })}
+      <div className="flex items-center justify-between px-1 mt-1">
+        <span className="text-[11px] text-neutral-500">
+          {totalVotes.toLocaleString()} votes{closed ? " · Final" : ""}
+        </span>
+        {hasVoted && !closed && (
+          <button
+            onClick={handleUndo}
+            className="text-[11px] text-red-600 dark:text-red-400 font-medium hover:underline"
+            data-testid="modal-poll-undo-vote"
+          >
+            Undo
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 interface PostModalProps {
   postId: string;
   onClose: () => void;
@@ -99,6 +197,15 @@ export function PostModal({ postId, onClose }: PostModalProps) {
                   <div className="w-full relative" style={{ paddingBottom: "75%" }}>
                     <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${post.image})` }} />
                   </div>
+                )}
+                {post.poll && (
+                  <PostModalPollOptions
+                    options={post.poll.options}
+                    totalVotes={post.poll.totalVotes}
+                    userVotedIndex={post.poll.userVotedIndex}
+                    closed={post.poll.closed}
+                    winnerIndex={post.poll.winnerIndex}
+                  />
                 )}
                 <div className="flex items-center gap-3 px-4 py-2 w-full">
                   <button className="inline-flex items-center gap-1 text-[12px] text-neutral-600">
