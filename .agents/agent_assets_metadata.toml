@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "bUoAmAoMGu-bNWdZvas0E"
+uri = "file://chatgpt-prompt.md"
+type = "text"
+title = "ChatGPT Prompt - Fan Budi Content TSV Generator"
