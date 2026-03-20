@@ -162,6 +162,7 @@ export const adminKpiCards: KpiCard[] = [
   { id: "notifications", title: "Notifications", value: "5", change: "2 scheduled", changeType: "neutral", icon: "fa-solid fa-bell", route: "/admin/notifications", color: "#A855F7" },
   { id: "onboarding", title: "Onboarding Funnel", value: "67%", change: "+3% completion", changeType: "up", icon: "fa-solid fa-user-plus", route: "/admin/onboarding", color: "#0EA5E9" },
   { id: "monetization", title: "Monetization", value: "$42.8K", change: "+22% MRR", changeType: "up", icon: "fa-solid fa-dollar-sign", route: "/admin/monetization", color: "#22C55E" },
+  { id: "creator-monetization", title: "Creator Revenue", value: "$338K", change: "11 creators", changeType: "up", icon: "fa-solid fa-hand-holding-dollar", route: "/admin/creator-monetization", color: "#059669" },
 ];
 
 export const moderationItems: ModerationItem[] = [
@@ -298,19 +299,226 @@ export const revenueStreams: RevenueStream[] = [
   { name: "Affiliate/Merch", amount: 2200, pct: 5.2, color: "#EC4899" },
 ];
 
-export const ADMIN_NAV_ITEMS = [
-  { label: "Dashboard", route: "/admin", icon: "fa-solid fa-gauge-high" },
-  { label: "Content Moderation", route: "/admin/moderation", icon: "fa-solid fa-shield-halved" },
-  { label: "Post Analytics", route: "/admin/post-analytics", icon: "fa-solid fa-chart-line" },
-  { label: "User Management", route: "/admin/users", icon: "fa-solid fa-users" },
-  { label: "Nation Admin", route: "/admin/nations", icon: "fa-solid fa-flag" },
-  { label: "Leaderboard Mgmt", route: "/admin/leaderboards", icon: "fa-solid fa-trophy" },
-  { label: "Games Schedule", route: "/admin/games", icon: "fa-solid fa-calendar" },
-  { label: "Live Game Monitor", route: "/admin/live-games", icon: "fa-solid fa-tower-broadcast" },
-  { label: "App Analytics", route: "/admin/app-analytics", icon: "fa-solid fa-chart-pie" },
-  { label: "Error Monitor", route: "/admin/errors", icon: "fa-solid fa-triangle-exclamation" },
-  { label: "Feature Flags", route: "/admin/feature-flags", icon: "fa-solid fa-toggle-on" },
-  { label: "Notifications", route: "/admin/notifications", icon: "fa-solid fa-bell" },
-  { label: "Onboarding Funnel", route: "/admin/onboarding", icon: "fa-solid fa-user-plus" },
-  { label: "Monetization", route: "/admin/monetization", icon: "fa-solid fa-dollar-sign" },
+export interface AdminNavGroup {
+  label: string;
+  items: { label: string; route: string; icon: string }[];
+}
+
+export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
+  {
+    label: "Overview",
+    items: [
+      { label: "Dashboard", route: "/admin", icon: "fa-solid fa-gauge-high" },
+    ],
+  },
+  {
+    label: "Content & Community",
+    items: [
+      { label: "Content Moderation", route: "/admin/moderation", icon: "fa-solid fa-shield-halved" },
+      { label: "Post Analytics", route: "/admin/post-analytics", icon: "fa-solid fa-chart-line" },
+      { label: "User Management", route: "/admin/users", icon: "fa-solid fa-users" },
+      { label: "Nation Admin", route: "/admin/nations", icon: "fa-solid fa-flag" },
+      { label: "Leaderboard Mgmt", route: "/admin/leaderboards", icon: "fa-solid fa-trophy" },
+    ],
+  },
+  {
+    label: "Games & Live",
+    items: [
+      { label: "Games Schedule", route: "/admin/games", icon: "fa-solid fa-calendar" },
+      { label: "Live Game Monitor", route: "/admin/live-games", icon: "fa-solid fa-tower-broadcast" },
+    ],
+  },
+  {
+    label: "Analytics & Platform",
+    items: [
+      { label: "App Analytics", route: "/admin/app-analytics", icon: "fa-solid fa-chart-pie" },
+      { label: "Error Monitor", route: "/admin/errors", icon: "fa-solid fa-triangle-exclamation" },
+      { label: "Feature Flags", route: "/admin/feature-flags", icon: "fa-solid fa-toggle-on" },
+      { label: "Notifications", route: "/admin/notifications", icon: "fa-solid fa-bell" },
+      { label: "Onboarding Funnel", route: "/admin/onboarding", icon: "fa-solid fa-user-plus" },
+    ],
+  },
+  {
+    label: "Revenue",
+    items: [
+      { label: "Business Monetization", route: "/admin/monetization", icon: "fa-solid fa-dollar-sign" },
+      { label: "Creator Monetization", route: "/admin/creator-monetization", icon: "fa-solid fa-hand-holding-dollar" },
+    ],
+  },
 ];
+
+export const ADMIN_NAV_ITEMS = ADMIN_NAV_GROUPS.flatMap((g) => g.items);
+
+export type CreatorType = "athlete" | "unverified";
+
+export interface CreatorAccount {
+  id: string;
+  name: string;
+  username: string;
+  avatar: string;
+  type: CreatorType;
+  nation: string;
+  joinDate: string;
+  joinDateRaw: string;
+  accountAge: string;
+  totalRevenue: number;
+  monthlyRevenue: number;
+  revenueChange: number;
+  postsCount: number;
+  postsLast30d: number;
+  avgEngagementRate: number;
+  followers: string;
+  topPosts: CreatorTopPost[];
+  performanceHistory: CreatorPerformancePoint[];
+}
+
+export interface CreatorTopPost {
+  id: string;
+  title: string;
+  image?: string;
+  views: number;
+  likes: number;
+  comments: number;
+  revenue: number;
+  date: string;
+}
+
+export interface CreatorPerformancePoint {
+  date: string;
+  revenue: number;
+  views: number;
+  posts: number;
+  engagement: number;
+}
+
+function genPerformance(baseRev: number, months: number): CreatorPerformancePoint[] {
+  const pts: CreatorPerformancePoint[] = [];
+  const now = new Date(2026, 2, 20);
+  for (let i = months - 1; i >= 0; i--) {
+    const d = new Date(now);
+    d.setMonth(d.getMonth() - i);
+    const noise = 0.7 + Math.random() * 0.6;
+    const growth = 1 + (months - i) * 0.04;
+    pts.push({
+      date: d.toISOString().slice(0, 10),
+      revenue: Math.round(baseRev * noise * growth),
+      views: Math.round(baseRev * 12 * noise * growth),
+      posts: Math.round(5 + Math.random() * 20),
+      engagement: parseFloat((4 + Math.random() * 10).toFixed(1)),
+    });
+  }
+  return pts;
+}
+
+function genTopPosts(prefix: string, count: number, revBase: number): CreatorTopPost[] {
+  const titles = [
+    "Game Day Highlights", "Training Day Vlog", "Fan Q&A Session",
+    "Pre-Game Ritual", "Celebration Moment", "Behind the Scenes",
+    "Reaction to Big Win", "Practice Drills Breakdown", "Meet & Greet Recap",
+    "Postgame Thoughts", "My Favorite Plays", "Off-Season Update",
+  ];
+  return Array.from({ length: count }, (_, i) => ({
+    id: `${prefix}-post-${i}`,
+    title: titles[i % titles.length],
+    views: Math.round(10000 + Math.random() * 90000),
+    likes: Math.round(500 + Math.random() * 8000),
+    comments: Math.round(50 + Math.random() * 800),
+    revenue: Math.round(revBase * (0.3 + Math.random() * 0.7) * 100) / 100,
+    date: `${Math.floor(Math.random() * 28) + 1} days ago`,
+  }));
+}
+
+export const creatorAccounts: CreatorAccount[] = [
+  {
+    id: "jaccob-slavin", name: "Jaccob Slavin", username: "@jaccobslavin", avatar: "/figmaAssets/image-4.png",
+    type: "athlete", nation: "Caniac Nation", joinDate: "Aug 2024", joinDateRaw: "2024-08-15", accountAge: "1y 7m",
+    totalRevenue: 34200, monthlyRevenue: 4800, revenueChange: 14,
+    postsCount: 312, postsLast30d: 18, avgEngagementRate: 8.4, followers: "5.2M",
+    topPosts: genTopPosts("slavin", 8, 680),
+    performanceHistory: genPerformance(4200, 18),
+  },
+  {
+    id: "lebron-james", name: "LeBron James", username: "@kingjames", avatar: "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png",
+    type: "athlete", nation: "Laker Nation", joinDate: "Jan 2025", joinDateRaw: "2025-01-10", accountAge: "1y 2m",
+    totalRevenue: 128500, monthlyRevenue: 18200, revenueChange: 22,
+    postsCount: 189, postsLast30d: 12, avgEngagementRate: 14.2, followers: "12.8M",
+    topPosts: genTopPosts("lebron", 8, 2400),
+    performanceHistory: genPerformance(16000, 14),
+  },
+  {
+    id: "stephen-curry", name: "Stephen Curry", username: "@stephencurry30", avatar: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png",
+    type: "athlete", nation: "Warrior Nation", joinDate: "Feb 2025", joinDateRaw: "2025-02-01", accountAge: "1y 1m",
+    totalRevenue: 98700, monthlyRevenue: 14300, revenueChange: 18,
+    postsCount: 156, postsLast30d: 9, avgEngagementRate: 12.8, followers: "9.4M",
+    topPosts: genTopPosts("curry", 8, 1900),
+    performanceHistory: genPerformance(13000, 13),
+  },
+  {
+    id: "seth-jarvis", name: "Seth Jarvis", username: "@seabo20", avatar: "https://assets.nhle.com/mugs/nhl/20242025/CAR/8478427.png",
+    type: "athlete", nation: "Caniac Nation", joinDate: "Sep 2024", joinDateRaw: "2024-09-20", accountAge: "1y 6m",
+    totalRevenue: 21800, monthlyRevenue: 2900, revenueChange: 8,
+    postsCount: 245, postsLast30d: 22, avgEngagementRate: 7.6, followers: "2.1M",
+    topPosts: genTopPosts("jarvis", 8, 420),
+    performanceHistory: genPerformance(2600, 17),
+  },
+  {
+    id: "andrei-svechnikov", name: "Andrei Svechnikov", username: "@svechnikov_37", avatar: "https://assets.nhle.com/mugs/nhl/20242025/CAR/8480830.png",
+    type: "athlete", nation: "Caniac Nation", joinDate: "Oct 2024", joinDateRaw: "2024-10-05", accountAge: "1y 5m",
+    totalRevenue: 26400, monthlyRevenue: 3400, revenueChange: 11,
+    postsCount: 198, postsLast30d: 15, avgEngagementRate: 9.1, followers: "3.4M",
+    topPosts: genTopPosts("svech", 8, 510),
+    performanceHistory: genPerformance(3100, 16),
+  },
+  {
+    id: "brandon-hayes", name: "Brandon Hayes", username: "@brandonh", avatar: "https://i.pravatar.cc/150?u=brandon",
+    type: "unverified", nation: "Caniac Nation", joinDate: "Jan 2024", joinDateRaw: "2024-01-15", accountAge: "2y 2m",
+    totalRevenue: 4200, monthlyRevenue: 380, revenueChange: 6,
+    postsCount: 342, postsLast30d: 28, avgEngagementRate: 5.2, followers: "4.2K",
+    topPosts: genTopPosts("brandon", 8, 52),
+    performanceHistory: genPerformance(340, 24),
+  },
+  {
+    id: "sofia-rodriguez", name: "Sofia Rodriguez", username: "@sofiar", avatar: "https://i.pravatar.cc/150?u=sofia",
+    type: "unverified", nation: "Caniac Nation", joinDate: "Mar 2024", joinDateRaw: "2024-03-10", accountAge: "2y",
+    totalRevenue: 3100, monthlyRevenue: 290, revenueChange: -3,
+    postsCount: 287, postsLast30d: 19, avgEngagementRate: 4.8, followers: "6.8K",
+    topPosts: genTopPosts("sofia", 8, 42),
+    performanceHistory: genPerformance(280, 23),
+  },
+  {
+    id: "travis-sullivan", name: "Travis Sullivan", username: "@traviss", avatar: "https://i.pravatar.cc/150?u=travis",
+    type: "unverified", nation: "Wolfpack Football", joinDate: "May 2024", joinDateRaw: "2024-05-20", accountAge: "1y 10m",
+    totalRevenue: 5800, monthlyRevenue: 520, revenueChange: 15,
+    postsCount: 421, postsLast30d: 34, avgEngagementRate: 6.1, followers: "8.9K",
+    topPosts: genTopPosts("travis", 8, 74),
+    performanceHistory: genPerformance(460, 21),
+  },
+  {
+    id: "deandre-brooks", name: "DeAndre Brooks", username: "@deandreb", avatar: "https://i.pravatar.cc/150?u=deandre",
+    type: "unverified", nation: "Warrior Nation", joinDate: "Feb 2024", joinDateRaw: "2024-02-01", accountAge: "2y 1m",
+    totalRevenue: 6400, monthlyRevenue: 610, revenueChange: 21,
+    postsCount: 198, postsLast30d: 16, avgEngagementRate: 7.3, followers: "11.2K",
+    topPosts: genTopPosts("deandre", 8, 88),
+    performanceHistory: genPerformance(520, 24),
+  },
+  {
+    id: "nicole-chen", name: "Nicole Chen", username: "@nicolechen", avatar: "https://i.pravatar.cc/150?u=nicole",
+    type: "unverified", nation: "Duke Basketball", joinDate: "Apr 2024", joinDateRaw: "2024-04-15", accountAge: "1y 11m",
+    totalRevenue: 2800, monthlyRevenue: 240, revenueChange: -5,
+    postsCount: 156, postsLast30d: 11, avgEngagementRate: 4.1, followers: "3.5K",
+    topPosts: genTopPosts("nicole", 8, 34),
+    performanceHistory: genPerformance(230, 22),
+  },
+  {
+    id: "miguel-vargas", name: "Miguel Vargas", username: "@miguelv", avatar: "https://i.pravatar.cc/150?u=miguel",
+    type: "unverified", nation: "Laker Nation", joinDate: "Jun 2024", joinDateRaw: "2024-06-01", accountAge: "1y 9m",
+    totalRevenue: 7200, monthlyRevenue: 680, revenueChange: 28,
+    postsCount: 89, postsLast30d: 8, avgEngagementRate: 9.4, followers: "14.1K",
+    topPosts: genTopPosts("miguel", 8, 96),
+    performanceHistory: genPerformance(580, 20),
+  },
+];
+
+export function getCreatorById(id: string): CreatorAccount | undefined {
+  return creatorAccounts.find((c) => c.id === id);
+}

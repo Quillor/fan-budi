@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { ADMIN_NAV_ITEMS } from "@/data/adminData";
+import { ADMIN_NAV_GROUPS } from "@/data/adminData";
 
 export function AdminLayout({ children, title }: { children: React.ReactNode; title: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -62,25 +62,32 @@ export function AdminLayout({ children, title }: { children: React.ReactNode; ti
               </div>
             </div>
 
-            <nav className="py-2">
-              {ADMIN_NAV_ITEMS.map((item) => {
-                const isActive = location === item.route;
-                return (
-                  <Link key={item.route} to={item.route}>
-                    <div
-                      data-testid={`admin-nav-${item.route.split("/").pop()}`}
-                      className={`flex items-center gap-3 px-4 py-2.5 mx-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer ${
-                        isActive
-                          ? "bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400"
-                          : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-white"
-                      }`}
-                    >
-                      <i className={`${item.icon} w-5 text-center text-[14px]`} />
-                      {item.label}
-                    </div>
-                  </Link>
-                );
-              })}
+            <nav className="py-1">
+              {ADMIN_NAV_GROUPS.map((group) => (
+                <div key={group.label}>
+                  <p className="px-5 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+                    {group.label}
+                  </p>
+                  {group.items.map((item) => {
+                    const isActive = location === item.route;
+                    return (
+                      <Link key={item.route} to={item.route}>
+                        <div
+                          data-testid={`admin-nav-${item.route.split("/").pop()}`}
+                          className={`flex items-center gap-3 px-4 py-2 mx-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer ${
+                            isActive
+                              ? "bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400"
+                              : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-white"
+                          }`}
+                        >
+                          <i className={`${item.icon} w-5 text-center text-[13px]`} />
+                          {item.label}
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              ))}
             </nav>
           </div>
 

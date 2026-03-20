@@ -58,6 +58,8 @@ const FeatureFlagsPage   = lazy(() => import("@/pages/admin/FeatureFlags").then(
 const NotificationMgr    = lazy(() => import("@/pages/admin/NotificationManager").then(m => ({ default: m.NotificationManager })));
 const OnboardingFunnel   = lazy(() => import("@/pages/admin/OnboardingFunnel").then(m => ({ default: m.OnboardingFunnel })));
 const MonetizationPage   = lazy(() => import("@/pages/admin/Monetization").then(m => ({ default: m.Monetization })));
+const CreatorMonetization = lazy(() => import("@/pages/admin/CreatorMonetization").then(m => ({ default: m.CreatorMonetization })));
+const CreatorDetail      = lazy(() => import("@/pages/admin/CreatorDetail").then(m => ({ default: m.CreatorDetail })));
 
 function PageLoader() {
   return (
@@ -101,6 +103,8 @@ function Router() {
         <Route path="/admin/notifications" component={NotificationMgr} />
         <Route path="/admin/onboarding" component={OnboardingFunnel} />
         <Route path="/admin/monetization" component={MonetizationPage} />
+        <Route path="/admin/creator-monetization/:id" component={CreatorDetail} />
+        <Route path="/admin/creator-monetization" component={CreatorMonetization} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>
