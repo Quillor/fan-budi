@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { getAllGames, FlatGame } from "@/data/games";
 
-const tabs = ["Today", "Upcoming", "Past"];
+const tabs = ["Past", "Today", "Upcoming"];
 
 interface TeamSide {
   logo: string;
@@ -57,9 +57,9 @@ function flatGameToCardData(game: FlatGame): GameCardData {
 function getGamesForTab(tab: number): GameCardData[] {
   const all = getAllGames();
   let filtered: FlatGame[];
-  if (tab === 0)      filtered = all.filter((g) => g.status === "LIVE" || g.status === "TODAY");
-  else if (tab === 1) filtered = all.filter((g) => g.status === "UPCOMING");
-  else                filtered = all.filter((g) => g.status === "FINAL");
+  if (tab === 0)      filtered = all.filter((g) => g.status === "FINAL");
+  else if (tab === 1) filtered = all.filter((g) => g.status === "LIVE" || g.status === "TODAY");
+  else                filtered = all.filter((g) => g.status === "UPCOMING");
   return filtered.map(flatGameToCardData);
 }
 
@@ -206,7 +206,7 @@ function GameCard({ game }: { game: GameCardData }) {
 }
 
 export function GamesSidebar() {
-  const [activeTab, setActiveTab] = useState(0);
+  const [activeTab, setActiveTab] = useState(1);
   const filteredGames = getGamesForTab(activeTab);
 
   return (

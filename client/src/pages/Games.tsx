@@ -262,9 +262,9 @@ function MobileGamesFeed({ onGameClick }: { onGameClick: (id: string) => void })
 
 type TimePeriod = "today" | "upcoming" | "past";
 const TIME_TABS: { key: TimePeriod; label: string }[] = [
+  { key: "past",     label: "Past" },
   { key: "today",    label: "Today" },
   { key: "upcoming", label: "Upcoming" },
-  { key: "past",     label: "Past" },
 ];
 
 function filterByTime(games: ReturnType<typeof getAllGames>, period: TimePeriod) {
