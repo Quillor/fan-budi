@@ -542,22 +542,23 @@ function SettingsNavItem({
 /* ── Profile card at top of settings ── */
 function SettingsProfileCard({ onViewProfile }: { onViewProfile: () => void }) {
   const { t } = useLanguage();
+  const { user } = useUser();
   const [showDropdown, setShowDropdown] = useState(false);
 
   const profiles = [
-    { id: "fanbudi-media", name: "Fan Budi Media", username: "@fanbudi", avatar: null, active: true },
+    { id: "brandon-hayes", name: user.name, username: user.username, avatar: user.avatar, active: true },
     { id: "lebron", name: "LeBron James", username: "@kingjames", avatar: "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png", active: false },
   ];
 
   return (
     <div className="relative flex items-center justify-between px-4 py-4 border-b border-neutral-100 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900">
       <div className="flex items-center gap-3 min-w-0">
-        <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center flex-shrink-0 overflow-hidden border-2 border-red-200 dark:border-red-800">
-          <i className="fa-solid fa-circle-user text-[28px] text-red-400" />
+        <div className="w-12 h-12 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center flex-shrink-0 overflow-hidden border-2 border-neutral-200 dark:border-neutral-700">
+          <img src={user.avatar} alt={user.name} className="w-full h-full rounded-full object-cover" />
         </div>
         <div className="flex flex-col gap-0.5 min-w-0">
-          <span className="text-[15px] font-bold text-neutral-950 dark:text-white truncate">Fan Budi Media</span>
-          <span className="text-[12px] text-neutral-500 dark:text-neutral-400">@fanbudi</span>
+          <span className="text-[15px] font-bold text-neutral-950 dark:text-white truncate">{user.name}</span>
+          <span className="text-[12px] text-neutral-500 dark:text-neutral-400">{user.username}</span>
         </div>
       </div>
       <div className="flex items-center gap-2 flex-shrink-0">

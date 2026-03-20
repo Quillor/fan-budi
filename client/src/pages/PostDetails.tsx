@@ -10,6 +10,7 @@ import { getNationPostById } from "@/data/nations";
 import { InlineComposer } from "@/components/PostComposer";
 import type { ComposerParentPost } from "@/components/PostComposer";
 import { PostComposer } from "@/components/PostComposer";
+import { useUser } from "@/store/userStore";
 import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
 import type { Comment, Post } from "@/data/posts";
 import { clampAspectRatio } from "@/components/PostCard";
@@ -172,6 +173,7 @@ function SharePopover({ postId, onClose }: { postId: string; onClose: () => void
 export const PostDetails = (): JSX.Element => {
   const params = useParams<{ id: string }>();
   const [, navigate] = useLocation();
+  const { user } = useUser();
   const [replyTo, setReplyTo] = useState<string | null>(null);
   const [mobileComposerOpen, setMobileComposerOpen] = useState(false);
   const [newComments, setNewComments] = useState<NewPost[]>(
@@ -493,7 +495,7 @@ export const PostDetails = (): JSX.Element => {
         <div className="lg:hidden">
           <div onClick={() => setMobileComposerOpen(true)} className="flex items-center gap-2 cursor-text">
             <Avatar className="w-8 h-8 shrink-0">
-              <AvatarImage src="/figmaAssets/fan-brandon-hayes.png" alt="You" className="object-cover" />
+              <AvatarImage src={user.avatar} alt={user.name} className="object-cover" />
               <AvatarFallback className="text-xs">ME</AvatarFallback>
             </Avatar>
             <div className="flex flex-1 items-center bg-neutral-100 dark:bg-neutral-800 rounded-full px-4 py-2.5">
