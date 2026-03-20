@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { useParams, useLocation, useSearch } from "wouter";
+import { useParams, useLocation } from "wouter";
 import {
   ChevronLeftIcon,
   UsersIcon,
@@ -22,19 +22,30 @@ const NAV_TABS = ["Feed", "Games", "Team", "Leaderboard", "Settings"];
 
 function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; rosterLayout?: "list" | "grid" }) {
   const [, navigate] = useLocation();
-  const searchString = useSearch();
-  const searchParams = new URLSearchParams(searchString);
-  const tabParam = searchParams.get("tab");
-  const highlightUser = searchParams.get("highlight") ?? undefined;
-
-  const initialTab = tabParam === "leaderboard" ? 3 : 0;
-  const [activeTab, setActiveTab] = useState(initialTab);
+  const [activeTab, setActiveTab] = useState(0);
+  const [highlightUser, setHighlightUser] = useState<string | undefined>(undefined);
   const [videoModalId, setVideoModalId] = useState<string | null>(null);
   const nation = getNationById(nationId);
 
   useEffect(() => {
-    if (tabParam === "leaderboard") setActiveTab(3);
-  }, [tabParam]);
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get("tab");
+    const highlight = params.get("highlight") ?? undefined;
+    if (tab === "leaderboard") setActiveTab(3);
+    else setActiveTab(0);
+    setHighlightUser(highlight);
+  }, [nationId]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tab") === "leaderboard") setActiveTab(3);
+      else setActiveTab(0);
+      setHighlightUser(params.get("highlight") ?? undefined);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
   const nationVideoItems = useMemo<VideoPostItem[]>(() =>
     (nation?.posts ?? [])
