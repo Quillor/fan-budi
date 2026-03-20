@@ -21,12 +21,28 @@ import { GamesSidebar } from "@/components/GamesSidebar";
 import { PostModal } from "@/components/PostModal";
 import { PostComposer } from "@/components/PostComposer";
 import { PostCard } from "@/components/PostCard";
+import { VideoFeedModal, VideoPostItem } from "@/components/VideoFeedModal";
 import { feedStore, subscribeToFeed, NewPost } from "@/store/feedStore";
 import { followStore, subscribeToFollow } from "@/store/followStore";
 import { getProfileById, Profile, ProfilePost } from "@/data/profiles";
 import { posts as allPosts } from "@/data/posts";
 import { TrophyIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+
+/* ─── Build video items list from posts that have a video ─── */
+const videoItems: VideoPostItem[] = allPosts
+  .filter((p) => !!p.video)
+  .map((p) => ({
+    id: p.id,
+    src: p.video!,
+    author: p.name,
+    authorAvatar: p.avatar,
+    community: p.community,
+    body: p.text,
+    likes: p.likes,
+    comments: p.comments,
+    shares: p.shares,
+  }));
 
 /* ─── Map badge string → PostCard variant ─────────────────────── */
 const BADGE_VARIANT = {
@@ -207,8 +223,18 @@ function FollowedFeedSection() {
 /* ─── Page ────────────────────────────────────────────────────── */
 export const Home = (): JSX.Element => {
   const [openPostId, setOpenPostId] = useState<string | null>(null);
+  const [videoModalId, setVideoModalId] = useState<string | null>(null);
   const [composerOpen, setComposerOpen] = useState(false);
   const [userPosts, setUserPosts] = useState<NewPost[]>([...feedStore.posts]);
+
+  const handlePostClick = (id: string) => {
+    const post = allPosts.find((p) => p.id === id);
+    if (post?.video) {
+      setVideoModalId(id);
+    } else {
+      setOpenPostId(id);
+    }
+  };
 
   useEffect(() => {
     return subscribeToFeed(() => setUserPosts([...feedStore.posts]));
@@ -229,7 +255,7 @@ export const Home = (): JSX.Element => {
             <UserPostCard key={p.id} post={p} />
           ))}
           <FollowedFeedSection />
-          <FeedContent />
+          <FeedContent onPostClick={handlePostClick} />
         </div>
         <div className="fixed bottom-0 left-0 w-full z-50">
           <MobileNavigationSection onCreateClick={openComposer} />
@@ -255,7 +281,7 @@ export const Home = (): JSX.Element => {
                   <UserPostCard key={p.id} post={p} />
                 ))}
                 <FollowedFeedSection />
-                <FeedContent onPostClick={(id) => setOpenPostId(id)} />
+                <FeedContent onPostClick={handlePostClick} />
               </div>
             </div>
             <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-line">
@@ -267,6 +293,14 @@ export const Home = (): JSX.Element => {
           <PostModal postId={openPostId} onClose={() => setOpenPostId(null)} />
         )}
       </div>
+
+      {videoModalId && videoItems.length > 0 && (
+        <VideoFeedModal
+          items={videoItems}
+          startId={videoModalId}
+          onClose={() => setVideoModalId(null)}
+        />
+      )}
 
       {composerOpen && (
         <PostComposer variant="create" onClose={closeComposer} />

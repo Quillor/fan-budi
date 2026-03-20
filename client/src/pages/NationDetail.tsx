@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useParams, useLocation } from "wouter";
 import {
   ChevronLeftIcon,
@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { getNationById } from "@/data/nations";
 import { PostCard } from "@/components/PostCard";
+import { VideoFeedModal, VideoPostItem } from "@/components/VideoFeedModal";
 import { NationGamesTab } from "@/components/NationGamesTab";
 import { NationRosterTab } from "@/components/NationRosterTab";
 import { NationLeaderboard } from "@/components/NationLeaderboard";
@@ -22,7 +23,25 @@ const NAV_TABS = ["Feed", "Games", "Team", "Leaderboard", "Settings"];
 function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; rosterLayout?: "list" | "grid" }) {
   const [, navigate] = useLocation();
   const [activeTab, setActiveTab] = useState(0);
+  const [videoModalId, setVideoModalId] = useState<string | null>(null);
   const nation = getNationById(nationId);
+
+  const nationVideoItems = useMemo<VideoPostItem[]>(() =>
+    (nation?.posts ?? [])
+      .filter((p) => !!p.video)
+      .map((p) => ({
+        id: String(p.id),
+        src: p.video!,
+        author: p.name,
+        authorAvatar: p.avatar,
+        community: nation!.name,
+        body: p.text,
+        likes: p.likes.toLocaleString(),
+        comments: String(p.comments),
+        shares: String(p.shares),
+      })),
+    [nation]
+  );
 
   if (!nation) {
     return (
@@ -186,7 +205,7 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
           {nation.posts.map((post) => (
             <PostCard
               key={post.id}
-              postId={post.id}
+              postId={String(post.id)}
               avatarSrc={post.avatar}
               avatarAlt={post.name}
               avatarFallback={post.name.slice(0, 2).toUpperCase()}
@@ -199,6 +218,7 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
               likesCount={post.likes.toLocaleString()}
               commentsCount={String(post.comments)}
               sharesCount={String(post.shares)}
+              onCardClick={post.video ? () => setVideoModalId(String(post.id)) : undefined}
             />
           ))}
         </div>
@@ -222,6 +242,14 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
 
       {activeTab === 4 && (
         <NationSettings nation={nation} />
+      )}
+
+      {videoModalId && nationVideoItems.length > 0 && (
+        <VideoFeedModal
+          items={nationVideoItems}
+          startId={videoModalId}
+          onClose={() => setVideoModalId(null)}
+        />
       )}
     </div>
   );
