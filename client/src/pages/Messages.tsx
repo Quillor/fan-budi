@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { DesktopNav } from "@/components/DesktopNav";
-import { GamesSidebar } from "@/components/GamesSidebar";
 import { MessagesList } from "@/components/MessagesList";
 import { ChatThread } from "@/components/ChatThread";
 import { UserProfileCard } from "@/components/UserProfileCard";
@@ -142,14 +141,12 @@ export function Messages() {
               )}
             </div>
 
-            {/* RIGHT — Profile card of active person (or GamesSidebar if none selected) */}
-            <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200 dark:border-neutral-800">
-              {activeConversation ? (
+            {/* RIGHT — Profile card of active person (hidden when no thread selected) */}
+            {activeConversation && (
+              <div className="w-[356px] flex-shrink-0 overflow-y-auto border-l border-neutral-200 dark:border-neutral-800">
                 <UserProfileCard conversation={activeConversation} />
-              ) : (
-                <GamesSidebar />
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
