@@ -63,32 +63,57 @@ function genPosts(
   });
 }
 
-/* ── Sport-specific image pools ── */
-const HOCKEY_IMGS = [
-  "/sportImages/hockey-1.jpg",
-  "/sportImages/hockey-2.jpg",
-  "/sportImages/hockey-3.jpg",
-  "/sportImages/hockey-4.jpg",
-  "/sportImages/hockey-5.jpg",
-  "/sportImages/hockey-6.jpg",
+/* ── Team-specific real news image pools ── */
+
+// Carolina Hurricanes — NHL CDN (March 2026)
+const CANIAC_IMGS = [
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/dotkhskak5gy65qwcisv.jpg",   // OT win vs Penguins, March 18 2026
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/qv8iy680alamizkf4dfz.png",    // Preview at Toronto, March 20 2026
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/v1767046825/prd/juufhf5ldc5qsbiugc1d.jpg", // Kochetkov injury
 ];
 
-const BBALL_IMGS = [
-  "/sportImages/bball-1.jpg",
-  "/sportImages/bball-2.jpg",
-  "/sportImages/bball-3.jpg",
-  "/sportImages/bball-4.jpg",
-  "/sportImages/bball-5.jpg",
-  "/sportImages/bball-6.jpg",
+// Calgary Flames — NHL CDN (March 2026)
+const CALGARY_IMGS = [
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/tzrndwrhmhy4mtqn7mah.png",    // Shootout win vs Blues, March 19 2026
+  "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/hpqt9adgrm3bk7eaey3o.png",   // Preview vs Panthers, March 20 2026
 ];
 
-const FOOTBALL_IMGS = [
-  "/sportImages/football-1.jpg",
-  "/sportImages/football-2.jpg",
-  "/sportImages/football-3.jpg",
-  "/sportImages/football-4.jpg",
-  "/sportImages/football-5.jpg",
-  "/sportImages/football-6.jpg",
+// Duke Basketball — AP photo via WUNC (March 2026 NCAA Tournament)
+const DUKE_IMGS = [
+  "https://npr.brightspotcdn.com/dims4/default/1978d7b/2147483647/strip/true/crop/4177x2786+0+0/resize/880x587!/quality/90/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F94%2F99%2F2d0f908a4fc0a80922652b572d28%2Fap26071863851028.jpg", // Duke #1 seed AP photo
+];
+
+// UNC Tar Heels — ABC11/WTVD (March 19 2026 NCAA game vs VCU)
+const TARHEEL_IMGS = [
+  "https://cdn.abcotvs.com/dip/images/18738063_031926-wtvd-unc-vcu-clean-1-img.jpg",  // UNC vs VCU, March 19 2026
+];
+
+// NC State Wolfpack Football — GoPack CloudFront (Nov 29 2025 rivalry win vs UNC)
+const WOLFPACK_IMGS = [
+  "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/gopack.com/images/2025/11/30/MWJ_0275.jpg", // Pack beats UNC 42-19
+];
+
+// Clemson Tigers Football — Official site (Dec 27 2025 Pinstripe Bowl vs Penn State)
+const CLEMSON_IMGS = [
+  "https://clemsontigers.com/imgproxy/n5zF1ITLri4Uh-69KDOq12A3WWhT_-4bQk3M6STkJOA/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2NsZW1zb250aWdlcnMtY29tLzIwMjUvMTIvQWRhbVJhbmRhbGxfRExQNDkwNzYuanBn.jpg", // Pinstripe Bowl
+];
+
+// Virginia Tech Hokies Football — hokiesports.com (James Franklin hired Nov 2025)
+const HOKIE_IMGS = [
+  "https://hokiesports.com/imgproxy/UjVOqwFSw1r3atRqnh5tSn4o_cyIvAv6eOFMJgXqLdI/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3ZpcmdpbmlhdGVjaC1wcm9kLzIwMjQvMDUvMjQvbXFXMXhDN21jTVRmSjVlSXU1OWhQYk9mbTNYUE1lQWpMMWZ6c0t2cS5wbmc.png", // Franklin announcement
+];
+
+// Golden State Warriors — NBA CDN (March 2026)
+const WARRIOR_IMGS = [
+  "https://cdn.nba.com/teams/uploads/sites/1610612744/2026/03/feat-image-recap-20260318.png",            // Game recap March 18 2026
+  "https://cdn.nba.com/teams/uploads/sites/1610612744/2026/01/feat-image-all-star-starter-20260119.png", // Curry All-Star starter
+  "https://assets.newsweek.com/wp-content/uploads/2026/03/GettyImages-2257143725.jpg?w=1600&quality=80&webp=1", // Curry injury update
+];
+
+// LA Lakers — NBA CDN (March 2026, Luka Doncic)
+const LAKER_IMGS = [
+  "https://cdn.nba.com/teams/uploads/sites/1610612747/2026/03/GettyImages-2262903717.jpg",              // Luka game action
+  "https://cdn.nba.com/teams/uploads/sites/1610612747/2026/03/2526_lal_mktg_potw_doncic_4x5_mar2026_1130x635.jpg", // Luka Player of Week
 ];
 
 /* ══════════════════════════════════════════════════════
@@ -582,7 +607,7 @@ export const nations: NationData[] = [
     online: "1.2k",
     description:
       "Welcome to the Carolina Hurricanes Official Fan Group, your place for all things Canes! Members are encouraged to post, like, comment and share their thoughts on the team!",
-    posts: genPosts("caniac-nation", CANIAC_AUTHORS, CANIAC_TEXTS, HOCKEY_IMGS, CANIAC_OVERRIDES),
+    posts: genPosts("caniac-nation", CANIAC_AUTHORS, CANIAC_TEXTS, CANIAC_IMGS, CANIAC_OVERRIDES),
   },
   {
     id: "wolfpack-football-nation",
@@ -596,7 +621,7 @@ export const nations: NationData[] = [
     online: "643",
     description:
       "The official fan group for NC State Wolfpack Football. Whether you bleed red and white or just love great college football, this is your home. Pack Pride!",
-    posts: genPosts("wolfpack-football-nation", WOLFPACK_AUTHORS, WOLFPACK_TEXTS, FOOTBALL_IMGS, WOLFPACK_OVERRIDES),
+    posts: genPosts("wolfpack-football-nation", WOLFPACK_AUTHORS, WOLFPACK_TEXTS, WOLFPACK_IMGS, WOLFPACK_OVERRIDES),
   },
   {
     id: "duke-basketball-nation",
@@ -610,7 +635,7 @@ export const nations: NationData[] = [
     online: "3.1k",
     description:
       "Duke Basketball's home on Fan Budi. Home of the Cameron Crazies — the most passionate fans in college basketball. Live, breathe, and bleed Duke Blue!",
-    posts: genPosts("duke-basketball-nation", DUKE_AUTHORS, DUKE_TEXTS, BBALL_IMGS, DUKE_OVERRIDES),
+    posts: genPosts("duke-basketball-nation", DUKE_AUTHORS, DUKE_TEXTS, DUKE_IMGS, DUKE_OVERRIDES),
   },
   {
     id: "clemson-nation",
@@ -624,7 +649,7 @@ export const nations: NationData[] = [
     online: "2.4k",
     description:
       "Welcome to Clemson Nation — the official fan group for Clemson Tigers athletics. All In! Death Valley shakes when we show up. Bring the orange!",
-    posts: genPosts("clemson-nation", CLEMSON_AUTHORS, CLEMSON_TEXTS, FOOTBALL_IMGS),
+    posts: genPosts("clemson-nation", CLEMSON_AUTHORS, CLEMSON_TEXTS, CLEMSON_IMGS),
   },
   {
     id: "hokie-nation",
@@ -638,7 +663,7 @@ export const nations: NationData[] = [
     online: "781",
     description:
       "The official fan group for Virginia Tech Hokies athletics. Enter Sandman hits different when you're surrounded by 65,000 Hokies in maroon and orange!",
-    posts: genPosts("hokie-nation", HOKIE_AUTHORS, HOKIE_TEXTS, FOOTBALL_IMGS),
+    posts: genPosts("hokie-nation", HOKIE_AUTHORS, HOKIE_TEXTS, HOKIE_IMGS),
   },
   {
     id: "tarheel-nation",
@@ -652,7 +677,7 @@ export const nations: NationData[] = [
     online: "2.1k",
     description:
       "Home of the Carolina Tar Heels faithful. Chapel Hill is the greatest college sports town in America. Carolina Blue runs through our veins.",
-    posts: genPosts("tarheel-nation", TARHEEL_AUTHORS, TARHEEL_TEXTS, BBALL_IMGS),
+    posts: genPosts("tarheel-nation", TARHEEL_AUTHORS, TARHEEL_TEXTS, TARHEEL_IMGS),
   },
   {
     id: "warrior-nation",
@@ -666,7 +691,7 @@ export const nations: NationData[] = [
     online: "5.8k",
     description:
       "The official fan group for the Golden State Warriors. Strength in Numbers. The Bay Area's basketball family — from the Roaracle to Chase Center.",
-    posts: genPosts("warrior-nation", WARRIOR_AUTHORS, WARRIOR_TEXTS, BBALL_IMGS),
+    posts: genPosts("warrior-nation", WARRIOR_AUTHORS, WARRIOR_TEXTS, WARRIOR_IMGS),
   },
   {
     id: "laker-nation",
@@ -680,7 +705,7 @@ export const nations: NationData[] = [
     online: "8.3k",
     description:
       "16 banners. The most storied franchise in NBA history. Laker Nation is worldwide — from Los Angeles to the globe. Purple and Gold forever.",
-    posts: genPosts("laker-nation", LAKER_AUTHORS, LAKER_TEXTS, BBALL_IMGS),
+    posts: genPosts("laker-nation", LAKER_AUTHORS, LAKER_TEXTS, LAKER_IMGS),
   },
   {
     id: "calgary-flames",
@@ -694,7 +719,7 @@ export const nations: NationData[] = [
     online: "1.7k",
     description:
       "Home of the Calgary Flames faithful. The Saddledome rocks on game night. Red and yellow through and through — C of Red never stops burning!",
-    posts: genPosts("calgary-flames", CALGARY_AUTHORS, CALGARY_TEXTS, HOCKEY_IMGS),
+    posts: genPosts("calgary-flames", CALGARY_AUTHORS, CALGARY_TEXTS, CALGARY_IMGS),
   },
 ];
 
