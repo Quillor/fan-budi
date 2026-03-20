@@ -760,6 +760,20 @@ export const nations: NationData[] = [
   },
 ];
 
+export type NationAuthor = { id: string; name: string; avatar: string };
+
+export const NATION_AUTHORS_MAP: Record<string, NationAuthor[]> = {
+  "caniac-nation": CANIAC_AUTHORS,
+  "wolfpack-football-nation": WOLFPACK_AUTHORS,
+  "duke-basketball-nation": DUKE_AUTHORS,
+  "clemson-nation": CLEMSON_AUTHORS,
+  "hokie-nation": HOKIE_AUTHORS,
+  "tarheel-nation": TARHEEL_AUTHORS,
+  "warrior-nation": WARRIOR_AUTHORS,
+  "laker-nation": LAKER_AUTHORS,
+  "calgary-flames": CALGARY_AUTHORS,
+};
+
 export function getNationById(id: string): NationData | undefined {
   return nations.find((n) => n.id === id);
 }

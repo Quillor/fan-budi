@@ -43,6 +43,7 @@ const Settings     = lazy(() => import("@/pages/Settings").then(m => ({ default:
 const Notifications = lazy(() => import("@/pages/Notifications").then(m => ({ default: m.Notifications })));
 const Search       = lazy(() => import("@/pages/Search").then(m => ({ default: m.Search })));
 const NotFound     = lazy(() => import("@/pages/not-found"));
+const PreviewSeed  = lazy(() => import("@/pages/PreviewSeed").then(m => ({ default: m.PreviewSeed })));
 
 function PageLoader() {
   return (
@@ -70,6 +71,8 @@ function Router() {
         <Route path="/settings" component={Settings} />
         <Route path="/notifications" component={Notifications} />
         <Route path="/search" component={Search} />
+        {/* DEV-ONLY: temporary seed content review page — remove before production */}
+        <Route path="/preview-seed" component={PreviewSeed} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>
