@@ -177,6 +177,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Bold, Italic, AlignLeft, Info, Moon, Sun, ChevronsUpDown, ChevronDown } from "lucide-react";
+import { AppComponentsSection } from "./DesignSystemAppComponents";
 
 type ButtonVariant = "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
 type ButtonSize = "default" | "sm" | "lg" | "icon";
@@ -188,6 +189,7 @@ type TooltipSide = "top" | "right" | "bottom" | "left";
 
 const SECTIONS = [
   { id: "components", label: "Components", icon: "fa-solid fa-cube" },
+  { id: "app-components", label: "App Components", icon: "fa-solid fa-mobile-screen" },
   { id: "typography", label: "Typography", icon: "fa-solid fa-font" },
   { id: "colors", label: "Colors", icon: "fa-solid fa-swatchbook" },
   { id: "spacing", label: "Spacing & Radius", icon: "fa-solid fa-ruler-combined" },
@@ -2254,6 +2256,7 @@ export function DesignSystem() {
         >
           <div className="max-w-3xl">
             <ComponentsSection />
+            <AppComponentsSection />
             <TypographySection />
             <ColorsSection />
             <SpacingSection />

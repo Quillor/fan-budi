@@ -39,6 +39,9 @@ Stack: React 18 + TypeScript + Express + Vite + Tailwind CSS v3 + shadcn/ui.
 | `/admin/creator-monetization/:id` | Creator Detail (performance + top posts) |
 | `/admin/business-advertisers` | Business Advertisers list (with entity counts) |
 | `/admin/business-advertisers/:id` | Business Detail with sub-entity switcher (aggregate/filter, performance, sponsored posts, tagged creators, upload) |
+| `/admin/design-system` | Design System (shadcn/ui primitives + App Components catalog with interactive demos) |
+| `/admin/account-creation` | Account Creation (Login/Onboarding preview steps) |
+| `/admin/seed-content` | Seed Content preview |
 
 ### Layout
 - **Mobile** (`< lg`): AppHeaderSection (fixed top) + scrollable feed + MobileNavigationSection (fixed bottom, 5 items)
