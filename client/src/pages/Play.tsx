@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { Link } from "wouter";
 import { SendIcon, XIcon, CopyIcon, LinkIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 import { DesktopNav } from "@/components/DesktopNav";
@@ -272,7 +272,12 @@ function ExpandableCaption({ text }: { text: string }) {
 }
 
 /* ─── Clip card ─── */
-function ClipCard({ clip, isActive }: { clip: PlayClip; isActive: boolean }) {
+function ClipCard({ clip, isActive, isMuted, onToggleMute }: {
+  clip: PlayClip;
+  isActive: boolean;
+  isMuted: boolean;
+  onToggleMute: (e: React.MouseEvent) => void;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(clip.likes);
@@ -283,16 +288,11 @@ function ClipCard({ clip, isActive }: { clip: PlayClip; isActive: boolean }) {
   const [showMegaBurst, setShowMegaBurst] = useState(false);
   const [showComments, setShowComments] = useState(false);
   const [showShare, setShowShare] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
 
-  const toggleMute = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIsMuted((prev) => {
-      const next = !prev;
-      if (videoRef.current) videoRef.current.muted = next;
-      return next;
-    });
-  }, []);
+  /* Sync muted prop → video element */
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.muted = isMuted;
+  }, [isMuted]);
 
   /* Control video play/pause based on active state */
   useEffect(() => {
@@ -398,7 +398,7 @@ function ClipCard({ clip, isActive }: { clip: PlayClip; isActive: boolean }) {
         <div className="flex flex-col items-center gap-1">
           <button
             data-testid="button-mute-toggle"
-            onClick={toggleMute}
+            onClick={onToggleMute}
             className="w-11 h-11 rounded-full bg-black/40 backdrop-blur flex items-center justify-center border border-white/20 hover:bg-black/60 transition-colors cursor-pointer"
             aria-label={isMuted ? "Unmute" : "Mute"}
           >
@@ -447,7 +447,19 @@ function ClipCard({ clip, isActive }: { clip: PlayClip; isActive: boolean }) {
 /* ─── Play feed ─── */
 function PlayFeed({ heightClass }: { heightClass: string }) {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [isMuted, setIsMuted] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  /* Shuffle once on mount, then repeat 20× for infinite feel */
+  const clips = useMemo(() => {
+    const shuffled = [...playClips].sort(() => Math.random() - 0.5);
+    return Array.from({ length: 20 }, () => shuffled).flat();
+  }, []);
+
+  const onToggleMute = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsMuted((prev) => !prev);
+  }, []);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -464,9 +476,9 @@ function PlayFeed({ heightClass }: { heightClass: string }) {
     <div ref={containerRef}
       className={`w-full ${heightClass} overflow-y-scroll snap-y snap-mandatory`}
       style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
-      {playClips.map((clip, idx) => (
-        <div key={clip.id} className="w-full h-full snap-start snap-always flex-shrink-0" style={{ height: "100%" }}>
-          <ClipCard clip={clip} isActive={activeIdx === idx} />
+      {clips.map((clip, idx) => (
+        <div key={`${clip.id}-${idx}`} className="w-full h-full snap-start snap-always flex-shrink-0" style={{ height: "100%" }}>
+          <ClipCard clip={clip} isActive={activeIdx === idx} isMuted={isMuted} onToggleMute={onToggleMute} />
         </div>
       ))}
     </div>
