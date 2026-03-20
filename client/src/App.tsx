@@ -63,6 +63,7 @@ const CreatorDetail      = lazy(() => import("@/pages/admin/CreatorDetail").then
 const BusinessAdvertisers = lazy(() => import("@/pages/admin/BusinessAdvertisers").then(m => ({ default: m.BusinessAdvertisers })));
 const BusinessDetail     = lazy(() => import("@/pages/admin/BusinessDetail").then(m => ({ default: m.BusinessDetail })));
 const AccountCreation    = lazy(() => import("@/pages/admin/AccountCreation").then(m => ({ default: m.AccountCreation })));
+const DesignSystem       = lazy(() => import("@/pages/admin/DesignSystem").then(m => ({ default: m.DesignSystem })));
 const LoginPage          = lazy(() => import("@/pages/Login").then(m => ({ default: m.Login })));
 const OnboardingPage     = lazy(() => import("@/pages/Onboarding").then(m => ({ default: m.Onboarding })));
 const ForgotPasswordPage = lazy(() => import("@/pages/ForgotPassword").then(m => ({ default: m.ForgotPassword })));
@@ -114,6 +115,7 @@ function Router() {
         <Route path="/admin/business-advertisers/:id" component={BusinessDetail} />
         <Route path="/admin/business-advertisers" component={BusinessAdvertisers} />
         <Route path="/admin/account-creation" component={AccountCreation} />
+        <Route path="/admin/design-system" component={DesignSystem} />
         <Route path="/login" component={LoginPage} />
         <Route path="/forgot-password" component={ForgotPasswordPage} />
         <Route path="/onboarding" component={OnboardingPage} />

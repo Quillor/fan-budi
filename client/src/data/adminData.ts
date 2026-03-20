@@ -354,6 +354,12 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { label: "Account Creation", route: "/admin/account-creation", icon: "fa-solid fa-user-plus" },
     ],
   },
+  {
+    label: "Build",
+    items: [
+      { label: "Design System", route: "/admin/design-system", icon: "fa-solid fa-palette" },
+    ],
+  },
 ];
 
 export const ADMIN_NAV_ITEMS = ADMIN_NAV_GROUPS.flatMap((g) => g.items);
