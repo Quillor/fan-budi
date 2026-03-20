@@ -1,3 +1,16 @@
+export interface NewPostPollOption {
+  label: string;
+  votes: number;
+}
+
+export interface NewPostPollData {
+  options: NewPostPollOption[];
+  totalVotes: number;
+  userVotedIndex?: number;
+  closed?: boolean;
+  winnerIndex?: number;
+}
+
 export interface NewPost {
   id: string;
   variant: "create" | "comment" | "reply";
@@ -20,6 +33,7 @@ export interface NewPost {
   comments: number;
   shares: number;
   commentsList: any[];
+  poll?: NewPostPollData;
 }
 
 type Listener = () => void;

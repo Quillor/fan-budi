@@ -13,6 +13,19 @@ export interface Comment {
   likes: number;
 }
 
+export interface PollOption {
+  label: string;
+  votes: number;
+}
+
+export interface PollData {
+  options: PollOption[];
+  totalVotes: number;
+  userVotedIndex?: number;
+  closed?: boolean;
+  winnerIndex?: number;
+}
+
 export interface Post {
   id: string;
   community: string;
@@ -30,6 +43,7 @@ export interface Post {
   commentsList: Comment[];
   /** Topic tags used for search matching */
   tags?: string[];
+  poll?: PollData;
 }
 
 export const posts: Post[] = [

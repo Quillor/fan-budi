@@ -3,6 +3,19 @@ import {
   wolfpackClipVid, wolfpackSizzleVid, wolfpackGoatVid, wolfpackTDVid,
 } from "@/lib/videoAssets";
 
+export interface NationPollOption {
+  label: string;
+  votes: number;
+}
+
+export interface NationPollData {
+  options: NationPollOption[];
+  totalVotes: number;
+  userVotedIndex?: number;
+  closed?: boolean;
+  winnerIndex?: number;
+}
+
 export interface NationPost {
   id: string;
   authorId?: string;
@@ -15,6 +28,7 @@ export interface NationPost {
   likes: number;
   comments: number;
   shares: number;
+  poll?: NationPollData;
 }
 
 export interface NationData {
@@ -196,6 +210,19 @@ const CANIAC_TEXTS = [
 ];
 
 const CANIAC_OVERRIDES: Record<number, Partial<NationPost>> = {
+  2: {
+    text: "Who wins tonight? Canes vs Flames — cast your vote!",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Hurricanes", votes: 1247 },
+        { label: "Flames", votes: 891 },
+      ],
+      totalVotes: 2138,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
   4: {
     authorId: undefined,
     avatar: "/figmaAssets/logo-caniac-nation.png",
@@ -206,6 +233,59 @@ const CANIAC_OVERRIDES: Record<number, Partial<NationPost>> = {
     likes: 5200,
     comments: 312,
     shares: 189,
+  },
+  7: {
+    text: "Best Canes acquisition this season?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Nikolaj Ehlers", votes: 3102 },
+        { label: "K'Andre Miller", votes: 1854 },
+        { label: "Mikko Rantanen", votes: 2411 },
+      ],
+      totalVotes: 7367,
+      userVotedIndex: 0,
+    },
+  },
+  15: {
+    text: "Canes Cup chances this year?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Winning it all 🏆", votes: 4521 },
+        { label: "Conference finals", votes: 2103 },
+        { label: "Second round exit", votes: 890 },
+        { label: "Too early to tell", votes: 1654 },
+      ],
+      totalVotes: 9168,
+    },
+  },
+  20: {
+    text: "Greatest Canes player of all time?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Rod Brind'Amour", votes: 5230 },
+        { label: "Eric Staal", votes: 3120 },
+        { label: "Sebastian Aho", votes: 4890 },
+        { label: "Cam Ward", votes: 2150 },
+      ],
+      totalVotes: 15390,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+  25: {
+    text: "Home ice advantage — does PNC Arena matter in the playoffs?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Absolutely, Caniacs are the X-factor", votes: 6712 },
+        { label: "Helps but not decisive", votes: 2045 },
+      ],
+      totalVotes: 8757,
+      userVotedIndex: 0,
+    },
   },
 };
 
@@ -296,6 +376,71 @@ const WOLFPACK_OVERRIDES: Record<number, Partial<NationPost>> = {
     comments: 118,
     shares: 76,
   },
+  2: {
+    text: "Rivalry week pick — who wins NCSU vs UNC?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Wolfpack 🐺", votes: 3841 },
+        { label: "Tar Heels", votes: 1422 },
+      ],
+      totalVotes: 5263,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+  10: {
+    text: "Pack's biggest strength this season?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Run game", votes: 2870 },
+        { label: "Pass rush", votes: 3210 },
+        { label: "Secondary", votes: 1580 },
+        { label: "Coaching", votes: 2140 },
+      ],
+      totalVotes: 9800,
+      userVotedIndex: 1,
+    },
+  },
+  18: {
+    text: "Bowl game destination you'd prefer?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Orange Bowl", votes: 4120 },
+        { label: "Peach Bowl", votes: 2350 },
+        { label: "Holiday Bowl", votes: 1890 },
+      ],
+      totalVotes: 8360,
+    },
+  },
+  22: {
+    text: "Best atmosphere in the ACC?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Carter-Finley (NCSU)", votes: 5102 },
+        { label: "Death Valley (Clemson)", votes: 3890 },
+        { label: "Lane Stadium (VT)", votes: 2780 },
+      ],
+      totalVotes: 11772,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+  30: {
+    text: "Will the Pack make the College Football Playoff this year?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Yes, Lock it in 🔒", votes: 3410 },
+        { label: "On the bubble", votes: 2890 },
+        { label: "Not this year", votes: 1120 },
+      ],
+      totalVotes: 7420,
+    },
+  },
 };
 
 /* ══════════════════════════════════════════════════════
@@ -373,6 +518,73 @@ const DUKE_OVERRIDES: Record<number, Partial<NationPost>> = {
     likes: 4200,
     comments: 256,
     shares: 152,
+  },
+  2: {
+    text: "Duke vs UNC — who takes the rivalry game?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Duke 💙", votes: 4210 },
+        { label: "UNC", votes: 3890 },
+      ],
+      totalVotes: 8100,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+  10: {
+    text: "Cooper Flagg's best skill?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Scoring", votes: 3450 },
+        { label: "Court vision", votes: 2810 },
+        { label: "Defense", votes: 2120 },
+        { label: "Leadership", votes: 1980 },
+      ],
+      totalVotes: 10360,
+      userVotedIndex: 0,
+    },
+  },
+  15: {
+    text: "Final Four prediction?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Duke wins it all 🏆", votes: 6210 },
+        { label: "Final Four exit", votes: 2340 },
+        { label: "Elite Eight", votes: 1120 },
+      ],
+      totalVotes: 9670,
+    },
+  },
+  22: {
+    text: "Greatest Duke player ever?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Christian Laettner", votes: 3890 },
+        { label: "Zion Williamson", votes: 4210 },
+        { label: "Grant Hill", votes: 3450 },
+        { label: "J.J. Redick", votes: 2890 },
+      ],
+      totalVotes: 14440,
+      winnerIndex: 1,
+      closed: true,
+    },
+  },
+  28: {
+    text: "Cameron Indoor or bust — best home court in the country?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Cameron Indoor, no question", votes: 7890 },
+        { label: "Allen Fieldhouse (Kansas)", votes: 2340 },
+        { label: "Rupp Arena (Kentucky)", votes: 1890 },
+      ],
+      totalVotes: 12120,
+      userVotedIndex: 0,
+    },
   },
 };
 
@@ -628,6 +840,417 @@ const CALGARY_TEXTS = [
   "When this team clicks, they are legitimately one of the most exciting teams in the entire NHL. Believe.",
 ];
 
+const CLEMSON_POLL_OVERRIDES: Record<number, Partial<NationPost>> = {
+  2: {
+    text: "Who wins — Clemson vs South Carolina?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Clemson 🐯", votes: 5120 },
+        { label: "Gamecocks", votes: 2340 },
+      ],
+      totalVotes: 7460,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+  8: {
+    text: "Clemson's biggest advantage this season?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Wide receivers", votes: 3890 },
+        { label: "Defensive line", votes: 2780 },
+        { label: "Coaching staff", votes: 2120 },
+        { label: "Home field (Death Valley)", votes: 4210 },
+      ],
+      totalVotes: 13000,
+      userVotedIndex: 3,
+    },
+  },
+  16: {
+    text: "Dabo Swinney — still elite?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Top 5 coach in CFB", votes: 4560 },
+        { label: "Top 10 but not elite", votes: 2890 },
+        { label: "On the decline", votes: 1230 },
+      ],
+      totalVotes: 8680,
+    },
+  },
+  24: {
+    text: "Best Clemson season in the Dabo era?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "2018 (15-0)", votes: 6780 },
+        { label: "2016 (14-1)", votes: 4560 },
+        { label: "2015 (14-1)", votes: 1890 },
+      ],
+      totalVotes: 13230,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+  32: {
+    text: "Will Clemson make the CFP this year?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Absolutely", votes: 3410 },
+        { label: "Need a few breaks", votes: 2560 },
+        { label: "Rebuilding year", votes: 890 },
+      ],
+      totalVotes: 6860,
+    },
+  },
+};
+
+const HOKIE_POLL_OVERRIDES: Record<number, Partial<NationPost>> = {
+  2: {
+    text: "Best game day tradition in college football?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Enter Sandman (VT) 🦃", votes: 7890 },
+        { label: "Dotting the I (Ohio St)", votes: 3210 },
+        { label: "War Eagle (Auburn)", votes: 2340 },
+      ],
+      totalVotes: 13440,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+  9: {
+    text: "VT's best position group this year?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Defensive line", votes: 2890 },
+        { label: "Running backs", votes: 3210 },
+        { label: "Secondary", votes: 1890 },
+        { label: "Offensive line", votes: 2450 },
+      ],
+      totalVotes: 10440,
+      userVotedIndex: 1,
+    },
+  },
+  17: {
+    text: "Lane Stadium night game or noon kickoff?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Night game, always", votes: 8920 },
+        { label: "Noon kickoffs have their charm", votes: 1230 },
+      ],
+      totalVotes: 10150,
+    },
+  },
+  25: {
+    text: "Hokies' realistic ceiling this season?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "ACC Championship game", votes: 2340 },
+        { label: "10+ win season", votes: 3780 },
+        { label: "Solid bowl game", votes: 2890 },
+        { label: "Rebuilding", votes: 1120 },
+      ],
+      totalVotes: 10130,
+    },
+  },
+  33: {
+    text: "Frank Beamer's legacy — greatest VT coach ever?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Without question", votes: 9120 },
+        { label: "One of the greats, not THE greatest", votes: 1890 },
+      ],
+      totalVotes: 11010,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+};
+
+const TARHEEL_POLL_OVERRIDES: Record<number, Partial<NationPost>> = {
+  2: {
+    text: "UNC vs Duke — who takes the rivalry?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Tar Heels", votes: 4890 },
+        { label: "Blue Devils", votes: 4210 },
+      ],
+      totalVotes: 9100,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+  8: {
+    text: "Greatest Tar Heel of all time?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Michael Jordan", votes: 8920 },
+        { label: "James Worthy", votes: 2340 },
+        { label: "Vince Carter", votes: 1890 },
+        { label: "Tyler Hansbrough", votes: 1560 },
+      ],
+      totalVotes: 14710,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+  14: {
+    text: "Dean Dome or the Smith Center — which name do you use?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Dean Dome", votes: 7890 },
+        { label: "Smith Center", votes: 2120 },
+      ],
+      totalVotes: 10010,
+      userVotedIndex: 0,
+    },
+  },
+  21: {
+    text: "Tar Heels' biggest game remaining?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Duke at Cameron", votes: 4560 },
+        { label: "ACC Tournament", votes: 3210 },
+        { label: "March Madness opener", votes: 2890 },
+      ],
+      totalVotes: 10660,
+    },
+  },
+  29: {
+    text: "UNC basketball — how far in March?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "National champions 🏆", votes: 3890 },
+        { label: "Final Four", votes: 3210 },
+        { label: "Sweet 16", votes: 2340 },
+        { label: "First weekend exit", votes: 1120 },
+      ],
+      totalVotes: 10560,
+    },
+  },
+};
+
+const WARRIOR_POLL_OVERRIDES: Record<number, Partial<NationPost>> = {
+  2: {
+    text: "Warriors vs Lakers tonight — who wins?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Warriors", votes: 4890 },
+        { label: "Lakers", votes: 5120 },
+      ],
+      totalVotes: 10010,
+      winnerIndex: 1,
+      closed: true,
+    },
+  },
+  8: {
+    text: "Steph Curry's greatest skill?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Three-point shooting", votes: 7890 },
+        { label: "Ball handling", votes: 2340 },
+        { label: "Off-ball movement", votes: 3210 },
+        { label: "Clutch factor", votes: 2560 },
+      ],
+      totalVotes: 16000,
+      userVotedIndex: 0,
+    },
+  },
+  15: {
+    text: "Warriors' playoff chances?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Championship contender", votes: 3210 },
+        { label: "Second round", votes: 2890 },
+        { label: "Play-in team", votes: 3450 },
+        { label: "Missing playoffs", votes: 1120 },
+      ],
+      totalVotes: 10670,
+    },
+  },
+  22: {
+    text: "Best Warriors dynasty moment?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "73-9 season (2016)", votes: 5670 },
+        { label: "2022 Finals comeback", votes: 4890 },
+        { label: "2015 first title", votes: 2340 },
+        { label: "KD's first Finals (2017)", votes: 3120 },
+      ],
+      totalVotes: 16020,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+  30: {
+    text: "Chase Center or Oracle Arena — which was louder?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "ROARACLE forever", votes: 6780 },
+        { label: "Chase Center is elite", votes: 3450 },
+      ],
+      totalVotes: 10230,
+      userVotedIndex: 0,
+    },
+  },
+};
+
+const LAKER_POLL_OVERRIDES: Record<number, Partial<NationPost>> = {
+  2: {
+    text: "Lakers vs Celtics — greatest NBA rivalry?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Celtics · 49", votes: 4900 },
+        { label: "Lakers · 51", votes: 5100 },
+      ],
+      totalVotes: 10000,
+      winnerIndex: 1,
+      closed: true,
+    },
+  },
+  9: {
+    text: "LeBron or Kobe — greatest Laker ever?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Kobe Bryant", votes: 6780 },
+        { label: "LeBron James", votes: 5890 },
+        { label: "Magic Johnson", votes: 4560 },
+        { label: "Kareem Abdul-Jabbar", votes: 3210 },
+      ],
+      totalVotes: 20440,
+      userVotedIndex: 0,
+    },
+  },
+  16: {
+    text: "Luka + LeBron — best duo in the NBA?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Best duo, no question", votes: 5670 },
+        { label: "Top 3 but not #1", votes: 3890 },
+        { label: "Need more time together", votes: 2340 },
+      ],
+      totalVotes: 11900,
+    },
+  },
+  23: {
+    text: "Lakers winning the chip this year?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Bringing #18 home 🏆", votes: 6210 },
+        { label: "Conference finals", votes: 3450 },
+        { label: "Second round exit", votes: 2120 },
+        { label: "Not this year", votes: 1890 },
+      ],
+      totalVotes: 13670,
+    },
+  },
+  31: {
+    text: "Best Lakers home atmosphere — Staples or Crypto?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Staples Center era", votes: 5890 },
+        { label: "Crypto.com Arena now", votes: 3210 },
+      ],
+      totalVotes: 9100,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+};
+
+const CALGARY_POLL_OVERRIDES: Record<number, Partial<NationPost>> = {
+  2: {
+    text: "Flames vs Oilers — Battle of Alberta pick?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Flames 🔥", votes: 4560 },
+        { label: "Oilers", votes: 3890 },
+      ],
+      totalVotes: 8450,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+  9: {
+    text: "Flames' most important player this season?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Nazem Kadri", votes: 3890 },
+        { label: "Jonathan Huberdeau", votes: 2560 },
+        { label: "Rasmus Andersson", votes: 2120 },
+        { label: "Dustin Wolf", votes: 3210 },
+      ],
+      totalVotes: 11780,
+      userVotedIndex: 3,
+    },
+  },
+  17: {
+    text: "New arena — excited or sad to leave the Dome?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Excited for the new barn", votes: 5670 },
+        { label: "Will miss the Saddledome", votes: 3450 },
+        { label: "Mixed feelings", votes: 2890 },
+      ],
+      totalVotes: 12010,
+    },
+  },
+  24: {
+    text: "Flames making the playoffs?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "Lock for a spot 🔒", votes: 2340 },
+        { label: "Bubble team", votes: 3890 },
+        { label: "Just missing out", votes: 2560 },
+        { label: "Lottery bound", votes: 1120 },
+      ],
+      totalVotes: 9910,
+    },
+  },
+  32: {
+    text: "C of Red — best fans in Canadian hockey?",
+    image: undefined,
+    poll: {
+      options: [
+        { label: "C of Red, no contest 🔴", votes: 6120 },
+        { label: "Winnipeg Whiteout", votes: 3450 },
+        { label: "Montreal atmosphere", votes: 2890 },
+      ],
+      totalVotes: 12460,
+      winnerIndex: 0,
+      closed: true,
+    },
+  },
+};
+
 /* ══════════════════════════════════════════════════════
    NATIONS ARRAY
 ══════════════════════════════════════════════════════ */
@@ -686,7 +1309,7 @@ export const nations: NationData[] = [
     online: "2.4k",
     description:
       "Welcome to Clemson Nation — the official fan group for Clemson Tigers athletics. All In! Death Valley shakes when we show up. Bring the orange!",
-    posts: genPosts("clemson-nation", CLEMSON_AUTHORS, CLEMSON_TEXTS, CLEMSON_IMGS),
+    posts: genPosts("clemson-nation", CLEMSON_AUTHORS, CLEMSON_TEXTS, CLEMSON_IMGS, CLEMSON_POLL_OVERRIDES),
   },
   {
     id: "hokie-nation",
@@ -700,7 +1323,7 @@ export const nations: NationData[] = [
     online: "781",
     description:
       "The official fan group for Virginia Tech Hokies athletics. Enter Sandman hits different when you're surrounded by 65,000 Hokies in maroon and orange!",
-    posts: genPosts("hokie-nation", HOKIE_AUTHORS, HOKIE_TEXTS, HOKIE_IMGS),
+    posts: genPosts("hokie-nation", HOKIE_AUTHORS, HOKIE_TEXTS, HOKIE_IMGS, HOKIE_POLL_OVERRIDES),
   },
   {
     id: "tarheel-nation",
@@ -714,7 +1337,7 @@ export const nations: NationData[] = [
     online: "2.1k",
     description:
       "Home of the Carolina Tar Heels faithful. Chapel Hill is the greatest college sports town in America. Carolina Blue runs through our veins.",
-    posts: genPosts("tarheel-nation", TARHEEL_AUTHORS, TARHEEL_TEXTS, TARHEEL_IMGS),
+    posts: genPosts("tarheel-nation", TARHEEL_AUTHORS, TARHEEL_TEXTS, TARHEEL_IMGS, TARHEEL_POLL_OVERRIDES),
   },
   {
     id: "warrior-nation",
