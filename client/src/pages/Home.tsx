@@ -132,7 +132,7 @@ function FeedContent({ onPostClick }: { onPostClick?: (id: string) => void }) {
         timestamp="10hrs"
         badges={[{ icon: TrophyIcon, label: "MVP", variant: "mvp" }]}
         body="PACK BEATS UNC 42-19 FOR THE FIFTH STRAIGHT YEAR!!! Caden Fordham and the defense LOCKED DOWN Kenan Stadium. Wolfpack fans stormed the field in Chapel Hill. Pack Pride NEVER fades! 🐺🔴 #GoPack #RivalryWeek"
-        imageSrc="https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/gopack.com/images/2025/11/30/MWJ_0275.jpg"
+        imageSrc="https://pbs.twimg.com/media/GsVYRXUETGGQQRR?format=jpg&name=large"
         likesCount="2.3k"
         commentsCount="112"
         sharesCount="440"
