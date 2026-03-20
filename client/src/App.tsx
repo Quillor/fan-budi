@@ -1,44 +1,55 @@
+import { lazy, Suspense } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/not-found";
 import { ThemeProvider } from "@/store/ThemeProvider";
 import { LanguageProvider } from "@/store/LanguageProvider";
 
-import { Home } from "@/pages/Home";
-import { Play } from "@/pages/Play";
-import { Games } from "@/pages/Games";
-import { GameDetails } from "@/pages/GameDetails";
-import { Nations } from "@/pages/Nations";
-import { PostDetails } from "@/pages/PostDetails";
-import { UserProfile } from "@/pages/UserProfile";
-import { NationDetail } from "@/pages/NationDetail";
-import { Messages } from "@/pages/Messages";
-import { ChatThreadPage } from "@/pages/ChatThreadPage";
-import { Settings } from "@/pages/Settings";
-import { Notifications } from "@/pages/Notifications";
-import { Search } from "@/pages/Search";
+const Home         = lazy(() => import("@/pages/Home").then(m => ({ default: m.Home })));
+const Play         = lazy(() => import("@/pages/Play").then(m => ({ default: m.Play })));
+const Games        = lazy(() => import("@/pages/Games").then(m => ({ default: m.Games })));
+const GameDetails  = lazy(() => import("@/pages/GameDetails").then(m => ({ default: m.GameDetails })));
+const Nations      = lazy(() => import("@/pages/Nations").then(m => ({ default: m.Nations })));
+const PostDetails  = lazy(() => import("@/pages/PostDetails").then(m => ({ default: m.PostDetails })));
+const UserProfile  = lazy(() => import("@/pages/UserProfile").then(m => ({ default: m.UserProfile })));
+const NationDetail = lazy(() => import("@/pages/NationDetail").then(m => ({ default: m.NationDetail })));
+const Messages     = lazy(() => import("@/pages/Messages").then(m => ({ default: m.Messages })));
+const ChatThreadPage = lazy(() => import("@/pages/ChatThreadPage").then(m => ({ default: m.ChatThreadPage })));
+const Settings     = lazy(() => import("@/pages/Settings").then(m => ({ default: m.Settings })));
+const Notifications = lazy(() => import("@/pages/Notifications").then(m => ({ default: m.Notifications })));
+const Search       = lazy(() => import("@/pages/Search").then(m => ({ default: m.Search })));
+const NotFound     = lazy(() => import("@/pages/not-found"));
+
+function PageLoader() {
+  return (
+    <div className="flex items-center justify-center min-h-screen bg-white dark:bg-neutral-950">
+      <div className="w-8 h-8 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+    </div>
+  );
+}
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/play" component={Play} />
-      <Route path="/games" component={Games} />
-      <Route path="/games/:id" component={GameDetails} />
-      <Route path="/nations" component={Nations} />
-      <Route path="/messages" component={Messages} />
-      <Route path="/messages/:id" component={ChatThreadPage} />
-      <Route path="/post/:id" component={PostDetails} />
-      <Route path="/profile/:id" component={UserProfile} />
-      <Route path="/nation/:id" component={NationDetail} />
-      <Route path="/settings" component={Settings} />
-      <Route path="/notifications" component={Notifications} />
-      <Route path="/search" component={Search} />
-      <Route component={NotFound} />
-    </Switch>
+    <Suspense fallback={<PageLoader />}>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/play" component={Play} />
+        <Route path="/games" component={Games} />
+        <Route path="/games/:id" component={GameDetails} />
+        <Route path="/nations" component={Nations} />
+        <Route path="/messages" component={Messages} />
+        <Route path="/messages/:id" component={ChatThreadPage} />
+        <Route path="/post/:id" component={PostDetails} />
+        <Route path="/profile/:id" component={UserProfile} />
+        <Route path="/nation/:id" component={NationDetail} />
+        <Route path="/settings" component={Settings} />
+        <Route path="/notifications" component={Notifications} />
+        <Route path="/search" component={Search} />
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
   );
 }
 
