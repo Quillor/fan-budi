@@ -361,7 +361,7 @@ export function PostCard({
         <div className="flex items-center gap-2 px-4 w-full">
           {profileId ? (
             <ProfileLink profileId={profileId}>
-              <Avatar className="w-8 h-8 shrink-0" onClick={(e) => e.stopPropagation()}>
+              <Avatar className="w-8 h-8 shrink-0">
                 <AvatarImage src={avatarSrc} alt={avatarAlt} className="object-cover" />
                 <AvatarFallback className="type-mini">{avatarFallback}</AvatarFallback>
               </Avatar>
@@ -380,7 +380,6 @@ export function PostCard({
                   <ProfileLink profileId={profileId}>
                     <span
                       className="type-small-bold text-ink-primary whitespace-nowrap"
-                      onClick={(e) => e.stopPropagation()}
                     >
                       {name}
                     </span>
