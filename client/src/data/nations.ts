@@ -1,7 +1,6 @@
 import sizzleVid from "@assets/sizzle_1773964953089.mp4";
 import dukeInterview0Vid from "@assets/Duke-Interview-0-20_1773965824899.mov";
 import dukeInterview20Vid from "@assets/Duke-Interview-20-100_1773965824899.mov";
-import dukeInterviewFullVid from "@assets/Duke-Interview_1773965824899.mov";
 import wolfpackClipVid from "@assets/Video-0-20_1773965867918.mov";
 import wolfpackSizzleVid from "@assets/sizzle_1773965885290.mov";
 import wolfpackGoatVid from "@assets/the_goat_1773965885290.mov";
@@ -209,7 +208,7 @@ export const nations: NationData[] = [
         name: "Duke Basketball Nation",
         time: "30m",
         text: "COOPER FLAGG sits down for a candid conversation 🎙️💙 The future of college basketball is in Durham. Watch the full interview — you will NOT regret it. #GoDuke #CooperFlagg #DukeBlue",
-        video: dukeInterviewFullVid,
+        video: dukeInterview0Vid,
         likes: 7800,
         comments: 445,
         shares: 267,

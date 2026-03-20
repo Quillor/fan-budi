@@ -1,4 +1,3 @@
-import dukeInterviewFullVid from "@assets/Duke-Interview_1773965824899.mov";
 import dukeInterview0Vid from "@assets/Duke-Interview-0-20_1773965824899.mov";
 import wolfpackTDVid from "@assets/Wolfpack-touchdown_1773965885290.mp4";
 import wolfpackGoatVid from "@assets/the_goat_1773965885290.mov";
@@ -539,7 +538,7 @@ export const posts: Post[] = [
     verified: true,
     time: "30m",
     text: "COOPER FLAGG sits down for the full candid conversation 🎙️💙 From Cameron Indoor to the NBA — what it truly means to be a Blue Devil. Watch it all the way through. #GoDuke #CooperFlagg #DukeBlue #CameronCrazies",
-    video: dukeInterviewFullVid,
+    video: dukeInterview0Vid,
     likes: "7.8k",
     comments: "445",
     shares: "267",
