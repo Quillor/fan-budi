@@ -5,10 +5,13 @@ import { NationLeaderboard } from "@/components/NationLeaderboard";
 import { MessagesList } from "@/components/MessagesList";
 import { ChatThread } from "@/components/ChatThread";
 import { UserProfileCard } from "@/components/UserProfileCard";
+import { NationsSidebar } from "@/components/NationsSidebar";
+import { GamesSidebar } from "@/components/GamesSidebar";
 import { conversations, type Conversation } from "@/data/messagesData";
 import { notifications, type Notification } from "@/data/notificationsData";
 import { getProfileById } from "@/data/profiles";
 import { getAllGames, type FlatGame } from "@/data/games";
+import { getLeaderboard } from "@/data/leaderboard";
 import {
   Select,
   SelectTrigger,
@@ -62,7 +65,7 @@ function SubSectionTitle({ label }: { label: string }) {
 }
 
 type BadgeVariant = "athlete" | "mvp" | "sponsored" | "verified" | "default";
-type MediaType = "none" | "image";
+type MediaType = "none" | "image" | "video";
 
 function PostCardDemo() {
   const [badgeVariant, setBadgeVariant] = useState<BadgeVariant>("athlete");
@@ -100,7 +103,7 @@ function PostCardDemo() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {(["none", "image"] as MediaType[]).map((v) => (
+              {(["none", "image", "video"] as MediaType[]).map((v) => (
                 <SelectItem key={v} value={v}>{v}</SelectItem>
               ))}
             </SelectContent>
@@ -124,11 +127,60 @@ function PostCardDemo() {
           badges={[badgeMap[badgeVariant]]}
           body="Incredible atmosphere at PNC Arena tonight! Nothing beats the energy of Caniacs in full force. #LetsGoCanes 🔥🏒"
           imageSrc={mediaType === "image" ? "/figmaAssets/image-3-1.png" : undefined}
+          videoSrc={mediaType === "video" ? "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" : undefined}
           likesCount="1.2k"
           commentsCount="85"
           sharesCount="23"
           postId="demo-post"
         />
+      </div>
+    </ComponentBlock>
+  );
+}
+
+function PostComposerDemo() {
+  return (
+    <ComponentBlock title="PostComposer (inline preview)">
+      <div className="w-full max-w-[375px] border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden bg-white dark:bg-neutral-950">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 dark:border-neutral-800">
+          <div className="w-9 h-9 rounded-full overflow-hidden bg-neutral-200 dark:bg-neutral-700 flex-shrink-0">
+            <img src="/figmaAssets/fan-sofia-rodriguez.png" alt="User" className="w-full h-full object-cover" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-[14px] font-bold text-neutral-950 dark:text-white">Sofia Rodriguez</p>
+            <p className="text-[11px] text-neutral-400">Posting to Caniac Nation</p>
+          </div>
+        </div>
+        <div className="px-4 py-3">
+          <p className="text-[14px] text-neutral-400 dark:text-neutral-500 mb-3">What's on your mind?</p>
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {[
+              { icon: "fa-solid fa-users", label: "Nation", active: true },
+              { icon: "fa-solid fa-tag", label: "Tag", active: false },
+              { icon: "fa-solid fa-map-pin", label: "Location", active: false },
+              { icon: "fa-solid fa-tv", label: "Game", active: false },
+              { icon: "fa-solid fa-image", label: "Media", active: false },
+              { icon: "fa-solid fa-chart-bar", label: "Poll", active: false },
+            ].map((btn) => (
+              <span
+                key={btn.label}
+                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-semibold border ${
+                  btn.active
+                    ? "bg-red-50 border-red-200 text-red-600"
+                    : "bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400"
+                }`}
+              >
+                <i className={`${btn.icon} text-[10px]`} />
+                <span className="hidden sm:inline">{btn.label}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="flex items-center justify-end gap-2 px-4 py-2 border-t border-neutral-100 dark:border-neutral-800">
+          <button className="px-4 py-1.5 rounded-full bg-red-600 text-white text-[13px] font-semibold opacity-50 cursor-not-allowed">
+            Post
+          </button>
+        </div>
       </div>
     </ComponentBlock>
   );
@@ -405,12 +457,13 @@ function GameCardDemo() {
   type GameStatusFilter = "LIVE" | "TODAY" | "UPCOMING" | "FINAL";
   const [status, setStatus] = useState<GameStatusFilter>("LIVE");
   const [featured, setFeatured] = useState(true);
+  const [compact, setCompact] = useState(false);
 
   const allGames = getAllGames();
   const matchGame = allGames.find((g) => g.status === status) ?? allGames[0];
   if (!matchGame) return <ComponentBlock title="GameCard"><p className="text-neutral-400 text-sm">No game data available</p></ComponentBlock>;
   const demo = flatGameToDemo(matchGame);
-  demo.featured = featured;
+  demo.featured = featured && !compact;
   demo.isLive = status === "LIVE";
   if (!demo.isLive) {
     demo.left.score = undefined;
@@ -440,10 +493,12 @@ function GameCardDemo() {
           </Select>
           <ControlLabel>featured:</ControlLabel>
           <Switch checked={featured} onCheckedChange={setFeatured} data-testid="ds-gamecard-featured-switch" />
+          <ControlLabel>compact:</ControlLabel>
+          <Switch checked={compact} onCheckedChange={setCompact} data-testid="ds-gamecard-compact-switch" />
         </>
       }
     >
-      <div className="w-full max-w-[375px]">
+      <div className={compact ? "w-full max-w-[220px]" : "w-full max-w-[375px]"}>
         <DemoGameCard game={demo} />
       </div>
     </ComponentBlock>
@@ -533,12 +588,19 @@ function TeamCardDemo() {
 
 function NationLeaderboardDemo() {
   const [color, setColor] = useState("#CE1126");
+  const [highlightUser, setHighlightUser] = useState("none");
   const colors = [
     { label: "Canes Red", value: "#CE1126" },
     { label: "Duke Blue", value: "#003087" },
     { label: "Wolfpack Red", value: "#CC0000" },
     { label: "Lakers Purple", value: "#552583" },
     { label: "Warriors Blue", value: "#1D428A" },
+  ];
+
+  const entries = getLeaderboard("caniac-nation");
+  const userOptions = [
+    { label: "None", value: "none" },
+    ...entries.slice(0, 5).map((e) => ({ label: e.name, value: e.userId })),
   ];
 
   return (
@@ -562,11 +624,22 @@ function NationLeaderboardDemo() {
               ))}
             </SelectContent>
           </Select>
+          <ControlLabel>highlight user:</ControlLabel>
+          <Select value={highlightUser} onValueChange={setHighlightUser}>
+            <SelectTrigger className="h-7 text-xs w-[160px]" data-testid="ds-leaderboard-highlight-select">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {userOptions.map((u) => (
+                <SelectItem key={u.value} value={u.value}>{u.label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </>
       }
     >
       <div className="w-full max-w-[375px] border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden">
-        <NationLeaderboard nationId="caniac-nation" primaryColor={color} />
+        <NationLeaderboard nationId="caniac-nation" primaryColor={color} highlightUserId={highlightUser === "none" ? undefined : highlightUser} />
       </div>
     </ComponentBlock>
   );
@@ -599,6 +672,8 @@ function MessagesDemo() {
 function ProfileHeaderDemo() {
   const [following, setFollowing] = useState(false);
   const [profileId, setProfileId] = useState("jaccob-slavin");
+  const [showVerified, setShowVerified] = useState(true);
+  const [showBadge, setShowBadge] = useState(true);
 
   const profileOptions = [
     { id: "jaccob-slavin", label: "Jaccob Slavin (Athlete)" },
@@ -634,6 +709,10 @@ function ProfileHeaderDemo() {
           </Select>
           <ControlLabel>following:</ControlLabel>
           <Switch checked={following} onCheckedChange={setFollowing} data-testid="ds-profile-following-switch" />
+          <ControlLabel>verified:</ControlLabel>
+          <Switch checked={showVerified} onCheckedChange={setShowVerified} data-testid="ds-profile-verified-switch" />
+          <ControlLabel>badge:</ControlLabel>
+          <Switch checked={showBadge} onCheckedChange={setShowBadge} data-testid="ds-profile-badge-switch" />
         </>
       }
     >
@@ -671,8 +750,8 @@ function ProfileHeaderDemo() {
           </div>
           <div className="flex items-center gap-1.5 mb-0.5">
             <span className="text-[16px] font-bold text-neutral-950 dark:text-white">{profile.name}</span>
-            {profile.verified && <i className="fa-solid fa-circle-check text-[14px] text-red-600" />}
-            {profile.badge && (
+            {showVerified && profile.verified && <i className="fa-solid fa-circle-check text-[14px] text-red-600" />}
+            {showBadge && profile.badge && (
               <span className="text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 px-2 py-0.5 rounded-full">
                 {profile.badge}
               </span>
@@ -767,6 +846,14 @@ function SearchDemo() {
 
 function NationCardDemo() {
   const [joined, setJoined] = useState(false);
+  const [primaryColor, setPrimaryColor] = useState("#CE1126");
+  const colorOptions = [
+    { label: "Canes Red", value: "#CE1126" },
+    { label: "Duke Blue", value: "#003087" },
+    { label: "Wolfpack Red", value: "#CC0000" },
+    { label: "Lakers Purple", value: "#552583" },
+    { label: "Warriors Blue", value: "#1D428A" },
+  ];
 
   return (
     <ComponentBlock
@@ -775,6 +862,22 @@ function NationCardDemo() {
         <>
           <ControlLabel>joined:</ControlLabel>
           <Switch checked={joined} onCheckedChange={setJoined} data-testid="ds-nationcard-joined-switch" />
+          <ControlLabel>primary color:</ControlLabel>
+          <Select value={primaryColor} onValueChange={setPrimaryColor}>
+            <SelectTrigger className="h-7 text-xs w-[140px]" data-testid="ds-nationcard-color-select">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {colorOptions.map((c) => (
+                <SelectItem key={c.value} value={c.value}>
+                  <span className="flex items-center gap-2">
+                    <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: c.value }} />
+                    {c.label}
+                  </span>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </>
       }
     >
@@ -784,7 +887,7 @@ function NationCardDemo() {
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: "url(/figmaAssets/image-3-1.png)" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${primaryColor}cc 0%, ${primaryColor}44 40%, transparent 100%)` }} />
           <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white/80 bg-white flex-shrink-0">
@@ -823,19 +926,34 @@ function NationCardDemo() {
 }
 
 function PlayClipDemo() {
+  const [muted, setMuted] = useState(true);
+  const [active, setActive] = useState(true);
+
   return (
-    <ComponentBlock title="PlayClip (Vertical Video Card)">
+    <ComponentBlock
+      title="ClipCard (Vertical Video)"
+      controls={
+        <>
+          <ControlLabel>muted:</ControlLabel>
+          <Switch checked={muted} onCheckedChange={setMuted} data-testid="ds-clip-muted-switch" />
+          <ControlLabel>active:</ControlLabel>
+          <Switch checked={active} onCheckedChange={setActive} data-testid="ds-clip-active-switch" />
+        </>
+      }
+    >
       <div className="flex gap-3">
-        <div className="relative w-[180px] h-[320px] rounded-xl overflow-hidden bg-neutral-900 flex-shrink-0 border border-neutral-200 dark:border-neutral-800">
+        <div className={`relative w-[180px] h-[320px] rounded-xl overflow-hidden bg-neutral-900 flex-shrink-0 border ${active ? "border-red-500 ring-2 ring-red-500/30" : "border-neutral-200 dark:border-neutral-800"}`}>
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-14 h-14 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-7 h-7 text-white fill-white ml-1" aria-hidden>
-                <polygon points="5,3 19,12 5,21" />
-              </svg>
+          {!active && (
+            <div className="absolute inset-0 flex items-center justify-center z-[5]">
+              <div className="w-14 h-14 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center">
+                <svg viewBox="0 0 24 24" className="w-7 h-7 text-white fill-white ml-1" aria-hidden>
+                  <polygon points="5,3 19,12 5,21" />
+                </svg>
+              </div>
             </div>
-          </div>
-          <div className="absolute top-3 left-3 right-3 flex items-center gap-2">
+          )}
+          <div className="absolute top-3 left-3 right-3 flex items-center gap-2 z-10">
             <div className="w-8 h-8 rounded-full bg-neutral-600 overflow-hidden border border-white/30">
               <img src="/figmaAssets/logo-caniac-nation.png" alt="" className="w-full h-full object-cover" />
             </div>
@@ -843,10 +961,10 @@ function PlayClipDemo() {
               <span className="text-white text-[12px] font-semibold drop-shadow truncate block">Caniac Nation</span>
             </div>
           </div>
-          <div className="absolute bottom-3 left-3 right-10">
+          <div className="absolute bottom-3 left-3 right-10 z-10">
             <p className="text-white text-[11px] drop-shadow leading-snug line-clamp-2">Storm surge celebration after the OT win! 🏒🔥</p>
           </div>
-          <div className="absolute bottom-12 right-2 flex flex-col items-center gap-3">
+          <div className="absolute bottom-12 right-2 flex flex-col items-center gap-3 z-10">
             <div className="flex flex-col items-center gap-0.5">
               <div className="w-9 h-9 rounded-full bg-black/30 backdrop-blur flex items-center justify-center">
                 <svg viewBox="0 0 24 24" width={20} height={20} stroke="white" strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -870,43 +988,18 @@ function PlayClipDemo() {
               </div>
               <span className="text-white text-[10px] font-semibold drop-shadow">54</span>
             </div>
-          </div>
-        </div>
-        <div className="relative w-[180px] h-[320px] rounded-xl overflow-hidden bg-neutral-800 flex-shrink-0 border border-neutral-200 dark:border-neutral-800">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80" />
-          <div className="absolute inset-0 flex items-center justify-center opacity-30">
-            <i className="fa-solid fa-play text-white text-[40px]" />
-          </div>
-          <div className="absolute top-3 left-3 right-3 flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-neutral-600 overflow-hidden border border-white/30">
-              <img src="/figmaAssets/logo-duke-basketball.png" alt="" className="w-full h-full object-cover" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <span className="text-white text-[12px] font-semibold drop-shadow truncate block">Duke Basketball</span>
-            </div>
-          </div>
-          <div className="absolute bottom-3 left-3 right-10">
-            <p className="text-white text-[11px] drop-shadow leading-snug line-clamp-2">Exclusive post-game interview with Coach K 🏀</p>
-          </div>
-          <div className="absolute bottom-12 right-2 flex flex-col items-center gap-3">
             <div className="flex flex-col items-center gap-0.5">
               <div className="w-9 h-9 rounded-full bg-black/30 backdrop-blur flex items-center justify-center">
-                <svg viewBox="0 0 24 24" width={20} height={20} stroke="white" strokeWidth={1.8} fill="none">
-                  <path d="M6 9H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3" />
-                  <path d="M18 9h3a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3" />
-                  <path d="M6 4h12v9a6 6 0 0 1-12 0V4z" />
-                  <path d="M9 21h6" /><path d="M12 17v4" />
-                </svg>
+                <i className={`fa-solid ${muted ? "fa-volume-xmark" : "fa-volume-high"} text-white text-[14px]`} />
               </div>
-              <span className="text-white text-[10px] font-semibold drop-shadow">891</span>
-            </div>
-            <div className="flex flex-col items-center gap-0.5">
-              <div className="w-9 h-9 rounded-full bg-black/30 backdrop-blur flex items-center justify-center">
-                <i className="fa-regular fa-comment text-white text-[16px]" />
-              </div>
-              <span className="text-white text-[10px] font-semibold drop-shadow">42</span>
+              <span className="text-white text-[9px] font-medium drop-shadow">{muted ? "Unmute" : "Mute"}</span>
             </div>
           </div>
+          {active && (
+            <div className="absolute top-3 right-3 z-10">
+              <span className="px-2 py-0.5 rounded-full bg-red-600 text-white text-[9px] font-bold uppercase tracking-wide">Playing</span>
+            </div>
+          )}
         </div>
       </div>
     </ComponentBlock>
@@ -936,54 +1029,17 @@ function NavigationDemo() {
             </div>
           </div>
         </div>
-        <div className="flex gap-3 overflow-hidden">
-          <div className="flex flex-col gap-1">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Nations Sidebar (snippet)</p>
-            <div className="w-[280px] border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden" style={{ height: "200px" }}>
-              <div className="flex items-center px-4 h-10 border-b border-neutral-100 dark:border-neutral-800">
-                <span className="text-red-600 dark:text-red-500 uppercase" style={{ fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)", fontSize: "30px", fontWeight: 600, letterSpacing: "-0.3px" }}>NATIONS</span>
-              </div>
-              <div className="flex flex-col pl-1 pr-2 py-1">
-                {[
-                  { name: "Caniac Nation", league: "NHL", avatar: "/figmaAssets/logo-caniac-nation.png" },
-                  { name: "Wolfpack Football", league: "ACC", avatar: "/figmaAssets/logo-wolfpack-football.png" },
-                  { name: "Duke Basketball", league: "ACC", avatar: "/figmaAssets/logo-duke-basketball.png" },
-                ].map((t) => (
-                  <div key={t.name} className="flex items-center w-full pl-3 pr-2 py-1.5 gap-2 rounded hover:bg-neutral-50 dark:hover:bg-neutral-900 cursor-pointer transition-colors">
-                    <div className="relative flex-shrink-0 w-7 h-7 rounded-full overflow-hidden bg-neutral-100 dark:bg-neutral-800">
-                      <img src={t.avatar} alt={t.name} className="absolute inset-0 w-full h-full object-cover" />
-                    </div>
-                    <div className="flex flex-col flex-1 min-w-0">
-                      <span className="uppercase text-neutral-950 dark:text-white text-[18px] font-semibold leading-[1.2] truncate" style={{ fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)", letterSpacing: "-0.36px" }}>{t.name}</span>
-                      <span className="text-neutral-500 dark:text-neutral-400 text-[13px] font-normal">{t.league}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
+        <div className="flex gap-3 overflow-x-auto">
+          <div className="flex flex-col gap-1 flex-shrink-0">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Nations Sidebar (real component)</p>
+            <div className="w-[280px] border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden" style={{ maxHeight: "320px", overflowY: "auto" }}>
+              <NationsSidebar />
             </div>
           </div>
-          <div className="flex flex-col gap-1">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Games Sidebar (snippet)</p>
-            <div className="w-[280px] border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden" style={{ height: "200px" }}>
-              <div className="flex items-center px-4 h-10 border-b border-neutral-100 dark:border-neutral-800">
-                <span className="text-red-600 dark:text-red-500 uppercase" style={{ fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)", fontSize: "30px", fontWeight: 600, letterSpacing: "-0.3px" }}>GAMES</span>
-              </div>
-              <div className="px-2.5 py-2.5">
-                <div className="flex items-center bg-neutral-100 dark:bg-neutral-800 rounded-[10px] p-[3px] w-full">
-                  {["Past", "Today", "Upcoming"].map((tab, i) => (
-                    <button
-                      key={tab}
-                      className={`flex-1 text-[14px] font-semibold py-1 px-2 rounded-[10px] transition-all whitespace-nowrap ${
-                        i === 1
-                          ? "bg-white dark:bg-neutral-700 text-neutral-950 dark:text-white shadow-sm"
-                          : "text-neutral-500 dark:text-neutral-400"
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  ))}
-                </div>
-              </div>
+          <div className="flex flex-col gap-1 flex-shrink-0">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Games Sidebar (real component)</p>
+            <div className="w-[280px] border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden" style={{ maxHeight: "320px", overflowY: "auto" }}>
+              <GamesSidebar />
             </div>
           </div>
         </div>
@@ -1002,6 +1058,7 @@ export function AppComponentsSection() {
 
       <SubSectionTitle label="Feed" />
       <PostCardDemo />
+      <PostComposerDemo />
       <PostCardTextOnly />
 
       <SubSectionTitle label="Play" />
