@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useParams, useLocation } from "wouter";
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
@@ -117,11 +117,29 @@ function NationRankingsTab({ profileId }: { profileId: string }) {
 function ProfileCenter({ profile }: { profile: Profile }) {
   const [following, setFollowing] = useState(() => followStore.isFollowing(profile.id));
   const [activeTab, setActiveTab] = useState<"posts" | "replies" | "media" | "rankings">("posts");
+  const [showHeaderName, setShowHeaderName] = useState(false);
   const [, navigate] = useLocation();
+  const nameRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     return subscribeToFollow(() => setFollowing(followStore.isFollowing(profile.id)));
   }, [profile.id]);
+
+  const handleScroll = useCallback(() => {
+    if (!nameRef.current || !scrollRef.current) return;
+    const nameRect = nameRef.current.getBoundingClientRect();
+    const scrollRect = scrollRef.current.getBoundingClientRect();
+    const headerBottom = scrollRect.top + 48;
+    setShowHeaderName(nameRect.bottom < headerBottom);
+  }, []);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.addEventListener("scroll", handleScroll, { passive: true });
+    return () => el.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
 
   const handleFollow = () => followStore.toggle(profile.id);
 
@@ -135,17 +153,26 @@ function ProfileCenter({ profile }: { profile: Profile }) {
     : "w-full h-[200px] bg-neutral-200";
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto">
+    <div ref={scrollRef} className="flex flex-col h-full overflow-y-auto">
       {/* Sticky header bar */}
       <div className="sticky top-0 z-10 bg-white dark:bg-neutral-950 border-b border-neutral-100 dark:border-neutral-800 flex items-center justify-between px-4 h-12 flex-shrink-0">
         <button
           onClick={() => window.history.back()}
           className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+          data-testid="button-back"
         >
           <i className="fa-solid fa-chevron-left text-[13px] text-neutral-800 dark:text-white" />
         </button>
-        <span className="text-[14px] font-bold text-neutral-950 dark:text-white">{profile.name}</span>
-        <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+        <span
+          className={`text-[14px] font-bold text-neutral-950 dark:text-white transition-opacity duration-200 ${showHeaderName ? "opacity-100" : "opacity-0"}`}
+          data-testid="text-header-name"
+        >
+          {profile.name}
+        </span>
+        <button
+          className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+          data-testid="button-more"
+        >
           <i className="fa-solid fa-ellipsis text-[14px] text-neutral-800 dark:text-white" />
         </button>
       </div>
@@ -187,7 +214,7 @@ function ProfileCenter({ profile }: { profile: Profile }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 mb-0.5">
+        <div ref={nameRef} className="flex items-center gap-1.5 mb-0.5">
           <span className="text-[16px] font-bold text-neutral-950 dark:text-white">{profile.name}</span>
           {profile.verified && <i className="fa-solid fa-circle-check text-[14px] text-red-600" />}
           {profile.badge && (
