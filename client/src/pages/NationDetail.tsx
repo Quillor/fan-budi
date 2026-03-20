@@ -13,6 +13,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getNationById } from "@/data/nations";
 import { NationGamesTab } from "@/components/NationGamesTab";
 import { NationRosterTab } from "@/components/NationRosterTab";
+import { NationLeaderboard } from "@/components/NationLeaderboard";
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
 import { GamesSidebar } from "@/components/GamesSidebar";
@@ -236,10 +237,7 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
       )}
 
       {activeTab === 3 && (
-        <div className="flex flex-col items-center justify-center py-16 gap-3 text-neutral-400">
-          <TrophyIcon className="w-12 h-12 opacity-30" />
-          <p className="text-sm font-medium">Leaderboard coming soon</p>
-        </div>
+        <NationLeaderboard nationId={nation.id} primaryColor={nation.primaryColor} />
       )}
 
       {activeTab === 4 && (

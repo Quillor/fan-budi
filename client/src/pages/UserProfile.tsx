@@ -8,6 +8,7 @@ import { getProfileById, Profile, ProfilePost } from "@/data/profiles";
 import { followStore, subscribeToFollow } from "@/store/followStore";
 import { PostCard } from "@/components/PostCard";
 import { TrophyIcon } from "lucide-react";
+import { getUserRankings, formatPoints, UserRanking } from "@/data/leaderboard";
 
 /* ─── Map badge string → PostCard variant ─────────────────────── */
 const BADGE_VARIANT = {
@@ -40,6 +41,67 @@ function ProfilePostCard({ post, profile }: { post: ProfilePost; profile: Profil
       commentsCount={post.comments}
       sharesCount="0"
     />
+  );
+}
+
+/* ─── Nation leaderboard rankings strip ─── */
+function NationRankings({ profileId }: { profileId: string }) {
+  const [, navigate] = useLocation();
+  const rankings = getUserRankings(profileId);
+
+  if (rankings.length === 0) return null;
+
+  const RANK_MEDAL = ["🥇", "🥈", "🥉"];
+
+  return (
+    <div className="border-t border-neutral-100 dark:border-neutral-800 pt-3 pb-1">
+      <div className="flex items-center gap-1.5 mb-2">
+        <TrophyIcon className="w-3.5 h-3.5 text-amber-500" />
+        <span className="text-[12px] font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+          Nation Rankings
+        </span>
+      </div>
+      <div className="flex flex-col gap-1.5">
+        {rankings.map((r) => (
+          <button
+            key={r.nationId}
+            onClick={() => navigate(`/nation/${r.nationId}`)}
+            className="flex items-center gap-2.5 w-full text-left rounded-xl px-2 py-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors"
+          >
+            {/* Nation logo */}
+            <div
+              className="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center overflow-hidden"
+              style={{ backgroundColor: r.primaryColor + "22" }}
+            >
+              <img
+                src={r.nationLogo}
+                alt={r.nationName}
+                className="w-5 h-5 object-contain"
+                onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+              />
+            </div>
+
+            {/* Nation name */}
+            <span className="flex-1 text-[12px] font-medium text-neutral-700 dark:text-neutral-300 truncate">
+              {r.nationName}
+            </span>
+
+            {/* Rank + points */}
+            <div className="flex items-center gap-1.5 flex-shrink-0">
+              <span className="text-[14px] leading-none">
+                {r.rank <= 3 ? RANK_MEDAL[r.rank - 1] : `#${r.rank}`}
+              </span>
+              <span
+                className="text-[11px] font-bold"
+                style={{ color: r.primaryColor }}
+              >
+                {formatPoints(r.points)}
+              </span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -155,6 +217,8 @@ function ProfileCenter({ profile }: { profile: Profile }) {
             </div>
           ))}
         </div>
+
+        <NationRankings profileId={profile.id} />
       </div>
 
       {/* Tabs */}
