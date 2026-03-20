@@ -174,25 +174,43 @@ function GameCard({
 /* ─── Mobile feed ─── */
 function MobileGamesFeed({ onGameClick }: { onGameClick: (id: string) => void }) {
   const [activeLeague, setActiveLeague] = useState("All");
+  const [timePeriod, setTimePeriod] = useState<TimePeriod>("today");
   const all = getAllGames();
-  const filtered = activeLeague === "All" ? all : all.filter((g) => g.league === activeLeague);
+  const byTime   = filterByTime(all, timePeriod);
+  const filtered = activeLeague === "All" ? byTime : byTime.filter((g) => g.league === activeLeague);
   const live = filtered.filter((g) => g.status === "LIVE");
-  const upcoming = filtered.filter((g) => g.status === "TODAY" || g.status === "UPCOMING");
-  const past = filtered.filter((g) => g.status === "FINAL");
+  const rest = filtered.filter((g) => g.status !== "LIVE");
 
   return (
     <div className="flex flex-col w-full min-h-full bg-white dark:bg-neutral-950">
       {/* Header */}
       <div className="sticky top-0 z-20 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-4 py-3">
         <h1
-          className="text-[32px] font-black text-neutral-950 dark:text-white leading-none uppercase"
+          className="text-[32px] font-black text-neutral-950 dark:text-white leading-none uppercase mb-2"
           style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica, sans-serif" }}
         >
           Games
         </h1>
 
+        {/* Time-period tabs */}
+        <div className="flex bg-neutral-100 dark:bg-neutral-800 rounded-[10px] p-[3px] w-full mb-2">
+          {TIME_TABS.map(({ key, label }) => (
+            <button
+              key={key}
+              onClick={() => setTimePeriod(key)}
+              className={`flex-1 text-[13px] font-semibold py-1.5 rounded-[8px] transition-all ${
+                timePeriod === key
+                  ? "bg-white dark:bg-neutral-700 text-neutral-950 dark:text-white shadow-sm"
+                  : "text-neutral-500 dark:text-neutral-400"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
         {/* League filter pills */}
-        <div className="flex gap-2 mt-2 overflow-x-auto pb-1 scrollbar-hide">
+        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
           {LEAGUES.map((l) => (
             <button
               key={l}
@@ -210,7 +228,7 @@ function MobileGamesFeed({ onGameClick }: { onGameClick: (id: string) => void })
       </div>
 
       <div className="flex flex-col gap-6 px-4 py-4">
-        {live.length > 0 && (
+        {timePeriod === "today" && live.length > 0 && (
           <section>
             <h3 className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-3 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
@@ -221,65 +239,126 @@ function MobileGamesFeed({ onGameClick }: { onGameClick: (id: string) => void })
             </div>
           </section>
         )}
-        {upcoming.length > 0 && (
+        {rest.length > 0 && (
           <section>
-            <h3 className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-3">Upcoming</h3>
+            {timePeriod === "today" && live.length > 0 && (
+              <h3 className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-3">Today's Games</h3>
+            )}
             <div className="flex flex-col gap-3">
-              {upcoming.map((g) => <GameCard key={g.id} game={g} onClick={() => onGameClick(g.id)} />)}
+              {rest.map((g) => <GameCard key={g.id} game={g} onClick={() => onGameClick(g.id)} />)}
             </div>
           </section>
         )}
-        {past.length > 0 && (
-          <section>
-            <h3 className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-3">Recent Results</h3>
-            <div className="flex flex-col gap-3">
-              {past.map((g) => <GameCard key={g.id} game={g} onClick={() => onGameClick(g.id)} />)}
-            </div>
-          </section>
+        {filtered.length === 0 && (
+          <div className="flex flex-col items-center justify-center py-16 gap-2 text-neutral-400">
+            <i className="fa-regular fa-calendar text-[28px] opacity-40" />
+            <p className="text-sm">No games for this selection</p>
+          </div>
         )}
       </div>
     </div>
   );
 }
 
+type TimePeriod = "today" | "upcoming" | "past";
+const TIME_TABS: { key: TimePeriod; label: string }[] = [
+  { key: "today",    label: "Today" },
+  { key: "upcoming", label: "Upcoming" },
+  { key: "past",     label: "Past" },
+];
+
+function filterByTime(games: ReturnType<typeof getAllGames>, period: TimePeriod) {
+  if (period === "today")    return games.filter((g) => g.status === "LIVE" || g.status === "TODAY");
+  if (period === "upcoming") return games.filter((g) => g.status === "UPCOMING");
+  return games.filter((g) => g.status === "FINAL");
+}
+
 /* ─── Desktop grid feed ─── */
 function DesktopGamesFeed({ onGameClick }: { onGameClick: (id: string) => void }) {
   const [activeLeague, setActiveLeague] = useState("All");
+  const [timePeriod, setTimePeriod] = useState<TimePeriod>("today");
   const all = getAllGames();
-  const filtered = activeLeague === "All" ? all : all.filter((g) => g.league === activeLeague);
+
+  const byTime   = filterByTime(all, timePeriod);
+  const filtered = activeLeague === "All" ? byTime : byTime.filter((g) => g.league === activeLeague);
+
+  const live = filtered.filter((g) => g.status === "LIVE");
+  const rest = filtered.filter((g) => g.status !== "LIVE");
 
   return (
     <div className="flex flex-col w-full h-full overflow-y-auto bg-white dark:bg-neutral-950">
       {/* Sticky header */}
-      <div className="sticky top-0 z-10 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-6 py-3 flex items-center justify-between">
-        <h1
-          className="text-[28px] font-black text-neutral-950 dark:text-white uppercase leading-none"
-          style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica, sans-serif" }}
-        >
-          Games
-        </h1>
-        <div className="flex gap-2">
-          {LEAGUES.map((l) => (
+      <div className="sticky top-0 z-10 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-6 pt-3 pb-0">
+        <div className="flex items-center justify-between mb-3">
+          <h1
+            className="text-[28px] font-black text-neutral-950 dark:text-white uppercase leading-none"
+            style={{ fontFamily: "'Sofia Sans Extra Condensed', Helvetica, sans-serif" }}
+          >
+            Games
+          </h1>
+          <div className="flex gap-2">
+            {LEAGUES.map((l) => (
+              <button
+                key={l}
+                onClick={() => setActiveLeague(l)}
+                className={`text-[11px] font-bold px-3 py-1.5 rounded-full transition-colors ${
+                  activeLeague === l
+                    ? "bg-red-600 text-white"
+                    : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
+                }`}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
+        </div>
+        {/* Time-period segmented tabs */}
+        <div className="flex bg-neutral-100 dark:bg-neutral-800 rounded-[10px] p-[3px] w-full">
+          {TIME_TABS.map(({ key, label }) => (
             <button
-              key={l}
-              onClick={() => setActiveLeague(l)}
-              className={`text-[11px] font-bold px-3 py-1.5 rounded-full transition-colors ${
-                activeLeague === l
-                  ? "bg-red-600 text-white"
-                  : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
+              key={key}
+              onClick={() => setTimePeriod(key)}
+              className={`flex-1 text-[13px] font-semibold py-1.5 rounded-[8px] transition-all ${
+                timePeriod === key
+                  ? "bg-white dark:bg-neutral-700 text-neutral-950 dark:text-white shadow-sm"
+                  : "text-neutral-500 dark:text-neutral-400"
               }`}
             >
-              {l}
+              {label}
             </button>
           ))}
         </div>
+        <div className="h-3" />
       </div>
 
-      {/* 2-column grid */}
-      <div className="p-5 grid grid-cols-2 gap-4">
-        {filtered.map((g) => (
-          <GameCard key={g.id} game={g} onClick={() => onGameClick(g.id)} />
-        ))}
+      {/* Game grid */}
+      <div className="p-5 flex flex-col gap-6">
+        {timePeriod === "today" && live.length > 0 && (
+          <section>
+            <h3 className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" /> Live Now
+            </h3>
+            <div className="grid grid-cols-2 gap-4">
+              {live.map((g) => <GameCard key={g.id} game={g} onClick={() => onGameClick(g.id)} />)}
+            </div>
+          </section>
+        )}
+        {rest.length > 0 && (
+          <section>
+            {timePeriod === "today" && live.length > 0 && (
+              <h3 className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-3">Today's Games</h3>
+            )}
+            <div className="grid grid-cols-2 gap-4">
+              {rest.map((g) => <GameCard key={g.id} game={g} onClick={() => onGameClick(g.id)} />)}
+            </div>
+          </section>
+        )}
+        {filtered.length === 0 && (
+          <div className="flex flex-col items-center justify-center py-20 gap-2 text-neutral-400">
+            <i className="fa-regular fa-calendar text-[32px] opacity-40" />
+            <p className="text-sm">No games for this selection</p>
+          </div>
+        )}
       </div>
     </div>
   );

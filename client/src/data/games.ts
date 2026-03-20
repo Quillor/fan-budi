@@ -491,19 +491,143 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Dale Hawerchuk", title: "Jets Legend · HoF 2001", avatar: C("dale-hawerchuk") },
       ],
     },
+    {
+      id: "cgy-5",
+      status: "UPCOMING",
+      statusDetail: "WED · 9:30 PM ET",
+      homeTeam: { name: "Flames", abbreviation: "CGY", logo: NHL("cgy"), primaryColor: "#C8102E", record: "34-27-9" },
+      awayTeam: { name: "Wild", abbreviation: "MIN", logo: NHL("min"), primaryColor: "#154734", record: "37-24-9" },
+      venue: "Scotiabank Saddledome · Calgary, AB",
+      commentators: [
+        { name: "Al MacInnis", title: "Flames Legend · HoF 2007", avatar: C("al-macinnis") },
+        { name: "Neal Broten", title: "Wild Legend · HoF 2000", avatar: NHL_HS(3764) },
+      ],
+    },
+  ],
+
+  "caniac-nation-extra": [
+    {
+      id: "car-5",
+      status: "FINAL",
+      statusDetail: "FINAL · W 5–2",
+      homeTeam: { name: "Hurricanes", abbreviation: "CAR", logo: NHL("car"), primaryColor: "#CE1126", record: "39-24-8", score: 5 },
+      awayTeam: { name: "Lightning", abbreviation: "TB", logo: NHL("tb"), primaryColor: "#002868", record: "36-27-8", score: 2 },
+      venue: "PNC Arena · Raleigh, NC",
+      commentators: [
+        { name: "Ron Francis", title: "Canes Legend · HoF 2007", avatar: C("ron-francis") },
+        { name: "Martin St. Louis", title: "Lightning Legend · HoF 2018", avatar: NHL_HS(883) },
+      ],
+    },
+    {
+      id: "car-6",
+      status: "UPCOMING",
+      statusDetail: "THU · 7:00 PM ET",
+      homeTeam: { name: "Panthers", abbreviation: "FLA", logo: NHL("fla"), primaryColor: "#041E42", record: "44-17-9" },
+      awayTeam: { name: "Hurricanes", abbreviation: "CAR", logo: NHL("car"), primaryColor: "#CE1126", record: "39-24-8" },
+      venue: "Amerant Bank Arena · Sunrise, FL",
+      commentators: [
+        { name: "Bill Lindsay", title: "Panthers Legend · '96 Finals", avatar: NHL_HS(4145) },
+        { name: "Glen Wesley", title: "Canes Legend · '99 Cup Run", avatar: C("glen-wesley") },
+      ],
+    },
+  ],
+
+  "laker-nation-extra": [
+    {
+      id: "lal-5",
+      status: "FINAL",
+      statusDetail: "FINAL · W 118–104",
+      homeTeam: { name: "Lakers", abbreviation: "LAL", logo: NBA("lal"), primaryColor: "#552583", record: "35-27", score: 118 },
+      awayTeam: { name: "Nets", abbreviation: "BKN", logo: NBA("bkn"), primaryColor: "#000000", record: "18-43", score: 104 },
+      venue: "Crypto.com Arena · Los Angeles, CA",
+      commentators: [
+        { name: "Jerry West", title: "Lakers Legend · HoF 1980", avatar: NBA_HS(4151) },
+        { name: "Julius Erving", title: "Nets Legend · HoF 1993", avatar: NBA_HS(4149) },
+      ],
+    },
+    {
+      id: "lal-6",
+      status: "UPCOMING",
+      statusDetail: "FRI · 10:00 PM ET",
+      homeTeam: { name: "Lakers", abbreviation: "LAL", logo: NBA("lal"), primaryColor: "#552583", record: "35-27" },
+      awayTeam: { name: "Thunder", abbreviation: "OKC", logo: NBA("okc"), primaryColor: "#007AC1", record: "52-9" },
+      venue: "Crypto.com Arena · Los Angeles, CA",
+      commentators: [
+        { name: "Shaquille O'Neal", title: "Lakers Legend · HoF 2016", avatar: NBA_HS(614) },
+        { name: "Kevin Durant", title: "Thunder Legend · MVP 2014", avatar: NBA_HS(201142) },
+      ],
+    },
+  ],
+
+  "duke-extra": [
+    {
+      id: "duk-5",
+      status: "FINAL",
+      statusDetail: "FINAL · W 91–78",
+      homeTeam: { name: "Blue Devils", abbreviation: "DUKE", logo: NCAA("150"), primaryColor: "#003087", record: "23-8", score: 91 },
+      awayTeam: { name: "Demon Deacons", abbreviation: "WAKE", logo: NCAA("154"), primaryColor: "#9E7E38", record: "12-18", score: 78 },
+      venue: "Cameron Indoor Stadium · Durham, NC",
+      commentators: [
+        { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(336) },
+        { name: "Muggsy Bogues", title: "Demon Deacons Legend", avatar: NBA_HS(434) },
+      ],
+    },
+    {
+      id: "duk-6",
+      status: "UPCOMING",
+      statusDetail: "SUN · 6:00 PM ET",
+      homeTeam: { name: "Blue Devils", abbreviation: "DUKE", logo: NCAA("150"), primaryColor: "#003087", record: "23-8" },
+      awayTeam: { name: "Fighting Irish", abbreviation: "ND", logo: NCAA("87"), primaryColor: "#0C2340", record: "17-14" },
+      venue: "Cameron Indoor Stadium · Durham, NC",
+      commentators: [
+        { name: "Shane Battier", title: "Blue Devils Legend · 2001 Champ", avatar: NBA_HS(9508) },
+        { name: "Austin Carr", title: "Notre Dame Legend · HoF 1984", avatar: NBA_HS(4137) },
+      ],
+    },
+  ],
+
+  "clemson-extra": [
+    {
+      id: "cle-5",
+      status: "FINAL",
+      statusDetail: "FINAL · W 38–21",
+      homeTeam: { name: "Tigers", abbreviation: "CLEM", logo: NCAA("228"), primaryColor: "#F66733", record: "10-3", score: 38 },
+      awayTeam: { name: "Tar Heels", abbreviation: "UNC", logo: NCAA("153"), primaryColor: "#4B9CD3", record: "7-6", score: 21 },
+      venue: "Memorial Stadium · Clemson, SC",
+      commentators: [
+        { name: "CJ Spiller", title: "Tigers Legend · 2010 Heisman Finalist", avatar: NFL_HS(13203) },
+        { name: "Lawrence Taylor", title: "UNC Legend · NFL HoF 1999", avatar: C("lawrence-taylor") },
+      ],
+    },
+    {
+      id: "cle-6",
+      status: "UPCOMING",
+      statusDetail: "SAT · 3:30 PM ET",
+      homeTeam: { name: "Tigers", abbreviation: "CLEM", logo: NCAA("228"), primaryColor: "#F66733", record: "10-3" },
+      awayTeam: { name: "Volunteers", abbreviation: "TENN", logo: NCAA("2633"), primaryColor: "#FF8200", record: "9-3" },
+      venue: "Memorial Stadium · Clemson, SC",
+      commentators: [
+        { name: "Brian Dawkins", title: "Tigers Legend · NFL HoF 2018", avatar: NFL_HS(978) },
+        { name: "Peyton Manning", title: "Volunteers Legend · NFL HoF 2021", avatar: NFL_HS(1784) },
+      ],
+    },
   ],
 };
 
 const nationLeague: Record<string, string> = {
   "caniac-nation": "NHL",
   "calgary-flames": "NHL",
+  "caniac-nation-extra": "NHL",
   "warrior-nation": "NBA",
   "laker-nation": "NBA",
+  "laker-nation-extra": "NBA",
   "duke-basketball-nation": "CBB",
   "tarheel-nation": "CBB",
+  "duke-extra": "CBB",
   "wolfpack-football-nation": "CFB",
   "clemson-nation": "CFB",
   "hokie-nation": "CFB",
+  "clemson-extra": "CFB",
 };
 
 export interface FlatGame extends NationGame {

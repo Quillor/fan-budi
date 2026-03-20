@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { getAllGames, FlatGame } from "@/data/games";
 
-const tabs = ["Recent", "Today", "Upcoming"];
+const tabs = ["Today", "Upcoming", "Past"];
 
 interface TeamSide {
   logo: string;
@@ -23,105 +24,44 @@ interface GameCardData {
   liveText?: string;
 }
 
-const ESPN_NHL = (id: number) => `https://a.espncdn.com/i/headshots/nhl/players/full/${id}.png`;
-const ESPN_NFL = (id: number) => `https://a.espncdn.com/i/headshots/nfl/players/full/${id}.png`;
-const NBA_CDN  = (id: number) => `https://cdn.nba.com/headshots/nba/latest/1040x760/${id}.png`;
+function flatGameToCardData(game: FlatGame): GameCardData {
+  const isLive = game.status === "LIVE";
+  return {
+    featured: isLive,
+    left: {
+      logo: game.homeTeam.logo,
+      name: game.homeTeam.abbreviation,
+      record: game.homeTeam.record,
+      player: game.commentators[0].name,
+      avatar: game.commentators[0].avatar,
+      score: game.homeTeam.score !== undefined ? String(game.homeTeam.score) : undefined,
+      teamColor: game.homeTeam.primaryColor,
+      align: "left",
+    },
+    right: {
+      logo: game.awayTeam.logo,
+      name: game.awayTeam.abbreviation,
+      record: game.awayTeam.record,
+      player: game.commentators[1].name,
+      avatar: game.commentators[1].avatar,
+      score: game.awayTeam.score !== undefined ? String(game.awayTeam.score) : undefined,
+      teamColor: game.awayTeam.primaryColor,
+      align: "right",
+    },
+    footerTime: game.statusDetail,
+    isLive,
+    liveText: isLive ? "LIVE" : undefined,
+  };
+}
 
-const games: GameCardData[] = [
-  // Card 1 — Featured LIVE: Flames vs Hurricanes
-  {
-    featured: true,
-    left: {
-      logo: "/figmaAssets/game-logo-flames.png",
-      name: "FLAMES",
-      player: "Jarome Iginla",
-      avatar: ESPN_NHL(401),
-      score: "2",
-      teamColor: "#faaf19",
-      align: "left",
-    },
-    right: {
-      logo: "/figmaAssets/game-logo-hurricanes.png",
-      name: "HURRICANES",
-      player: "Justin Williams",
-      avatar: ESPN_NHL(2270),
-      score: "1",
-      teamColor: "#b00505",
-      align: "right",
-    },
-    footerTime: "2ND  0:08",
-    isLive: true,
-    liveText: "LIVE",
-  },
-  // Card 2 — Duke vs UNC, today
-  {
-    left: {
-      logo: "/figmaAssets/game-logo-duke.png",
-      name: "DUKE",
-      record: "4-1",
-      player: "Christian Laettner",
-      avatar: NBA_CDN(453),
-      teamColor: "#00009c",
-      bgPhoto: "/figmaAssets/game-bg-duke.png",
-      align: "left",
-    },
-    right: {
-      logo: "/figmaAssets/game-logo-unc.png",
-      name: "UNC",
-      record: "4-1",
-      player: "Roy Williams",
-      avatar: NBA_CDN(703),
-      teamColor: "#7da9d5",
-      bgPhoto: "/figmaAssets/game-bg-unc.png",
-      align: "right",
-    },
-    footerTime: "6PM TODAY",
-  },
-  // Card 3 — Flyers vs Bruins, today
-  {
-    left: {
-      logo: "/figmaAssets/game-logo-flyers.png",
-      name: "FLYERS",
-      record: "12-1",
-      player: "Jaromir Jagr",
-      avatar: ESPN_NHL(405),
-      teamColor: "#e43200",
-      align: "left",
-    },
-    right: {
-      logo: "/figmaAssets/game-logo-bruins.png",
-      name: "BRUINS",
-      record: "12-1",
-      player: "Patrice Bergeron",
-      avatar: ESPN_NHL(2280),
-      teamColor: "#f5c800",
-      align: "right",
-    },
-    footerTime: "7PM TODAY",
-  },
-  // Card 4 — Hokies vs Tigers
-  {
-    left: {
-      logo: "/figmaAssets/game-logo-4a.png",
-      name: "HOKIES",
-      record: "8-3",
-      player: "Michael Vick",
-      avatar: ESPN_NFL(2549),
-      teamColor: "#cf4420",
-      align: "left",
-    },
-    right: {
-      logo: "/figmaAssets/game-logo-4b.png",
-      name: "TIGERS",
-      record: "9-2",
-      player: "Deshaun Watson",
-      avatar: ESPN_NFL(3122840),
-      teamColor: "#f56600",
-      align: "right",
-    },
-    footerTime: "8PM TODAY",
-  },
-];
+function getGamesForTab(tab: number): GameCardData[] {
+  const all = getAllGames();
+  let filtered: FlatGame[];
+  if (tab === 0)      filtered = all.filter((g) => g.status === "LIVE" || g.status === "TODAY");
+  else if (tab === 1) filtered = all.filter((g) => g.status === "UPCOMING");
+  else                filtered = all.filter((g) => g.status === "FINAL");
+  return filtered.map(flatGameToCardData);
+}
 
 function TeamHalf({ side, featured }: { side: TeamSide; featured?: boolean }) {
   const isLeft = side.align === "left";
@@ -265,7 +205,8 @@ function GameCard({ game }: { game: GameCardData }) {
 }
 
 export function GamesSidebar() {
-  const [activeTab, setActiveTab] = useState(1);
+  const [activeTab, setActiveTab] = useState(0);
+  const filteredGames = getGamesForTab(activeTab);
 
   return (
     <aside className="flex flex-col h-full w-full overflow-y-auto bg-white dark:bg-neutral-950">
@@ -305,9 +246,15 @@ export function GamesSidebar() {
 
       {/* Game cards */}
       <div className="flex flex-col gap-2.5 px-2.5 pb-4">
-        {games.map((game, i) => (
+        {filteredGames.map((game, i) => (
           <GameCard key={i} game={game} />
         ))}
+        {filteredGames.length === 0 && (
+          <div className="flex flex-col items-center justify-center py-8 gap-1.5 text-neutral-400">
+            <i className="fa-regular fa-calendar text-[24px] opacity-40" />
+            <p className="text-xs">No games</p>
+          </div>
+        )}
       </div>
     </aside>
   );
