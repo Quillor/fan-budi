@@ -33,7 +33,9 @@ function BusinessRow({ biz, onClick }: { biz: BusinessAdvertiser; onClick: () =>
         <div className="flex items-center gap-2 mt-0.5 text-[11px] text-neutral-500 flex-wrap">
           <span>{biz.nation}</span>
           <span>·</span>
-          <span>{biz.activeCampaigns} active campaigns</span>
+          <span>{biz.subEntities.length} entities</span>
+          <span>·</span>
+          <span>{biz.activeCampaigns} campaigns</span>
           <span>·</span>
           <span>{biz.accountAge} old</span>
         </div>

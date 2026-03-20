@@ -550,6 +550,29 @@ export interface BusinessPerformancePoint {
   roi: number;
 }
 
+export type SubEntityType = "location" | "brand" | "franchise" | "division";
+
+export interface SubEntity {
+  id: string;
+  name: string;
+  type: SubEntityType;
+  logo: string;
+  address?: string;
+  region?: string;
+  isActive: boolean;
+  totalSpend: number;
+  monthlyBudget: number;
+  spendChange: number;
+  totalImpressions: number;
+  totalClicks: number;
+  avgCtr: number;
+  activeCampaigns: number;
+  totalPosts: number;
+  avgRoi: number;
+  sponsoredPosts: SponsoredPost[];
+  performanceHistory: BusinessPerformancePoint[];
+}
+
 export interface BusinessAdvertiser {
   id: string;
   name: string;
@@ -571,6 +594,7 @@ export interface BusinessAdvertiser {
   avgRoi: number;
   sponsoredPosts: SponsoredPost[];
   performanceHistory: BusinessPerformancePoint[];
+  subEntities: SubEntity[];
 }
 
 const CATEGORY_LABELS: Record<BusinessCategory, string> = {
@@ -607,6 +631,39 @@ function genBizPerformance(baseSpend: number, months: number): BusinessPerforman
     });
   }
   return pts;
+}
+
+function genSubEntity(
+  bizId: string, name: string, type: SubEntityType, region: string, address: string,
+  isActive: boolean, spendFactor: number, months: number, nation: string
+): SubEntity {
+  const baseSpend = Math.round(3000 * spendFactor);
+  const perf = genBizPerformance(baseSpend, months);
+  const totalSpend = perf.reduce((s, p) => s + p.spend, 0);
+  const totalImpressions = perf.reduce((s, p) => s + p.impressions, 0);
+  const totalClicks = perf.reduce((s, p) => s + p.clicks, 0);
+  const id = `${bizId}--${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "")}`;
+  const posts = genSponsoredPosts(id, name, nation, 3 + Math.floor(Math.random() * 4), Math.round(baseSpend * 0.4));
+  return {
+    id,
+    name,
+    type,
+    logo: `https://i.pravatar.cc/150?u=${id}`,
+    address,
+    region,
+    isActive,
+    totalSpend,
+    monthlyBudget: Math.round(baseSpend * 1.1),
+    spendChange: Math.round(-5 + Math.random() * 30),
+    totalImpressions,
+    totalClicks,
+    avgCtr: totalImpressions > 0 ? parseFloat(((totalClicks / totalImpressions) * 100).toFixed(1)) : 0,
+    activeCampaigns: isActive ? 1 + Math.floor(Math.random() * 3) : 0,
+    totalPosts: posts.length,
+    avgRoi: parseFloat((1.5 + Math.random() * 3.5).toFixed(1)),
+    sponsoredPosts: posts,
+    performanceHistory: perf,
+  };
 }
 
 function genSponsoredPosts(bizId: string, bizName: string, nation: string, count: number, spendBase: number): SponsoredPost[] {
@@ -647,6 +704,11 @@ export const businessAdvertisers: BusinessAdvertiser[] = [
     totalImpressions: 4200000, totalClicks: 126000, avgCtr: 3.0, activeCampaigns: 4, totalPosts: 24, avgRoi: 3.2,
     sponsoredPosts: genSponsoredPosts("carolina-ale-house", "Carolina Ale House", "Caniac Nation", 8, 3200),
     performanceHistory: genBizPerformance(7800, 18),
+    subEntities: [
+      genSubEntity("carolina-ale-house", "Raleigh Downtown", "location", "Triangle", "500 Glenwood Ave, Raleigh NC", true, 2.8, 18, "Caniac Nation"),
+      genSubEntity("carolina-ale-house", "Cary Location", "location", "Triangle", "200 Crossroads Blvd, Cary NC", true, 1.8, 16, "Caniac Nation"),
+      genSubEntity("carolina-ale-house", "Durham Bulls District", "location", "Triangle", "350 Blackwell St, Durham NC", true, 1.4, 12, "Caniac Nation"),
+    ],
   },
   {
     id: "nike-durham", name: "Nike Durham", logo: "https://i.pravatar.cc/150?u=nikedurham",
@@ -656,6 +718,12 @@ export const businessAdvertisers: BusinessAdvertiser[] = [
     totalImpressions: 12800000, totalClicks: 512000, avgCtr: 4.0, activeCampaigns: 6, totalPosts: 38, avgRoi: 4.1,
     sponsoredPosts: genSponsoredPosts("nike-durham", "Nike Durham", "Duke Basketball", 10, 8200),
     performanceHistory: genBizPerformance(20000, 14),
+    subEntities: [
+      genSubEntity("nike-durham", "Nike Factory Store Durham", "location", "Durham", "6910 Fayetteville Rd, Durham NC", true, 4.2, 14, "Duke Basketball"),
+      genSubEntity("nike-durham", "Nike Campus Store", "location", "Duke Campus", "114 S Buchanan Blvd, Durham NC", true, 3.6, 14, "Duke Basketball"),
+      genSubEntity("nike-durham", "Nike Running", "brand", "Online", "nike.com/running", true, 2.8, 10, "Duke Basketball"),
+      genSubEntity("nike-durham", "Jordan Brand", "brand", "Online", "nike.com/jordan", true, 5.0, 12, "Duke Basketball"),
+    ],
   },
   {
     id: "in-n-out-la", name: "In-N-Out Burger LA", logo: "https://i.pravatar.cc/150?u=innout",
@@ -665,6 +733,12 @@ export const businessAdvertisers: BusinessAdvertiser[] = [
     totalImpressions: 8400000, totalClicks: 294000, avgCtr: 3.5, activeCampaigns: 5, totalPosts: 30, avgRoi: 3.8,
     sponsoredPosts: genSponsoredPosts("in-n-out-la", "In-N-Out Burger", "Laker Nation", 9, 5800),
     performanceHistory: genBizPerformance(12800, 12),
+    subEntities: [
+      genSubEntity("in-n-out-la", "Hollywood Blvd", "location", "Hollywood", "7009 Sunset Blvd, LA CA", true, 3.2, 12, "Laker Nation"),
+      genSubEntity("in-n-out-la", "Westwood Village", "location", "Westside", "922 Gayley Ave, LA CA", true, 2.4, 12, "Laker Nation"),
+      genSubEntity("in-n-out-la", "LAX Airport", "location", "Airport", "9149 S Sepulveda Blvd, LA CA", true, 2.0, 10, "Laker Nation"),
+      genSubEntity("in-n-out-la", "Inglewood (Arena)", "location", "Inglewood", "3401 W Century Blvd, Inglewood CA", true, 3.8, 11, "Laker Nation"),
+    ],
   },
   {
     id: "under-armour-vt", name: "Under Armour VT", logo: "https://i.pravatar.cc/150?u=uavt",
@@ -674,6 +748,11 @@ export const businessAdvertisers: BusinessAdvertiser[] = [
     totalImpressions: 6900000, totalClicks: 241500, avgCtr: 3.5, activeCampaigns: 3, totalPosts: 22, avgRoi: 2.9,
     sponsoredPosts: genSponsoredPosts("under-armour-vt", "Under Armour", "Virginia Tech", 7, 6400),
     performanceHistory: genBizPerformance(10200, 16),
+    subEntities: [
+      genSubEntity("under-armour-vt", "UA Blacksburg Outlet", "location", "Blacksburg", "125 N Main St, Blacksburg VA", true, 3.0, 16, "Virginia Tech"),
+      genSubEntity("under-armour-vt", "UA Campus Collection", "brand", "Online", "underarmour.com/vatech", true, 2.4, 14, "Virginia Tech"),
+      genSubEntity("under-armour-vt", "UA Performance Lab", "division", "Blacksburg", "VT Athletics Center, Blacksburg VA", false, 1.2, 8, "Virginia Tech"),
+    ],
   },
   {
     id: "fitlife-gym", name: "FitLife Gym", logo: "https://i.pravatar.cc/150?u=fitlife",
@@ -683,6 +762,10 @@ export const businessAdvertisers: BusinessAdvertiser[] = [
     totalImpressions: 2100000, totalClicks: 73500, avgCtr: 3.5, activeCampaigns: 2, totalPosts: 14, avgRoi: 2.4,
     sponsoredPosts: genSponsoredPosts("fitlife-gym", "FitLife Gym", "Warrior Nation", 6, 2100),
     performanceHistory: genBizPerformance(3400, 15),
+    subEntities: [
+      genSubEntity("fitlife-gym", "FitLife SF Downtown", "location", "San Francisco", "450 Market St, SF CA", true, 1.6, 15, "Warrior Nation"),
+      genSubEntity("fitlife-gym", "FitLife Oakland", "location", "East Bay", "310 Broadway, Oakland CA", true, 1.2, 12, "Warrior Nation"),
+    ],
   },
   {
     id: "flames-auto", name: "Flames Auto Group", logo: "https://i.pravatar.cc/150?u=flamesauto",
@@ -692,6 +775,11 @@ export const businessAdvertisers: BusinessAdvertiser[] = [
     totalImpressions: 3600000, totalClicks: 108000, avgCtr: 3.0, activeCampaigns: 2, totalPosts: 18, avgRoi: 2.1,
     sponsoredPosts: genSponsoredPosts("flames-auto", "Flames Auto", "Calgary Flames", 6, 4800),
     performanceHistory: genBizPerformance(6800, 20),
+    subEntities: [
+      genSubEntity("flames-auto", "Flames Auto Downtown", "location", "Downtown Calgary", "130 9 Ave SE, Calgary AB", true, 2.6, 20, "Calgary Flames"),
+      genSubEntity("flames-auto", "Flames Auto South Trail", "location", "South Calgary", "4545 Macleod Tr S, Calgary AB", true, 2.0, 18, "Calgary Flames"),
+      genSubEntity("flames-auto", "Flames Luxury Imports", "brand", "NW Calgary", "2540 Kensington Rd NW, Calgary AB", false, 1.4, 10, "Calgary Flames"),
+    ],
   },
   {
     id: "clemson-credit", name: "Clemson Credit Union", logo: "https://i.pravatar.cc/150?u=clemsoncredit",
@@ -701,6 +789,11 @@ export const businessAdvertisers: BusinessAdvertiser[] = [
     totalImpressions: 2800000, totalClicks: 84000, avgCtr: 3.0, activeCampaigns: 2, totalPosts: 12, avgRoi: 2.7,
     sponsoredPosts: genSponsoredPosts("clemson-credit", "Clemson Credit Union", "Clemson", 5, 3400),
     performanceHistory: genBizPerformance(3800, 17),
+    subEntities: [
+      genSubEntity("clemson-credit", "Clemson Main Branch", "location", "Clemson", "100 Tiger Blvd, Clemson SC", true, 1.8, 17, "Clemson"),
+      genSubEntity("clemson-credit", "Anderson Branch", "location", "Anderson", "2801 N Main St, Anderson SC", true, 1.0, 14, "Clemson"),
+      genSubEntity("clemson-credit", "Student Services", "division", "Campus", "Clemson University, Clemson SC", true, 0.8, 12, "Clemson"),
+    ],
   },
   {
     id: "tar-heel-travel", name: "Tar Heel Travel Co", logo: "https://i.pravatar.cc/150?u=tarheeltravel",
@@ -710,6 +803,10 @@ export const businessAdvertisers: BusinessAdvertiser[] = [
     totalImpressions: 1900000, totalClicks: 57000, avgCtr: 3.0, activeCampaigns: 2, totalPosts: 10, avgRoi: 3.5,
     sponsoredPosts: genSponsoredPosts("tar-heel-travel", "Tar Heel Travel", "UNC Tar Heels", 5, 2400),
     performanceHistory: genBizPerformance(2800, 16),
+    subEntities: [
+      genSubEntity("tar-heel-travel", "Chapel Hill Office", "location", "Chapel Hill", "201 E Franklin St, Chapel Hill NC", true, 1.4, 16, "UNC Tar Heels"),
+      genSubEntity("tar-heel-travel", "Raleigh Office", "location", "Raleigh", "110 Fayetteville St, Raleigh NC", true, 1.0, 12, "UNC Tar Heels"),
+    ],
   },
   {
     id: "wolfpack-wellness", name: "Wolfpack Wellness", logo: "https://i.pravatar.cc/150?u=wolfpackwell",
@@ -719,6 +816,10 @@ export const businessAdvertisers: BusinessAdvertiser[] = [
     totalImpressions: 1200000, totalClicks: 36000, avgCtr: 3.0, activeCampaigns: 1, totalPosts: 8, avgRoi: 2.2,
     sponsoredPosts: genSponsoredPosts("wolfpack-wellness", "Wolfpack Wellness", "Wolfpack Football", 4, 1800),
     performanceHistory: genBizPerformance(2200, 14),
+    subEntities: [
+      genSubEntity("wolfpack-wellness", "Hillsborough St Clinic", "location", "Raleigh", "2600 Hillsborough St, Raleigh NC", true, 1.2, 14, "Wolfpack Football"),
+      genSubEntity("wolfpack-wellness", "Wolfpack Supplements", "brand", "Online", "wolfpackwellness.com/supplements", true, 0.8, 10, "Wolfpack Football"),
+    ],
   },
   {
     id: "bay-area-tech", name: "Bay Area Tech Hub", logo: "https://i.pravatar.cc/150?u=bayareatech",
@@ -728,9 +829,27 @@ export const businessAdvertisers: BusinessAdvertiser[] = [
     totalImpressions: 9200000, totalClicks: 368000, avgCtr: 4.0, activeCampaigns: 5, totalPosts: 28, avgRoi: 4.6,
     sponsoredPosts: genSponsoredPosts("bay-area-tech", "Bay Area Tech Hub", "Warrior Nation", 8, 7200),
     performanceHistory: genBizPerformance(14400, 13),
+    subEntities: [
+      genSubEntity("bay-area-tech", "BATH SF Campus", "location", "San Francisco", "1 Market St, SF CA", true, 4.8, 13, "Warrior Nation"),
+      genSubEntity("bay-area-tech", "BATH Palo Alto", "location", "Peninsula", "200 University Ave, Palo Alto CA", true, 3.2, 13, "Warrior Nation"),
+      genSubEntity("bay-area-tech", "BATH Cloud Division", "division", "Remote", "cloud.bayareatech.com", true, 3.0, 11, "Warrior Nation"),
+      genSubEntity("bay-area-tech", "BATH AI Labs", "brand", "Research", "ai.bayareatech.com", false, 1.6, 8, "Warrior Nation"),
+    ],
   },
 ];
 
 export function getBusinessById(id: string): BusinessAdvertiser | undefined {
   return businessAdvertisers.find((b) => b.id === id);
 }
+
+export function getSubEntityById(bizId: string, entityId: string): SubEntity | undefined {
+  const biz = getBusinessById(bizId);
+  return biz?.subEntities.find((e) => e.id === entityId);
+}
+
+export const SUB_ENTITY_TYPE_LABELS: Record<SubEntityType, string> = {
+  location: "Location",
+  brand: "Brand",
+  franchise: "Franchise",
+  division: "Division",
+};
