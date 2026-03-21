@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { XIcon, ImageIcon, MapPinIcon, TagIcon, TvIcon, XCircleIcon, SendIcon, BarChart3Icon, PlusIcon, Trash2Icon } from "lucide-react";
+import { XIcon, ImageIcon, MapPinIcon, TagIcon, TvIcon, XCircleIcon, SendIcon, BarChart3Icon, PlusIcon, Trash2Icon, ArrowLeftIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getAllGames } from "@/data/games";
 import { nations } from "@/data/nations";
@@ -59,7 +59,7 @@ const PANEL_LABELS: Record<PanelKey, string> = {
   tag: "Tag a Fan",
   location: "Location",
   game: "Tag a Game",
-  media: "Photo / Video",
+  media: "Photo",
   poll: "Create Poll",
 };
 
@@ -69,6 +69,7 @@ function ComposerToolbar({
   hasNation, hasTag, hasLocation, hasGame, hasMedia, hasPoll,
   showPoll = true,
   activePanel,
+  disableMedia, disablePoll,
 }: {
   onNation: () => void; onTag: () => void; onLocation: () => void;
   onGame: () => void; onMedia: () => void; onPoll: () => void;
@@ -76,6 +77,8 @@ function ComposerToolbar({
   hasGame: boolean; hasMedia: boolean; hasPoll: boolean;
   showPoll?: boolean;
   activePanel: PanelKey | null;
+  disableMedia?: boolean;
+  disablePoll?: boolean;
 }) {
   const btn = (
     key: PanelKey,
@@ -83,15 +86,19 @@ function ComposerToolbar({
     icon: React.ReactNode,
     label: string,
     onClick: () => void,
+    disabled?: boolean,
   ) => {
     const isOpen = activePanel === key;
     return (
       <button
         type="button"
         onClick={onClick}
-        title={isOpen ? `Close ${label}` : label}
+        disabled={disabled}
+        title={disabled ? `Remove ${key === "media" ? "poll" : "image"} first` : isOpen ? `Close ${label}` : label}
         className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-semibold transition-colors border ${
-          isOpen
+          disabled
+            ? "opacity-40 cursor-not-allowed bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 text-neutral-400 dark:text-neutral-500"
+            : isOpen
             ? "bg-neutral-200 dark:bg-neutral-700 border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-200"
             : active
             ? "bg-red-50 border-red-200 text-red-600"
@@ -110,17 +117,20 @@ function ComposerToolbar({
       {btn("tag", hasTag, <TagIcon className="w-3 h-3" />, "Tag", onTag)}
       {btn("location", hasLocation, <MapPinIcon className="w-3 h-3" />, "Location", onLocation)}
       {btn("game", hasGame, <TvIcon className="w-3 h-3" />, "Game", onGame)}
-      {btn("media", hasMedia, <ImageIcon className="w-3 h-3" />, "Media", onMedia)}
-      {showPoll && btn("poll", hasPoll, <BarChart3Icon className="w-3 h-3" />, "Poll", onPoll)}
+      {btn("media", hasMedia, <ImageIcon className="w-3 h-3" />, "Media", onMedia, disableMedia)}
+      {showPoll && btn("poll", hasPoll, <BarChart3Icon className="w-3 h-3" />, "Poll", onPoll, disablePoll)}
     </div>
   );
 }
 
 /* ─── Nation Picker — autocomplete across all nations, multi-select up to 2 ─── */
-function NationPicker({ selected, onToggle }: { selected: string[]; onToggle: (id: string) => void }) {
+function NationPicker({ selected, onToggle, delayFocus }: { selected: string[]; onToggle: (id: string) => void; delayFocus?: boolean }) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { inputRef.current?.focus(); }, []);
+  useEffect(() => {
+    const t = setTimeout(() => inputRef.current?.focus(), delayFocus ? 280 : 0);
+    return () => clearTimeout(t);
+  }, [delayFocus]);
 
   const allResults = query.length >= 1
     ? nations.filter((n) => n.name.toLowerCase().includes(query.toLowerCase())).slice(0, 10)
@@ -152,6 +162,7 @@ function NationPicker({ selected, onToggle }: { selected: string[]; onToggle: (i
           <input
             ref={inputRef}
             type="text"
+            autoComplete="off"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search nations…"
@@ -189,10 +200,13 @@ function NationPicker({ selected, onToggle }: { selected: string[]; onToggle: (i
 }
 
 /* ─── Tag User Panel — inline list, no absolute dropdown ─── */
-function TagUserPanel({ tags, onAdd, onRemove }: { tags: string[]; onAdd: (name: string) => void; onRemove: (name: string) => void }) {
+function TagUserPanel({ tags, onAdd, onRemove, delayFocus }: { tags: string[]; onAdd: (name: string) => void; onRemove: (name: string) => void; delayFocus?: boolean }) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { inputRef.current?.focus(); }, []);
+  useEffect(() => {
+    const t = setTimeout(() => inputRef.current?.focus(), delayFocus ? 280 : 0);
+    return () => clearTimeout(t);
+  }, [delayFocus]);
 
   const matches = query.length >= 1
     ? MOCK_USERS.filter((u) => u.name.toLowerCase().includes(query.toLowerCase()))
@@ -215,6 +229,7 @@ function TagUserPanel({ tags, onAdd, onRemove }: { tags: string[]; onAdd: (name:
       <input
         ref={inputRef}
         type="text"
+        autoComplete="off"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="@username"
@@ -240,11 +255,14 @@ function TagUserPanel({ tags, onAdd, onRemove }: { tags: string[]; onAdd: (name:
 }
 
 /* ─── Location Panel — inline list, no absolute dropdown ─── */
-function LocationPanel({ location, onChange }: { location: string; onChange: (v: string) => void }) {
+function LocationPanel({ location, onChange, delayFocus }: { location: string; onChange: (v: string) => void; delayFocus?: boolean }) {
   const [query, setQuery] = useState(location);
   const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { inputRef.current?.focus(); }, []);
+  useEffect(() => {
+    const t = setTimeout(() => inputRef.current?.focus(), delayFocus ? 280 : 0);
+    return () => clearTimeout(t);
+  }, [delayFocus]);
 
   const suggestions = query.length >= 1
     ? CITY_SUGGESTIONS.filter((c) => c.toLowerCase().includes(query.toLowerCase()))
@@ -272,6 +290,7 @@ function LocationPanel({ location, onChange }: { location: string; onChange: (v:
       <input
         ref={inputRef}
         type="text"
+        autoComplete="off"
         value={query}
         onChange={(e) => { setQuery(e.target.value); onChange(e.target.value); }}
         placeholder="Enter a city or venue…"
@@ -294,31 +313,60 @@ function LocationPanel({ location, onChange }: { location: string; onChange: (v:
 }
 
 /* ─── Game Picker Panel ─── */
-function GamePickerPanel({ selectedId, onSelect }: { selectedId: string; onSelect: (id: string, name: string) => void }) {
+function GamePickerPanel({ selectedId, onSelect, delayFocus }: { selectedId: string; onSelect: (id: string, name: string) => void; delayFocus?: boolean }) {
+  const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const t = setTimeout(() => inputRef.current?.focus(), delayFocus ? 280 : 0);
+    return () => clearTimeout(t);
+  }, [delayFocus]);
+
   const all = getAllGames();
-  return (
-    <div className="flex flex-col gap-1.5 max-h-[320px] overflow-y-auto">
-      {all.map((g) => {
+  const filtered = query.length >= 1
+    ? all.filter((g) => {
         const name = `${g.homeTeam.abbreviation} vs ${g.awayTeam.abbreviation}`;
-        const selected = selectedId === g.id;
-        return (
-          <button key={g.id} type="button" onClick={() => onSelect(g.id, name)}
-            className={`flex items-center gap-3 p-2.5 rounded-xl border transition-colors text-left ${
-              selected ? "bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-800" : "bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700"
-            }`}>
-            <div className="flex -space-x-1 flex-shrink-0">
-              <img src={g.homeTeam.logo} alt="" className="w-6 h-6 rounded-full border border-white dark:border-neutral-700 object-contain bg-neutral-100 dark:bg-neutral-700" />
-              <img src={g.awayTeam.logo} alt="" className="w-6 h-6 rounded-full border border-white dark:border-neutral-700 object-contain bg-neutral-100 dark:bg-neutral-700" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-[13px] font-bold text-neutral-900 dark:text-white truncate">{name}</p>
-              <p className="text-[10px] text-neutral-400">{g.statusDetail} · {g.league}</p>
-            </div>
-            {g.status === "LIVE" && <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />}
-            {selected && <i className="fa-solid fa-circle-check text-red-600 text-[16px] flex-shrink-0" />}
-          </button>
-        );
-      })}
+        const full = `${g.homeTeam.name} ${g.awayTeam.name} ${name} ${g.league}`;
+        return full.toLowerCase().includes(query.toLowerCase());
+      })
+    : all;
+
+  return (
+    <div className="flex flex-col gap-2">
+      <input
+        ref={inputRef}
+        type="text"
+        autoComplete="off"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search games…"
+        data-testid="input-game-search"
+        className="w-full px-3 py-2 text-[13px] rounded-xl border border-neutral-200 dark:border-neutral-700 outline-none focus:border-red-400 bg-white dark:bg-neutral-900 dark:text-white"
+      />
+      <div className="flex flex-col gap-1.5 max-h-[280px] overflow-y-auto">
+        {filtered.length > 0 ? filtered.map((g) => {
+          const name = `${g.homeTeam.abbreviation} vs ${g.awayTeam.abbreviation}`;
+          const selected = selectedId === g.id;
+          return (
+            <button key={g.id} type="button" onClick={() => onSelect(g.id, name)}
+              className={`flex items-center gap-3 p-2.5 rounded-xl border transition-colors text-left ${
+                selected ? "bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-800" : "bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700"
+              }`}>
+              <div className="flex -space-x-1 flex-shrink-0">
+                <img src={g.homeTeam.logo} alt="" className="w-6 h-6 rounded-full border border-white dark:border-neutral-700 object-contain bg-neutral-100 dark:bg-neutral-700" />
+                <img src={g.awayTeam.logo} alt="" className="w-6 h-6 rounded-full border border-white dark:border-neutral-700 object-contain bg-neutral-100 dark:bg-neutral-700" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[13px] font-bold text-neutral-900 dark:text-white truncate">{name}</p>
+                <p className="text-[10px] text-neutral-400">{g.statusDetail} · {g.league}</p>
+              </div>
+              {g.status === "LIVE" && <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />}
+              {selected && <i className="fa-solid fa-circle-check text-red-600 text-[16px] flex-shrink-0" />}
+            </button>
+          );
+        }) : (
+          <p className="text-[12px] text-neutral-400 px-3 py-2">No games found</p>
+        )}
+      </div>
     </div>
   );
 }
@@ -330,17 +378,14 @@ function MediaPicker({ media, onSet, onRemove }: { media: { url: string; type: "
     const file = e.target.files?.[0];
     if (!file) return;
     const url = URL.createObjectURL(file);
-    onSet(url, file.type.startsWith("video") ? "video" : "image");
+    onSet(url, "image");
   };
 
   return (
     <div className="flex flex-col gap-3">
       {media ? (
         <div className="relative rounded-xl overflow-hidden">
-          {media.type === "video"
-            ? <video src={media.url} className="w-full max-h-[240px] object-cover rounded-xl" controls />
-            : <img src={media.url} alt="preview" className="w-full max-h-[240px] object-cover rounded-xl" />
-          }
+          <img src={media.url} alt="preview" className="w-full max-h-[240px] object-cover rounded-xl" />
           <button type="button" onClick={onRemove}
             className="absolute top-2 right-2 w-7 h-7 flex items-center justify-center bg-black/60 rounded-full text-white hover:bg-black/80 transition-colors">
             <XIcon className="w-4 h-4" />
@@ -350,10 +395,10 @@ function MediaPicker({ media, onSet, onRemove }: { media: { url: string; type: "
         <button type="button" onClick={() => fileRef.current?.click()}
           className="flex flex-col items-center justify-center gap-2 w-full py-8 rounded-xl border-2 border-dashed border-neutral-200 dark:border-neutral-700 hover:border-red-300 hover:bg-red-50/30 dark:hover:bg-red-900/10 transition-colors text-neutral-400 hover:text-red-400">
           <ImageIcon className="w-6 h-6" />
-          <span className="text-[13px] font-medium">Click to upload photo or video</span>
+          <span className="text-[13px] font-medium">Click to upload a photo</span>
         </button>
       )}
-      <input ref={fileRef} type="file" accept="image/*,video/*" className="hidden" onChange={handleFile} />
+      <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleFile} />
     </div>
   );
 }
@@ -456,26 +501,53 @@ function ComposerBody({
   const [media, setMedia] = useState<{ url: string; type: "image" | "video" } | null>(null);
   const [pollOptions, setPollOptions] = useState<string[]>([]);
   const [openPanel, setOpenPanel] = useState<PanelKey | null>(null);
+  const [panelClosing, setPanelClosing] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (!openPanel) textareaRef.current?.focus();
+    if (!openPanel) {
+      const t = setTimeout(() => textareaRef.current?.focus(), 280);
+      return () => clearTimeout(t);
+    }
   }, [openPanel]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   const [panelSnapshot, setPanelSnapshot] = useState<{
     nations: string[]; tags: string[]; location: string; gameId: string; gameName: string;
+    media: { url: string; type: "image" | "video" } | null; pollOptions: string[];
   } | null>(null);
 
-  const togglePanel = (panel: PanelKey) => setOpenPanel((prev) => {
-    if (prev === panel) return null;
-    setPanelSnapshot({ nations: [...selectedNations], tags: [...tags], location, gameId, gameName });
-    return panel;
-  });
+  const closePanel = () => {
+    setPanelClosing(true);
+    if (closeTimerRef.current !== null) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setOpenPanel(null);
+      setPanelClosing(false);
+      closeTimerRef.current = null;
+    }, 260);
+  };
+
+  const togglePanel = (panel: PanelKey) => {
+    if (openPanel === panel) {
+      setPanelSnapshot(null);
+      closePanel();
+      return;
+    }
+    setPanelSnapshot({ nations: [...selectedNations], tags: [...tags], location, gameId, gameName, media, pollOptions: [...pollOptions] });
+    setPanelClosing(false);
+    setOpenPanel(panel);
+  };
 
   const confirmPanel = () => {
     setPanelSnapshot(null);
-    setOpenPanel(null);
+    closePanel();
   };
 
   const cancelPanel = () => {
@@ -485,9 +557,11 @@ function ComposerBody({
       setLocation(panelSnapshot.location);
       setGameId(panelSnapshot.gameId);
       setGameName(panelSnapshot.gameName);
+      setMedia(panelSnapshot.media);
+      setPollOptions(panelSnapshot.pollOptions);
       setPanelSnapshot(null);
     }
-    setOpenPanel(null);
+    closePanel();
   };
 
   const toggleNation = (id: string) => {
@@ -560,115 +634,83 @@ function ComposerBody({
 
   return (
     <div className="flex flex-col w-full min-h-0 flex-1 overflow-hidden">
-      {/* Header — X only shows when no metadata panel is open */}
+      {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 flex-shrink-0">
+        {(openPanel && !panelClosing) ? (
+          <button type="button"
+            onClick={cancelPanel}
+            data-testid="button-panel-back"
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+            <ArrowLeftIcon className="w-5 h-5 text-neutral-600 dark:text-neutral-400" />
+          </button>
+        ) : (
+          <div className="w-8" />
+        )}
         <span className="text-[15px] font-bold text-neutral-900 dark:text-white">
-          {openPanel ? PANEL_LABELS[openPanel] : title}
+          {(openPanel && !panelClosing) ? PANEL_LABELS[openPanel] : title}
         </span>
-        {!openPanel && (
+        {(!openPanel || panelClosing) ? (
           <button type="button"
             onClick={onClose}
             className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
             <XIcon className="w-5 h-5 text-neutral-600 dark:text-neutral-400" />
           </button>
+        ) : (
+          <div className="w-8" />
         )}
       </div>
 
-      {/* Body — switches between composer view and panel view */}
-      <div className="flex flex-col gap-4 px-4 py-4 overflow-y-auto flex-1 min-h-0">
-        {openPanel !== null ? (
-          /* ── Panel mode: full focus on selection ── */
-          <>
-            {openPanel === "nations" && (
-              <NationPicker selected={selectedNations} onToggle={toggleNation} />
-            )}
-            {openPanel === "tag" && (
-              <TagUserPanel
-                tags={tags}
-                onAdd={(n) => setTags((p) => p.includes(n) ? p : [...p, n])}
-                onRemove={(n) => setTags((p) => p.filter((x) => x !== n))}
-              />
-            )}
-            {openPanel === "location" && (
-              <LocationPanel location={location} onChange={setLocation} />
-            )}
-            {openPanel === "game" && (
-              <GamePickerPanel selectedId={gameId} onSelect={(id, name) => { setGameId(id); setGameName(name); }} />
-            )}
-            {openPanel === "media" && (
-              <MediaPicker media={media} onSet={(url, type) => { setMedia({ url, type }); setOpenPanel(null); }} onRemove={() => setMedia(null)} />
-            )}
-            {openPanel === "poll" && (
-              <PollOptionsPanel options={pollOptions} onChange={setPollOptions} />
-            )}
-
-            {(openPanel === "nations" || openPanel === "tag" || openPanel === "location" || openPanel === "game") && (
-              <div className="flex items-center gap-2 pt-3 mt-auto">
-                <button
-                  type="button"
-                  onClick={cancelPanel}
-                  data-testid="button-panel-cancel"
-                  className="flex-1 px-4 py-2 text-[13px] font-bold text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 rounded-full hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={confirmPanel}
-                  data-testid="button-panel-add"
-                  className="flex-1 px-4 py-2 text-[13px] font-bold text-white bg-red-600 rounded-full hover:bg-red-700 transition-colors"
-                >
-                  Add
-                </button>
-              </div>
-            )}
-          </>
-        ) : (
-          /* ── Normal composer mode ── */
-          <>
-            {variant === "comment" && parentPost && (
-              <div className="flex items-start gap-3 p-3 bg-neutral-50 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <img src={parentPost.avatar} alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <p className="text-[11px] font-bold text-neutral-500 mb-0.5">{parentPost.author} · {parentPost.community}</p>
-                  <p className="text-[12px] text-neutral-700 dark:text-neutral-300 line-clamp-2">{parentPost.text}</p>
-                </div>
-              </div>
-            )}
-            {variant === "reply" && parentComment && (
-              <div className="flex items-start gap-3 p-3 bg-neutral-50 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <img src={parentComment.avatar} alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <p className="text-[11px] font-bold text-neutral-500 mb-0.5">Replying to {parentComment.author}</p>
-                  <p className="text-[12px] text-neutral-700 dark:text-neutral-300 line-clamp-2">{parentComment.text}</p>
-                </div>
-              </div>
-            )}
-
-            <div className="flex items-center gap-2.5">
-              <Avatar className="w-9 h-9 flex-shrink-0">
-                <AvatarImage src={user.avatar} alt={user.name} className="object-cover" />
-                <AvatarFallback className="text-xs">{user.name.slice(0,2).toUpperCase()}</AvatarFallback>
-              </Avatar>
-              <div>
-                <p className="text-[14px] font-bold text-neutral-900 dark:text-white">{user.name}</p>
-                {selectedNations.length > 0 && (
-                  <p className="text-[11px] text-neutral-400">
-                    Posting to {selectedNations.map((id) => nations.find((n) => n.id === id)?.name).filter(Boolean).join(", ")}
-                  </p>
-                )}
+      {/* Body — switches between composer view and panel view with slide transitions */}
+      <div className="relative flex-1 min-h-[350px] overflow-hidden">
+        {/* Composer view — slides out left when panel opens, slides back in from left when closing */}
+        <div
+          className="absolute inset-0 flex flex-col px-4 py-3 overflow-y-auto transition-transform duration-[260ms] ease-in-out"
+          style={{ transform: (openPanel && !panelClosing) ? "translateX(-100%)" : "translateX(0)" }}
+        >
+          {variant === "comment" && parentPost && (
+            <div className="flex items-start gap-3 p-3 mb-2 bg-neutral-50 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700">
+              <img src={parentPost.avatar} alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="text-[11px] font-bold text-neutral-500 mb-0.5">{parentPost.author} · {parentPost.community}</p>
+                <p className="text-[12px] text-neutral-700 dark:text-neutral-300 line-clamp-2">{parentPost.text}</p>
               </div>
             </div>
+          )}
+          {variant === "reply" && parentComment && (
+            <div className="flex items-start gap-3 p-3 mb-2 bg-neutral-50 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700">
+              <img src={parentComment.avatar} alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="text-[11px] font-bold text-neutral-500 mb-0.5">Replying to {parentComment.author}</p>
+                <p className="text-[12px] text-neutral-700 dark:text-neutral-300 line-clamp-2">{parentComment.text}</p>
+              </div>
+            </div>
+          )}
 
-            <textarea
-              ref={textareaRef}
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder={placeholder}
-              rows={4}
-              className="w-full resize-none text-[15px] text-neutral-900 dark:text-white placeholder-neutral-400 outline-none bg-transparent leading-relaxed"
-            />
+          <div className="flex items-center gap-2.5 mb-1">
+            <Avatar className="w-9 h-9 flex-shrink-0">
+              <AvatarImage src={user.avatar} alt={user.name} className="object-cover" />
+              <AvatarFallback className="text-xs">{user.name.slice(0,2).toUpperCase()}</AvatarFallback>
+            </Avatar>
+            <div>
+              <p className="text-[14px] font-bold text-neutral-900 dark:text-white">{user.name}</p>
+              {selectedNations.length > 0 && (
+                <p className="text-[11px] text-neutral-400">
+                  Posting to {selectedNations.map((id) => nations.find((n) => n.id === id)?.name).filter(Boolean).join(", ")}
+                </p>
+              )}
+            </div>
+          </div>
 
+          <textarea
+            ref={textareaRef}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder={placeholder}
+            rows={3}
+            className="w-full resize-none text-[15px] text-neutral-900 dark:text-white placeholder-neutral-400 outline-none bg-transparent leading-relaxed"
+          />
+
+          <div className="mt-auto flex flex-col gap-2">
             {hasPoll && (
               <div className="flex flex-col gap-1.5 p-3 bg-neutral-50 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700">
                 <div className="flex items-center justify-between">
@@ -685,10 +727,7 @@ function ComposerBody({
 
             {media && (
               <div className="relative rounded-xl overflow-hidden">
-                {media.type === "video"
-                  ? <video src={media.url} className="w-full max-h-[200px] object-cover rounded-xl" controls />
-                  : <img src={media.url} alt="preview" className="w-full max-h-[200px] object-cover rounded-xl" />
-                }
+                <img src={media.url} alt="preview" className="w-full max-h-[200px] object-cover rounded-xl" />
                 <button type="button" onClick={() => setMedia(null)}
                   className="absolute top-2 right-2 w-7 h-7 flex items-center justify-center bg-black/60 rounded-full text-white hover:bg-black/80">
                   <XIcon className="w-4 h-4" />
@@ -728,11 +767,67 @@ function ComposerBody({
                 )}
               </div>
             )}
+          </div>
+        </div>
+
+        {/* Panel view — slides in from right when panel opens, slides out to right when closing */}
+        <div
+          className="absolute inset-0 flex flex-col transition-transform duration-[260ms] ease-in-out"
+          style={{ transform: (openPanel && !panelClosing) ? "translateX(0)" : "translateX(100%)" }}
+        >
+        {openPanel !== null && (
+          <>
+            <div className="flex-1 min-h-0 overflow-y-auto px-4 py-4">
+              {openPanel === "nations" && (
+                <NationPicker selected={selectedNations} onToggle={toggleNation} delayFocus />
+              )}
+              {openPanel === "tag" && (
+                <TagUserPanel
+                  tags={tags}
+                  onAdd={(n) => setTags((p) => p.includes(n) ? p : [...p, n])}
+                  onRemove={(n) => setTags((p) => p.filter((x) => x !== n))}
+                  delayFocus
+                />
+              )}
+              {openPanel === "location" && (
+                <LocationPanel location={location} onChange={setLocation} delayFocus />
+              )}
+              {openPanel === "game" && (
+                <GamePickerPanel selectedId={gameId} onSelect={(id, name) => { setGameId(id); setGameName(name); }} delayFocus />
+              )}
+              {openPanel === "media" && (
+                <MediaPicker media={media} onSet={(url, type) => setMedia({ url, type })} onRemove={() => setMedia(null)} />
+              )}
+              {openPanel === "poll" && (
+                <PollOptionsPanel options={pollOptions} onChange={setPollOptions} />
+              )}
+            </div>
+
+            <div className="flex-shrink-0 border-t border-neutral-200 dark:border-neutral-800 px-4 py-3 flex items-center gap-2 bg-white dark:bg-neutral-950">
+              <button
+                type="button"
+                onClick={cancelPanel}
+                data-testid="button-panel-cancel"
+                className="flex-1 px-4 py-2 text-[13px] font-bold text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 rounded-full hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmPanel}
+                data-testid="button-panel-add"
+                className="flex-1 px-4 py-2 text-[13px] font-bold text-white bg-red-600 rounded-full hover:bg-red-700 transition-colors"
+              >
+                Add
+              </button>
+            </div>
           </>
         )}
+        </div>
       </div>
 
-      {/* Bottom toolbar + submit — always visible */}
+      {/* Bottom toolbar + submit — hidden while any panel is active or transitioning */}
+      {openPanel === null && (
       <div className="flex-shrink-0 border-t border-neutral-200 dark:border-neutral-800 px-4 py-3 flex items-center justify-between gap-3 bg-white dark:bg-neutral-950">
         <ComposerToolbar
           onNation={() => togglePanel("nations")}
@@ -749,6 +844,8 @@ function ComposerBody({
           hasPoll={hasPoll}
           showPoll={variant === "create"}
           activePanel={openPanel}
+          disableMedia={hasPoll}
+          disablePoll={!!media}
         />
         <button
           type="button"
@@ -760,6 +857,7 @@ function ComposerBody({
           {variant === "create" ? "Post" : variant === "comment" ? "Comment" : "Reply"}
         </button>
       </div>
+      )}
     </div>
   );
 }
