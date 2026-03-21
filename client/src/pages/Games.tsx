@@ -1,11 +1,22 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { MessageCircleIcon, MapPinIcon } from "lucide-react";
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
 import { MobileNavigationSection } from "./sections/MobileNavigationSection";
 import { getAllGames, FlatGame, GameStatus, GameTeam, Commentator } from "@/data/games";
 
 const LEAGUES = ["All", "NHL", "NBA", "ACC"];
+
+function filterByToggles(games: FlatGame[], chatOn: boolean, inPersonOn: boolean): FlatGame[] {
+  if (!chatOn && !inPersonOn) return games;
+  return games.filter((g) => {
+    if (chatOn && inPersonOn) return g.hasChat && g.hasInPerson;
+    if (chatOn) return g.hasChat;
+    if (inPersonOn) return g.hasInPerson;
+    return true;
+  });
+}
 
 function statusOrder(s: GameStatus) {
   return { LIVE: 0, TODAY: 1, UPCOMING: 2, FINAL: 3 }[s];
@@ -124,6 +135,7 @@ export function GameCard({
   return (
     <div
       onClick={onClick}
+      data-testid={`card-game-${game.id}`}
       className="flex flex-col border border-neutral-200 dark:border-neutral-700 rounded-lg overflow-hidden cursor-pointer hover:shadow-md transition-shadow"
     >
       {/* Split panel */}
@@ -137,34 +149,98 @@ export function GameCard({
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between px-2 py-1 bg-white dark:bg-neutral-900">
-        <span
-          className="text-neutral-950 dark:text-white tracking-[-0.3px] whitespace-nowrap leading-none"
-          style={{
-            fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
-            fontSize: "26px",
-            fontWeight: 600,
-          }}
-        >
-          {game.statusDetail}
-        </span>
-
-        {game.status === "LIVE" ? (
-          <div className="flex items-center gap-1.5 bg-red-600 text-white text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px] fb-live-glow flex-shrink-0">
-            <span className="w-2 h-2 rounded-full bg-white animate-pulse flex-shrink-0" />
-            <span>LIVE</span>
-          </div>
-        ) : game.status === "FINAL" ? (
-          <span className={`text-[11px] font-bold flex-shrink-0 ${game.statusDetail.includes("W ") ? "text-green-600" : "text-red-500"}`}>
-            FINAL
+      <div className="flex flex-col bg-white dark:bg-neutral-900">
+        <div className="flex items-center justify-between px-2 py-1">
+          <span
+            className="text-neutral-950 dark:text-white tracking-[-0.3px] whitespace-nowrap leading-none"
+            style={{
+              fontFamily: "var(--heading-3-font-family, 'Sofia Sans Extra Condensed', Helvetica)",
+              fontSize: "26px",
+              fontWeight: 600,
+            }}
+          >
+            {game.statusDetail}
           </span>
-        ) : (
-          <button className="flex items-center gap-1.5 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors text-neutral-900 dark:text-white text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px] flex-shrink-0">
-            <i className="fa-regular fa-bell text-[10px]" />
-            <span>Notify me</span>
-          </button>
+
+          {game.status === "LIVE" ? (
+            <div className="flex items-center gap-1.5 bg-red-600 text-white text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px] fb-live-glow flex-shrink-0">
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse flex-shrink-0" />
+              <span>LIVE</span>
+            </div>
+          ) : game.status === "FINAL" ? (
+            <span className={`text-[11px] font-bold flex-shrink-0 ${game.statusDetail.includes("W ") ? "text-green-600" : "text-red-500"}`}>
+              FINAL
+            </span>
+          ) : (
+            <button data-testid={`button-notify-${game.id}`} className="flex items-center gap-1.5 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors text-neutral-900 dark:text-white text-[12px] font-semibold px-2 py-0.5 rounded-lg tracking-[0.18px] flex-shrink-0">
+              <i className="fa-regular fa-bell text-[10px]" />
+              <span>Notify me</span>
+            </button>
+          )}
+        </div>
+
+        {/* Watch party indicators */}
+        {(game.hasChat || game.hasInPerson) && (
+          <div className="flex items-center gap-2 px-2 pb-1.5">
+            {game.hasChat && (
+              <div className="flex items-center gap-1 text-neutral-500 dark:text-neutral-400">
+                <MessageCircleIcon className="w-3 h-3" />
+                <span className="text-[10px] font-medium">Chat</span>
+              </div>
+            )}
+            {game.hasInPerson && game.watchPartyEvents && game.watchPartyEvents.length > 0 && (
+              <div className="flex items-center gap-1 text-neutral-500 dark:text-neutral-400 min-w-0">
+                <MapPinIcon className="w-3 h-3 flex-shrink-0" />
+                <span className="text-[10px] font-medium truncate">
+                  {game.watchPartyEvents[0].venueName} · {game.watchPartyEvents[0].address}
+                </span>
+                {game.watchPartyEvents.length > 1 && (
+                  <span className="text-[10px] font-medium text-neutral-400 flex-shrink-0">
+                    · +{game.watchPartyEvents.length - 1} more
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
         )}
       </div>
+    </div>
+  );
+}
+
+/* ─── Toggle filter buttons ─── */
+function FilterToggles({ chatOn, inPersonOn, onChatToggle, onInPersonToggle }: {
+  chatOn: boolean;
+  inPersonOn: boolean;
+  onChatToggle: () => void;
+  onInPersonToggle: () => void;
+}) {
+  return (
+    <div className="flex gap-2">
+      <button
+        data-testid="button-filter-chat"
+        onClick={onChatToggle}
+        className={`flex items-center gap-1 text-[12px] font-bold px-3 py-1.5 rounded-full transition-colors ${
+          chatOn
+            ? "bg-neutral-900 dark:bg-white text-white dark:text-neutral-900"
+            : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
+        }`}
+      >
+        <MessageCircleIcon className="w-3 h-3" />
+        Chat
+      </button>
+      <button
+        data-testid="button-filter-inperson"
+        onClick={onInPersonToggle}
+        className={`flex items-center gap-1 text-[12px] font-bold px-3 py-1.5 rounded-full transition-colors ${
+          inPersonOn
+            ? "bg-neutral-900 dark:bg-white text-white dark:text-neutral-900"
+            : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
+        }`}
+      >
+        <MapPinIcon className="w-3 h-3" />
+        In Person
+      </button>
     </div>
   );
 }
@@ -173,9 +249,12 @@ export function GameCard({
 function MobileGamesFeed({ onGameClick }: { onGameClick: (id: string) => void }) {
   const [activeLeague, setActiveLeague] = useState("All");
   const [timePeriod, setTimePeriod] = useState<TimePeriod>("today");
+  const [chatOn, setChatOn] = useState(false);
+  const [inPersonOn, setInPersonOn] = useState(false);
   const all = getAllGames();
   const byTime   = filterByTime(all, timePeriod);
-  const filtered = activeLeague === "All" ? byTime : byTime.filter((g) => g.league === activeLeague);
+  const byLeague = activeLeague === "All" ? byTime : byTime.filter((g) => g.league === activeLeague);
+  const filtered = filterByToggles(byLeague, chatOn, inPersonOn);
   const live = filtered.filter((g) => g.status === "LIVE");
   const rest = filtered.filter((g) => g.status !== "LIVE");
 
@@ -196,6 +275,7 @@ function MobileGamesFeed({ onGameClick }: { onGameClick: (id: string) => void })
             <button
               key={key}
               onClick={() => setTimePeriod(key)}
+              data-testid={`button-time-${key}`}
               className={`flex-1 text-[13px] font-semibold py-1.5 rounded-[8px] transition-all ${
                 timePeriod === key
                   ? "bg-white dark:bg-neutral-700 text-neutral-950 dark:text-white shadow-sm"
@@ -208,11 +288,12 @@ function MobileGamesFeed({ onGameClick }: { onGameClick: (id: string) => void })
         </div>
 
         {/* League filter pills */}
-        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide mb-2">
           {LEAGUES.map((l) => (
             <button
               key={l}
               onClick={() => setActiveLeague(l)}
+              data-testid={`button-league-${l}`}
               className={`flex-shrink-0 text-[12px] font-bold px-3 py-1.5 rounded-full transition-colors ${
                 activeLeague === l
                   ? "bg-red-600 text-white"
@@ -223,6 +304,14 @@ function MobileGamesFeed({ onGameClick }: { onGameClick: (id: string) => void })
             </button>
           ))}
         </div>
+
+        {/* Toggle filter buttons */}
+        <FilterToggles
+          chatOn={chatOn}
+          inPersonOn={inPersonOn}
+          onChatToggle={() => setChatOn((p) => !p)}
+          onInPersonToggle={() => setInPersonOn((p) => !p)}
+        />
       </div>
 
       <div className="flex flex-col gap-6 px-4 py-4">
@@ -275,10 +364,13 @@ function filterByTime(games: ReturnType<typeof getAllGames>, period: TimePeriod)
 function DesktopGamesFeed({ onGameClick }: { onGameClick: (id: string) => void }) {
   const [activeLeague, setActiveLeague] = useState("All");
   const [timePeriod, setTimePeriod] = useState<TimePeriod>("today");
+  const [chatOn, setChatOn] = useState(false);
+  const [inPersonOn, setInPersonOn] = useState(false);
   const all = getAllGames();
 
   const byTime   = filterByTime(all, timePeriod);
-  const filtered = activeLeague === "All" ? byTime : byTime.filter((g) => g.league === activeLeague);
+  const byLeague = activeLeague === "All" ? byTime : byTime.filter((g) => g.league === activeLeague);
+  const filtered = filterByToggles(byLeague, chatOn, inPersonOn);
 
   const live = filtered.filter((g) => g.status === "LIVE");
   const rest = filtered.filter((g) => g.status !== "LIVE");
@@ -311,7 +403,7 @@ function DesktopGamesFeed({ onGameClick }: { onGameClick: (id: string) => void }
           </div>
         </div>
         {/* Time-period segmented tabs */}
-        <div className="flex bg-neutral-100 dark:bg-neutral-800 rounded-[10px] p-[3px] w-full">
+        <div className="flex bg-neutral-100 dark:bg-neutral-800 rounded-[10px] p-[3px] w-full mb-2">
           {TIME_TABS.map(({ key, label }) => (
             <button
               key={key}
@@ -326,7 +418,15 @@ function DesktopGamesFeed({ onGameClick }: { onGameClick: (id: string) => void }
             </button>
           ))}
         </div>
-        <div className="h-3" />
+        {/* Toggle filter buttons */}
+        <div className="pb-3">
+          <FilterToggles
+            chatOn={chatOn}
+            inPersonOn={inPersonOn}
+            onChatToggle={() => setChatOn((p) => !p)}
+            onInPersonToggle={() => setInPersonOn((p) => !p)}
+          />
+        </div>
       </div>
 
       {/* Game grid */}

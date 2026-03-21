@@ -88,6 +88,32 @@ All font CSS variables live in `:root`. Two shorthand font stacks:
 
 ---
 
+## Watch Parties & Games
+
+### Data (`client/src/data/games.ts`)
+- All games have `hasChat: true` (non-optional field)
+- Select games have `hasInPerson: true` with `watchPartyEvents[]` (bar/venue + tailgate events)
+- Event images: AI-generated PNGs in `attached_assets/events/`, imported via `@assets/events/` alias
+- `nationLeague` maps nation IDs to league strings (NHL, NBA, NFL, etc.)
+- `FlatGame` extends `NationGame` with `league` and `nationId`
+
+### Games Page (`client/src/pages/Games.tsx`)
+- 2 independent toggle buttons: Chat / In Person (replaces old 4-button filter)
+- Both off = show all; one on = filter by that flag; both on = AND filter
+
+### GameDetails (`client/src/pages/GameDetails.tsx`)
+- 3 tabs: Overview | Conversation | Commentators
+- Overview: game hero, scoreboard, in-person events section (with map) at bottom
+- Conversation: pre-game / game / post-game chronological mock feed
+- Map views: SVG-based Google Maps style with round red pins, blue user dot
+
+### NationEventsTab (`client/src/components/NationEventsTab.tsx`)
+- List/Map toggle for watch party events within a nation
+- Sport-aware icons (hockey puck / basketball / football) based on league
+- Map label derived from event address, not hardcoded
+
+---
+
 ## Tailwind Semantic Classes
 
 Mapped in `tailwind.config.ts`. These replace raw neutral/color classes:

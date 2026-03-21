@@ -15,10 +15,11 @@ import { NationGamesTab } from "@/components/NationGamesTab";
 import { NationRosterTab } from "@/components/NationRosterTab";
 import { NationLeaderboard } from "@/components/NationLeaderboard";
 import { NationSettings } from "@/components/NationSettings";
+import { NationEventsTab } from "@/components/NationEventsTab";
 import { DesktopNav } from "@/components/DesktopNav";
 import { NationsSidebar } from "@/components/NationsSidebar";
 
-const NAV_TABS = ["Feed", "Games", "Team", "Leaderboard", "Settings"];
+const NAV_TABS = ["Feed", "Games", "Team", "Events", "Leaderboard", "Settings"];
 
 function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; rosterLayout?: "list" | "grid" }) {
   const [, navigate] = useLocation();
@@ -31,7 +32,7 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
     const params = new URLSearchParams(window.location.search);
     const tab = params.get("tab");
     const highlight = params.get("highlight") ?? undefined;
-    if (tab === "leaderboard") setActiveTab(3);
+    if (tab === "leaderboard") setActiveTab(4);
     else setActiveTab(0);
     setHighlightUser(highlight);
   }, [nationId]);
@@ -39,7 +40,7 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
   useEffect(() => {
     const onPopState = () => {
       const params = new URLSearchParams(window.location.search);
-      if (params.get("tab") === "leaderboard") setActiveTab(3);
+      if (params.get("tab") === "leaderboard") setActiveTab(4);
       else setActiveTab(0);
       setHighlightUser(params.get("highlight") ?? undefined);
     };
@@ -282,10 +283,14 @@ function NationContent({ nationId, rosterLayout = "list" }: { nationId: string; 
       )}
 
       {activeTab === 3 && (
-        <NationLeaderboard nationId={nation.id} primaryColor={nation.primaryColor} highlightUserId={highlightUser} />
+        <NationEventsTab nationId={nation.id} />
       )}
 
       {activeTab === 4 && (
+        <NationLeaderboard nationId={nation.id} primaryColor={nation.primaryColor} highlightUserId={highlightUser} />
+      )}
+
+      {activeTab === 5 && (
         <NationSettings nation={nation} />
       )}
 

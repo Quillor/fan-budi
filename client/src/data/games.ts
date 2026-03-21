@@ -15,6 +15,24 @@ export interface Commentator {
   avatar: string;
 }
 
+export interface WatchPartyAttendee {
+  name: string;
+  avatar: string;
+}
+
+export interface WatchPartyEvent {
+  id: string;
+  venueName: string;
+  address: string;
+  lat: number;
+  lng: number;
+  image: string;
+  description: string;
+  dateTime: string;
+  attendeeCount: number;
+  attendees: WatchPartyAttendee[];
+}
+
 export interface NationGame {
   id: string;
   status: GameStatus;
@@ -23,6 +41,9 @@ export interface NationGame {
   awayTeam: GameTeam;
   venue: string;
   commentators: [Commentator, Commentator];
+  hasChat: boolean;
+  hasInPerson?: boolean;
+  watchPartyEvents?: WatchPartyEvent[];
 }
 
 const NHL = (s: string) => `https://a.espncdn.com/i/teamlogos/nhl/500/${s}.png`;
@@ -32,6 +53,23 @@ const C = (name: string) => `/figmaAssets/commentators/${name}.png`;
 const NBA_HS = (id: number) => `https://cdn.nba.com/headshots/nba/latest/1040x760/${id}.png`;
 const NFL_HS = (id: number) => `https://a.espncdn.com/i/headshots/nfl/players/full/${id}.png`;
 const NHL_HS = (id: number) => `https://a.espncdn.com/i/headshots/nhl/players/full/${id}.png`;
+
+import barHockey1 from "@assets/events/bar-hockey-1.png";
+import barBasketball1 from "@assets/events/bar-basketball-1.png";
+import rooftopBar1 from "@assets/events/rooftop-bar-1.png";
+import barFootball1 from "@assets/events/bar-football-1.png";
+import brewery1 from "@assets/events/brewery-1.png";
+import restaurantSports1 from "@assets/events/restaurant-sports-1.png";
+import aleHouse1 from "@assets/events/ale-house-1.png";
+import lounge1 from "@assets/events/lounge-1.png";
+import tailgateFootball1 from "@assets/events/tailgate-football-1.png";
+import tailgateBasketball1 from "@assets/events/tailgate-basketball-1.png";
+import tailgateHockey1 from "@assets/events/tailgate-hockey-1.png";
+import tailgateGeneric1 from "@assets/events/tailgate-generic-1.png";
+import tailgateSouthern1 from "@assets/events/tailgate-southern-1.png";
+import tailgateCalifornia1 from "@assets/events/tailgate-california-1.png";
+import tailgateCanada1 from "@assets/events/tailgate-canada-1.png";
+import tailgatePregame1 from "@assets/events/tailgate-pregame-1.png";
 
 export const nationGames: Record<string, NationGame[]> = {
   "caniac-nation": [
@@ -46,6 +84,74 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Ron Francis", title: "Canes Legend · HoF 2007", avatar: C("ron-francis") },
         { name: "Mark Messier", title: "Rangers Legend · HoF 2007", avatar: C("mark-messier") },
       ],
+      hasChat: true,
+      hasInPerson: true,
+      watchPartyEvents: [
+        {
+          id: "wp-car-1-a",
+          venueName: "Carolina Ale House",
+          address: "4809 Old Wake Forest Rd, Raleigh, NC",
+          lat: 35.8354,
+          lng: -78.5986,
+          image: aleHouse1,
+          description: "Official Caniac Nation watch party at Carolina Ale House Wake Forest. Drink specials all night, Canes gear giveaways, and a huge screen. Come early to grab a seat!",
+          dateTime: "Today · 7:00 PM",
+          attendeeCount: 142,
+          attendees: [
+            { name: "Jake M.", avatar: "https://i.pravatar.cc/40?img=11" },
+            { name: "Sara K.", avatar: "https://i.pravatar.cc/40?img=12" },
+            { name: "Brian T.", avatar: "https://i.pravatar.cc/40?img=13" },
+            { name: "Chloe R.", avatar: "https://i.pravatar.cc/40?img=14" },
+          ],
+        },
+        {
+          id: "wp-car-1-b",
+          venueName: "Tobacco Road Sports Cafe",
+          address: "301 W Morgan St, Raleigh, NC",
+          lat: 35.7796,
+          lng: -78.6449,
+          image: barHockey1,
+          description: "Canes fans pack Tobacco Road for every home game. Great beer selection, multiple big screens, and the best crowd in Raleigh. Puck drops at 7!",
+          dateTime: "Today · 7:00 PM",
+          attendeeCount: 87,
+          attendees: [
+            { name: "Mike O.", avatar: "https://i.pravatar.cc/40?img=15" },
+            { name: "Amy L.", avatar: "https://i.pravatar.cc/40?img=16" },
+            { name: "Dave S.", avatar: "https://i.pravatar.cc/40?img=17" },
+          ],
+        },
+        {
+          id: "wp-car-1-c",
+          venueName: "Fox & Hound Pub",
+          address: "1528 E Franklin St, Chapel Hill, NC",
+          lat: 35.9132,
+          lng: -79.0558,
+          image: brewery1,
+          description: "Chapel Hill Caniacs unite! Watch the game with fellow fans at Fox & Hound. Wings and beer specials during the game.",
+          dateTime: "Today · 7:00 PM",
+          attendeeCount: 34,
+          attendees: [
+            { name: "Tina W.", avatar: "https://i.pravatar.cc/40?img=18" },
+            { name: "Paul G.", avatar: "https://i.pravatar.cc/40?img=19" },
+          ],
+        },
+        {
+          id: "wp-car-1-tg",
+          venueName: "PNC Arena Parking Lot Tailgate",
+          address: "1400 Edwards Mill Rd, Raleigh, NC",
+          lat: 35.8034,
+          lng: -78.7220,
+          image: tailgateHockey1,
+          description: "Pregame tailgate at PNC Arena! Grills fired up, cold drinks, and fellow Caniacs. Lot opens 3 hours before puck drop. Bring your best Canes gear!",
+          dateTime: "Today · 4:00 PM",
+          attendeeCount: 238,
+          attendees: [
+            { name: "Matt R.", avatar: "https://i.pravatar.cc/40?img=50" },
+            { name: "Ashley D.", avatar: "https://i.pravatar.cc/40?img=51" },
+            { name: "Chris P.", avatar: "https://i.pravatar.cc/40?img=52" },
+          ],
+        },
+      ],
     },
     {
       id: "car-2",
@@ -57,6 +163,41 @@ export const nationGames: Record<string, NationGame[]> = {
       commentators: [
         { name: "Ron Francis", title: "Canes Legend · HoF 2007", avatar: C("ron-francis") },
         { name: "Ray Bourque", title: "Bruins Legend · HoF 2004", avatar: C("ray-bourque") },
+      ],
+      hasChat: true,
+      hasInPerson: true,
+      watchPartyEvents: [
+        {
+          id: "wp-car-2-a",
+          venueName: "Bonefish Grill Cary",
+          address: "1540 Piney Plains Rd, Cary, NC",
+          lat: 35.7927,
+          lng: -78.7992,
+          image: lounge1,
+          description: "Canes vs Bruins watch party at Bonefish Grill. Great food and drinks, big screen TVs, and a welcoming crowd of Caniacs. Come hungry!",
+          dateTime: "Tonight · 7:00 PM",
+          attendeeCount: 58,
+          attendees: [
+            { name: "Rachel B.", avatar: "https://i.pravatar.cc/40?img=20" },
+            { name: "Tom N.", avatar: "https://i.pravatar.cc/40?img=21" },
+            { name: "Lisa C.", avatar: "https://i.pravatar.cc/40?img=22" },
+          ],
+        },
+        {
+          id: "wp-car-2-tg",
+          venueName: "PNC Arena Parking Lot Tailgate",
+          address: "1400 Edwards Mill Rd, Raleigh, NC",
+          lat: 35.8034,
+          lng: -78.7220,
+          image: tailgateSouthern1,
+          description: "Pre-game tailgate before Canes vs Bruins! Burgers, brats, and brews in the parking lot. Lot opens at 4 PM.",
+          dateTime: "Tonight · 4:00 PM",
+          attendeeCount: 195,
+          attendees: [
+            { name: "Nick H.", avatar: "https://i.pravatar.cc/40?img=53" },
+            { name: "Emily S.", avatar: "https://i.pravatar.cc/40?img=54" },
+          ],
+        },
       ],
     },
     {
@@ -70,6 +211,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Martin St. Louis", title: "Lightning Legend · HoF 2018", avatar: NHL_HS(883) },
         { name: "Glen Wesley", title: "Canes Legend · '99 Cup Run", avatar: C("glen-wesley") },
       ],
+      hasChat: true,
     },
     {
       id: "car-4",
@@ -82,6 +224,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Ron Francis", title: "Canes Legend · HoF 2007", avatar: C("ron-francis") },
         { name: "Mario Lemieux", title: "Penguins Legend · HoF 1997", avatar: C("mario-lemieux") },
       ],
+      hasChat: true,
     },
   ],
 
@@ -97,6 +240,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Philip Rivers", title: "Wolfpack Legend · NFL HoF 2023", avatar: NFL_HS(5529) },
         { name: "Brian Dawkins", title: "Clemson Alumni · NFL HoF 2018", avatar: NFL_HS(978) },
       ],
+      hasChat: true,
     },
     {
       id: "ncs-2",
@@ -108,6 +252,43 @@ export const nationGames: Record<string, NationGame[]> = {
       commentators: [
         { name: "Torry Holt", title: "Wolfpack Legend · NFL HoF 2019", avatar: NFL_HS(1757) },
         { name: "Lawrence Taylor", title: "UNC Legend · NFL HoF 1999", avatar: C("lawrence-taylor") },
+      ],
+      hasChat: true,
+      hasInPerson: true,
+      watchPartyEvents: [
+        {
+          id: "wp-ncs-2-a",
+          venueName: "Players' Retreat",
+          address: "105 Oberlin Rd, Raleigh, NC",
+          lat: 35.7863,
+          lng: -78.6628,
+          image: barFootball1,
+          description: "The classic Wolfpack game day spot! Watch NCST vs UNC at Players' Retreat with fellow Pack fans. Burgers and cold beers all game long.",
+          dateTime: "Today · 12:30 PM",
+          attendeeCount: 112,
+          attendees: [
+            { name: "Tyler G.", avatar: "https://i.pravatar.cc/40?img=55" },
+            { name: "Jen M.", avatar: "https://i.pravatar.cc/40?img=56" },
+            { name: "Mark B.", avatar: "https://i.pravatar.cc/40?img=57" },
+          ],
+        },
+        {
+          id: "wp-ncs-2-tg",
+          venueName: "Carter-Finley Stadium Parking Tailgate",
+          address: "4600 Trinity Rd, Raleigh, NC",
+          lat: 35.8018,
+          lng: -78.7189,
+          image: tailgateFootball1,
+          description: "THE rivalry game tailgate! Grills, cornhole, and red everywhere. Lot opens at 10 AM for the 3:30 kickoff. Go Pack!",
+          dateTime: "Today · 10:00 AM",
+          attendeeCount: 542,
+          attendees: [
+            { name: "Brandon S.", avatar: "https://i.pravatar.cc/40?img=58" },
+            { name: "Katie W.", avatar: "https://i.pravatar.cc/40?img=59" },
+            { name: "Derek L.", avatar: "https://i.pravatar.cc/40?img=60" },
+            { name: "Sam T.", avatar: "https://i.pravatar.cc/40?img=61" },
+          ],
+        },
       ],
     },
     {
@@ -121,6 +302,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Philip Rivers", title: "Wolfpack Legend · NFL HoF 2023", avatar: NFL_HS(5529) },
         { name: "Jim Kelly", title: "Miami Alumni · NFL HoF 2002", avatar: C("jim-kelly") },
       ],
+      hasChat: true,
     },
     {
       id: "ncs-4",
@@ -133,6 +315,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Floyd Little", title: "Syracuse Legend · NFL HoF 2010", avatar: C("floyd-little") },
         { name: "Torry Holt", title: "Wolfpack Legend · NFL HoF 2019", avatar: NFL_HS(1757) },
       ],
+      hasChat: true,
     },
   ],
 
@@ -148,6 +331,57 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(336) },
         { name: "James Worthy", title: "Tar Heels Legend · HoF 2003", avatar: NBA_HS(3547) },
       ],
+      hasChat: true,
+      hasInPerson: true,
+      watchPartyEvents: [
+        {
+          id: "wp-duk-1-a",
+          venueName: "Bull City Ciderworks",
+          address: "1517 E Main St, Durham, NC",
+          lat: 35.9998,
+          lng: -78.8852,
+          image: brewery1,
+          description: "Duke vs UNC watch party at Bull City Ciderworks! The most anticipated game of the year. Craft ciders on tap, big screens everywhere, and plenty of Blue Devil fans.",
+          dateTime: "Today · 6:00 PM",
+          attendeeCount: 176,
+          attendees: [
+            { name: "Grant H.", avatar: "https://i.pravatar.cc/40?img=40" },
+            { name: "Shane B.", avatar: "https://i.pravatar.cc/40?img=41" },
+            { name: "JJ R.", avatar: "https://i.pravatar.cc/40?img=42" },
+          ],
+        },
+        {
+          id: "wp-duk-1-b",
+          venueName: "The Federal Bar Durham",
+          address: "914 W Main St, Durham, NC",
+          lat: 35.9964,
+          lng: -78.9137,
+          image: lounge1,
+          description: "Blue Devils fan zone at The Federal. Great cocktails, huge outdoor screens, and live commentary before tip-off.",
+          dateTime: "Today · 5:30 PM",
+          attendeeCount: 68,
+          attendees: [
+            { name: "Mason P.", avatar: "https://i.pravatar.cc/40?img=43" },
+            { name: "Elise T.", avatar: "https://i.pravatar.cc/40?img=44" },
+          ],
+        },
+        {
+          id: "wp-duk-1-tg",
+          venueName: "Cameron Indoor Parking Lot Tailgate",
+          address: "Cameron Blvd, Durham, NC",
+          lat: 36.0019,
+          lng: -78.9425,
+          image: tailgateBasketball1,
+          description: "Duke-UNC tailgate in the Cameron lot! Grill out with fellow Dukies before the biggest game of the year. Blue Devil face paint station included.",
+          dateTime: "Today · 3:00 PM",
+          attendeeCount: 325,
+          attendees: [
+            { name: "Jay W.", avatar: "https://i.pravatar.cc/40?img=45" },
+            { name: "Quinn L.", avatar: "https://i.pravatar.cc/40?img=46" },
+            { name: "Olivia K.", avatar: "https://i.pravatar.cc/40?img=47" },
+          ],
+        },
+      ],
     },
     {
       id: "duk-2",
@@ -160,6 +394,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(336) },
         { name: "Dave Bing", title: "Syracuse Legend · HoF 1990", avatar: NBA_HS(4146) },
       ],
+      hasChat: true,
     },
     {
       id: "duk-3",
@@ -172,6 +407,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Ralph Sampson", title: "Cavaliers Legend · HoF 2012", avatar: NBA_HS(5964) },
         { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(336) },
       ],
+      hasChat: true,
     },
     {
       id: "duk-4",
@@ -184,6 +420,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(336) },
         { name: "Torry Holt", title: "Wolfpack All-Time Legend", avatar: NFL_HS(1757) },
       ],
+      hasChat: true,
     },
   ],
 
@@ -199,6 +436,41 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Brian Dawkins", title: "Tigers Legend · NFL HoF 2018", avatar: NFL_HS(978) },
         { name: "Deion Sanders", title: "Seminoles Legend · NFL HoF 2011", avatar: C("deion-sanders") },
       ],
+      hasChat: true,
+      hasInPerson: true,
+      watchPartyEvents: [
+        {
+          id: "wp-cle-1-a",
+          venueName: "Tiger Town Tavern",
+          address: "368 College Ave, Clemson, SC",
+          lat: 34.6834,
+          lng: -82.8374,
+          image: barFootball1,
+          description: "The heart of Clemson game day! Watch Tigers vs Seminoles at Tiger Town Tavern. Drink specials and orange everywhere.",
+          dateTime: "Today · 6:00 PM",
+          attendeeCount: 198,
+          attendees: [
+            { name: "Dabo S.", avatar: "https://i.pravatar.cc/40?img=62" },
+            { name: "Trevor L.", avatar: "https://i.pravatar.cc/40?img=63" },
+          ],
+        },
+        {
+          id: "wp-cle-1-tg",
+          venueName: "Memorial Stadium Parking Tailgate",
+          address: "1 Avenue of Champions, Clemson, SC",
+          lat: 34.6804,
+          lng: -82.8432,
+          image: tailgateSouthern1,
+          description: "Death Valley tailgate! Smokers, grills, and the best southern tailgate food in the ACC. Howard's Rock awaits!",
+          dateTime: "Today · 2:00 PM",
+          attendeeCount: 678,
+          attendees: [
+            { name: "CJ S.", avatar: "https://i.pravatar.cc/40?img=64" },
+            { name: "Sammy W.", avatar: "https://i.pravatar.cc/40?img=65" },
+            { name: "Hunter R.", avatar: "https://i.pravatar.cc/40?img=66" },
+          ],
+        },
+      ],
     },
     {
       id: "cle-2",
@@ -211,6 +483,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Brian Dawkins", title: "Tigers Legend · NFL HoF 2018", avatar: NFL_HS(978) },
         { name: "Calvin Johnson", title: "Yellow Jackets Legend · NFL HoF 2021", avatar: NFL_HS(10447) },
       ],
+      hasChat: true,
     },
     {
       id: "cle-3",
@@ -223,6 +496,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Brian Dawkins", title: "Tigers Legend · NFL HoF 2018", avatar: NFL_HS(978) },
         { name: "Tim Brown", title: "Notre Dame Legend · NFL HoF 2015", avatar: C("tim-brown") },
       ],
+      hasChat: true,
     },
     {
       id: "cle-4",
@@ -235,6 +509,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "CJ Spiller", title: "Tigers Legend · 2010 Heisman Finalist", avatar: NFL_HS(13203) },
         { name: "Mike Ditka", title: "Pittsburgh Legend · NFL HoF 1988", avatar: C("mike-ditka") },
       ],
+      hasChat: true,
     },
   ],
 
@@ -250,6 +525,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Bruce Smith", title: "Hokies Legend · NFL HoF 2009", avatar: C("bruce-smith") },
         { name: "Ray Lewis", title: "Miami Alumni · NFL HoF 2018", avatar: NFL_HS(964) },
       ],
+      hasChat: true,
     },
     {
       id: "vt-2",
@@ -262,6 +538,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Bruce Smith", title: "Hokies Legend · NFL HoF 2009", avatar: C("bruce-smith") },
         { name: "Brian Dawkins", title: "Clemson Alumni · NFL HoF 2018", avatar: NFL_HS(978) },
       ],
+      hasChat: true,
     },
     {
       id: "vt-3",
@@ -274,6 +551,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Michael Vick", title: "Hokies Legend · Pro Bowl 2002", avatar: NFL_HS(2549) },
         { name: "Mike Ditka", title: "Pitt Alumni · NFL HoF 1988", avatar: C("mike-ditka") },
       ],
+      hasChat: true,
     },
     {
       id: "vt-4",
@@ -286,6 +564,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Bruce Smith", title: "Hokies Legend · NFL HoF 2009", avatar: C("bruce-smith") },
         { name: "Grant Hill", title: "Duke All-Time Great · HoF 2018", avatar: NBA_HS(336) },
       ],
+      hasChat: true,
     },
   ],
 
@@ -301,6 +580,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(336) },
         { name: "James Worthy", title: "Tar Heels Legend · HoF 2003", avatar: NBA_HS(3547) },
       ],
+      hasChat: true,
     },
     {
       id: "unc-2",
@@ -313,6 +593,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Michael Jordan", title: "Tar Heels Legend · HoF 2009", avatar: NBA_HS(1035) },
         { name: "Ralph Sampson", title: "Cavaliers Legend · HoF 2012", avatar: NBA_HS(5964) },
       ],
+      hasChat: true,
     },
     {
       id: "unc-3",
@@ -325,6 +606,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Philip Rivers", title: "NC State All-Time Great · HoF 2023", avatar: NFL_HS(5529) },
         { name: "James Worthy", title: "Tar Heels Legend · HoF 2003", avatar: NBA_HS(3547) },
       ],
+      hasChat: true,
     },
     {
       id: "unc-4",
@@ -337,6 +619,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Phil Ford", title: "Tar Heels Legend · HoF 2021", avatar: NBA_HS(4950) },
         { name: "Dave Bing", title: "Syracuse Legend · HoF 1990", avatar: NBA_HS(4146) },
       ],
+      hasChat: true,
     },
   ],
 
@@ -352,6 +635,58 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Rick Barry", title: "Warriors Legend · HoF 1987", avatar: NBA_HS(4122) },
         { name: "Magic Johnson", title: "Lakers Legend · HoF 2002", avatar: NBA_HS(2334) },
       ],
+      hasChat: true,
+      hasInPerson: true,
+      watchPartyEvents: [
+        {
+          id: "wp-gsw-1-a",
+          venueName: "The Cheesecake Factory Mission Bay",
+          address: "251 S Airport Blvd, South San Francisco, CA",
+          lat: 37.6540,
+          lng: -122.4042,
+          image: restaurantSports1,
+          description: "Warriors vs Lakers watch party! Join us for the biggest game of the week. Half-off apps during the first half, and prize giveaways if the Dubs win!",
+          dateTime: "Tonight · 7:30 PM",
+          attendeeCount: 211,
+          attendees: [
+            { name: "Kevin L.", avatar: "https://i.pravatar.cc/40?img=1" },
+            { name: "Steph F.", avatar: "https://i.pravatar.cc/40?img=2" },
+            { name: "Dray G.", avatar: "https://i.pravatar.cc/40?img=3" },
+            { name: "Klay T.", avatar: "https://i.pravatar.cc/40?img=4" },
+          ],
+        },
+        {
+          id: "wp-gsw-1-b",
+          venueName: "SFO Sports Bar & Grill",
+          address: "8 The Embarcadero, San Francisco, CA",
+          lat: 37.7955,
+          lng: -122.3937,
+          image: rooftopBar1,
+          description: "Embarcadero Warriors fans meetup. Great views, cold beers, and fellow Warrior Nation members. We show every game.",
+          dateTime: "Tonight · 7:30 PM",
+          attendeeCount: 74,
+          attendees: [
+            { name: "Chris W.", avatar: "https://i.pravatar.cc/40?img=5" },
+            { name: "Jordan B.", avatar: "https://i.pravatar.cc/40?img=6" },
+          ],
+        },
+        {
+          id: "wp-gsw-1-tg",
+          venueName: "Chase Center Parking Lot Tailgate",
+          address: "1 Warriors Way, San Francisco, CA",
+          lat: 37.7680,
+          lng: -122.3879,
+          image: tailgateCalifornia1,
+          description: "Pre-game tailgate at Chase Center! Bay Area BBQ, Dub Nation flags, and the best energy in the parking lot. Arrive early for the best spots.",
+          dateTime: "Tonight · 5:00 PM",
+          attendeeCount: 389,
+          attendees: [
+            { name: "Andre I.", avatar: "https://i.pravatar.cc/40?img=7" },
+            { name: "Shaun L.", avatar: "https://i.pravatar.cc/40?img=8" },
+            { name: "Dray M.", avatar: "https://i.pravatar.cc/40?img=9" },
+          ],
+        },
+      ],
     },
     {
       id: "gsw-2",
@@ -364,6 +699,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Bill Russell", title: "Celtics Legend · HoF 1975", avatar: NBA_HS(43113) },
         { name: "Chris Mullin", title: "Warriors Legend · HoF 2011", avatar: NBA_HS(582) },
       ],
+      hasChat: true,
     },
     {
       id: "gsw-3",
@@ -375,6 +711,41 @@ export const nationGames: Record<string, NationGame[]> = {
       commentators: [
         { name: "Nate Thurmond", title: "Warriors Legend · HoF 1984", avatar: NBA_HS(4139) },
         { name: "Charles Barkley", title: "Suns Legend · HoF 2006", avatar: NBA_HS(37) },
+      ],
+      hasChat: true,
+      hasInPerson: true,
+      watchPartyEvents: [
+        {
+          id: "wp-gsw-3-a",
+          venueName: "Thirsty Bear Brewing Co.",
+          address: "661 Howard St, San Francisco, CA",
+          lat: 37.7845,
+          lng: -122.3994,
+          image: brewery1,
+          description: "Warriors vs Suns pre-game watch party starting at 7PM. Craft beers, organic tapas, and great company. Book your spot early!",
+          dateTime: "SUN · 8:00 PM",
+          attendeeCount: 93,
+          attendees: [
+            { name: "Alex R.", avatar: "https://i.pravatar.cc/40?img=7" },
+            { name: "Mia P.", avatar: "https://i.pravatar.cc/40?img=8" },
+            { name: "Sam H.", avatar: "https://i.pravatar.cc/40?img=9" },
+          ],
+        },
+        {
+          id: "wp-gsw-3-tg",
+          venueName: "Chase Center Parking Lot Tailgate",
+          address: "1 Warriors Way, San Francisco, CA",
+          lat: 37.7680,
+          lng: -122.3879,
+          image: tailgatePregame1,
+          description: "Sunday tailgate before Warriors vs Suns! Burgers on the grill, cold ones in the cooler, and Dub Nation pride on display.",
+          dateTime: "SUN · 5:30 PM",
+          attendeeCount: 256,
+          attendees: [
+            { name: "Gary P.", avatar: "https://i.pravatar.cc/40?img=10" },
+            { name: "Liz C.", avatar: "https://i.pravatar.cc/40?img=11" },
+          ],
+        },
       ],
     },
     {
@@ -388,6 +759,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Alex English", title: "Nuggets Legend · HoF 1997", avatar: NBA_HS(4900) },
         { name: "Rick Barry", title: "Warriors Legend · HoF 1987", avatar: NBA_HS(4122) },
       ],
+      hasChat: true,
     },
   ],
 
@@ -403,6 +775,41 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Rick Barry", title: "Warriors Legend · HoF 1987", avatar: NBA_HS(4122) },
         { name: "Magic Johnson", title: "Lakers Legend · HoF 2002", avatar: NBA_HS(2334) },
       ],
+      hasChat: true,
+      hasInPerson: true,
+      watchPartyEvents: [
+        {
+          id: "wp-lal-1-a",
+          venueName: "Dave & Buster's Hollywood",
+          address: "6801 Hollywood Blvd, Los Angeles, CA",
+          lat: 34.1016,
+          lng: -118.3386,
+          image: restaurantSports1,
+          description: "Laker Nation at D&B Hollywood! Watch the game on massive screens while enjoying food and arcade games. Rep your purple and gold!",
+          dateTime: "Tonight · 7:30 PM",
+          attendeeCount: 189,
+          attendees: [
+            { name: "LJ F.", avatar: "https://i.pravatar.cc/40?img=30" },
+            { name: "AD D.", avatar: "https://i.pravatar.cc/40?img=31" },
+            { name: "Russ W.", avatar: "https://i.pravatar.cc/40?img=32" },
+          ],
+        },
+        {
+          id: "wp-lal-1-tg",
+          venueName: "Chase Center Parking Lot Tailgate",
+          address: "1 Warriors Way, San Francisco, CA",
+          lat: 37.7680,
+          lng: -122.3879,
+          image: tailgateCalifornia1,
+          description: "Away game tailgate for Laker Nation! Find the purple & gold tents in Lot A. Cold drinks, good vibes, and Showtime energy.",
+          dateTime: "Tonight · 5:00 PM",
+          attendeeCount: 145,
+          attendees: [
+            { name: "Phil J.", avatar: "https://i.pravatar.cc/40?img=33" },
+            { name: "Byron S.", avatar: "https://i.pravatar.cc/40?img=34" },
+          ],
+        },
+      ],
     },
     {
       id: "lal-2",
@@ -414,6 +821,58 @@ export const nationGames: Record<string, NationGame[]> = {
       commentators: [
         { name: "Kareem Abdul-Jabbar", title: "Lakers Legend · HoF 1995", avatar: NBA_HS(4145) },
         { name: "Bill Russell", title: "Celtics Legend · HoF 1975", avatar: NBA_HS(43113) },
+      ],
+      hasChat: true,
+      hasInPerson: true,
+      watchPartyEvents: [
+        {
+          id: "wp-lal-2-a",
+          venueName: "The Rooftop at The Standard",
+          address: "550 S Flower St, Los Angeles, CA",
+          lat: 34.0494,
+          lng: -118.2617,
+          image: rooftopBar1,
+          description: "Lakers vs Celtics watch party at The Standard Rooftop. Downtown LA views, celebrity sightings, and Laker Nation energy. No cover with a player jersey!",
+          dateTime: "Tonight · 8:00 PM",
+          attendeeCount: 310,
+          attendees: [
+            { name: "Shaq O.", avatar: "https://i.pravatar.cc/40?img=33" },
+            { name: "Magic J.", avatar: "https://i.pravatar.cc/40?img=34" },
+            { name: "Kobe F.", avatar: "https://i.pravatar.cc/40?img=35" },
+            { name: "Jerry W.", avatar: "https://i.pravatar.cc/40?img=36" },
+          ],
+        },
+        {
+          id: "wp-lal-2-b",
+          venueName: "StubHub Sports Bar",
+          address: "1001 W Olympic Blvd, Los Angeles, CA",
+          lat: 34.0431,
+          lng: -118.2679,
+          image: barBasketball1,
+          description: "Purple and gold night at StubHub Sports Bar! This is the biggest Lakers vs Celtics of the year. We have reservations — first come, first served. 21+.",
+          dateTime: "Tonight · 8:00 PM",
+          attendeeCount: 128,
+          attendees: [
+            { name: "Pau G.", avatar: "https://i.pravatar.cc/40?img=37" },
+            { name: "Derek F.", avatar: "https://i.pravatar.cc/40?img=38" },
+          ],
+        },
+        {
+          id: "wp-lal-2-tg",
+          venueName: "Crypto.com Arena Parking Tailgate",
+          address: "1111 S Figueroa St, Los Angeles, CA",
+          lat: 34.0430,
+          lng: -118.2673,
+          image: tailgateBasketball1,
+          description: "Lakers vs Celtics tailgate in the Crypto.com Arena lot! Purple & gold grills, music, and the biggest game of the year. Get here early!",
+          dateTime: "Tonight · 5:00 PM",
+          attendeeCount: 412,
+          attendees: [
+            { name: "Earvin J.", avatar: "https://i.pravatar.cc/40?img=39" },
+            { name: "Kareem A.", avatar: "https://i.pravatar.cc/40?img=40" },
+            { name: "Wilt C.", avatar: "https://i.pravatar.cc/40?img=41" },
+          ],
+        },
       ],
     },
     {
@@ -427,6 +886,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Alonzo Mourning", title: "Heat Legend · HoF 2014", avatar: NBA_HS(580) },
         { name: "Shaquille O'Neal", title: "Lakers Legend · HoF 2016", avatar: NBA_HS(614) },
       ],
+      hasChat: true,
     },
     {
       id: "lal-4",
@@ -439,6 +899,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Jerry West", title: "Lakers Legend · HoF 1980", avatar: NBA_HS(4151) },
         { name: "James Worthy", title: "Lakers Legend · HoF 2003", avatar: NBA_HS(3547) },
       ],
+      hasChat: true,
     },
   ],
 
@@ -454,6 +915,41 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Wayne Gretzky", title: "Oilers Legend · HoF 1999", avatar: C("wayne-gretzky") },
         { name: "Lanny McDonald", title: "Flames Legend · HoF 1992", avatar: C("lanny-mcdonald") },
       ],
+      hasChat: true,
+      hasInPerson: true,
+      watchPartyEvents: [
+        {
+          id: "wp-cgy-1-a",
+          venueName: "National on 10th",
+          address: "341 10 Ave SW, Calgary, AB",
+          lat: 51.0427,
+          lng: -114.0719,
+          image: barHockey1,
+          description: "Battle of Alberta watch party! Join Flames fans at National on 10th for the biggest rivalry in hockey. Drink specials and prizes.",
+          dateTime: "Tonight · 8:00 PM",
+          attendeeCount: 167,
+          attendees: [
+            { name: "Lanny M.", avatar: "https://i.pravatar.cc/40?img=70" },
+            { name: "Jarome I.", avatar: "https://i.pravatar.cc/40?img=71" },
+          ],
+        },
+        {
+          id: "wp-cgy-1-tg",
+          venueName: "Rogers Place Parking Lot Tailgate",
+          address: "10220 104 Ave NW, Edmonton, AB",
+          lat: 53.5469,
+          lng: -113.4981,
+          image: tailgateCanada1,
+          description: "Battle of Alberta tailgate! Flames fans takeover the Rogers Place lot. Hot chocolate, burgers, and C of Red spirit in the cold!",
+          dateTime: "Tonight · 5:30 PM",
+          attendeeCount: 198,
+          attendees: [
+            { name: "Theo F.", avatar: "https://i.pravatar.cc/40?img=72" },
+            { name: "Mike G.", avatar: "https://i.pravatar.cc/40?img=73" },
+            { name: "Al M.", avatar: "https://i.pravatar.cc/40?img=74" },
+          ],
+        },
+      ],
     },
     {
       id: "cgy-2",
@@ -466,6 +962,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Al MacInnis", title: "Flames Legend · HoF 2007", avatar: C("al-macinnis") },
         { name: "Trevor Linden", title: "Canucks Legend · HoF 2016", avatar: C("trevor-linden") },
       ],
+      hasChat: true,
     },
     {
       id: "cgy-3",
@@ -478,6 +975,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Borje Salming", title: "Maple Leafs Legend · HoF 1996", avatar: C("borje-salming") },
         { name: "Joe Nieuwendyk", title: "Flames Legend · HoF 2011", avatar: C("joe-nieuwendyk") },
       ],
+      hasChat: true,
     },
     {
       id: "cgy-4",
@@ -490,6 +988,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Lanny McDonald", title: "Flames Legend · HoF 1992", avatar: C("lanny-mcdonald") },
         { name: "Dale Hawerchuk", title: "Jets Legend · HoF 2001", avatar: C("dale-hawerchuk") },
       ],
+      hasChat: true,
     },
     {
       id: "cgy-5",
@@ -502,6 +1001,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Al MacInnis", title: "Flames Legend · HoF 2007", avatar: C("al-macinnis") },
         { name: "Neal Broten", title: "Wild Legend · HoF 2000", avatar: NHL_HS(3764) },
       ],
+      hasChat: true,
     },
   ],
 
@@ -517,6 +1017,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Ron Francis", title: "Canes Legend · HoF 2007", avatar: C("ron-francis") },
         { name: "Martin St. Louis", title: "Lightning Legend · HoF 2018", avatar: NHL_HS(883) },
       ],
+      hasChat: true,
     },
     {
       id: "car-6",
@@ -529,6 +1030,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Bill Lindsay", title: "Panthers Legend · '96 Finals", avatar: NHL_HS(4145) },
         { name: "Glen Wesley", title: "Canes Legend · '99 Cup Run", avatar: C("glen-wesley") },
       ],
+      hasChat: true,
     },
   ],
 
@@ -544,6 +1046,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Jerry West", title: "Lakers Legend · HoF 1980", avatar: NBA_HS(4151) },
         { name: "Julius Erving", title: "Nets Legend · HoF 1993", avatar: NBA_HS(4149) },
       ],
+      hasChat: true,
     },
     {
       id: "lal-6",
@@ -556,6 +1059,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Shaquille O'Neal", title: "Lakers Legend · HoF 2016", avatar: NBA_HS(614) },
         { name: "Kevin Durant", title: "Thunder Legend · MVP 2014", avatar: NBA_HS(201142) },
       ],
+      hasChat: true,
     },
   ],
 
@@ -571,6 +1075,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Grant Hill", title: "Blue Devils Legend · HoF 2018", avatar: NBA_HS(336) },
         { name: "Muggsy Bogues", title: "Demon Deacons Legend", avatar: NBA_HS(434) },
       ],
+      hasChat: true,
     },
     {
       id: "duk-6",
@@ -583,6 +1088,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Shane Battier", title: "Blue Devils Legend · 2001 Champ", avatar: NBA_HS(9508) },
         { name: "Austin Carr", title: "Notre Dame Legend · HoF 1984", avatar: NBA_HS(4137) },
       ],
+      hasChat: true,
     },
   ],
 
@@ -598,6 +1104,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "CJ Spiller", title: "Tigers Legend · 2010 Heisman Finalist", avatar: NFL_HS(13203) },
         { name: "Lawrence Taylor", title: "UNC Legend · NFL HoF 1999", avatar: C("lawrence-taylor") },
       ],
+      hasChat: true,
     },
     {
       id: "cle-6",
@@ -610,6 +1117,7 @@ export const nationGames: Record<string, NationGame[]> = {
         { name: "Brian Dawkins", title: "Tigers Legend · NFL HoF 2018", avatar: NFL_HS(978) },
         { name: "Peyton Manning", title: "Volunteers Legend · NFL HoF 2021", avatar: NFL_HS(1784) },
       ],
+      hasChat: true,
     },
   ],
 };
